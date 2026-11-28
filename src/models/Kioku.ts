@@ -1,6 +1,31 @@
-import { KiokuArgs, KiokuData, Portrait, StyleParamUpEffect, ROLE_COEFFICIENTS } from '../types/KiokuTypes';
+import { KiokuArgs, KiokuConstants, KiokuData, Portrait, StyleParamUpEffect, ROLE_COEFFICIENTS } from '../types/KiokuTypes';
 import { portraits, kiokuData, crystalises, characterHeart, characterHeartParamUpGroupByGroupId, styleParamUpEffect, styleParamUpByStyleId } from '../utils/helpers';
-import { fromKey } from '../models/BestTeamCalculator';
+
+// A support only contributes base stats (getBase*), its key, data and supportLvl, all defined on Kioku itself, so it is
+// built as a plain Kioku here. It used to come from BestTeamCalculator.fromKey (a cached ScoreAttackKioku), but that
+// import made a cycle Kioku -> BestTeamCalculator -> ScoreAttackKioku -> Kioku, which throws "can't access 'Kioku'
+// before initialization" whenever a page chunk loads Kioku.ts first. Same defaults as BestTeamCalculator.getKioku.
+const supportCache = new Map<string, Kioku>();
+function supportFromKey(key: any[]): Kioku {
+    const or = <T>(v: T | undefined, d: T) => v === undefined ? d : v; // default-parameter semantics: only undefined
+    const args: KiokuArgs = {
+        name: key[0],
+        supportKey: key[1],
+        portrait: key[2],
+        ascension: or(key[3], KiokuConstants.maxAscension),
+        kiokuLvl: or(key[4], KiokuConstants.maxKiokuLvl),
+        magicLvl: or(key[5], KiokuConstants.maxMagicLvl),
+        heartphialLvl: or(key[6], KiokuConstants.maxHeartphialLvl),
+        specialLvl: or(key[7], KiokuConstants.maxSpecialLvl),
+        crysIDs: or(key[8], []).filter(Boolean),
+        subCrysIDs: or(key[9], []).filter(Boolean),
+    } as KiokuArgs;
+    const cacheKey = JSON.stringify([args.name, args.supportKey, args.portrait, args.ascension, args.kiokuLvl, args.magicLvl,
+        args.heartphialLvl, args.specialLvl, args.crysIDs, args.subCrysIDs]);
+    let support = supportCache.get(cacheKey);
+    if (!support) supportCache.set(cacheKey, support = new Kioku(args));
+    return support;
+}
 
 const KIOKU_LEVEL_BREAKPOINTS = [1, 120, 140, 160, 180, 200] as const;
 
@@ -105,7 +130,7 @@ export class Kioku {
         this.data = kiokuData[name];
 
         if (portrait) this.portrait = portraits[portrait]
-        if (supportKey) this.support = fromKey(supportKey);
+        if (supportKey) this.support = supportFromKey(supportKey);
 
         this.inputCrysIDs = crysIDs?.filter(Boolean) ?? [];
         this.inputSubCrysIDs = subCrysIDs?.filter(Boolean) ?? [];
