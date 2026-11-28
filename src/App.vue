@@ -6,6 +6,7 @@ import { isBeta } from './utils/betaSettings';
 import { useRouter } from 'vue-router'
 import { computed } from 'vue'
 import { useSetting } from './store/settingsStore'
+import { pageLoading, pageLoadError } from './router'
 
 const icon = (document.getElementById('app-icon') as HTMLLinkElement | null)?.href ?? ''
 const beta = isBeta()
@@ -171,8 +172,16 @@ function routeForPath(path: string) {
             </nav>
         </header>
 
+        <div v-if="pageLoading" class="page-loading-bar" role="progressbar" aria-label="Loading page"></div>
         <main>
-            <router-view />
+            <div v-if="pageLoading" class="page-loading" aria-live="polite">
+                <span class="page-loading-spinner"></span>
+                Loading page…
+            </div>
+            <div v-else-if="pageLoadError" class="page-load-error" role="alert">
+                Couldn't open {{ pageLoadError }}. Check your connection and try again, or reload the page.
+            </div>
+            <router-view v-show="!pageLoading" />
         </main>
     </div>
 </template>
@@ -307,6 +316,58 @@ nav a.nav-new.router-link-active {
     nav a {
         margin: 0 0.15rem;
         font-size: 0.65em;
+    }
+}
+
+/* Loading indicator while an on-demand page is downloaded (see pageLoading in router/index.ts). */
+.page-loading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 30%;
+    background: var(--accent);
+    z-index: 1000;
+    animation: page-loading-slide 1.1s ease-in-out infinite;
+}
+
+@keyframes page-loading-slide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(400%); }
+}
+
+.page-loading,
+.page-load-error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6em;
+    padding: 3em 1em;
+    font-size: 1.1em;
+    opacity: 0.85;
+}
+
+.page-load-error {
+    color: var(--danger);
+}
+
+.page-loading-spinner {
+    width: 1.1em;
+    height: 1.1em;
+    border: 3px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: page-loading-spin 0.8s linear infinite;
+}
+
+@keyframes page-loading-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-loading-bar,
+    .page-loading-spinner {
+        animation-duration: 3s;
     }
 }
 </style>
