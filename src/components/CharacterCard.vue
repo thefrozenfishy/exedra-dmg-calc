@@ -108,7 +108,8 @@ import { useCharacterStore } from '../store/characterStore'
 import PortraitSelector from './PortraitSelector.vue'
 import CrysSelector from './CrysSelector.vue'
 import { Character, KiokuConstants, getMaxKiokuLevelForPlayerLevel, getMaxMagicLevelForKiokuLevel } from '../types/KiokuTypes'
-import { crystalises, kiokuLevelCosts, magicLevelCosts, specialUpgradeCosts } from '../utils/helpers'
+import { crystalises, kiokuLevelCosts, specialUpgradeCosts } from '../utils/helpers'
+import { magicLevelCosts } from '../utils/magicLevelData'
 import { getCachedStats, scheduleBackfill } from '../utils/statsBackfill'
 
 export default defineComponent({

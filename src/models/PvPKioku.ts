@@ -1,5 +1,5 @@
 import { KiokuArgs, KiokuData, SkillDetail, skillDetailId, SkillKey } from '../types/KiokuTypes';
-import { passiveDetails } from '../utils/helpers';
+import { passiveDetails } from '../utils/skillData';
 import { Kioku } from './Kioku';
 
 

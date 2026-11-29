@@ -5,7 +5,8 @@
 import type { PvPKioku } from "./PvPKioku";
 import { ailmentConditionValues, unitTypeConditionValues } from "./BattleConditionParser";
 import { isMaxDamageState, passiveOrigin } from "./MaxDamage";
-import { crystalisesByStyle, kiokuData, skillDetailsByMstId } from "../utils/helpers";
+import { crystalisesByStyle, kiokuData } from "../utils/helpers";
+import { skillDetailsByMstId } from "../utils/skillData";
 import { TargetType, TargetTypeLookup, targetTypeToLvl, type SkillDetail } from "../types/KiokuTypes";
 import { Ailment, elementMap, roleMap, KiokuElement, KiokuRole } from "../types/enums";
 import { effectDescription, effectName, effectValue } from "../utils/effectText";

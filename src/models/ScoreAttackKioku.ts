@@ -1,7 +1,7 @@
 import { Ailment } from '../types/enums';
 import { ActiveSkill, KiokuArgs, KiokuData, SkillDetail, skillDetailId, SupportIdealPortrait } from '../types/KiokuTypes';
 import { KiokuElement, KiokuRole } from '../types/enums';
-import { passiveDetailsByMstId, skillDetailsByMstId } from '../utils/helpers';
+import { passiveDetailsByMstId, skillDetailsByMstId } from '../utils/skillData';
 import { Kioku } from './Kioku';
 
 

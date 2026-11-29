@@ -156,7 +156,7 @@ import { elementMap, KiokuElement } from '../types/enums'
 import SubCrysBar from '../components/SubCrysBar.vue'
 import ImageActionsToolbar from '../components/ImageActionsToolbar.vue'
 import { useCharacterStore } from '../store/characterStore'
-import { passiveDetails } from '../utils/helpers'
+import { passiveDetails } from '../utils/skillData'
 import { useSetting } from "../store/settingsStore"
 
 function getCrysElement(crys: CrystalisData): KiokuElement | undefined {

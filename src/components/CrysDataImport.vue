@@ -24,13 +24,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import NewBadge from './NewBadge.vue'
 import CrysImportModal from './CrysImportModal.vue'
 import { useCharacterStore } from '../store/characterStore'
 import { buildCrysImportDiff, applyCrysImportDiff, extractImportVersion, type CrysDiffCharacter, type CrysImportData } from '../utils/crysImport'
 import { useSetting } from '../store/settingsStore.js'
 import { KiokuConstants } from '../types/KiokuTypes.js'
+import { decodeCrysLink } from '../utils/crysLink'
 
 const store = useCharacterStore()
 const playerLevel = useSetting("playerLevel", KiokuConstants.maxKiokuLvl)
@@ -66,6 +68,45 @@ async function checkGitVersionMatch(importedVersion: string) {
     }
 }
 
+/** Shared by the file picker and "Send to Toolbox" links: diff the reading and show the modal. */
+async function importText(text: string) {
+    const parsed = JSON.parse(text) as CrysImportData
+
+    importVersionWarning.value = null
+    const importedVersion = extractImportVersion(parsed)
+    if (importedVersion) {
+        await checkGitVersionMatch(importedVersion.toString())
+    }
+
+    const [newPlayerLevel, diff] = buildCrysImportDiff(store.characters, parsed)
+
+    if (!diff.length) {
+        alert("No differences found between your saved data and this file.")
+        return
+    }
+    if (newPlayerLevel > playerLevel.value) playerLevel.value = newPlayerLevel
+
+    importDiff.value = diff
+    showImportModal.value = true
+}
+
+// "Send to Toolbox" from the account reader: #/character-crys?crys=<packed reading>
+const route = useRoute()
+const router = useRouter()
+onMounted(async () => {
+    const packed = route.query.crys
+    if (typeof packed !== 'string' || !packed) return
+    // drop it from the address bar right away (it can be long, and shouldn't import twice)
+    const { crys: _crys, ...rest } = route.query
+    router.replace({ query: rest })
+    try {
+        await importText(await decodeCrysLink(packed))
+    } catch (err) {
+        console.error("Failed to read the crys link:", err)
+        alert("Couldn't read the data from the account reader. Try sending it again, or import the file.")
+    }
+})
+
 function onImportFileChange(e: Event) {
     const input = e.target as HTMLInputElement
     const file = input.files?.[0]
@@ -74,24 +115,7 @@ function onImportFileChange(e: Event) {
     const reader = new FileReader()
     reader.onload = async (ev) => {
         try {
-            const parsed = JSON.parse(ev.target?.result as string) as CrysImportData
-
-            importVersionWarning.value = null
-            const importedVersion = extractImportVersion(parsed)
-            if (importedVersion) {
-                await checkGitVersionMatch(importedVersion.toString())
-            }
-
-            const [newPlayerLevel, diff] = buildCrysImportDiff(store.characters, parsed)
-
-            if (!diff.length) {
-                alert("No differences found between your saved data and this file.")
-                return
-            }
-            if (newPlayerLevel > playerLevel.value) playerLevel.value = newPlayerLevel
-
-            importDiff.value = diff
-            showImportModal.value = true
+            await importText(ev.target?.result as string)
         } catch (err) {
             console.error("Failed to parse crys import file:", err)
             alert("Couldn't read that file. Make sure it's a valid crys export JSON.")

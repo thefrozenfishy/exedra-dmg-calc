@@ -381,7 +381,8 @@ import { Character, KiokuConstants, withMaxLevelsForPlayerLevel } from "../types
 import { Ailment, KiokuElement, KiokuObtain, KiokuRole, LuxMagica, obtainBorderClass } from '../types/enums'
 import { useSetting } from "../store/settingsStore"
 import { ScoreAttackKioku } from "../models/ScoreAttackKioku"
-import { kiokuData, skillDetails } from "../utils/helpers"
+import { kiokuData } from "../utils/helpers"
+import { skillDetails } from "../utils/skillData"
 import { PvPKioku } from "../models/PvPKioku"
 import { exCrysIds, kitLimitedEffects, kitLimits, neutralIdentity } from "../models/KitLimits"
 import ImageActionsToolbar from "../components/ImageActionsToolbar.vue"

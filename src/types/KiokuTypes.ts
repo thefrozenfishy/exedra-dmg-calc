@@ -1,6 +1,6 @@
 import type { RngEvent } from "../models/BattleRng";
-import { crystalises, crystalisesByStyle, portraits, passiveDetails, passiveBase } from "../utils/helpers";
-import { elementMap, KiokuElement, KiokuObtain, KiokuRole, SupportKey } from "./enums";
+import { crystalises, crystalisesByStyle, portraits, passiveBase } from "../utils/helpers";
+import { KiokuElement, KiokuObtain, KiokuRole, SupportKey } from "./enums";
 
 
 
@@ -109,20 +109,7 @@ export function getPortraitDescription(p: Portrait, enchantmentLevel = portraitM
     return passiveBase[p.passiveSkill1 * 100 + 1 + enchantmentLevel].description.replaceAll("<br>", "\n")
 }
 
-function splitBattleSkill(description: string) {
-    const lowDesc = description.toLowerCase()
-    if (!lowDesc.includes("dmg dealt")) return ""
-    if (lowDesc.includes("battle")) return "_BATTLE"
-    if (lowDesc.includes("special")) return "_SPECIAL"
-    if (lowDesc.includes("follow")) return "_FUA"
-    return ""
-}
-
-export function getPortraitEffectType(p: Portrait, enchantmentLevel = portraitMaxLimitBreak): Record<string, number> {
-    const details = Object.values(passiveDetails).filter((v: any) => v.passiveSkillMstId === p.passiveSkill1 * 100 + 1 + enchantmentLevel)
-    const effects = Object.fromEntries(details.map(b => [`${b.abilityEffectType}${splitBattleSkill(b.description)}${b.element ? "_" + elementMap[b.element].toUpperCase() : ""}`, b.value1]))
-    return Object.keys(effects).length ? effects : { "Unknown": 0 }
-}
+// getPortraitEffectType lives in utils/skillData.ts (it reads the passive detail table, which isn't loaded at startup).
 
 export const ROLE_COEFFICIENTS: Record<KiokuRole, { hp: number; atk: number; def: number }> = {
     [KiokuRole.Attacker]: { hp: 950, atk: 1100, def: 950 },

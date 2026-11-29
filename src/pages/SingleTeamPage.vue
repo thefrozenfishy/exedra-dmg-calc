@@ -343,7 +343,8 @@ import AllMembersDamageTable, { type DmgPair, type MemberDmgBreakdown } from '..
 import { ScoreAttackKioku } from '../models/ScoreAttackKioku'
 import { useSetting } from '../store/settingsStore'
 import { KiokuArgs, Character, SkillDetail, skillDetailId } from '../types/KiokuTypes'
-import { crystalises, passiveDetails, portraits } from "../utils/helpers";
+import { crystalises, portraits } from "../utils/helpers";
+import { passiveDetails } from "../utils/skillData";
 import { useFriendStore } from '../store/friendStore'
 import { useCharacterStore } from '../store/characterStore'
 import type { AttackerLoadoutResult } from '../models/BestTeamCalculator'
