@@ -7,6 +7,11 @@ type CrysImportMeta = {
     specialLvl?: string | number,
     ascension?: string | number,
     version?: string,
+    /**
+     * Sub-stats the reader had to guess (the game cut the text off): crys name -> slot indices.
+     * Always present ({} when nothing was guessed) from readers that record it.
+     */
+    guessed?: Record<string, number[]>,
 }
 export type CrysImportData = Record<string, Record<string, any>>
 
@@ -16,6 +21,33 @@ interface CrysDiffSubSlot {
     oldLabel: string
     newLabel: string
     changed: boolean
+    /** The import had a guessed value of the same stat; the existing one was kept. */
+    keptOverGuess?: boolean
+}
+
+/** "Increases HP recovery amount by 2%." -> "Increases HP recovery amount by " (the stat itself). */
+function subStatKind(label: string): string {
+    const m = /^(.*?)\d/.exec(label)
+    return (m ? m[1] : label).trim().toLowerCase()
+}
+
+/**
+ * Sub-stats whose text the game cuts off on some screens, so readers without guess info may have
+ * filled in the value: only "Increases HP recovery amount by …" (37 characters; the next longest,
+ * debuff hit rate at 34, has always been read whole).
+ */
+const CUT_OFF_PRONE = 35
+
+/**
+ * Should the existing sub-stat be kept over the imported one? Only when both are the same stat
+ * and the imported value is (likely) a guess: marked in meta.guessed, or, for files without that
+ * info, a value of a stat whose text gets cut off. A guess still fills an empty slot or replaces a
+ * different stat, and a value that was read whole always wins.
+ */
+function keepOverGuess(oldLabel: string, newLabel: string, marked: boolean | undefined): boolean {
+    if (subStatKind(oldLabel) !== subStatKind(newLabel)) return false
+    if (marked !== undefined) return marked
+    return newLabel.length >= CUT_OFF_PRONE
 }
 
 interface CrysDiffItem {
@@ -80,6 +112,7 @@ export function buildCrysImportDiff(characters: Character[], importData: CrysImp
         if (!char) continue
 
         const { meta, crysMap } = splitMeta(rawEntry)
+        const guessed = meta?.guessed
 
         const equipOrder = meta?.equipOrder ?? null
         const importedMagicLvl = meta?.magicLevel != null ? Number(meta.magicLevel) : undefined
@@ -133,13 +166,28 @@ export function buildCrysImportDiff(characters: Character[], importData: CrysImp
                 })()
                 : oldUseIndex
 
-            const subSlots: CrysDiffSubSlot[] = [0, 1, 2].map(i => ({
-                oldId: oldSubIds[i] ?? 0,
-                newId: newSubIds[i] ?? 0,
-                oldLabel: idToLabel[oldSubIds[i] ?? 0] ?? "—",
-                newLabel: idToLabel[newSubIds[i] ?? 0] ?? "—",
-                changed: (oldSubIds[i] ?? 0) !== (newSubIds[i] ?? 0),
-            }))
+            const subSlots: CrysDiffSubSlot[] = [0, 1, 2].map(i => {
+                const oldId = oldSubIds[i] ?? 0
+                let newId = newSubIds[i] ?? 0
+                const oldLabel = idToLabel[oldId] ?? "—"
+                let keptOverGuess = false
+                if (oldId && newId && oldId !== newId) {
+                    // undefined = a file without guess info (older reader): fall back to the stat
+                    const marked = guessed ? (guessed[crys.name] ?? []).includes(i) : undefined
+                    if (keepOverGuess(oldLabel, idToLabel[newId] ?? "", marked)) {
+                        newId = oldId
+                        keptOverGuess = true
+                    }
+                }
+                return {
+                    oldId,
+                    newId,
+                    oldLabel,
+                    newLabel: idToLabel[newId] ?? "—",
+                    changed: oldId !== newId,
+                    keptOverGuess,
+                }
+            })
 
             const enabledChanged = oldEnabled !== newEnabled
             const subChanged = subSlots.some(s => s.changed)
