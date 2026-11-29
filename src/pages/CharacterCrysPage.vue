@@ -130,7 +130,7 @@ import { relevantCrys, type Character, type CrystalisData } from '../types/Kioku
 import { elementMap, KiokuElement, IMPORTANT_CRYS, ELEM_WILDCARD, EX_CRYS } from '../types/enums'
 import CharacterCrysRow from '../components/CharacterCrysRow.vue'
 import { useCharacterStore } from '../store/characterStore'
-import { passiveDetails } from '../utils/helpers'
+import { passiveDetails } from '../utils/skillData'
 import { useSetting } from "../store/settingsStore"
 import ImageActionsToolbar from '../components/ImageActionsToolbar.vue'
 import { useFriendStore } from "../store/friendStore"

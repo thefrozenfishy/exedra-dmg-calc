@@ -174,7 +174,8 @@ import { toast } from 'vue3-toastify'
 import { PvPKioku } from '../models/PvPKioku'
 import { buildPvPKiokus, buildExport, parseExport, downloadText, exportToText } from '../utils/pvpExport'
 import { useFriendStore } from '../store/friendStore'
-import { crystalises, passiveDetails, portraits } from "../utils/helpers"
+import { crystalises, portraits } from "../utils/helpers"
+import { passiveDetails } from "../utils/skillData"
 
 
 const team = usePvPStore()

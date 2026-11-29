@@ -23,7 +23,8 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { relevantCrys, type CrystalisData } from '../types/KiokuTypes'
-import { crystalises, passiveDetails } from '../utils/helpers'
+import { crystalises } from '../utils/helpers'
+import { passiveDetails } from '../utils/skillData'
 import { elementMap, KiokuElement } from '../types/enums';
 import { useSetting } from '../store/settingsStore'
 

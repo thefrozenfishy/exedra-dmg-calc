@@ -1,5 +1,8 @@
 # Master data (src/assets/base_data) and wiki pages
 
+`src/assets/derived/*.json` are small tables derived from base_data by `scripts/data/buildDerived.mjs` (run by
+`npm run dev` / `build`; rerun and commit after a data sync). See PITFALLS.md, "Startup load size".
+
 `base_data/get<Name>MstList.json` are the game's master tables (auto-synced by a GitHub Actions bot after patches;
 ~3.18/3.19). Each is a JSON list of rows. `xq` reads them for you; the rules below are what you need when writing
 engine code or a one-off query.

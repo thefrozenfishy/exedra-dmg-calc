@@ -28,7 +28,7 @@
 // Random draws: crits forced on / off (avg = the per-enemy blend with the engine's own crit chance), every effect lands,
 // random targets go to the main target. Enemy HP is set out of reach so nothing dies mid-skill.
 import { E } from "./engineBundle"
-import { passiveDetailsByMstId, skillDetailsByMstId } from "../utils/helpers"
+import { passiveDetailsByMstId, skillDetailsByMstId } from "../utils/skillData"
 import { EngineBattle, type EngineBattleSetup } from "./EngineBattle"
 import { giveAilmentStates, giveFieldState } from "./EngineBench"
 import { collectTeamEffects, isEffectValueType, isSlipDamageType, kitHasEffect, type StagePassive, type MaxDmgEffect, type MaxDmgOptions, type MaxDmgResult, type MaxDmgTrace, type MemberDamage, type SkillDamage } from "../models/MaxDamage"

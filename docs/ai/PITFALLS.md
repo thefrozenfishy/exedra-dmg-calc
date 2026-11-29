@@ -12,6 +12,12 @@
 - Condition csv = OR of sets. The engine once ANDed them everywhere.
 - Enemy `criticalRate`/`criticalDamageRate` are per-mille: 100 = +10 %, not +100 %.
 - `kiokuData` is a dict keyed by name, not a list. It is built from the Mst tables in `utils/helpers.ts`; `kioku_data.json` only has `obtain`/`permaDate`/`heartphial` (don't read stats or kit ids from it). When syncing base_data, copy getStyle*/getCharacterMstList too, or new kiokus get no level-cap stats.
+- Startup load size: `utils/helpers.ts` is loaded at app startup (main.ts -> stores), so it must not import the big
+  base_data tables. The skill/passive detail tables live in `utils/skillData.ts`, the magic level tables in
+  `utils/magicLevelData.ts`, heart EXP stages in `utils/heartExpStages.ts`. What startup needs from big tables is
+  precomputed into `src/assets/derived/*.json` by `scripts/data/buildDerived.mjs` (`npm run derived`, also run by
+  predev/prebuild; output committed so tsx scripts work). After base_data changes, rerun it and commit the result.
+  Check with a static import walk from `src/main.ts` that startup JSON stays a few MB (it was 69.7 MB, now 4.4 MB).
 - **Link Raid / Crisis levels are not in QuestStageMst.** Every Link Raid and Crisis `QuestStageMst.difficulty` is 1;
   the level is `MultiRaidStageMst.difficulty` (1-20, EX = `multiRaidConfig.exModeDifficulty` 21) / `SoloRaidStageMst
   .difficulty`. Reading the QuestStage one gave every Link Raid level the Lvl. 1-12 quest buff (2026-11-27). Season-wide

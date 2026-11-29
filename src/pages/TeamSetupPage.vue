@@ -389,7 +389,8 @@ import { useSetting } from '../store/settingsStore.js'
 import { FinalTeam } from '../types/BestTeamTypes.js'
 import { KiokuElement, LuxMagica, maxPlayerLevel } from '../types/enums.js'
 import { getCachedStats, scheduleBackfill } from '../utils/statsBackfill'
-import { kiokuLevelCosts, magicLevelCosts, playerLevelCosts, specialUpgradeCosts } from '../utils/helpers'
+import { kiokuLevelCosts, playerLevelCosts, specialUpgradeCosts } from '../utils/helpers'
+import { magicLevelCosts } from '../utils/magicLevelData'
 
 export default defineComponent({
     components: { CharacterCard, TeamRow, CrysDataImport },

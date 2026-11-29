@@ -146,7 +146,7 @@ import {
     type HeartphialRow,
     type HeartphialSegmentMode,
 } from "../models/HeartphialExp"
-import { heartExpStages, bestHeartExpStage, type HeartExpStage } from "../utils/helpers"
+import { heartExpStages, bestHeartExpStage, type HeartExpStage } from "../utils/heartExpStages"
 import { useFriendStore } from "../store/friendStore"
 
 const store = useCharacterStore()

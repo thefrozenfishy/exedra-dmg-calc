@@ -7,7 +7,7 @@
 // Kioku can do). Run `npx tsx scripts/audit/archetypeAudit.ts` after a data update to see what changed.
 import { Ailment, type KiokuElement } from "../types/enums"
 import type { KiokuData } from "../types/KiokuTypes"
-import { passiveDetailsByMstId, skillDetailsByMstId } from "../utils/helpers"
+import { passiveDetailsByMstId, skillDetailsByMstId } from "../utils/skillData"
 import skillMstJson from "../assets/base_data/getSkillMstList.json"
 
 export const ARCHETYPE_ASCENSION = 2

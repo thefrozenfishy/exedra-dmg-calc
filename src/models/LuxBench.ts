@@ -25,7 +25,8 @@ import { BattleType } from "../types/enums"
 import type { RngMode } from "./BattleRng";
 import { actorSkillTypeRestriction, breakRateConditionUsed, critConditionUsed, unitCountConditionsMet } from "./BattleConditionParser";
 import type { QuestEnemyAppearance } from "./PvE";
-import { kiokuData, passiveDetails, skillDetailsByMstId } from "../utils/helpers";
+import { kiokuData } from "../utils/helpers";
+import { passiveDetails, skillDetailsByMstId } from "../utils/skillData";
 import { KiokuConstants, TargetType, type BattleEvent, type BattleSnapshot, type KiokuArgs, type SkillDetail } from "../types/KiokuTypes";
 import { Ailment, elementMap, KiokuElement, KiokuRole, LuxMagica } from "../types/enums";
 import { computeMaxDamageEngine } from "../battle/EngineMaxDamage";

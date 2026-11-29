@@ -6,7 +6,7 @@
 import { TargetType, type BattleEvent, type BattleSnapshot, type TeamSnapshot } from "../types/KiokuTypes"
 import { BattleRng, type RngDecision, type RngMode } from "../models/BattleRng"
 import { enemyName, multiRaidInfo, questCampaign, skillName, soloRaidInfo, SOLO_RAID_COMMON_CHARGE_PASSIVE, type QuestEnemyAppearance } from "../models/PvE"
-import { passiveDetails, skillDetails } from "../utils/helpers"
+import { passiveDetails, skillDetails } from "../utils/skillData"
 import questEnemyAppearanceJson from "../assets/base_data/getQuestEnemyAppearanceMstList.json"
 import { E } from "./engineBundle"
 import { EngineRandom } from "./EngineRandom"

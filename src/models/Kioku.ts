@@ -1,5 +1,6 @@
 import { KiokuArgs, KiokuConstants, KiokuData, Portrait, StyleParamUpEffect, ROLE_COEFFICIENTS } from '../types/KiokuTypes';
-import { portraits, kiokuData, crystalises, characterHeart, characterHeartParamUpGroupByGroupId, styleParamUpEffect, styleParamUpByStyleId } from '../utils/helpers';
+import { portraits, kiokuData, crystalises, characterHeart, characterHeartParamUpGroupByGroupId, styleParamUpEffect } from '../utils/helpers';
+import { styleParamUpByStyleId } from '../utils/magicLevelData';
 
 // A support only contributes base stats (getBase*), its key, data and supportLvl, all defined on Kioku itself, so it is
 // built as a plain Kioku here. It used to come from BestTeamCalculator.fromKey (a cached ScoreAttackKioku), but that

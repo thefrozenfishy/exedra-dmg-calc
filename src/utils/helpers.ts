@@ -7,23 +7,18 @@ import characterJson from '../assets/base_data/getCharacterMstList.json';
 import kiokuExtrasJson from '../assets/base_data/kioku_data.json';
 import replaceCharacterNameJson from '../assets/base_data/getReplaceCharacterNameMstList.json';
 import passiveJson from '../assets/base_data/getPassiveSkillMstList.json';
-import passiveDetailsJson from '../assets/base_data/getPassiveSkillDetailMstList.json';
 import portraitLevelsJson from '../assets/base_data/getCardLimitBreakMstList.json';
 import portraitsJson from '../assets/base_data/getCardMstList.json';
-import questEnemyAppearanceJson from '../assets/base_data/getQuestEnemyAppearanceMstList.json';
-import questStageJson from '../assets/base_data/getQuestStageMstList.json';
 import selectionAbilityJson from '../assets/base_data/getSelectionAbilityMstList.json';
-import skillDetailsJson from '../assets/base_data/getSkillDetailMstList.json';
-import styleParamUpCostJson from '../assets/base_data/getStyleParamUpCostMstList.json'
 import styleParamUpEffectJson from '../assets/base_data/getStyleParamUpEffectMstList.json';
-import styleParamUpJson from '../assets/base_data/getStyleParamUpMstList.json';
 import styleJson from '../assets/base_data/getStyleMstList.json';
 import styleLevelUpJson from '../assets/base_data/getStyleLevelUpMstList.json';
 import styleLimitBreakJson from '../assets/base_data/getStyleLimitBreakMstList.json';
 import styleLimitBreakEffectJson from '../assets/base_data/getStyleLimitBreakEffectMstList.json';
 import userLevelUpJson from '../assets/base_data/getUserLevelUpMstList.json'
-import { Portrait, CrystalisData, KiokuData, PortraitLvlData, StyleParamUpEffect, CharacterHeart, CharacterHeartParamUpGroup, ActiveSkill, PassiveSkill, StyleParamUp, PassiveBaseSkill } from '../types/KiokuTypes';
-import { elementMap, KiokuElement, KiokuObtain, roleMap, type SupportKey } from '../types/enums';
+import kiokuPassiveRows from '../assets/derived/kiokuPassiveRows.json'
+import { Portrait, CrystalisData, KiokuData, PortraitLvlData, StyleParamUpEffect, CharacterHeart, CharacterHeartParamUpGroup, PassiveBaseSkill } from '../types/KiokuTypes';
+import { elementMap, KiokuObtain, roleMap, type SupportKey } from '../types/enums';
 
 const portraitLevels = Object.fromEntries(
     portraitLevelsJson.map((item: any) => [item.cardLimitBreakMstId, item])
@@ -39,29 +34,10 @@ export const passiveBase = Object.fromEntries(
     passiveJson.map((item: any) => [item.passiveSkillMstId, item])
 ) as Record<string, PassiveBaseSkill>;
 
-export const passiveDetails = Object.fromEntries(
-    passiveDetailsJson.map((item: any) => [item.passiveSkillDetailMstId, item])
-) as Record<string, PassiveSkill>;
-
-// Indexed by passiveSkillMstId*100+lvl (the composite key ScoreAttackKioku.addEffect looks up by),
-// built once here instead of re-scanning every entry on every lookup.
-export const passiveDetailsByMstId = new Map<number, PassiveSkill[]>();
-for (const v of Object.values(passiveDetails)) {
-    const k = (v as any).passiveSkillMstId;
-    (passiveDetailsByMstId.get(k) ?? passiveDetailsByMstId.set(k, []).get(k)!).push(v);
-}
-
-export const skillDetails = Object.fromEntries(
-    skillDetailsJson.map((item: any) => [item.skillDetailMstId, item])
-) as Record<string, ActiveSkill>;
-
-// Indexed by skillMstId*100+lvl (the composite key ScoreAttackKioku.addEffect looks up by),
-// built once here instead of re-scanning every entry on every lookup.
-export const skillDetailsByMstId = new Map<number, ActiveSkill[]>();
-for (const v of Object.values(skillDetails)) {
-    const k = (v as any).skillMstId;
-    (skillDetailsByMstId.get(k) ?? skillDetailsByMstId.set(k, []).get(k)!).push(v);
-}
+// The big tables are kept out of this module because every page (and the app's startup, via the stores) imports it:
+//   passiveDetails / skillDetails (+ ...ByMstId)        -> utils/skillData.ts
+//   styleParamUp / styleParamUpByStyleId / magicLevelCosts -> utils/magicLevelData.ts
+//   heartExpStages / bestHeartExpStage                   -> utils/heartExpStages.ts (precomputed, scripts/data/buildDerived.mjs)
 
 export const crystalises = Object.fromEntries(
     selectionAbilityJson.map((item: any) => [item.selectionAbilityMstId, item])
@@ -77,77 +53,6 @@ for (const v of Object.values(crystalises)) {
 export const styleParamUpEffect = Object.fromEntries(
     styleParamUpEffectJson.map((item: any) => [item.styleParamUpEffectMstId, item])
 ) as Record<string, StyleParamUpEffect>;
-
-export const styleParamUp = Object.fromEntries(
-    styleParamUpJson.map((item: any) => [item.styleParamUpMstId, item])
-) as Record<string, StyleParamUp>;
-
-// Indexed by styleMstId (character id), built once here instead of scanning every character's
-// magic-level entries to find one character's on every Kioku construction.
-export const styleParamUpByStyleId: Record<number, StyleParamUp[]> = {};
-for (const v of Object.values(styleParamUp)) {
-    (styleParamUpByStyleId[v.styleMstId] ??= []).push(v);
-}
-
-interface StyleParamUpCost {
-    styleParamUpCostMstId: number;
-    useItemMstId1: number;
-    useItemMstId2: number;
-    useItemMstId3: number;
-    useItemMstId4: number;
-    useItemMstId5: number;
-    useItemMstId6: number;
-    useItemMstId7: number;
-    useItemMstId8: number;
-    useItemNum1: number;
-    useItemNum2: number;
-    useItemNum3: number;
-    useItemNum4: number;
-    useItemNum5: number;
-    useItemNum6: number;
-    useItemNum7: number;
-    useItemNum8: number;
-    useMoney: number;
-}
-
-const styleParamUpCost = Object.fromEntries(
-    styleParamUpCostJson.map((item: any) => [item.styleParamUpCostMstId, item])
-) as Record<string, StyleParamUpCost>;
-
-export interface MagicLevelCost {
-    gold: number;
-    items: Record<number, number>;
-}
-
-export const magicLevelCosts: Record<string, Record<number, MagicLevelCost>> = {};
-{
-    const styleParamUpByStyle: Record<string, any[]> = {};
-    (styleParamUpJson as any[]).forEach((item: any) => {
-        (styleParamUpByStyle[item.styleMstId] ??= []).push(item);
-    });
-
-    Object.entries(styleParamUpByStyle).forEach(([styleMstId, levels]) => {
-        const sortedLevels = [...levels].sort((a, b) => a.priority - b.priority);
-        const perStyle: Record<number, MagicLevelCost> = { 0: { gold: 0, items: {} } };
-
-        sortedLevels.forEach((lvl: any) => {
-            const cost = styleParamUpCost[lvl.styleParamUpCostMstId];
-            const prev = perStyle[lvl.priority - 1] ?? { gold: 0, items: {} };
-            const items: Record<number, number> = { ...prev.items };
-
-            for (let j = 1; j <= 8; j++) {
-                items[j] = (items[j] ?? 0) + ((cost as any)?.[`useItemNum${j}`] ?? 0);
-            }
-
-            perStyle[lvl.priority] = {
-                gold: prev.gold + (cost?.useMoney ?? 0),
-                items,
-            };
-        });
-
-        magicLevelCosts[styleMstId] = perStyle;
-    });
-}
 
 export const characterHeartParamUpGroup = Object.fromEntries(
     characterHeartParamUpGroupJson.map((item: any) => [item.characterHeartParamUpGroupMstId, item])
@@ -223,12 +128,21 @@ const SUPPORT_TEXT_FIXES: Record<number, [string, string]> = {
     ],
 };
 
+// The passive detail rows buildKiokuData needs (support passives at max level, ability levels), keyed by
+// passiveSkillMstId like skillData.ts's passiveDetailsByMstId. Picked out by scripts/data/buildDerived.mjs, because
+// the full table is too big to load at startup.
+const kiokuPassiveRowsByMstId = new Map<number, (typeof kiokuPassiveRows)[number][]>();
+for (const v of kiokuPassiveRows) {
+    const k = v.passiveSkillMstId;
+    (kiokuPassiveRowsByMstId.get(k) ?? kiokuPassiveRowsByMstId.set(k, []).get(k)!).push(v);
+}
+
 // Support passives read "Equipped to <role/element>:<br><effect>" at their max level (id*100+10).
 // Amounts the text leaves out are filled in from the rows, like the wiki generator does:
 // break gauge depletion (UP_GIV_BREAK_POINT_DMG_FIXED value1) and chance of being targeted (UP_HATE value1).
 function supportInfo(supportId: number): { target: SupportKey, effect: string } {
     const description = passiveBase[supportId * 100 + 10]?.description ?? "";
-    const rows = passiveDetailsByMstId.get(supportId * 100 + 10) ?? [];
+    const rows = kiokuPassiveRowsByMstId.get(supportId * 100 + 10) ?? [];
     const m = description.match(/^Equipped to (.*?):(.*?)$/);
     let effect = m ? m[2].trim().replace(/^<br>/, "").trim() : description;
     const fix = SUPPORT_TEXT_FIXES[supportId];
@@ -252,7 +166,7 @@ function supportInfo(supportId: number): { target: SupportKey, effect: string } 
 // Max Magic stacks = value2 of the ability's CHARGE row (the ability is keyed id*100+lvl)
 function maxMagicStacksOf(abilityId: number): number | undefined {
     for (let lvl = 1; lvl <= 20; lvl++) {
-        const charge = passiveDetailsByMstId.get(abilityId * 100 + lvl)?.find(d => d.abilityEffectType === "CHARGE");
+        const charge = kiokuPassiveRowsByMstId.get(abilityId * 100 + lvl)?.find(d => d.abilityEffectType === "CHARGE");
         if (charge) return charge.value2;
     }
     return undefined;
@@ -318,34 +232,6 @@ export const kiokuData: Record<string, KiokuData> = Object.fromEntries(
         .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
         .map(style => [style.name, buildKiokuData(style)])
 );
-
-export interface HeartExpStage {
-    questStageMstId: number;
-    name: string;
-    exp: number;
-    icon: string | null;
-    weakElements: KiokuElement[]
-}
-
-export const heartExpStages: HeartExpStage[] = (questStageJson as any[])
-    .filter(stage => stage.characterHeartExp > 0)
-    .map(stage => {
-        const enemies = (questEnemyAppearanceJson as any[]).filter(
-            e => e.questStageMstId === stage.questStageMstId
-        );
-        const enemy = enemies.find(e => e.isMainTargetEnemy) ?? enemies[0];
-
-        return {
-            questStageMstId: stage.questStageMstId,
-            name: stage.name,
-            exp: stage.characterHeartExp,
-            icon: enemy ? `enemy/${enemy.enemyMstId}_thumbnail.png` : null,
-            weakElements: [...Array(5).keys()].map(i => enemy[`weakElement${i}`]).filter(e => e).map(e => elementMap[e])
-        };
-    })
-    .sort((a, b) => b.exp - a.exp);
-
-export const bestHeartExpStage: HeartExpStage | null = heartExpStages[0] ?? null;
 
 export const kiokuLevelCosts: Record<number, { exp: number; gold: number }> = { 0: { exp: 0, gold: 0 } };
 ((configJson as any)?.payload?.styleConfig?.levelUpCost || []).forEach((item: any) => {

@@ -6,7 +6,7 @@ import type { EnemyTraceStats, HitTrace, UnitStats } from "../battle/EngineDamag
 import { isFriendlyEffect, isOpponentEffect } from "./EffectSide";
 import { UNIT_STATE_TYPES } from "./StateAddFilter";
 import { conditionCsvsExclusive } from "./ConditionTiers";
-import { skillDetailsByMstId } from "../utils/helpers";
+import { skillDetailsByMstId } from "../utils/skillData";
 import skillMstJson from "../assets/base_data/getSkillMstList.json";
 import { BattleType } from "../types/enums";
 import { type SkillDetail, skillDetailId, targetRange, TargetType, TargetTypeLookup, targetTypeToLvl } from "../types/KiokuTypes";
