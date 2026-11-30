@@ -567,6 +567,19 @@ export const BETA_SECTIONS = [
                     { name: "Atomo Arrabbiato", ascension: 4, },
                     { name: "La Danse Macabre", ascension: 4, },
                     { name: "L'Ombre", ascension: 4, },
+                    { name: "Pluvia☆Magica", ascension: 5, },
+                    { name: "Nine Phases", ascension: 5, },
+                    {
+                        name: "Doppel of Agitation", ascension: 4,
+                        exceptions: {
+                            mode: "or",
+                            conditions: [
+                                { name: "Falsified Phenomena", ascension: 4, },
+                                { name: "Final Fatebloom", ascension: 4, },
+                            ],
+                        },
+                    },
+                    { name: "Doppel of Agitation", ascension: 5 },
 
                     // Feli, Sana etc not on the list, never the right call to wishlist them
                 ] as WishlistEntry[],
