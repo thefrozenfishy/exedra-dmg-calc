@@ -358,7 +358,7 @@
                                     </template>
                                     <span v-if="bar.breakLabel" class="gain-break"
                                         :title="`Enemy max break ${bar.breakLabel}%`">
-                                        <img class="gain-break-icon" src="/exedra-dmg-calc/archetypes/overbreak.png" alt="" />
+                                        <img class="gain-break-icon" :src="`/exedra-dmg-calc/archetypes/overbreak.png`" alt="" />
                                         {{ bar.breakLabel }}%</span>
                                     <span v-if="bar.hpLabel" class="gain-break"
                                         :title="`Every ally at ${bar.hpLabel}% HP`">

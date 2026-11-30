@@ -24,6 +24,9 @@ Non-negotiables:
 - `src/engine`: no restructuring, no "equivalent" rewrites, no guesses in method bodies (leave `notPorted`); type-check
   `NODE_OPTIONS=--max-old-space-size=3300 npx tsc --noEmit -p tsconfig.engine.json` stays at 0 errors; refresh
   `python3 scripts/engine/ledger.py --write`.
+- Images from `public/` are always bound: `<img :src="`/exedra-dmg-calc/items/gold.png`">`, never a plain
+  `src="/exedra-dmg-calc/..."` string (Vite tries to resolve static `src` as a module import and the build breaks).
+  Same for any `src`/`href` asset attribute in a `.vue` template. Check: `grep -rnE '[^:]\bsrc="' src --include=*.vue` is empty.
 - **Never run `scripts/sim/benchPrecalc.ts` (`npm run bench:precalc`) yourself unless you're doing it for research**, not even for one or two kioku or in
   the background: the user runs it locally on their own cores. When the bench numbers change, bump the version
   (`LUX_BENCH_VERSION`, or `BROWSER_CACHE_REV` when only some kioku changed) and give the user the exact command to run
