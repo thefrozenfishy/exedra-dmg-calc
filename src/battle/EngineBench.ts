@@ -298,7 +298,10 @@ function stateOf(detailMstId: number, user: any, director: any): any {
 }
 
 /** Puts `type`'s ailment on every dummy that lacks it (the game's state of a skill row of that type, given by the dummy
- *  itself, probability ignored). It never ticks: DOT and turn counts run at the holder's turns, and dummies get none. */
+ *  itself, probability ignored). It never ticks: DOT and turn counts run at the holder's turns, and dummies get none.
+ *  A vortex never pops either (RemainAttackCount out of reach): it is there for "enemy has a vortex" conditions only.
+ *  A popping dummy vortex was fake ongoing damage every 8 hits, which set off the team's "on ongoing DMG" reactions
+ *  (Infinite Cheers' follow-ups: her Vortex bar fell from +157% to +106%, 1 enemy). */
 export function keepAilment(director: any, ailment: Ailment | undefined): void {
     if (!ailment) return
     const row = detailByType.get(AILMENT_STATE[ailment])
@@ -307,9 +310,11 @@ export function keepAilment(director: any, ailment: Ailment | undefined): void {
     for (const u of director.battleUnitBundle.enemyList) {
         if (u.IsDead || u._Condition._StateList.some((s: any) => s._MstId === row.skillDetailMstId)) continue
         const state = stateOf(row.skillDetailMstId, u, director)
+        if (state instanceof E.VortexUnitStateBase) state.set_RemainAttackCount(NEVER_POPS)
         if (state) u._Condition.AddUnitState(state, u, prio, u, true)
     }
 }
+const NEVER_POPS = 2147483647
 
 /** Max Burst (EngineMaxDamage `enemyStates`): puts each of these ailment states ("WEAKNESS", "STUN", ...) on `units`, as
  *  keepAilment does in Average Damage (the game's state of a skill row of that type, given by the holder itself), so

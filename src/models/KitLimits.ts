@@ -49,11 +49,15 @@ export interface KitLimits { elements: KiokuElement[], roles: KiokuRole[], ailme
 // runs with the enemies immune to it, the ailment bar with it on them (LuxBench.benchImmunities), as for kits that check
 // an ailment in their conditions. The damage ailments (BURN/POISON/... _ATK) are not here: their damage is not the
 // dealer's, and they don't change the dealer's hits.
-const DAMAGE_CHANGING_AILMENTS: Ailment[] = [Ailment.WEAKNESS]
+// Vortex (VORTEX_ATK) is the exception among the damage ailments: it pops inside the popping hit and counts in that hit's
+// damage (the dealer's), and many enemies can't carry it. A kit that gives one is limited to it, as above (user's rule,
+// 2026-11-30): its plain bars run with the enemies immune to vortex, its Vortex bar without that immunity.
+// Effect type given -> the ailment it limits the effect to.
+const GIVEN_LIMITING_AILMENTS: Record<string, Ailment> = { WEAKNESS: Ailment.WEAKNESS, VORTEX_ATK: Ailment.VORTEX }
 
 /** What one effect is limited to: its TargetElement / TargetRole (damage effects aside, where `element` is the attack
  *  element), the IS_ELEMENT_TYPE / IS_ROLE_TYPE conditions it uses, the ailments its conditions check, and the
- *  ailment it gives if that one changes damage (DAMAGE_CHANGING_AILMENTS). */
+ *  ailment it gives if that one changes damage or is a vortex (GIVEN_LIMITING_AILMENTS). */
 export function effectLimits(d: SkillDetail): KitLimits {
     const csvs = [d.startConditionSetIdCsv, d.activeConditionSetIdCsv]
     const elements = new Set<KiokuElement>(), roles = new Set<KiokuRole>()
@@ -65,7 +69,8 @@ export function effectLimits(d: SkillDetail): KitLimits {
     cond.elements.forEach(e => elements.add(e as KiokuElement))
     cond.roles.forEach(r => roles.add(r as KiokuRole))
     const ailments = new Set(ailmentConditionValues(csvs))
-    for (const a of DAMAGE_CHANGING_AILMENTS) if (d.abilityEffectType === a) ailments.add(a)
+    const given = GIVEN_LIMITING_AILMENTS[d.abilityEffectType]
+    if (given) ailments.add(given)
     return { elements: [...elements], roles: [...roles], ailments: [...ailments] }
 }
 

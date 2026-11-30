@@ -39,7 +39,7 @@ export interface MaxDmgEffect {
     // Dealer's evaluation: set on a rung that was left out because another rung of its ladder (this key) is used.
     tierUsed?: string
     // Dealer's evaluation (engine Max Damage only): off unless its key is in MaxDmgOptions.included
-    // (battle/EngineMaxDamage.vortexOffByDefault: a vortex user's other vortex). UI bookkeeping.
+    // (battle/EngineMaxDamage.vortexOffByDefault: a vortex user's vortexes other than the one that counts). UI bookkeeping.
     defaultOff?: boolean
     // Dealer's evaluation (engine Max Damage only): a self-only buff of another member whose vortex / DoT counts, given to
     // that member because slip damage pops with its owner's buffs (battle/EngineMaxDamage). UI bookkeeping.
