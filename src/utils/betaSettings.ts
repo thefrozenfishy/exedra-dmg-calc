@@ -524,7 +524,16 @@ export const BETA_SECTIONS = [
 
                     // Niche uses
                     { name: "My Gigantic Heart", ascension: 4, },
-                    { name: "My Creations", ascension: 4, },
+                    {
+                        name: "My Creations", ascension: 4,
+                        ifHave: {
+                            mode: "or",
+                            conditions: [
+                                { name: "Floral Ironspike", ascension: 3, },
+                                { name: "Fiore Finale", ascension: 3, },
+                            ],
+                        },
+                    },
                     {
                         name: "Kugatachi", ascension: 5,
                         exceptions: {
@@ -564,7 +573,16 @@ export const BETA_SECTIONS = [
                     },
                     { name: "Doppel of Agitation", ascension: 4 },
                     { name: "Cherry Ballad", ascension: 4, },
-                    { name: "Atomo Arrabbiato", ascension: 4, },
+                    {
+                        name: "Atomo Arrabbiato", ascension: 4,
+                        ifHave: {
+                            mode: "or",
+                            conditions: [
+                                { name: "Floral Ironspike", ascension: 3, },
+                                { name: "Fiore Finale", ascension: 3, },
+                            ],
+                        },
+                    },
                     { name: "La Danse Macabre", ascension: 4, },
                     { name: "L'Ombre", ascension: 4, },
                     { name: "Pluvia☆Magica", ascension: 5, },
