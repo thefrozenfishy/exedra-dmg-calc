@@ -1,0 +1,187 @@
+<title>Exedra Kazumi Dispatch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the single reading column of the earlier dispatches; forest green leads (two forest kits, Forest Drive), green = live now, violet = coming later. */
+:root {
+  --bg: #f4f7f4; --surface: #ffffff; --fg: #18211b; --muted: #56635a; --line: #dce5de;
+  --accent: #1f7a48; --accent-soft: #e0f1e6; --ok: #2f7d55; --ok-soft: #e1f2e8; --warn: #5a4bb5; --warn-soft: #e9e6fa;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101511; --surface: #18201a; --fg: #e8efe9; --muted: #a2b1a6; --line: #2b372e;
+  --accent: #6fd39a; --accent-soft: #1b3324; --ok: #6fcf9b; --ok-soft: #1c3127; --warn: #b2a8f5; --warn-soft: #272243; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #101511; --surface: #18201a; --fg: #e8efe9; --muted: #a2b1a6; --line: #2b372e;
+  --accent: #6fd39a; --accent-soft: #1b3324; --ok: #6fcf9b; --ok-soft: #1c3127; --warn: #b2a8f5; --warn-soft: #272243; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 24px; font-weight: 700; }
+h3 { font-size: 18px; font-weight: 700; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 17px; color: var(--muted); max-width: 62ch; }
+.tldr { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; }
+.sub { font: 500 13px var(--mono); color: var(--muted); }
+.chip { font: 500 12px var(--mono); background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 1px 7px; white-space: nowrap; }
+.chip.live { background: var(--ok-soft); color: var(--ok); }
+.chip.soon { background: var(--warn-soft); color: var(--warn); }
+.tip { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; color: var(--muted); font-size: 14px; }
+ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.item { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <div class="eyebrow">Madoka Exedra · new game data · 30 Nov 2026</div>
+    <h1>Kazumi Magica arrives with four new kioku and a forest Element Drive</h1>
+    <p class="lede">No client update today (still version 3.25.0). The new game data brings four 5★ kioku, Kazumi Magica Part I as a story event and as the Hyades Daybreak main story, Fairy Christmas, Crisis season 9 against the Needle Witch, a new Score Attack and a new Link Raid season.</p>
+  </header>
+
+  <div class="tldr">
+    <h3>In short</h3>
+    <ul>
+      <li><b>New kioku</b> (from 30 Nov): Limiti Esterni (Kazumi, flame Breaker), Evergreen Bloom (Kaede Akino, forest Breaker), Helpers on Parade (Nagisa Momoe, forest Buffer) and Infinite Cheers (Rena Minami, aqua Debuffer).</li>
+      <li><b>Forest Drive</b>: Evergreen Bloom is the second Element Drive kit after Lilly Candy, and the first for forest teams.</li>
+      <li><b>Crisis season 9: Needle Witch</b>, 1 to 8 Dec (rewards until 11 Dec). <b>Link Raid season 34</b>, 3 to 18 Dec. <b>Score Attack 32</b>, 5 Dec to 8 Jan.</li>
+      <li><b>Story</b>: Hyades Daybreak Part I (43 stages), Puella Magi Kazumi Magica Part I (15 battles) and Fairy Christmas (15 battles).</li>
+      <li><b>Fix</b>: the crys Noontide in a Sunken City now boosts only aqua DMG, as its text says.</li>
+    </ul>
+  </div>
+
+  <section>
+    <div class="eyebrow">New kioku</div>
+
+    <div class="card">
+      <div class="head"><h2>Limiti Esterni</h2><span class="sub">Kazumi · 5★ Flame Breaker</span><span class="chip live">from 30 Nov</span></div>
+      <p>Kazumi builds <b>Magic</b> (max 10) from her team's hits and turns it into break.</p>
+      <div class="item"><h3>Battle skill: Parola Magica</h3><p>135% flame DMG to all enemies and applies <b>Gravita</b> (2 turns): −5% DEF, −10% DMG dealt against flame, +20% DMG taken from battle skills. Raises her own break gauge depletion by 10 (2 turns) and gives 2 Magic.</p></div>
+      <div class="item"><h3>Special attack: Limiti Esterni</h3><p>280% flame DMG to all enemies and +10% incoming break gauge depletion on them (2 turns), +2 Magic. At 10 Magic it also lowers all elemental RES by 10% and flame RES by 5% (2 turns), then spends all 10 Magic.</p></div>
+      <div class="item"><h3>Ability: Haste Technique</h3>
+        <ul>
+          <li>Starts at 0 Magic. +4% SPD per enemy on the field, up to 20%.</li>
+          <li>Each time another ally damages an enemy with a basic attack, battle skill or special attack she gets 1 Magic, and 1 more if that hit was flame.</li>
+          <li>From 1 Magic: +10% break bonus per Magic (max 100%) and +1 break gauge depletion per Magic (max 10).</li>
+        </ul>
+      </div>
+      <div class="item"><h3>Support: Haste Technique</h3><p>On a Breaker: +15% SPD and +3 break gauge depletion.</p></div>
+      <div class="item"><h3>EX crys: No Need to Compare</h3><p>Her basic attack advances her action order by 5%. When an enemy's break bonus reaches its cap she gets 10 Magic.</p></div>
+      <p class="tip">Teambuilding: she charges fastest with three other attackers, ideally flame. Save the special attack for 10 Magic so the RES shred lands right before your damage dealers.</p>
+    </div>
+
+    <div class="card">
+      <div class="head"><h2>Evergreen Bloom</h2><span class="sub">Kaede Akino · 5★ Forest Breaker</span><span class="chip live">from 30 Nov</span></div>
+      <div class="item"><h3>Battle skill: Sapling Needle</h3><p>135% forest DMG to all enemies and applies <b>Forest Drive</b> (2 turns). All allies get +10% critical rate and <b>Holy Thorns</b> (2 turns: +15% critical DMG, +15% critical rate on battle skills and special attacks). She gets +30% SPD (2 turns) and +20% charge.</p></div>
+      <div class="item"><h3>Special attack: Evergreen Bloom</h3><p>280% forest DMG to all enemies and +20% critical DMG for all allies (2 turns). Against a broken enemy, Attacker allies also get +20% SPD (2 turns).</p></div>
+      <div class="item"><h3>Ability: Accele Chase</h3>
+        <ul>
+          <li>Starts with 0% charge, 50 MP and +150% break bonus.</li>
+          <li>Each critical hit by another ally gives +10% charge, and a forest critical hit gives a further +5% and 3 MP.</li>
+          <li>At 100% charge she makes a follow-up attack, and another (free) each time an enemy is defeated: 75% forest DMG to all enemies, applies Forest Drive (2 turns) and gives all allies +2% special attack DMG (2 turns, up to 10 stacks).</li>
+          <li>Her attacks on a broken enemy give her 10 MP.</li>
+        </ul>
+      </div>
+      <div class="item"><h3>Support: Haste Technique</h3><p>On a Breaker: +20% SPD and +2 break gauge depletion. Her special attack gives her +10% critical rate (2 turns).</p></div>
+      <div class="item"><h3>EX crys: Gifts for All Wrapped and Ready</h3><p>+40% SPD for the first turn, then +10% SPD and more break gauge depletion.</p></div>
+      <p class="tip">Teambuilding: she feeds on critical hits, so pair her with crit-heavy forest attackers. Holy Thorns covers part of their critical rate.</p>
+    </div>
+
+    <div class="card">
+      <div class="head"><h2>Helpers on Parade</h2><span class="sub">Nagisa Momoe · 5★ Forest Buffer</span><span class="chip live">from 30 Nov</span></div>
+      <div class="item"><h3>Battle skill: Frost Bubble Barrage</h3><p>150% forest DMG to all enemies. All allies deal 40% additional DMG and +20% DMG against elemental weakness (2 turns). Attacker allies get <b>Nagisa's Helper</b> (2 turns: −10% DMG taken, and 50% additional DMG against enemies at 80% HP or more). She gets 2 Magic.</p></div>
+      <div class="item"><h3>Special attack: Helpers on Parade</h3><p>300% forest DMG to all enemies, +30% ATK and +30% forest DMG for all allies (2 turns).</p></div>
+      <div class="item"><h3>Ability: Haste Edge</h3>
+        <ul>
+          <li>Magic max 5. All allies get +10% SPD, and she gets +15% critical rate. At 80% HP or more she gets a further +20% SPD.</li>
+          <li>Another ally's battle-skill critical hit gives her 5 MP.</li>
+          <li>Every critical hit by the team gives all allies +2% critical DMG (max 20 stacks), and a forest critical hit adds one more stack.</li>
+          <li>When an ally with Nagisa's Helper uses a special attack while she is at 5 Magic, that ally gets +50% SPD and +50% battle skill DMG (2 turns), 1 SP is granted, and she spends 5 Magic.</li>
+        </ul>
+      </div>
+      <div class="item"><h3>Support: Guard Haste</h3><p>On a Buffer: +15% SPD, +10% DEF. Her critical hits give all allies +2% DMG dealt (max 10 stacks, 2 turns).</p></div>
+      <div class="item"><h3>EX crys: I'm Always a Hard Worker</h3><p>Starts with 3 Magic, +10% SPD and +10% DEF.</p></div>
+    </div>
+
+    <div class="card">
+      <div class="head"><h2>Infinite Cheers</h2><span class="sub">Rena Minami · 5★ Aqua Debuffer</span><span class="chip live">from 30 Nov</span></div>
+      <div class="item"><h3>Battle skill: Frozen Trident</h3><p>75% aqua DMG three times to one enemy, applies <b>Aqua Chain</b> (2 turns) and vortex (130% aqua DMG after the target is hit 8 times). Aqua Chain Lv 1 to 5: each aqua attack on the target deals 20% chain DMG (max 50%) and lowers aqua RES by 2% (max 10%). At 7 Magic it also lowers DEF by 10%, costs 0 SP and spends 7 Magic.</p></div>
+      <div class="item"><h3>Special attack: Infinite Cheers</h3><p>100% aqua DMG four times to one enemy, applies Aqua Chain and <b>Star Anise</b> (2 turns) and +10% DMG taken. She gets +40% ongoing DMG (2 turns). If Star Anise is on any enemy, it also removes 3 buffs from the target and gives her +30% aqua DMG (2 turns).</p></div>
+      <div class="item"><h3>Ability: Crash Haste</h3>
+        <ul>
+          <li>Magic max 7, +1 per battle skill.</li>
+          <li>Follow-up attack when she uses a battle skill at 7 Magic, and each time her or an ally's attack deals ongoing DMG: 135% aqua DMG to one enemy, Star Anise and vortex, +1 Magic.</li>
+          <li>Star Anise: −20% DEF, +20% DMG taken, and −5% SPD while the enemy has an ailment.</li>
+          <li>+5% DEF and +5% SPD per debuff on the enemies (max 20% each).</li>
+        </ul>
+      </div>
+      <div class="item"><h3>Support: Crash Haste</h3><p>On a Debuffer: +15% SPD. With 3 or more debuffs on the enemies, all enemies get −9% DEF.</p></div>
+      <div class="item"><h3>EX crys: Candlelight Has Some Charm</h3><p>+40% ongoing DMG, and +10% SPD (1 turn) on ongoing DMG from her or an ally's attack.</p></div>
+      <p class="tip">Teambuilding: allies who apply burn, poison or other damage-over-time keep her follow-up attacks coming.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Mechanic</div>
+    <h2>Forest Drive</h2>
+    <p>Evergreen Bloom applies <b>Forest Drive</b> with her battle skill and her follow-up attack. It works like Lilly Candy's Void Drive: allied forest Breakers' special attacks deplete more break gauge on an enemy with Forest Drive, <b>+15 / +30 / +50</b> at Drive Lv 1 / 2 / 3. At max level on a capped enemy, the Over Break bonus goes up to a further 100%.</p>
+    <p class="tip">Kazumi is a flame Breaker, so she does not get the Forest Drive bonus; it rewards forest Breakers such as Evergreen Bloom herself.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Events and stages</div>
+    <div class="card">
+      <div class="item" style="border-top:0;padding-top:0"><div class="head"><h3>Crisis season 9: Needle Witch</h3><span class="chip soon">1 to 8 Dec</span></div>
+        <p>Six difficulties from Easy to Extra (5 rounds on Easy and Normal, 4 on Hard and Very Hard, 3 on Extra) against the Needle Witch in its Apex and Apex Overdrive forms. Rewards can be claimed until 11 Dec.</p></div>
+      <div class="item"><div class="head"><h3>Link Raid season 34</h3><span class="chip soon">3 to 18 Dec</span></div><p>Also new: an EX level for Link Raid: Yaginoko no Yume.</p></div>
+      <div class="item"><div class="head"><h3>Score Attack 32: Uwasa of the Chelation Land Ferris Wheel</h3><span class="chip soon">5 Dec to 8 Jan</span></div>
+        <p>51 ranks. The boss takes more DMG the more it is hit by follow-up attacks and counterattacks. Its ATK and SPD rise every turn and its DEF rises on certain turns, so break it as fast as you can.</p></div>
+      <div class="item"><div class="head"><h3>Hyades Daybreak Part I</h3><span class="chip live">story</span></div><p>Kazumi Magica main story, 43 stages on Normal, Hard and Nightmare, with Daybreak's Lament enemies.</p></div>
+      <div class="item"><h3>Story events</h3><ul>
+        <li>Puella Magi Kazumi Magica Part I: 15 battles.</li>
+        <li>Fairy Christmas: 15 battles, with the Box Witch and its minions.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">New crys and portraits</div>
+    <div class="tbl"><table>
+      <thead><tr><th>Name</th><th>Rarity</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>Surrender!</td><td>5★</td><td>+12.5% forest DMG dealt. On a Buffer: also +3% MP recovery rate.</td></tr>
+        <tr><td>Gem Tidying Time</td><td>5★</td><td>+12.5% flame DMG dealt. On a Breaker: also +10% SPD.</td></tr>
+        <tr><td>Endless Prayer</td><td>5★</td><td>+12.5% DMG against elemental weakness.</td></tr>
+        <tr><td>Milkshake Handshake</td><td>5★</td><td>+7.5% ATK and +7.5% DEF.</td></tr>
+        <tr><td>Spoonful of Dreams</td><td>5★</td><td>+20% battle skill DMG dealt.</td></tr>
+        <tr><td>Hope of the Pleiades</td><td>5★</td><td>+30% debuff hit rate.</td></tr>
+        <tr><td>Daybreak's Lament</td><td>5★</td><td>+30% break effect.</td></tr>
+        <tr><td>Sharing the Burden</td><td>4★</td><td>+10% debuff hit rate.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Balance</div>
+    <p>Noontide in a Sunken City: its "+15% DMG on aqua attacks" used to boost every element; it now boosts aqua DMG only. A dark enemy skill only had its text reworded. No kioku changed.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Simulator</div>
+    <p>The damage calc and battle simulator have the new data. All four kioku and every new stage, including Crisis season 9, run in the simulator.</p>
+  </section>
+
+  <footer>Made from the game data of 30 Nov 2026 (client 3.25.0). Times are JST.</footer>
+</div>

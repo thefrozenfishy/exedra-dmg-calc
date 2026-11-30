@@ -404,3 +404,9 @@
   team inflicts, no generic state), never the stage's "can land" list as enemyStates (counted Weakness for free, 2026-11-16).
 - Since 3.25.0 `baselib.dll` is not Crackproof-protected: Senbei exits 1 ("not a Crackproof-protected file"). unpack_version.sh
   copies the plain file as `baselib.unpack.dll`, so `verdiff bin` shows its size change as CODE CHANGED once (3.24.0 -> 3.25.0).
+- The Cowork VM's home (/sessions) is shared and can be full ("No space left on device" from verdiff's tar, npm, uv):
+  run with `TMPDIR=/tmp npm_config_cache=/tmp/npm XDG_CACHE_HOME=/tmp/xdg` (/ has space). Python 3.12 for wikicheck /
+  the wiki generators may already be in /tmp/uvpy (`uv python install` with UV_PYTHON_INSTALL_DIR=/tmp/uvpy); tqdm for
+  importing generator_kioku_pages: `pip install --target /tmp/cl/pylib tqdm` + PYTHONPATH (2026-11-30).
+- verdiff's "engine coverage" (MISSING effect types / conditions) reads src/models, not src/engine: check
+  UnitStateFactory / AbilityEffectFactory / the condition checkers in src/engine before porting anything.
