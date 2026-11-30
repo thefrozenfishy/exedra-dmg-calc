@@ -12,7 +12,8 @@
     "build": "node --max-old-space-size=6144 node_modules/vite/bin/vite.js build",
     "preview": "vite preview",
     "deploy": "gh-pages -d dist",
-    "bench:precalc": "npx tsx scripts/sim/benchPrecalc.ts"
+    "bench:precalc": "npx tsx scripts/sim/benchPrecalc.ts",
+    "lint": "eslint"
   },
   "dependencies": {
     "@jsquash/webp": "^1.5.0",
@@ -29,12 +30,16 @@
   },
   "devDependencies": {
     "@types/lodash.debounce": "^4.0.9",
+    "@typescript-eslint/parser": "^8.74.0",
     "@vitejs/plugin-vue": "^6.0.1",
     "@vue/tsconfig": "^0.7.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
     "gh-pages": "^6.3.0",
     "supabase": "^2.98.2",
     "typescript": "~5.8.3",
     "vite": "^7.1.2",
+    "vue-eslint-parser": "^10.4.2",
     "vue-tsc": "^3.0.5"
   }
 }
