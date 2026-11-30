@@ -1521,6 +1521,58 @@
         "unlockType": 8
     },
     {
+        "backgroundResourceName": "bg_3d_603_18_01_001",
+        "dioramaBackgroundMstId": 411411,
+        "enemyType": 1,
+        "fieldSeriesMstId": 99999,
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "seriesId": 4,
+        "sortOrder": 103,
+        "stageName": "Box Witch - Floor 1 (Christmas)",
+        "stageThumbnailName": "bg_3d_603_18_01_001",
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
+        "backgroundResourceName": "bg_3d_603_18_00_001",
+        "dioramaBackgroundMstId": 411412,
+        "enemyType": 2,
+        "fieldSeriesMstId": 99999,
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "seriesId": 4,
+        "sortOrder": 104,
+        "stageName": "Box Witch - Boss Floor (Christmas)",
+        "stageThumbnailName": "bg_3d_603_18_00_001",
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
+        "backgroundResourceName": "bg_3d_615_14_00_001",
+        "dioramaBackgroundMstId": 411511,
+        "enemyType": 2,
+        "fieldSeriesMstId": 99999,
+        "releaseTime": "2026-12-01T12:00:00+09:00",
+        "seriesId": 4,
+        "sortOrder": 1081,
+        "stageName": "Needle Witch (Apex Form) - Boss Floor",
+        "stageThumbnailName": "bg_3d_615_14_00_001",
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
+        "backgroundResourceName": "bg_3d_615_15_00_001",
+        "dioramaBackgroundMstId": 411512,
+        "enemyType": 2,
+        "fieldSeriesMstId": 99999,
+        "releaseTime": "2026-12-01T12:00:00+09:00",
+        "seriesId": 4,
+        "sortOrder": 1082,
+        "stageName": "Needle Witch (Apex Overdrive Form) - Boss Floor",
+        "stageThumbnailName": "bg_3d_615_15_00_001",
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
         "backgroundResourceName": "bg_3d_641_00_01_001",
         "dioramaBackgroundMstId": 710111,
         "enemyType": 7,
@@ -1946,6 +1998,19 @@
         "sortOrder": 2,
         "stageName": "Lunar Excavator Witch - Boss Floor",
         "stageThumbnailName": "bg_3d_662_00_00_001",
+        "unlockId": 0,
+        "unlockType": 1
+    },
+    {
+        "backgroundResourceName": "bg_3d_665_00_01_001",
+        "dioramaBackgroundMstId": 1210111,
+        "enemyType": 1,
+        "fieldSeriesMstId": 66700,
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "seriesId": 12,
+        "sortOrder": 1,
+        "stageName": "Asunaro City - Streets",
+        "stageThumbnailName": "bg_3d_665_00_01_001",
         "unlockId": 0,
         "unlockType": 1
     }

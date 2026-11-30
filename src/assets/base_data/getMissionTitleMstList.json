@@ -70,6 +70,16 @@
         "title": "Link Raid Season Missions"
     },
     {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 1034,
+        "prevMissionTitleMstId": 0,
+        "priority": 1,
+        "title": "Link Raid Season Missions"
+    },
+    {
         "completeAppealDescription": "Get Portrait \"Walpurgisnacht Rising KV Part 1 Madoka\" x1!",
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": false,
@@ -320,6 +330,86 @@
         "title": "Sorana Magica Chapter 2 Release Celebration Bingo Missions Part 2"
     },
     {
+        "completeAppealDescription": "Get Prism Orb x3!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2048,
+        "prevMissionTitleMstId": 0,
+        "priority": 210,
+        "title": "Kazumi Magica Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get Prism Orb x3!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2049,
+        "prevMissionTitleMstId": 2048,
+        "priority": 210,
+        "title": "Kazumi Magica Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get 5★ Kioku [Limiti Esterni] Kazumi x1!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2050,
+        "prevMissionTitleMstId": 2049,
+        "priority": 210,
+        "title": "Kazumi Magica Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get Magica Stone x500!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2051,
+        "prevMissionTitleMstId": 0,
+        "priority": 220,
+        "title": "Christmas Season of Thanks Bingo Missions Part 1"
+    },
+    {
+        "completeAppealDescription": "Get Magica Stone x500!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2052,
+        "prevMissionTitleMstId": 2051,
+        "priority": 220,
+        "title": "Christmas Season of Thanks Bingo Missions Part 1"
+    },
+    {
+        "completeAppealDescription": "Get Magica Stone x1,000!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2053,
+        "prevMissionTitleMstId": 2052,
+        "priority": 220,
+        "title": "Christmas Season of Thanks Bingo Missions Part 1"
+    },
+    {
+        "completeAppealDescription": "Get Forest Showcase Fate Weave Exclusive Magia Key x5!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2054,
+        "prevMissionTitleMstId": 0,
+        "priority": 230,
+        "title": "Forest Showcase Fate Weave Exclusive Magia Key Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get Forest Showcase Fate Weave Exclusive Magia Key x5!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2055,
+        "prevMissionTitleMstId": 2054,
+        "priority": 230,
+        "title": "Forest Showcase Fate Weave Exclusive Magia Key Bingo Missions"
+    },
+    {
         "completeAppealDescription": "",
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": false,
@@ -448,5 +538,55 @@
         "prevMissionTitleMstId": 0,
         "priority": 108,
         "title": "Stellar Photo Op Hunt Event Memorial Medal Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5179,
+        "prevMissionTitleMstId": 0,
+        "priority": 109,
+        "title": "Puella Magi Kazumi Magica Part I Event Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5180,
+        "prevMissionTitleMstId": 0,
+        "priority": 110,
+        "title": "Puella Magi Kazumi Magica Part I Event Memorial Medal Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5181,
+        "prevMissionTitleMstId": 0,
+        "priority": 111,
+        "title": "Fairy Christmas Event Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5182,
+        "prevMissionTitleMstId": 0,
+        "priority": 112,
+        "title": "Fairy Christmas Event Memorial Medal Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5183,
+        "prevMissionTitleMstId": 0,
+        "priority": 10008,
+        "title": "Exedra Crisis Play Missions"
     }
 ]

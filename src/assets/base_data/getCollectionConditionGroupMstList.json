@@ -1054,5 +1054,53 @@
         "conditionGroupId1": 11110,
         "conditionGroupId2": 11116,
         "fieldSeriesMstId": 0
+    },
+    {
+        "advMstId1": 70000361,
+        "advMstId2": 70000362,
+        "collectionConditionGroupMstId": 142,
+        "conditionGroupId1": 12108,
+        "conditionGroupId2": 12103,
+        "fieldSeriesMstId": 66700
+    },
+    {
+        "advMstId1": 0,
+        "advMstId2": 70000363,
+        "collectionConditionGroupMstId": 143,
+        "conditionGroupId1": 0,
+        "conditionGroupId2": 12102,
+        "fieldSeriesMstId": 66700
+    },
+    {
+        "advMstId1": 70000364,
+        "advMstId2": 70000365,
+        "collectionConditionGroupMstId": 144,
+        "conditionGroupId1": 12105,
+        "conditionGroupId2": 12104,
+        "fieldSeriesMstId": 66700
+    },
+    {
+        "advMstId1": 70000361,
+        "advMstId2": 70000362,
+        "collectionConditionGroupMstId": 145,
+        "conditionGroupId1": 12107,
+        "conditionGroupId2": 12101,
+        "fieldSeriesMstId": 0
+    },
+    {
+        "advMstId1": 0,
+        "advMstId2": 70000363,
+        "collectionConditionGroupMstId": 146,
+        "conditionGroupId1": 0,
+        "conditionGroupId2": 12109,
+        "fieldSeriesMstId": 0
+    },
+    {
+        "advMstId1": 70000364,
+        "advMstId2": 70000365,
+        "collectionConditionGroupMstId": 147,
+        "conditionGroupId1": 12106,
+        "conditionGroupId2": 12110,
+        "fieldSeriesMstId": 0
     }
 ]

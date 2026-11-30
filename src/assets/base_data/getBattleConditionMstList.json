@@ -16448,6 +16448,14 @@
         "description": "さやか（叛逆）専用バフが付与されているとき"
     },
     {
+        "battleConditionMstId": 2064,
+        "compareContent": 303,
+        "compareOperator": 5,
+        "compareTarget": 5,
+        "compareValue": "3",
+        "description": "クリティカル発生が3体未満の場合"
+    },
+    {
         "battleConditionMstId": 2065,
         "compareContent": 104,
         "compareOperator": 1,
@@ -18632,6 +18640,22 @@
         "description": "自軍が3000以上のダメージを受けた"
     },
     {
+        "battleConditionMstId": 2350,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 1,
+        "compareValue": "38",
+        "description": "Xなぎさの専用バフが付与されているとき"
+    },
+    {
+        "battleConditionMstId": 2351,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 2,
+        "compareValue": "38",
+        "description": "Xなぎさの専用バフが付与されているとき"
+    },
+    {
         "battleConditionMstId": 2352,
         "compareContent": 104,
         "compareOperator": 1,
@@ -18648,6 +18672,38 @@
         "description": "自分にバフ効果が付与されたとき"
     },
     {
+        "battleConditionMstId": 2354,
+        "compareContent": 29,
+        "compareOperator": 1,
+        "compareTarget": 1,
+        "compareValue": "10006,TRUE",
+        "description": "Xレナのフィールドが発動しているとき"
+    },
+    {
+        "battleConditionMstId": 2355,
+        "compareContent": 29,
+        "compareOperator": 2,
+        "compareTarget": 1,
+        "compareValue": "10006,TRUE",
+        "description": "Xレナのフィールドが発動していないとき"
+    },
+    {
+        "battleConditionMstId": 2356,
+        "compareContent": 309,
+        "compareOperator": 4,
+        "compareTarget": 6,
+        "compareValue": "VORTEX,1",
+        "description": "水刃状態が付与されている敵に攻撃したとき"
+    },
+    {
+        "battleConditionMstId": 2357,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 1,
+        "compareValue": "41",
+        "description": "Xレナ専用デバフが付与されているとき"
+    },
+    {
         "battleConditionMstId": 2358,
         "compareContent": 21,
         "compareOperator": 5,
@@ -18656,11 +18712,123 @@
         "description": "自分のブレイク補正倍率は300%未満"
     },
     {
+        "battleConditionMstId": 2359,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 1,
+        "compareValue": "39",
+        "description": "かずみの専用デバフが付与されているとき"
+    },
+    {
         "battleConditionMstId": 2360,
         "compareContent": 14,
         "compareOperator": 1,
         "compareTarget": 1,
         "compareValue": "1155",
         "description": "自分のキャラクターが「リリー・キャンディー」"
+    },
+    {
+        "battleConditionMstId": 2361,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 1,
+        "compareValue": "40",
+        "description": "Xかえでの専用バフが付与されているとき"
+    },
+    {
+        "battleConditionMstId": 2362,
+        "compareContent": 303,
+        "compareOperator": 4,
+        "compareTarget": 5,
+        "compareValue": "3",
+        "description": "一度の攻撃で自軍に3体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstId": 2364,
+        "compareContent": 303,
+        "compareOperator": 4,
+        "compareTarget": 5,
+        "compareValue": "4",
+        "description": "一度の攻撃で自軍に4体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstId": 2365,
+        "compareContent": 303,
+        "compareOperator": 4,
+        "compareTarget": 5,
+        "compareValue": "5",
+        "description": "一度の攻撃で自軍に5体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstId": 2367,
+        "compareContent": 31,
+        "compareOperator": 1,
+        "compareTarget": 1,
+        "compareValue": "20003,1",
+        "description": "アクアチェインLv1のとき"
+    },
+    {
+        "battleConditionMstId": 2368,
+        "compareContent": 31,
+        "compareOperator": 1,
+        "compareTarget": 1,
+        "compareValue": "20003,2",
+        "description": "アクアチェインLv2のとき"
+    },
+    {
+        "battleConditionMstId": 2369,
+        "compareContent": 31,
+        "compareOperator": 1,
+        "compareTarget": 1,
+        "compareValue": "20003,3",
+        "description": "アクアチェインLv3のとき"
+    },
+    {
+        "battleConditionMstId": 2370,
+        "compareContent": 31,
+        "compareOperator": 1,
+        "compareTarget": 1,
+        "compareValue": "20003,4",
+        "description": "アクアチェインLv4のとき"
+    },
+    {
+        "battleConditionMstId": 2371,
+        "compareContent": 31,
+        "compareOperator": 4,
+        "compareTarget": 1,
+        "compareValue": "20003,5",
+        "description": "アクアチェインLv5のとき"
+    },
+    {
+        "battleConditionMstId": 2372,
+        "compareContent": 23,
+        "compareOperator": 7,
+        "compareTarget": 1,
+        "compareValue": "VORTEX",
+        "description": "対象が「水刃」の場合"
+    },
+    {
+        "battleConditionMstId": 2373,
+        "compareContent": 210,
+        "compareOperator": 4,
+        "compareTarget": 6,
+        "compareValue": "41,1",
+        "description": "敵軍にXレナ専用デバフ人数が1以上"
+    },
+    {
+        "battleConditionMstId": 2375,
+        "compareContent": 208,
+        "compareOperator": 4,
+        "compareTarget": 5,
+        "compareValue": "3",
+        "description": "自軍のデバフ数が3以上"
+    },
+    {
+        "battleConditionMstId": 2376,
+        "compareContent": 303,
+        "compareOperator": 4,
+        "compareTarget": 5,
+        "compareValue": "1",
+        "description": "一度の攻撃で自軍に1体以上クリティカルダメージが発生したとき"
     }
 ]

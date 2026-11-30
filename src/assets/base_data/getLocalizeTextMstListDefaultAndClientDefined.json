@@ -616,6 +616,10 @@
         "textMstId": "0805e6b77932581600fcb51bf943e2871"
     },
     {
+        "text": "Kazumi Magica",
+        "textMstId": "080e72da5012326134c63cb895a20f791"
+    },
+    {
         "text": "Equipable at Kioku Lvl. 60",
         "textMstId": "081974de57132df4ec546c4fd9675f271"
     },
@@ -738,6 +742,10 @@
     {
         "text": "<color=#ecd19c>DD</color>d left",
         "textMstId": "096500fa71f04b995536be6311f863de1"
+    },
+    {
+        "text": "2D Outfits",
+        "textMstId": "09844194f23cbae89243590fe864b1521"
     },
     {
         "text": "test",
@@ -1264,6 +1272,10 @@
         "textMstId": "11096c5150bd580a6b5b48160db963731"
     },
     {
+        "text": "Switch Card",
+        "textMstId": "110b93b2aef626c0755c6a10cef07cdc1"
+    },
+    {
         "text": "Cannot send backup request to union. You do not belong to a union.",
         "textMstId": "11156e4bff1edabf7b54696053b05cd31"
     },
@@ -1338,6 +1350,10 @@
     {
         "text": "Credits",
         "textMstId": "12252281f6438d3d3512c7544e48098b1"
+    },
+    {
+        "text": "Madoka Magica: Wraith Arc",
+        "textMstId": "1227ea937530c95cfa15b0bfd9065e251"
     },
     {
         "text": "Dessert Witch",
@@ -2624,6 +2640,10 @@
         "textMstId": "226989ef149ea060f8ab5792e32f36ec1"
     },
     {
+        "text": "Scratch",
+        "textMstId": "226c437beb811dd20accf23a3e931c8a1"
+    },
+    {
         "text": "Chain Damage",
         "textMstId": "22726660c37a130d474f79b2b576aeb81"
     },
@@ -3228,6 +3248,10 @@
         "textMstId": "2a2d38216d4c170bdf06aa0d955e6b671"
     },
     {
+        "text": "88",
+        "textMstId": "2a38a4a9316c49e5a833517c45d310701"
+    },
+    {
         "text": "A Skill",
         "textMstId": "2a4904e327915ad393bdc61320b004841"
     },
@@ -3266,6 +3290,10 @@
     {
         "text": "You can sell up to {0} items.",
         "textMstId": "2abd6b7ceb2edfa1f2a02ad3cb8782951"
+    },
+    {
+        "text": "Retry from the <color=#ecd19c>Assign</color> screen?",
+        "textMstId": "2abfa6b044acbf3ed6dcbe4071a24fe51"
     },
     {
         "text": "Join Instant Guild?",
@@ -3526,6 +3554,10 @@
     {
         "text": "Delete Account",
         "textMstId": "2e146e2a4c96943d1e6c2f0d2e7c4ed71"
+    },
+    {
+        "text": "* Select Kioku to appear in the Fate Weave Bonus Draw to perform a draw.",
+        "textMstId": "2e214e33f84a0aa589c2e5854ea28c791"
     },
     {
         "text": "No models placed.",
@@ -4220,6 +4252,10 @@
         "textMstId": "35eecb9f67fefca7bed6ee38b65f39731"
     },
     {
+        "text": "There are currently no products on sale.",
+        "textMstId": "360368f1ee8137f56ea824ea566c8ba91"
+    },
+    {
         "text": "Illustration Collection",
         "textMstId": "3604e2d8ae853e14a022df80d717cff51"
     },
@@ -4498,6 +4534,10 @@
     {
         "text": "48th",
         "textMstId": "38f127f9e7b447a745532c78acf8eb981"
+    },
+    {
+        "text": "Select Kioku for your 5★ bonus draw lineup!",
+        "textMstId": "38f5b44af5a6289d829a537fd6e4b2cd1"
     },
     {
         "text": "Win Streak Bonus",
@@ -4908,6 +4948,10 @@
         "textMstId": "3efbe173a1b78d759f65a5379d35dc241"
     },
     {
+        "text": "You have no scratch cards.\nGet them from your Gift Box and missions.",
+        "textMstId": "3f17bec9dbd7674e06d96aac093077311"
+    },
+    {
         "text": "Tool",
         "textMstId": "3f20fe04523d5d9ea127d4d8a6c237c41"
     },
@@ -5140,6 +5184,10 @@
         "textMstId": "41e5f502a108e2265f9b8196d0a2c62d1"
     },
     {
+        "text": "* All battle progress will be reset.\n* You can reassign Kioku and change Name's Resolve.\n* Rented Kioku will not be reset.\n* The time limit will not be reset.",
+        "textMstId": "42038b58e259a8d7bd9af9a913efe48d1"
+    },
+    {
         "text": "A 3D model you can set for the camera feature.",
         "textMstId": "420a2f6fc64d94aeb39a9f8765b64de11"
     },
@@ -5298,6 +5346,10 @@
     {
         "text": "Suggested PWR: {0:#,0}",
         "textMstId": "4405ffa8a6ed969bc1a08ec673a415f01"
+    },
+    {
+        "text": "Madoka Magica: Scene 0",
+        "textMstId": "440bf7dbcb15e4e0f38e6441e5e20e641"
     },
     {
         "text": "Union Pts Earned Today",
@@ -6260,6 +6312,10 @@
         "textMstId": "4e79ef08f81771f3650695b0c57726a31"
     },
     {
+        "text": "- Return to the Raid Prep screen, and\n<color=#ecd19c>retry the current battle from the Assign screen</color>.",
+        "textMstId": "4e9f520f5f0069313e0c15a38a12d14a1"
+    },
+    {
         "text": "Security Guard",
         "textMstId": "4ea7b8fd3b7d773997292f5714f05c6c1"
     },
@@ -6616,6 +6672,10 @@
         "textMstId": "53165cc73301e682419ed4caaf7353221"
     },
     {
+        "text": "Bonus Details",
+        "textMstId": "532d0148cf49afaee0f019b6de2a0a9f1"
+    },
+    {
         "text": "DMG",
         "textMstId": "53348b898201593ac7e51a750ccf8e491"
     },
@@ -6674,6 +6734,10 @@
     {
         "text": "https://test.hoge.com",
         "textMstId": "53aa638540b039b4dd5b4560b62da95c1"
+    },
+    {
+        "text": "Please wait until Score Attack begins.",
+        "textMstId": "53ab618406fe14aa6f5c563eed59f0ca1"
     },
     {
         "text": "Ascension Lvl.",
@@ -7094,6 +7158,10 @@
     {
         "text": "▷",
         "textMstId": "59026f5130e5b0515f656a1e035491851"
+    },
+    {
+        "text": "Background (3D)",
+        "textMstId": "5919a32e5153a9451e2e11ae0f614d3e1"
     },
     {
         "text": "Support Kioku",
@@ -7716,6 +7784,10 @@
         "textMstId": "6096d64e3ec2cc2cbb84151791ff954b1"
     },
     {
+        "text": "Scratch All",
+        "textMstId": "609a39763c0025a413f77c4e1fc70c1e1"
+    },
+    {
         "text": "None",
         "textMstId": "60abaf0d68e0cfe48d551d6c65c273ef1"
     },
@@ -8102,6 +8174,10 @@
     {
         "text": "- Remove countdown by dealing {0} total DMG\n- Put the unit that triggered the countdown in break\n- Stun the unit that triggered the countdown",
         "textMstId": "64e3ff55c54bf9742f040bd01c90c36a1"
+    },
+    {
+        "text": "Background (2D)",
+        "textMstId": "64ee3a700c7379675c3df5e7dbef40921"
     },
     {
         "text": "Futatsugi City",
@@ -8508,6 +8584,10 @@
         "textMstId": "69dd423f50af9fb4d2e97ef778ecf25d1"
     },
     {
+        "text": "Madoka Magica -Rebellion-",
+        "textMstId": "69de95d2d19829248f1afe29630d1d6b1"
+    },
+    {
         "text": "Magia Box Full Alert",
         "textMstId": "69e84a383cb2e6b8b28fda9cadba84571"
     },
@@ -8868,6 +8948,10 @@
         "textMstId": "6f8c0370e2e7d6df8ad87637094514191"
     },
     {
+        "text": "Year-End",
+        "textMstId": "6f994aeb42438a0510cf9c2c876487911"
+    },
+    {
         "text": "Title",
         "textMstId": "6f9dccd85b2e0786c8d522045365eb481"
     },
@@ -9094,6 +9178,10 @@
     {
         "text": "Mirror Layer 1",
         "textMstId": "729cdaf94b96864e05f39f98eb0072cc1"
+    },
+    {
+        "text": "Subscription Bonus",
+        "textMstId": "72a61089028e24ebfefdc764dbbb7a911"
     },
     {
         "text": "Floor {0}-{1}",
@@ -10266,6 +10354,10 @@
     {
         "text": "Scores are not added\nin Practice mode.",
         "textMstId": "81fad7cf84d5e80641166df3ad0cb41c1"
+    },
+    {
+        "text": "Token Medal Trader",
+        "textMstId": "82016747aed01bbfc3267e052debc2f31"
     },
     {
         "text": "{0} / {1}",
@@ -11656,6 +11748,10 @@
         "textMstId": "91120daf910f97660ba6697be4a8649b1"
     },
     {
+        "text": "Items with Exchange Vouchers",
+        "textMstId": "911bd12d812f2ad408a075102247f2771"
+    },
+    {
         "text": "Stage 4",
         "textMstId": "91273b01f7c5d9f2c392b1e1a05ab0241"
     },
@@ -12156,6 +12252,10 @@
         "textMstId": "9762e6ff55e05e4995bd1c658d31bc521"
     },
     {
+        "text": "Return to the Raid Prep screen, and\n<color=#ecd19c>retry the current battle from the beginning</color>.\nProceed?",
+        "textMstId": "9765b3ad945d997e2fa7cda4f74cb8c91"
+    },
+    {
         "text": "Option A",
         "textMstId": "97855df0367fedf5648d745bfb57412b1"
     },
@@ -12266,6 +12366,10 @@
     {
         "text": "© Aniplex Inc. All rights reserved.",
         "textMstId": "98f8c470736b52e6d74c0b32d9d902591"
+    },
+    {
+        "text": "Return to the Raid Prep screen, and\n<color=#ecd19c>retry all battles from the beginning</color>.",
+        "textMstId": "98fb050ab65dc3357e9b6daaa8a6124d1"
     },
     {
         "text": "Could not use special attack.",
@@ -12618,6 +12722,10 @@
     {
         "text": "The conversion target includes an EX ability.",
         "textMstId": "9e41f3e94b17f0e7f7f8e627c022cfe61"
+    },
+    {
+        "text": "Scratch Acquisition Period",
+        "textMstId": "9e4af9fbc93bc2cd5231a5d2de84d16d1"
     },
     {
         "text": "Tap to continue",
@@ -13184,6 +13292,10 @@
         "textMstId": "a5181940d46146f865a03fb8e15f2cf81"
     },
     {
+        "text": "Back to Assign",
+        "textMstId": "a5197a1227c0efb912685340df4c6a7c1"
+    },
+    {
         "text": "Break DMG",
         "textMstId": "a51c845ef0d04cc996b4c9b187fd93c21"
     },
@@ -13198,6 +13310,10 @@
     {
         "text": "Tap the Arrow",
         "textMstId": "a52f3ab05a30b0b941c04c422ce513611"
+    },
+    {
+        "text": "When you obtain the following items, you also receive exchange vouchers.",
+        "textMstId": "a53958a9c4bb58c9211894ed0d9e1c461"
     },
     {
         "text": "Select a team to copy to.",
@@ -13354,6 +13470,10 @@
     {
         "text": "Entered",
         "textMstId": "a77d8993ba873eb31943c86adfa182271"
+    },
+    {
+        "text": "Monthly Mission Reward",
+        "textMstId": "a781f97e122931f2587c58fb9e81c7c11"
     },
     {
         "text": "Please select a trophy.",
@@ -13952,6 +14072,10 @@
         "textMstId": "ae2033dd23681c03b06155ef4e6f2e3b1"
     },
     {
+        "text": "Sale Items",
+        "textMstId": "ae496bf7d73236b5e77ac7ea40e44cc31"
+    },
+    {
         "text": "Web Shop Deals Here",
         "textMstId": "ae57776bce2b5416687cf9cbb5a836471"
     },
@@ -14270,6 +14394,10 @@
     {
         "text": "Go Forward",
         "textMstId": "b2b81103e0f221d14795faa432b900ae1"
+    },
+    {
+        "text": "Scratch Availability Period",
+        "textMstId": "b2c5353d8c0f6314d4b4605ad7e52fc01"
     },
     {
         "text": "Hanna's Father",
@@ -14668,6 +14796,10 @@
         "textMstId": "b7f41fc1412ad2ee75e9b2635d3b9d5c1"
     },
     {
+        "text": "Items with Trading Medals",
+        "textMstId": "b7fce18db3c854a87315701fe48975801"
+    },
+    {
         "text": "You left the {0} chat group.",
         "textMstId": "b800b29c4990d73ab8269512682c07d11"
     },
@@ -15002,6 +15134,10 @@
     {
         "text": "{0}d {1}h left",
         "textMstId": "bb8c7631aa97731e9341670e865bba7d1"
+    },
+    {
+        "text": "{0} tickets",
+        "textMstId": "bb8d28545ad5c3c07dd842919096c81d1"
     },
     {
         "text": "Magic Lvl.",
@@ -15344,6 +15480,10 @@
         "textMstId": "c04f4264a546cbbedcd530fb9a0a73391"
     },
     {
+        "text": "Obtain the following items to also receive an exchange voucher.",
+        "textMstId": "c056f5450bc28f134c886f62c4c18ad91"
+    },
+    {
         "text": "Debuffer",
         "textMstId": "c05cd442a85d51c33289eb6c3aa87cb51"
     },
@@ -15648,6 +15788,10 @@
         "textMstId": "c3e4a7c8801c2ee476e1d7e57a20f0501"
     },
     {
+        "text": "Basic Items",
+        "textMstId": "c3f33fbfaee834a10d7be7d24e4e5a811"
+    },
+    {
         "text": "Magical Girl paramenters were upgraded.",
         "textMstId": "c4077e377c32e0e2e187d888f5694f4c1"
     },
@@ -15786,6 +15930,10 @@
     {
         "text": "Subscribe to Premium Plan",
         "textMstId": "c59c4a76aefb594fbe12b01b7ff44a4c1"
+    },
+    {
+        "text": "The Kioku to appear in the Fate Weave Bonus Draw has been updated.",
+        "textMstId": "c5cc7a02a610e4171a4904136723e5721"
     },
     {
         "text": "Portrait",
@@ -15974,6 +16122,10 @@
     {
         "text": "Support Kioku 1",
         "textMstId": "c881b1baa533383b88aa3f94c64fd3951"
+    },
+    {
+        "text": "Scene 0",
+        "textMstId": "c895292297987ce757dbfb9dd276aa591"
     },
     {
         "text": "Join",
@@ -17072,6 +17224,10 @@
         "textMstId": "d65e5b1d2c3fcb2a15d4605e89d64b891"
     },
     {
+        "text": "Switch Card",
+        "textMstId": "d667a7d0321a42fe8480fd7cbc8f18d61"
+    },
+    {
         "text": "Prize Slots: {0}",
         "textMstId": "d6776dd05eae042622f65f742c2725881"
     },
@@ -17562,6 +17718,10 @@
     {
         "text": "Auto Party",
         "textMstId": "dbe1610ce67252264d1d013df5926abd1"
+    },
+    {
+        "text": "All",
+        "textMstId": "dbe7478ecd67f05f5bf3f69542d6434a1"
     },
     {
         "text": "<sprite name=\"PuellapicturaNumber_5\" color=#A4916B><sprite name=\"PuellapicturaNumber_1\" color=#A4916B><sprite name=\"PuellapicturaNumber_4\" color=#A4916B>",
@@ -19356,6 +19516,10 @@
         "textMstId": "f0808fda943a0df10553e4c8e2cf14371"
     },
     {
+        "text": "Return to the Raid Prep screen, and\n<color=#ecd19c>retry all battles from the beginning</color>.\nProceed?",
+        "textMstId": "f0835109557355c7bd61d6071fc31f8d1"
+    },
+    {
         "text": "Kioku Required to Set:",
         "textMstId": "f097b89664abaccb0492934e5c7a4e1a1"
     },
@@ -19698,6 +19862,10 @@
     {
         "text": "* The 10 parties used to achieve the high score are saved and displayed.",
         "textMstId": "f5a3939e9fb401aba6c22b5f78d67fab1"
+    },
+    {
+        "text": "Select 5★ Kioku to appear\nin the Fate Weave Bonus Draw!",
+        "textMstId": "f5a87e21d7f358b9cc70bdcacceb829a1"
     },
     {
         "text": "* When transferring data on the same platform, it will be carried over as-is.\n-You will not receive duplicate bonuses even if you have multiple/duplicate subscriptions to the ○○ Pass/○○ Pass.\n-Please note that when transferring data between different platforms, paid ○○ will not be transferred and will remain on the original platform.",
@@ -20088,6 +20256,10 @@
         "textMstId": "fa246d0262c3925617b0c72bb20eeb1d1"
     },
     {
+        "text": "Starts {0}",
+        "textMstId": "fa2f7e871b1e1bc8d0db0725b3535da41"
+    },
+    {
         "text": "At least 1 Kioku must be assigned to a party.",
         "textMstId": "fa5caa6ea7884cd866f8f704031c40141"
     },
@@ -20450,6 +20622,10 @@
     {
         "text": "Review the Game",
         "textMstId": "fec9ae3234848676461c292fb15db8721"
+    },
+    {
+        "text": "* Progress for the current battle will be reset.\n* You can reassign Kioku and change Name's Resolve.\n* Rented Kioku will not be reset.\n* The time limit will not be reset.",
+        "textMstId": "fed6cd3c7c1bf5398a298f460889ff971"
     },
     {
         "text": "Select {0} to open the preview.",

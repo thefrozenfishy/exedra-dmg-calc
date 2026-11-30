@@ -658,5 +658,35 @@
         "collectionConditionGroupMstId": 141,
         "collectionIllustMstId": 11100,
         "collectionIllustPieceMstId": 110115
+    },
+    {
+        "collectionConditionGroupMstId": 142,
+        "collectionIllustMstId": 12100,
+        "collectionIllustPieceMstId": 120101
+    },
+    {
+        "collectionConditionGroupMstId": 143,
+        "collectionIllustMstId": 12100,
+        "collectionIllustPieceMstId": 120102
+    },
+    {
+        "collectionConditionGroupMstId": 144,
+        "collectionIllustMstId": 12100,
+        "collectionIllustPieceMstId": 120103
+    },
+    {
+        "collectionConditionGroupMstId": 145,
+        "collectionIllustMstId": 12100,
+        "collectionIllustPieceMstId": 120104
+    },
+    {
+        "collectionConditionGroupMstId": 146,
+        "collectionIllustMstId": 12100,
+        "collectionIllustPieceMstId": 120105
+    },
+    {
+        "collectionConditionGroupMstId": 147,
+        "collectionIllustMstId": 12100,
+        "collectionIllustPieceMstId": 120106
     }
 ]

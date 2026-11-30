@@ -300,6 +300,16 @@
         "type": 1
     },
     {
+        "homeMotionResourceName": "chara_10060201_home",
+        "isDefault": true,
+        "isExistVoice": true,
+        "name": "Nagisa Momoe - Christmas",
+        "resourceName": "chara_100602_battle_unit",
+        "sortOrder": 100602,
+        "style3dCharacterMstId": 100602,
+        "type": 1
+    },
+    {
         "homeMotionResourceName": "chara_10070101_home",
         "isDefault": true,
         "isExistVoice": true,
@@ -450,6 +460,16 @@
         "type": 1
     },
     {
+        "homeMotionResourceName": "chara_10150201_home",
+        "isDefault": true,
+        "isExistVoice": false,
+        "name": "Rena Minami - Christmas",
+        "resourceName": "chara_101502_battle_unit",
+        "sortOrder": 101502,
+        "style3dCharacterMstId": 101502,
+        "type": 1
+    },
+    {
         "homeMotionResourceName": "chara_10160101_home",
         "isDefault": true,
         "isExistVoice": true,
@@ -457,6 +477,16 @@
         "resourceName": "chara_101601_battle_unit",
         "sortOrder": 101601,
         "style3dCharacterMstId": 101601,
+        "type": 1
+    },
+    {
+        "homeMotionResourceName": "chara_10160201_home",
+        "isDefault": true,
+        "isExistVoice": false,
+        "name": "Kaede Akino - Christmas",
+        "resourceName": "chara_101602_battle_unit",
+        "sortOrder": 101602,
+        "style3dCharacterMstId": 101602,
         "type": 1
     },
     {
@@ -1007,6 +1037,16 @@
         "resourceName": "chara_114601_battle_unit",
         "sortOrder": 114601,
         "style3dCharacterMstId": 114601,
+        "type": 1
+    },
+    {
+        "homeMotionResourceName": "chara_11470101_home",
+        "isDefault": true,
+        "isExistVoice": false,
+        "name": "Kazumi - Magical Girl",
+        "resourceName": "chara_114701_battle_unit",
+        "sortOrder": 114701,
+        "style3dCharacterMstId": 114701,
         "type": 1
     },
     {

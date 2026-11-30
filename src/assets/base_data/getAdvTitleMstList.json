@@ -1138,5 +1138,30 @@
         "advTitleMstId": 233,
         "isViewCollection": true,
         "title": "Fave at First Sight"
+    },
+    {
+        "advTitleMstId": 234,
+        "isViewCollection": true,
+        "title": "Fairy Christmas"
+    },
+    {
+        "advTitleMstId": 236,
+        "isViewCollection": true,
+        "title": "Special Movie"
+    },
+    {
+        "advTitleMstId": 237,
+        "isViewCollection": true,
+        "title": "Puella Magi Kazumi Magica Part I"
+    },
+    {
+        "advTitleMstId": 238,
+        "isViewCollection": true,
+        "title": "Milkshake Handshake"
+    },
+    {
+        "advTitleMstId": 239,
+        "isViewCollection": true,
+        "title": "Spoonful of Dreams"
     }
 ]

@@ -236,7 +236,7 @@
         "name": "Mabayu's Room (Noon)",
         "releaseTime": "2025-10-02T12:00:00+09:00",
         "resourceName": "bg_adv_01_90362_01",
-        "seriesId": 1,
+        "seriesId": 5,
         "sortOrder": 10241
     },
     {
@@ -246,7 +246,7 @@
         "name": "Récompense - Outside (Noon)",
         "releaseTime": "2025-10-02T12:00:00+09:00",
         "resourceName": "bg_adv_01_90364_01",
-        "seriesId": 1,
+        "seriesId": 5,
         "sortOrder": 10251
     },
     {
@@ -256,7 +256,7 @@
         "name": "Récompense - Inside (Noon)",
         "releaseTime": "2025-10-02T12:00:00+09:00",
         "resourceName": "bg_adv_01_90365_01",
-        "seriesId": 1,
+        "seriesId": 5,
         "sortOrder": 10261
     },
     {
@@ -264,9 +264,9 @@
         "isDefault": false,
         "lightingType": 0,
         "name": "Backstage",
-        "releaseTime": "2025-11-29T12:00:00+09:00",
+        "releaseTime": "2025-10-02T12:00:00+09:00",
         "resourceName": "bg_adv_01_90374_01",
-        "seriesId": 1,
+        "seriesId": 5,
         "sortOrder": 10262
     },
     {
@@ -2280,6 +2280,146 @@
         "sortOrder": 110151
     },
     {
+        "dollhouse2dBackgroundMstId": 120001,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Hair Salon Sea Fragrance",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10144_01",
+        "seriesId": 12,
+        "sortOrder": 120001
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120011,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Misaki Household - Living Room (Noon)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10145_01",
+        "seriesId": 12,
+        "sortOrder": 120011
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120021,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Misaki Household - Living Room (Night)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10145_02",
+        "seriesId": 12,
+        "sortOrder": 120021
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120031,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Misaki Household - Kazumi's Room (Noon)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10146_01",
+        "seriesId": 12,
+        "sortOrder": 120031
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120041,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Misaki Household - Kazumi's Room (Night) - Raining",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10146_02",
+        "seriesId": 12,
+        "sortOrder": 120041
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120051,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Misaki Household - Kazumi's Room (Night) - Lights Off",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10146_03",
+        "seriesId": 12,
+        "sortOrder": 120051
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120061,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Asunaro Dome (Noon)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10147_01",
+        "seriesId": 12,
+        "sortOrder": 120061
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120071,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Asunaro Dome (Night)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10147_02",
+        "seriesId": 12,
+        "sortOrder": 120071
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120081,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Rabbit Land - Underground",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10149_01",
+        "seriesId": 12,
+        "sortOrder": 120081
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120091,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Angelica Bears - Inside",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10150_01",
+        "seriesId": 12,
+        "sortOrder": 120091
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120101,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Doodle Witch Labyrinth",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10151_01",
+        "seriesId": 12,
+        "sortOrder": 120101
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120111,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Syringe Witch Labyrinth",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10152_01",
+        "seriesId": 12,
+        "sortOrder": 120111
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120121,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Heart Witch Labyrinth",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10153_01",
+        "seriesId": 12,
+        "sortOrder": 120121
+    },
+    {
+        "dollhouse2dBackgroundMstId": 120131,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Bullet Witch Labyrinth",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_06_10154_01",
+        "seriesId": 12,
+        "sortOrder": 120131
+    },
+    {
         "dollhouse2dBackgroundMstId": 990011,
         "isDefault": false,
         "lightingType": 0,
@@ -3018,5 +3158,105 @@
         "resourceName": "bg_adv_99_10021_01",
         "seriesId": 999,
         "sortOrder": 990831
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990841,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Snowshadow Avenue (Noon)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10171_01",
+        "seriesId": 999,
+        "sortOrder": 990841
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990851,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Snowshadow Avenue (Night)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10171_02",
+        "seriesId": 999,
+        "sortOrder": 990851
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990861,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Snowshadow Interior (Noon)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10172_01",
+        "seriesId": 999,
+        "sortOrder": 990861
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990871,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Snowshadow Interior (Night)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10172_02",
+        "seriesId": 999,
+        "sortOrder": 990871
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990881,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Story World - Ice Cave",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_01_90249_01",
+        "seriesId": 999,
+        "sortOrder": 990881
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990891,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Barn (Noon)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10175_01",
+        "seriesId": 999,
+        "sortOrder": 990891
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990901,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Barn (Night)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10175_02",
+        "seriesId": 999,
+        "sortOrder": 990901
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990911,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Snowy Forest (Noon)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10173_01",
+        "seriesId": 999,
+        "sortOrder": 990911
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990921,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Snowy Forest (Night)",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10173_02",
+        "seriesId": 999,
+        "sortOrder": 990921
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990931,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Underground Crystal Cavern",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10174_01",
+        "seriesId": 999,
+        "sortOrder": 990931
     }
 ]

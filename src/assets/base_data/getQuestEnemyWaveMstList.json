@@ -1108,5 +1108,125 @@
         "questStageMstId": 1408106,
         "stagePrefabName": "bg_3d_604_00_00_001",
         "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 310113,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14091011,
+        "questStageMstId": 1409101,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 310119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br><br>The Needle Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Needle Witch<br>A counterattack triggers each time its Magic reaches max.<br>When a critical hit is not taken from an enemy attack, its Magic increases.<br><br>- Needle Witch (Apex Form)<br>When the Witch has an active shield, its break gauge depletion RES increases.<br>Since a shield is applied on the Witch's turn, break through as quickly as possible.<br><br>- Needle Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>While the countdown is active, break gauge depletion RES and DMG taken DOWN increase based on the Witch's Magic value.<br>While the countdown is active, enemy attacks decrease its Magic, and taking critical hits decrease its Magic even more.<br>",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14091012,
+        "questStageMstId": 1409101,
+        "stagePrefabName": "bg_3d_615_00_00_001",
+        "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 310113,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14091021,
+        "questStageMstId": 1409102,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 310119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br><br>The Needle Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Needle Witch<br>A counterattack triggers each time its Magic reaches max.<br>When a critical hit is not taken from an enemy attack, its Magic increases.<br><br>- Needle Witch (Apex Form)<br>When the Witch has an active shield, its break gauge depletion RES increases.<br>Since a shield is applied on the Witch's turn, break through as quickly as possible.<br><br>- Needle Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>While the countdown is active, break gauge depletion RES and DMG taken DOWN increase based on the Witch's Magic value.<br>While the countdown is active, enemy attacks decrease its Magic, and taking critical hits decrease its Magic even more.<br>",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14091022,
+        "questStageMstId": 1409102,
+        "stagePrefabName": "bg_3d_615_00_00_001",
+        "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 310113,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14091031,
+        "questStageMstId": 1409103,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 310119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br><br>The Needle Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Needle Witch<br>A counterattack triggers each time its Magic reaches max.<br>When a critical hit is not taken from an enemy attack, its Magic increases.<br><br>- Needle Witch (Apex Form)<br>When the Witch has an active shield, its break gauge depletion RES increases.<br>Since a shield is applied on the Witch's turn, break through as quickly as possible.<br><br>- Needle Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>While the countdown is active, break gauge depletion RES and DMG taken DOWN increase based on the Witch's Magic value.<br>While the countdown is active, enemy attacks decrease its Magic, and taking critical hits decrease its Magic even more.<br>",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14091032,
+        "questStageMstId": 1409103,
+        "stagePrefabName": "bg_3d_615_00_00_001",
+        "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 310113,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14091041,
+        "questStageMstId": 1409104,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 310119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br><br>The Needle Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Needle Witch<br>A counterattack triggers each time its Magic reaches max.<br>The counterattack decreases all enemies' critical DMG dealt.<br><br>- Needle Witch (Apex Form)<br>The Witch's ATK increases based on its Magic value.<br>When attacked with an active shield, its Magic increases.<br><br>- Needle Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>While the countdown is active, break gauge depletion RES and DMG taken DOWN increase based on the Witch's Magic value.<br>While the countdown is active, Magic decreases based on how many allies take a critical hit simultaneously from an enemy attack.<br>",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14091042,
+        "questStageMstId": 1409104,
+        "stagePrefabName": "bg_3d_615_00_00_001",
+        "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 310113,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14091051,
+        "questStageMstId": 1409105,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 310119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br><br>The Needle Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Needle Witch<br>A counterattack triggers each time its Magic reaches max.<br>The counterattack decreases all enemies' critical DMG dealt.<br><br>- Needle Witch (Apex Form)<br>The Witch's ATK increases based on its Magic value.<br>When attacked with an active shield, its Magic increases.<br><br>- Needle Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>While the countdown is active, break gauge depletion RES and DMG taken DOWN increase based on the Witch's Magic value.<br>While the countdown is active, Magic decreases based on how many allies take a critical hit simultaneously from an enemy attack.<br>",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14091052,
+        "questStageMstId": 1409105,
+        "stagePrefabName": "bg_3d_615_00_00_001",
+        "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 310113,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14091061,
+        "questStageMstId": 1409106,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 310119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br><br>The Needle Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Needle Witch<br>A counterattack triggers each time its Magic reaches max.<br>The counterattack decreases all enemies' critical DMG dealt.<br><br>- Needle Witch (Apex Form)<br>The Witch's ATK increases based on its Magic value.<br>When attacked with an active shield, its Magic increases.<br><br>- Needle Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>While the countdown is active, break gauge depletion RES and DMG taken DOWN increase based on the Witch's Magic value.<br>While the countdown is active, Magic decreases based on how many allies take a critical hit simultaneously from an enemy attack.<br>",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14091062,
+        "questStageMstId": 1409106,
+        "stagePrefabName": "bg_3d_615_00_00_001",
+        "wave": 2
     }
 ]

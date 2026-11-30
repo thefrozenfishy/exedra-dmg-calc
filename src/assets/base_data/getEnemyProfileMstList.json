@@ -266,6 +266,34 @@
         "unlockType": 1
     },
     {
+        "description": "Nature: Covetous.<br>A stubbornly reclusive Witch that seals away all it idolizes behind glass. Come winter, its fascination with those making merry around Christmas festers unrestrained. Those trapped in the glass pelt the Witch with snowballs to keep their Christmas memories safe.",
+        "enemyMstId": 603020,
+        "enemyProfileMstId": 603020,
+        "enemyUniqueId": 603020,
+        "isCollectionDisp": true,
+        "name": "Box Witch",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "runesName": "H.N. Elly (Kirsten)",
+        "seriesId": 4,
+        "sortOrder": 990050301,
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
+        "description": "Box Witch Minion. Role: Hauler.<br>Everything it touches becomes light and easy to lift.<br>Watch out—your Christmas gifts could become its next haul.",
+        "enemyMstId": 603021,
+        "enemyProfileMstId": 603021,
+        "enemyUniqueId": 603021,
+        "isCollectionDisp": true,
+        "name": "Box Witch Minion",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "runesName": "Daniyyel & Jennifer",
+        "seriesId": 4,
+        "sortOrder": 990050401,
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
         "description": "Nature: Ignorance.<br>This Witch loves the game of hide and seek. Unfortunately, its Familiars are not so bright, so none ever come looking.",
         "enemyMstId": 604001,
         "enemyProfileMstId": 604001,
@@ -476,7 +504,7 @@
         "unlockType": 8
     },
     {
-        "description": "Artist Witch Minion. Role: Artwork.<br>Minions born to embellish the sweet dreams of a Witch obsessed with Halloween. Steals the love of Halloween from their Witch's victims and incorporates it into themselves.",
+        "description": "Artist Witch Minion. Role: Artwork.<br>Minions born to embellish the sweet dreams of a Witch obsessed with Halloween.<br>Steals the love of Halloween from their Witch's victims and incorporates it into themselves.",
         "enemyMstId": 609028,
         "enemyProfileMstId": 609028,
         "enemyUniqueId": 609028,
@@ -1013,7 +1041,7 @@
         "enemyProfileMstId": 641001,
         "enemyUniqueId": 641001,
         "isCollectionDisp": true,
-        "name": "-",
+        "name": "- (Wraith)",
         "releaseTime": "2025-09-28T20:00:00+09:00",
         "runesName": "Wraith",
         "seriesId": 7,
@@ -1258,6 +1286,20 @@
         "sortOrder": 80010101,
         "unlockId": 0,
         "unlockType": 0
+    },
+    {
+        "description": "Hyades Daybreak's Familiars. Nature: Hex.<br>They are what becomes of Magical Girls who, having fallen into despair, cling to their former selves. Their prayers snarl into hexes, and they don smiling masks to hide their sorrow and lament.",
+        "enemyMstId": 667004,
+        "enemyProfileMstId": 667004,
+        "enemyUniqueId": 667004,
+        "isCollectionDisp": true,
+        "name": "Daybreak's Lament",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "runesName": "Larventanz",
+        "seriesId": 12,
+        "sortOrder": 70010201,
+        "unlockId": 0,
+        "unlockType": 1
     },
     {
         "description": "Nature: Minor Role.<br>The end result of some defeated Magical Girl.",

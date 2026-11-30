@@ -886,5 +886,17 @@
         "sortOrder": 1034,
         "startTime": "2026-11-24T05:00:00+09:00",
         "title": "Christmas Season of Thanks Countdown Login Bonus"
+    },
+    {
+        "appealDescription": "Get <color=#ecd19c>Magica Stones and Orbs</color>!",
+        "appealIconObjectId": 0,
+        "appealIconObjectReceiveType": 2,
+        "conditionDescription": "Log in",
+        "cycleType": 2,
+        "endTime": "2027-01-04T11:59:59+09:00",
+        "loginBonusMstId": 76,
+        "sortOrder": 1036,
+        "startTime": "2026-11-30T12:00:00+09:00",
+        "title": "Christmas Season of Thanks Login Bonus Part 1"
     }
 ]

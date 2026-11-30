@@ -102,5 +102,18 @@
         "startTime": "2026-11-01T12:00:00+09:00",
         "superiorItemMstId": 201149,
         "totalScoreRewardGroupId": 8
+    },
+    {
+        "announceMstId": 2498,
+        "battleEndTime": "2026-12-08T23:59:59+09:00",
+        "endTime": "2026-12-11T04:59:59+09:00",
+        "inferiorItemMstId": 201164,
+        "rankingRewardGroupId": 9,
+        "soloRaidMstId": 9,
+        "soloRaidPartyBuffGroupId": 9,
+        "soloRaidSeasonBuffGroupId": 9,
+        "startTime": "2026-12-01T12:00:00+09:00",
+        "superiorItemMstId": 201163,
+        "totalScoreRewardGroupId": 9
     }
 ]

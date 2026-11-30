@@ -366,6 +366,12 @@
         "paramUpGroupId": 1
     },
     {
+        "characterHeartMstId": 1147,
+        "characterMstId": 1147,
+        "objectRewardGroupId": 1147,
+        "paramUpGroupId": 1
+    },
+    {
         "characterHeartMstId": 1149,
         "characterMstId": 1149,
         "objectRewardGroupId": 1149,

@@ -1326,6 +1326,45 @@
         "subTitle": "Chapter 2"
     },
     {
+        "backgroundCardMstId": 4100038,
+        "clearFieldPointMstId": 0,
+        "difficulty": 1,
+        "fieldSeriesMstId": 66700,
+        "fieldStageMstId": 667001,
+        "firstClearRewardGroupId": 102,
+        "name": "Hyades Daybreak Part I",
+        "prevFieldStageMstId": 612001,
+        "prevFieldStageMstId2": 0,
+        "stageAssetbundleName": "",
+        "subTitle": " Part I"
+    },
+    {
+        "backgroundCardMstId": 4100038,
+        "clearFieldPointMstId": 0,
+        "difficulty": 2,
+        "fieldSeriesMstId": 66700,
+        "fieldStageMstId": 667002,
+        "firstClearRewardGroupId": 102,
+        "name": "Hyades Daybreak Part I",
+        "prevFieldStageMstId": 667001,
+        "prevFieldStageMstId2": 0,
+        "stageAssetbundleName": "",
+        "subTitle": " Part I"
+    },
+    {
+        "backgroundCardMstId": 5100058,
+        "clearFieldPointMstId": 0,
+        "difficulty": 3,
+        "fieldSeriesMstId": 66700,
+        "fieldStageMstId": 667003,
+        "firstClearRewardGroupId": 102,
+        "name": "Hyades Daybreak Part I",
+        "prevFieldStageMstId": 667001,
+        "prevFieldStageMstId2": 0,
+        "stageAssetbundleName": "",
+        "subTitle": " Part I"
+    },
+    {
         "backgroundCardMstId": 0,
         "clearFieldPointMstId": 0,
         "difficulty": 4,

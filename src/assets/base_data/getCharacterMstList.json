@@ -550,6 +550,15 @@
     },
     {
         "awakeItemMstId": 0,
+        "canSelectProfileFavorite": true,
+        "characterMstId": 1147,
+        "colorCode": "#d8d8d8",
+        "enCapsName": "Kazumi",
+        "iconResourceName": "1147",
+        "name": "Kazumi"
+    },
+    {
+        "awakeItemMstId": 0,
         "canSelectProfileFavorite": false,
         "characterMstId": 1149,
         "colorCode": "#87C8B0",

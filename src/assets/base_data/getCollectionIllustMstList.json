@@ -238,5 +238,20 @@
         "questMapMstId": 11,
         "resourceName": "art_06_07_0001",
         "source": ""
+    },
+    {
+        "advMstId": 70000366,
+        "collectionIllustMstId": 12100,
+        "completeHomeAppealMstId": 0,
+        "completeRewardCardMstId": 5100059,
+        "completeRewardGemNum": 1000,
+        "completeRewardStyleMstId": 0,
+        "expandCelestialGlobe": false,
+        "illustrator": "",
+        "isAutoUnlocked": false,
+        "name": "Hope of the Pleiades",
+        "questMapMstId": 12,
+        "resourceName": "art_06_08_0001",
+        "source": ""
     }
 ]

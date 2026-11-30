@@ -12862,6 +12862,246 @@
     {
         "conditionElement": 0,
         "conditionRole": 0,
+        "description": "Increases debuff hit rate by 5%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 420701,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4207
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 6%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 420702,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4207
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 7%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 420703,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4207
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 8%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 420704,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4207
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 9%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 420705,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4207
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 10%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 420706,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4207
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases flame DMG dealt by 7.5%.<br>Equipped to Breaker:<br>Also increases SPD by 5%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 421001,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4210
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases flame DMG dealt by 8.5%.<br>Equipped to Breaker:<br>Also increases SPD by 6%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 421002,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4210
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases flame DMG dealt by 9.5%.<br>Equipped to Breaker:<br>Also increases SPD by 7%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 421003,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4210
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases flame DMG dealt by 10.5%.<br>Equipped to Breaker:<br>Also increases SPD by 8%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 421004,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4210
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases flame DMG dealt by 11.5%.<br>Equipped to Breaker:<br>Also increases SPD by 9%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 421005,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4210
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases flame DMG dealt by 12.5%.<br>Equipped to Breaker:<br>Also increases SPD by 10%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 421006,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4210
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases DMG dealt when targeting elemental weakness by 7.5%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 421101,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4211
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases DMG dealt when targeting elemental weakness by 8.5%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 421102,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4211
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases DMG dealt when targeting elemental weakness by 9.5%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 421103,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4211
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases DMG dealt when targeting elemental weakness by 10.5%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 421104,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4211
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases DMG dealt when targeting elemental weakness by 11.5%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 421105,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4211
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases DMG dealt when targeting elemental weakness by 12.5%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 421106,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4211
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases forest DMG dealt by 7.5%.<br>Equipped to Buffer:<br>Also increases MP recovery rate by 1%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 421201,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4212
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases forest DMG dealt by 8.5%.<br>Equipped to Buffer:<br>Also increases MP recovery rate by 1.4%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 421202,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4212
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases forest DMG dealt by 9.5%.<br>Equipped to Buffer:<br>Also increases MP recovery rate by 1.8%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 421203,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4212
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases forest DMG dealt by 10.5%.<br>Equipped to Buffer:<br>Also increases MP recovery rate by 2.2%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 421204,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4212
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases forest DMG dealt by 11.5%.<br>Equipped to Buffer:<br>Also increases MP recovery rate by 2.6%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 421205,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4212
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases forest DMG dealt by 12.5%.<br>Equipped to Buffer:<br>Also increases MP recovery rate by 3%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 421206,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4212
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
         "description": "Increases DEF by 15%.",
         "level": 1,
         "name": "Ability",
@@ -18322,6 +18562,246 @@
     {
         "conditionElement": 0,
         "conditionRole": 0,
+        "description": "Increases ATK by 5% and DEF by 5%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 509201,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5092
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 5.5% and DEF by 5.5%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 509202,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5092
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 6% and DEF by 6%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 509203,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5092
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 6.5% and DEF by 6.5%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 509204,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5092
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 7% and DEF by 7%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 509205,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5092
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 7.5% and DEF by 7.5%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 509206,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5092
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases battle skill DMG dealt by 15%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 509301,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5093
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases battle skill DMG dealt by 16%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 509302,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5093
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases battle skill DMG dealt by 17%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 509303,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5093
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases battle skill DMG dealt by 18%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 509304,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5093
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases battle skill DMG dealt by 19%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 509305,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5093
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases battle skill DMG dealt by 20%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 509306,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5093
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases break effect by 20%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 509401,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5094
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases break effect by 22%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 509402,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5094
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases break effect by 24%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 509403,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5094
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases break effect by 26%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 509404,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5094
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases break effect by 28%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 509405,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5094
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases break effect by 30%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 509406,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5094
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 20%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 509501,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5095
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 22%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 509502,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5095
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 24%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 509503,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5095
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 26%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 509504,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5095
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 28%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 509505,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5095
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases debuff hit rate by 30%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 509506,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5095
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
         "description": "Increases max HP by 0.5% and DEF by 2.5%.",
         "level": 1,
         "name": "Ability",
@@ -21688,6 +22168,46 @@
         "passiveSkillMstId": 1150081,
         "skillButtonIcon": "",
         "skillUniqueId": 1150081
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, grants 3 Magic.<br>Increases SPD by 10% and DEF by 10%.",
+        "level": 1,
+        "name": "I'm Always a Hard Worker",
+        "passiveSkillMstId": 1150082,
+        "skillButtonIcon": "",
+        "skillUniqueId": 1150082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "On basic attack, advances action order by 5%.<br><br>On maxed enemy break bonus:<br>Grants 10 Magic to self.",
+        "level": 1,
+        "name": "No Need to Compare",
+        "passiveSkillMstId": 1150083,
+        "skillButtonIcon": "",
+        "skillUniqueId": 1150083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ongoing DMG dealt by 40%.<br>On ongoing DMG from own or ally's attack, increases own SPD by 10% (1 turn).",
+        "level": 1,
+        "name": "Candlelight Has Some Charm",
+        "passiveSkillMstId": 1150084,
+        "skillButtonIcon": "",
+        "skillUniqueId": 1150084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, increases SPD by 40% (1 turn).<br>Increases SPD by 10%, and increases break gauge depletion.",
+        "level": 1,
+        "name": "Gifts for All Wrapped and Ready",
+        "passiveSkillMstId": 1150085,
+        "skillButtonIcon": "",
+        "skillUniqueId": 1150085
     },
     {
         "conditionElement": 0,
@@ -33692,6 +34212,406 @@
     {
         "conditionElement": 0,
         "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 5%, and increases critical rate by 10%.<br>If own HP 80% or higher, increases own SPD by 20%.<br><br>On critical hit by allies other than self, grants 5 MP to self.<br>* Only applies to battle skill.<br><br>On own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).<br>On forest DMG dealt by that critical hit, grants 1 further stack.<br>* Only applies to basic attack / battle skill / special attack.<br><br>On special attack by ally with Nagisa's Helper applied when own Magic at max:<br>Increases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).<br>Grants 1 SP, and consumes 5 of own Magic.",
+        "level": 1,
+        "name": "Haste Edge",
+        "passiveSkillMstId": 1508301,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 6%, and increases critical rate by 10%.<br>If own HP 80% or higher, increases own SPD by 20%.<br><br>On critical hit by allies other than self, grants 5 MP to self.<br>* Only applies to battle skill.<br><br>On own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).<br>On forest DMG dealt by that critical hit, grants 1 further stack.<br>* Only applies to basic attack / battle skill / special attack.<br><br>On special attack by ally with Nagisa's Helper applied when own Magic at max:<br>Increases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).<br>Grants 1 SP, and consumes 5 of own Magic.",
+        "level": 2,
+        "name": "Haste Edge",
+        "passiveSkillMstId": 1508302,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 6%, and increases critical rate by 11%.<br>If own HP 80% or higher, increases own SPD by 20%.<br><br>On critical hit by allies other than self, grants 5 MP to self.<br>* Only applies to battle skill.<br><br>On own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).<br>On forest DMG dealt by that critical hit, grants 1 further stack.<br>* Only applies to basic attack / battle skill / special attack.<br><br>On special attack by ally with Nagisa's Helper applied when own Magic at max:<br>Increases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).<br>Grants 1 SP, and consumes 5 of own Magic.",
+        "level": 3,
+        "name": "Haste Edge",
+        "passiveSkillMstId": 1508303,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 7%, and increases critical rate by 11%.<br>If own HP 80% or higher, increases own SPD by 20%.<br><br>On critical hit by allies other than self, grants 5 MP to self.<br>* Only applies to battle skill.<br><br>On own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).<br>On forest DMG dealt by that critical hit, grants 1 further stack.<br>* Only applies to basic attack / battle skill / special attack.<br><br>On special attack by ally with Nagisa's Helper applied when own Magic at max:<br>Increases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).<br>Grants 1 SP, and consumes 5 of own Magic.",
+        "level": 4,
+        "name": "Haste Edge",
+        "passiveSkillMstId": 1508304,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 7%, and increases critical rate by 12%.<br>If own HP 80% or higher, increases own SPD by 20%.<br><br>On critical hit by allies other than self, grants 5 MP to self.<br>* Only applies to battle skill.<br><br>On own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).<br>On forest DMG dealt by that critical hit, grants 1 further stack.<br>* Only applies to basic attack / battle skill / special attack.<br><br>On special attack by ally with Nagisa's Helper applied when own Magic at max:<br>Increases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).<br>Grants 1 SP, and consumes 5 of own Magic.",
+        "level": 5,
+        "name": "Haste Edge",
+        "passiveSkillMstId": 1508305,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 8%, and increases critical rate by 12%.<br>If own HP 80% or higher, increases own SPD by 20%.<br><br>On critical hit by allies other than self, grants 5 MP to self.<br>* Only applies to battle skill.<br><br>On own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).<br>On forest DMG dealt by that critical hit, grants 1 further stack.<br>* Only applies to basic attack / battle skill / special attack.<br><br>On special attack by ally with Nagisa's Helper applied when own Magic at max:<br>Increases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).<br>Grants 1 SP, and consumes 5 of own Magic.",
+        "level": 6,
+        "name": "Haste Edge",
+        "passiveSkillMstId": 1508306,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 8%, and increases critical rate by 13%.<br>If own HP 80% or higher, increases own SPD by 20%.<br><br>On critical hit by allies other than self, grants 5 MP to self.<br>* Only applies to battle skill.<br><br>On own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).<br>On forest DMG dealt by that critical hit, grants 1 further stack.<br>* Only applies to basic attack / battle skill / special attack.<br><br>On special attack by ally with Nagisa's Helper applied when own Magic at max:<br>Increases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).<br>Grants 1 SP, and consumes 5 of own Magic.",
+        "level": 7,
+        "name": "Haste Edge",
+        "passiveSkillMstId": 1508307,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 8%, and increases critical rate by 14%.<br>If own HP 80% or higher, increases own SPD by 20%.<br><br>On critical hit by allies other than self, grants 5 MP to self.<br>* Only applies to battle skill.<br><br>On own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).<br>On forest DMG dealt by that critical hit, grants 1 further stack.<br>* Only applies to basic attack / battle skill / special attack.<br><br>On special attack by ally with Nagisa's Helper applied when own Magic at max:<br>Increases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).<br>Grants 1 SP, and consumes 5 of own Magic.",
+        "level": 8,
+        "name": "Haste Edge",
+        "passiveSkillMstId": 1508308,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 9%, and increases critical rate by 14%.<br>If own HP 80% or higher, increases own SPD by 20%.<br><br>On critical hit by allies other than self, grants 5 MP to self.<br>* Only applies to battle skill.<br><br>On own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).<br>On forest DMG dealt by that critical hit, grants 1 further stack.<br>* Only applies to basic attack / battle skill / special attack.<br><br>On special attack by ally with Nagisa's Helper applied when own Magic at max:<br>Increases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).<br>Grants 1 SP, and consumes 5 of own Magic.",
+        "level": 9,
+        "name": "Haste Edge",
+        "passiveSkillMstId": 1508309,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 10%, and increases critical rate by 15%.<br>If own HP 80% or higher, increases own SPD by 20%.<br><br>On critical hit by allies other than self, grants 5 MP to self.<br>* Only applies to battle skill.<br><br>On own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).<br>On forest DMG dealt by that critical hit, grants 1 further stack.<br>* Only applies to basic attack / battle skill / special attack.<br><br>On special attack by ally with Nagisa's Helper applied when own Magic at max:<br>Increases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).<br>Grants 1 SP, and consumes 5 of own Magic.",
+        "level": 10,
+        "name": "Haste Edge",
+        "passiveSkillMstId": 1508310,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "0 Magic at battle start (Max 10), and increases SPD by 4% (Effect scales based on how many enemies there are; max 20%).<br><br>On DMG dealt to an enemy by allies other than self, grants 1 Magic.<br>On flame DMG dealt by that attack, grants 1 Magic.<br>* Only applies to basic attack / battle skill / special attack.<br><br>If at 1 Magic or higher:<br>Increases break bonus by 1% (Effect scales with Magic; max 10%).<br>Increases break gauge depletion (Effect scales with Magic).",
+        "level": 1,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 1508401,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "0 Magic at battle start (Max 10), and increases SPD by 4% (Effect scales based on how many enemies there are; max 20%).<br><br>On DMG dealt to an enemy by allies other than self, grants 1 Magic.<br>On flame DMG dealt by that attack, grants 1 Magic.<br>* Only applies to basic attack / battle skill / special attack.<br><br>If at 1 Magic or higher:<br>Increases break bonus by 2% (Effect scales with Magic; max 20%).<br>Increases break gauge depletion (Effect scales with Magic).",
+        "level": 2,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 1508402,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "0 Magic at battle start (Max 10), and increases SPD by 4% (Effect scales based on how many enemies there are; max 20%).<br><br>On DMG dealt to an enemy by allies other than self, grants 1 Magic.<br>On flame DMG dealt by that attack, grants 1 Magic.<br>* Only applies to basic attack / battle skill / special attack.<br><br>If at 1 Magic or higher:<br>Increases break bonus by 3% (Effect scales with Magic; max 30%).<br>Increases break gauge depletion (Effect scales with Magic).",
+        "level": 3,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 1508403,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "0 Magic at battle start (Max 10), and increases SPD by 4% (Effect scales based on how many enemies there are; max 20%).<br><br>On DMG dealt to an enemy by allies other than self, grants 1 Magic.<br>On flame DMG dealt by that attack, grants 1 Magic.<br>* Only applies to basic attack / battle skill / special attack.<br><br>If at 1 Magic or higher:<br>Increases break bonus by 4% (Effect scales with Magic; max 40%).<br>Increases break gauge depletion (Effect scales with Magic).",
+        "level": 4,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 1508404,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "0 Magic at battle start (Max 10), and increases SPD by 4% (Effect scales based on how many enemies there are; max 20%).<br><br>On DMG dealt to an enemy by allies other than self, grants 1 Magic.<br>On flame DMG dealt by that attack, grants 1 Magic.<br>* Only applies to basic attack / battle skill / special attack.<br><br>If at 1 Magic or higher:<br>Increases break bonus by 5% (Effect scales with Magic; max 50%).<br>Increases break gauge depletion (Effect scales with Magic).",
+        "level": 5,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 1508405,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "0 Magic at battle start (Max 10), and increases SPD by 4% (Effect scales based on how many enemies there are; max 20%).<br><br>On DMG dealt to an enemy by allies other than self, grants 1 Magic.<br>On flame DMG dealt by that attack, grants 1 Magic.<br>* Only applies to basic attack / battle skill / special attack.<br><br>If at 1 Magic or higher:<br>Increases break bonus by 6% (Effect scales with Magic; max 60%).<br>Increases break gauge depletion (Effect scales with Magic).",
+        "level": 6,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 1508406,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "0 Magic at battle start (Max 10), and increases SPD by 4% (Effect scales based on how many enemies there are; max 20%).<br><br>On DMG dealt to an enemy by allies other than self, grants 1 Magic.<br>On flame DMG dealt by that attack, grants 1 Magic.<br>* Only applies to basic attack / battle skill / special attack.<br><br>If at 1 Magic or higher:<br>Increases break bonus by 7% (Effect scales with Magic; max 70%).<br>Increases break gauge depletion (Effect scales with Magic).",
+        "level": 7,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 1508407,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "0 Magic at battle start (Max 10), and increases SPD by 4% (Effect scales based on how many enemies there are; max 20%).<br><br>On DMG dealt to an enemy by allies other than self, grants 1 Magic.<br>On flame DMG dealt by that attack, grants 1 Magic.<br>* Only applies to basic attack / battle skill / special attack.<br><br>If at 1 Magic or higher:<br>Increases break bonus by 8% (Effect scales with Magic; max 80%).<br>Increases break gauge depletion (Effect scales with Magic).",
+        "level": 8,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 1508408,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "0 Magic at battle start (Max 10), and increases SPD by 4% (Effect scales based on how many enemies there are; max 20%).<br><br>On DMG dealt to an enemy by allies other than self, grants 1 Magic.<br>On flame DMG dealt by that attack, grants 1 Magic.<br>* Only applies to basic attack / battle skill / special attack.<br><br>If at 1 Magic or higher:<br>Increases break bonus by 9% (Effect scales with Magic; max 90%).<br>Increases break gauge depletion (Effect scales with Magic).",
+        "level": 9,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 1508409,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "0 Magic at battle start (Max 10), and increases SPD by 4% (Effect scales based on how many enemies there are; max 20%).<br><br>On DMG dealt to an enemy by allies other than self, grants 1 Magic.<br>On flame DMG dealt by that attack, grants 1 Magic.<br>* Only applies to basic attack / battle skill / special attack.<br><br>If at 1 Magic or higher:<br>Increases break bonus by 10% (Effect scales with Magic; max 100%).<br>Increases break gauge depletion (Effect scales with Magic).",
+        "level": 10,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 1508410,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/7.<br><br>On own battle skill use, grants 1 Magic to self.<br><br>On battle skill use when own Magic is at 7, triggers own follow-up attack.<br>On ongoing DMG from own or ally's attack, triggers own follow-up attack.<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 90% aqua DMG to a single enemy.<br>Applies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).<br>Grants 1 Magic to self.<br><br>Star Anise:<br>Decreases DEF by 20%, and increases DMG taken by 20%.<br>When afflicted with ailment, decreases SPD by 5%.<br><br>When 1 or more debuffs are applied to enemies:<br>Increases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+        "level": 1,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 1508501,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/7.<br><br>On own battle skill use, grants 1 Magic to self.<br><br>On battle skill use when own Magic is at 7, triggers own follow-up attack.<br>On ongoing DMG from own or ally's attack, triggers own follow-up attack.<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 93% aqua DMG to a single enemy.<br>Applies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).<br>Grants 1 Magic to self.<br><br>Star Anise:<br>Decreases DEF by 20%, and increases DMG taken by 20%.<br>When afflicted with ailment, decreases SPD by 5%.<br><br>When 1 or more debuffs are applied to enemies:<br>Increases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+        "level": 2,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 1508502,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/7.<br><br>On own battle skill use, grants 1 Magic to self.<br><br>On battle skill use when own Magic is at 7, triggers own follow-up attack.<br>On ongoing DMG from own or ally's attack, triggers own follow-up attack.<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 97% aqua DMG to a single enemy.<br>Applies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).<br>Grants 1 Magic to self.<br><br>Star Anise:<br>Decreases DEF by 20%, and increases DMG taken by 20%.<br>When afflicted with ailment, decreases SPD by 5%.<br><br>When 1 or more debuffs are applied to enemies:<br>Increases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+        "level": 3,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 1508503,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/7.<br><br>On own battle skill use, grants 1 Magic to self.<br><br>On battle skill use when own Magic is at 7, triggers own follow-up attack.<br>On ongoing DMG from own or ally's attack, triggers own follow-up attack.<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 102% aqua DMG to a single enemy.<br>Applies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).<br>Grants 1 Magic to self.<br><br>Star Anise:<br>Decreases DEF by 20%, and increases DMG taken by 20%.<br>When afflicted with ailment, decreases SPD by 5%.<br><br>When 1 or more debuffs are applied to enemies:<br>Increases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+        "level": 4,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 1508504,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/7.<br><br>On own battle skill use, grants 1 Magic to self.<br><br>On battle skill use when own Magic is at 7, triggers own follow-up attack.<br>On ongoing DMG from own or ally's attack, triggers own follow-up attack.<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 107% aqua DMG to a single enemy.<br>Applies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).<br>Grants 1 Magic to self.<br><br>Star Anise:<br>Decreases DEF by 20%, and increases DMG taken by 20%.<br>When afflicted with ailment, decreases SPD by 5%.<br><br>When 1 or more debuffs are applied to enemies:<br>Increases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+        "level": 5,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 1508505,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/7.<br><br>On own battle skill use, grants 1 Magic to self.<br><br>On battle skill use when own Magic is at 7, triggers own follow-up attack.<br>On ongoing DMG from own or ally's attack, triggers own follow-up attack.<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 112% aqua DMG to a single enemy.<br>Applies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).<br>Grants 1 Magic to self.<br><br>Star Anise:<br>Decreases DEF by 20%, and increases DMG taken by 20%.<br>When afflicted with ailment, decreases SPD by 5%.<br><br>When 1 or more debuffs are applied to enemies:<br>Increases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+        "level": 6,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 1508506,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/7.<br><br>On own battle skill use, grants 1 Magic to self.<br><br>On battle skill use when own Magic is at 7, triggers own follow-up attack.<br>On ongoing DMG from own or ally's attack, triggers own follow-up attack.<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 117% aqua DMG to a single enemy.<br>Applies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).<br>Grants 1 Magic to self.<br><br>Star Anise:<br>Decreases DEF by 20%, and increases DMG taken by 20%.<br>When afflicted with ailment, decreases SPD by 5%.<br><br>When 1 or more debuffs are applied to enemies:<br>Increases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+        "level": 7,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 1508507,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/7.<br><br>On own battle skill use, grants 1 Magic to self.<br><br>On battle skill use when own Magic is at 7, triggers own follow-up attack.<br>On ongoing DMG from own or ally's attack, triggers own follow-up attack.<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 123% aqua DMG to a single enemy.<br>Applies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).<br>Grants 1 Magic to self.<br><br>Star Anise:<br>Decreases DEF by 20%, and increases DMG taken by 20%.<br>When afflicted with ailment, decreases SPD by 5%.<br><br>When 1 or more debuffs are applied to enemies:<br>Increases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+        "level": 8,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 1508508,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/7.<br><br>On own battle skill use, grants 1 Magic to self.<br><br>On battle skill use when own Magic is at 7, triggers own follow-up attack.<br>On ongoing DMG from own or ally's attack, triggers own follow-up attack.<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 128% aqua DMG to a single enemy.<br>Applies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).<br>Grants 1 Magic to self.<br><br>Star Anise:<br>Decreases DEF by 20%, and increases DMG taken by 20%.<br>When afflicted with ailment, decreases SPD by 5%.<br><br>When 1 or more debuffs are applied to enemies:<br>Increases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+        "level": 9,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 1508509,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets Magic to 0/7.<br><br>On own battle skill use, grants 1 Magic to self.<br><br>On battle skill use when own Magic is at 7, triggers own follow-up attack.<br>On ongoing DMG from own or ally's attack, triggers own follow-up attack.<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 135% aqua DMG to a single enemy.<br>Applies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).<br>Grants 1 Magic to self.<br><br>Star Anise:<br>Decreases DEF by 20%, and increases DMG taken by 20%.<br>When afflicted with ailment, decreases SPD by 5%.<br><br>When 1 or more debuffs are applied to enemies:<br>Increases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+        "level": 10,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 1508510,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets charge to 0% (Max 100%), grants 30 MP, and increases break bonus by 90%.<br><br>On critical hit by allies other than self, increases charge by 10%.<br>On forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.<br>* Only applies to basic attack / battle skill / special attack.<br><br>When charge reaches 100%, triggers a follow-up attack.<br>When an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 50% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).<br>Increases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).<br>Decreases own charge by 100%.<br><br>On own attack to an enemy in break:<br>Grants 10 MP.",
+        "level": 1,
+        "name": "Accele Chase",
+        "passiveSkillMstId": 1508601,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15086
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets charge to 0% (Max 100%), grants 31 MP, and increases break bonus by 94%.<br><br>On critical hit by allies other than self, increases charge by 10%.<br>On forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.<br>* Only applies to basic attack / battle skill / special attack.<br><br>When charge reaches 100%, triggers a follow-up attack.<br>When an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 52% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).<br>Increases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).<br>Decreases own charge by 100%.<br><br>On own attack to an enemy in break:<br>Grants 10 MP.",
+        "level": 2,
+        "name": "Accele Chase",
+        "passiveSkillMstId": 1508602,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15086
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets charge to 0% (Max 100%), grants 33 MP, and increases break bonus by 100%.<br><br>On critical hit by allies other than self, increases charge by 10%.<br>On forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.<br>* Only applies to basic attack / battle skill / special attack.<br><br>When charge reaches 100%, triggers a follow-up attack.<br>When an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 54% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).<br>Increases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).<br>Decreases own charge by 100%.<br><br>On own attack to an enemy in break:<br>Grants 10 MP.",
+        "level": 3,
+        "name": "Accele Chase",
+        "passiveSkillMstId": 1508603,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15086
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets charge to 0% (Max 100%), grants 35 MP, and increases break bonus by 106%.<br><br>On critical hit by allies other than self, increases charge by 10%.<br>On forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.<br>* Only applies to basic attack / battle skill / special attack.<br><br>When charge reaches 100%, triggers a follow-up attack.<br>When an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 57% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).<br>Increases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).<br>Decreases own charge by 100%.<br><br>On own attack to an enemy in break:<br>Grants 10 MP.",
+        "level": 4,
+        "name": "Accele Chase",
+        "passiveSkillMstId": 1508604,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15086
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets charge to 0% (Max 100%), grants 37 MP, and increases break bonus by 112%.<br><br>On critical hit by allies other than self, increases charge by 10%.<br>On forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.<br>* Only applies to basic attack / battle skill / special attack.<br><br>When charge reaches 100%, triggers a follow-up attack.<br>When an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 59% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).<br>Increases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).<br>Decreases own charge by 100%.<br><br>On own attack to an enemy in break:<br>Grants 10 MP.",
+        "level": 5,
+        "name": "Accele Chase",
+        "passiveSkillMstId": 1508605,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15086
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets charge to 0% (Max 100%), grants 40 MP, and increases break bonus by 119%.<br><br>On critical hit by allies other than self, increases charge by 10%.<br>On forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.<br>* Only applies to basic attack / battle skill / special attack.<br><br>When charge reaches 100%, triggers a follow-up attack.<br>When an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 62% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).<br>Increases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).<br>Decreases own charge by 100%.<br><br>On own attack to an enemy in break:<br>Grants 10 MP.",
+        "level": 6,
+        "name": "Accele Chase",
+        "passiveSkillMstId": 1508606,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15086
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets charge to 0% (Max 100%), grants 42 MP, and increases break bonus by 126%.<br><br>On critical hit by allies other than self, increases charge by 10%.<br>On forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.<br>* Only applies to basic attack / battle skill / special attack.<br><br>When charge reaches 100%, triggers a follow-up attack.<br>When an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 65% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).<br>Increases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).<br>Decreases own charge by 100%.<br><br>On own attack to an enemy in break:<br>Grants 10 MP.",
+        "level": 7,
+        "name": "Accele Chase",
+        "passiveSkillMstId": 1508607,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15086
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets charge to 0% (Max 100%), grants 44 MP, and increases break bonus by 133%.<br><br>On critical hit by allies other than self, increases charge by 10%.<br>On forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.<br>* Only applies to basic attack / battle skill / special attack.<br><br>When charge reaches 100%, triggers a follow-up attack.<br>When an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 68% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).<br>Increases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).<br>Decreases own charge by 100%.<br><br>On own attack to an enemy in break:<br>Grants 10 MP.",
+        "level": 8,
+        "name": "Accele Chase",
+        "passiveSkillMstId": 1508608,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15086
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets charge to 0% (Max 100%), grants 47 MP, and increases break bonus by 141%.<br><br>On critical hit by allies other than self, increases charge by 10%.<br>On forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.<br>* Only applies to basic attack / battle skill / special attack.<br><br>When charge reaches 100%, triggers a follow-up attack.<br>When an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 71% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).<br>Increases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).<br>Decreases own charge by 100%.<br><br>On own attack to an enemy in break:<br>Grants 10 MP.",
+        "level": 9,
+        "name": "Accele Chase",
+        "passiveSkillMstId": 1508609,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15086
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "At battle start, sets charge to 0% (Max 100%), grants 50 MP, and increases break bonus by 150%.<br><br>On critical hit by allies other than self, increases charge by 10%.<br>On forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.<br>* Only applies to basic attack / battle skill / special attack.<br><br>When charge reaches 100%, triggers a follow-up attack.<br>When an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).<br>* Follow-up attack will trigger for each condition.<br><br>Follow-Up Attack:<br>Deals 75% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).<br>Increases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).<br>Decreases own charge by 100%.<br><br>On own attack to an enemy in break:<br>Grants 10 MP.",
+        "level": 10,
+        "name": "Accele Chase",
+        "passiveSkillMstId": 1508610,
+        "skillButtonIcon": "battle_icon_passive_buff",
+        "skillUniqueId": 15086
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
         "description": "On defeating an enemy, grants 5 Vanguard points.<br>On breaking an enemy, grants 3 Vanguard points.",
         "level": 1,
         "name": "Vanguard Base Points",
@@ -34138,6 +35058,56 @@
         "passiveSkillMstId": 1600044,
         "skillButtonIcon": "battle_icon_season_skill",
         "skillUniqueId": 1600044
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Attacking an enemy with a basic attack, battle skill, or special attack grants 1 Vanguard point (Scales with the number of targets; max 5).",
+        "level": 1,
+        "name": "Vanguard Points",
+        "passiveSkillMstId": 1600045,
+        "skillButtonIcon": "battle_icon_season_skill",
+        "skillUniqueId": 1600045
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "On DMG dealt to an enemy, increases critical rate by 2% (Max 30%).",
+        "level": 1,
+        "name": "Vanguard Execution Phase",
+        "passiveSkillMstId": 1600046,
+        "skillButtonIcon": "",
+        "skillUniqueId": 1600046
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 50%.<br>Increases basic attack / battle skill / special attack DMG dealt by 50%.<br>On shift to Vanguard Activation Phase, increases SPD by 100% (1 turn).<br>Attacker: Increases DMG dealt when targeting elemental weakness by 30%.<br>Breaker: Increases break gauge depletion by 40%.<br>Buffer: On shift to Vanguard Activation Phase, increases SPD by 50% (1 turn).<br>",
+        "level": 1,
+        "name": "Vanguard Activation Phase",
+        "passiveSkillMstId": 1600047,
+        "skillButtonIcon": "",
+        "skillUniqueId": 1600047
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "On critical hit, decreases all enemies' DEF by 2% (Max 20%).",
+        "level": 1,
+        "name": "Critical",
+        "passiveSkillMstId": 1600048,
+        "skillButtonIcon": "battle_icon_choice_ctr",
+        "skillUniqueId": 1600048
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "On critical hit with a basic attack, battle skill, or special attack, grants 1 Vanguard point (Scales with the number of targets; max 5).",
+        "level": 1,
+        "name": "Vanguard Points",
+        "passiveSkillMstId": 1600049,
+        "skillButtonIcon": "battle_icon_season_skill",
+        "skillUniqueId": 1600049
     },
     {
         "conditionElement": 0,
@@ -39432,6 +40402,16 @@
     {
         "conditionElement": 0,
         "conditionRole": 0,
+        "description": "Grants 2 actions.<br>Each time at least 1 DMG is taken from a follow-up attack/counterattack, increases DMG taken.<br>Increases ATK and SPD with each passing turn.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, delays all enemies' action order.",
+        "level": 1,
+        "name": "Ability IV",
+        "passiveSkillMstId": 5001273,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5001273
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
         "description": "If attack target is cursed, grants 1 extra action.",
         "level": 1,
         "name": "Ability IV",
@@ -40672,6 +41652,126 @@
     {
         "conditionElement": 0,
         "conditionRole": 0,
+        "description": "When self not afflicted with debuff, increases ATK at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010005,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010005
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "When self not afflicted with debuff, increases all allies' DEF at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010006,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010006
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "When self not afflicted with debuff, increases all allies' SPD at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010007,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010007
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "When self not afflicted with debuff, increases ATK at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010008,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010008
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br><br>When self not afflicted with debuff, increases ATK at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010009,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010009
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "When self not afflicted with debuff, increases ATK at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010010,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010010
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "When self not afflicted with debuff, increases ATK at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010011,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010011
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "When self not afflicted with debuff, increases all allies' DEF at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010012,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010012
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "When self not afflicted with debuff, increases all allies' SPD at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010013,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010013
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "When self not afflicted with debuff, increases ATK at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010014,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010014
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br><br>When self not afflicted with debuff, increases ATK at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010015,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010015
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "When self not afflicted with debuff, increases ATK at turn start.<br>Effect increases if already applied.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010016,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010016
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
         "description": "Grants 2 actions.<br>Greatly decreases incoming break gauge depletion from non-Breakers.<br><br>Decreases own DMG taken and increases break gauge depletion RES based on Magic value.<br>On ally break, consumes a small amount of own HP and consumes 1 Magic.<br><br>Increases SPD with each passing turn.<br>When an enemy not aligned with the user's elemental weakness takes an action, delays all enemies' action order.",
         "level": 1,
         "name": "Ability VI",
@@ -41218,6 +42318,166 @@
         "passiveSkillMstId": 7140019,
         "skillButtonIcon": "",
         "skillUniqueId": 7140019
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "The damage and effects of certain skills increase as own Magic increases.<br>When 3 or more allies take a critical hit simultaneously from enemy's basic attack, battle skill, or special attack, consumes 1 Magic.<br>When less than 3 allies take the critical hit, grants 1 Magic.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140020,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140020
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases break gauge depletion RES based on own Magic value, and decreases DMG taken.<br>When 3 or more allies take a critical hit simultaneously from enemy's basic attack, battle skill, or special attack, consumes 1 Magic.<br>When less than 3 allies take the critical hit, grants 1 Magic.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140021,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140021
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Activates assist each time own Magic reaches max.<br>When 3 or more allies take a critical hit simultaneously from enemy's basic attack, battle skill, or special attack, consumes 1 Magic.<br>When less than 3 allies take the critical hit, grants 1 Magic.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, guaranteed to permanently decrease all enemies' MP recovery rate.<br><br>Assist:<br>Greatly increases all allies' SPD for 2 turns.<br>Effect increases if same type of effect already applied.<br>Consumes 5 Magic.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140022,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140022
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br>Triggers a counterattack each time own Magic reaches max.<br>Grants 1 Magic with each passing enemy turn.<br>When no ally's basic attack, battle skill, or special attack is a critical hit on more than 3 targets, grants 1 Magic.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, guaranteed to permanently decrease all enemies' MP recovery rate.<br><br>Counterattack:<br>Deals flame DMG [L] to all enemies.<br>Decreases all enemies' critical DMG for 2 turns.<br>Consumes 10 Magic.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140023,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140023
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br>When not in break, greatly decreases DMG taken.<br>At turn start, applies a shield that decreases DMG 5 times to self.<br>While shield is active, greatly increases break gauge depletion RES.<br><br>Increases ATK based on own Magic value.<br>At turn start, grants 1 Magic.<br>When attacked by an enemy while shield is active, grants 1 Magic.<br>While shield is not active, consumes 1 Magic.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, guaranteed to permanently decrease all enemies' MP recovery rate.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140024,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140024
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br><br>While the countdown is active, greatly increases break gauge depletion RES and DMG taken DOWN based on own Magic value.<br>On countdown start, grants 15 Magic.<br>While the countdown is active, consumes [1 / 2 / 3] Magic when [3 / 4 / 5] allies take a critical hit simultaneously from an enemy's basic attack, battle skill, or special attack.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, guaranteed to permanently decrease all enemies' MP recovery rate.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140025,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140025
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Activates assist each time own Magic reaches max.<br>When 3 or more allies take a critical hit simultaneously from enemy's basic attack, battle skill, or special attack, consumes 1 Magic.<br>When less than 3 allies take the critical hit, grants 1 Magic.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, guaranteed to permanently decrease MP recovery rate of enemies not aligned with the user's elemental weakness.<br><br>Assist:<br>Increases all allies' SPD for 2 turns.<br>Effect increases if same type of effect already applied.<br>Consumes 5 Magic.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140026,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140026
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br>Triggers a counterattack each time own Magic reaches max.<br>Grants 1 Magic with each passing enemy turn.<br>When no ally's basic attack, battle skill, or special attack is a critical hit on more than 3 targets, grants 1 Magic.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, guaranteed to permanently decrease MP recovery rate of enemies not aligned with the user's elemental weakness.<br><br>Counterattack:<br>Deals flame DMG [L] to all enemies.<br>Decreases all enemies' critical DMG for 2 turns.<br>Consumes 10 Magic.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140027,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140027
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br>When not in break, greatly decreases DMG taken.<br>At turn start, applies a shield that decreases DMG 5 times to self.<br>While shield is active, greatly increases break gauge depletion RES.<br><br>Increases ATK based on own Magic value.<br>At turn start, grants 1 Magic.<br>When attacked by an enemy while shield is active, grants 1 Magic.<br>While shield is not active, consumes 1 Magic.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, guaranteed to permanently decrease MP recovery rate of enemies not aligned with the user's elemental weakness.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140028,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140028
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br><br>While the countdown is active, greatly increases break gauge depletion RES and DMG taken DOWN based on own Magic value.<br>On countdown start, grants 15 Magic.<br>While the countdown is active, consumes [1 / 2 / 3] Magic when [3 / 4 / 5] allies take a critical hit simultaneously from an enemy's basic attack, battle skill, or special attack.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, guaranteed to permanently decrease MP recovery rate of enemies not aligned with the user's elemental weakness.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140029,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140029
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Activates assist each time own Magic reaches max.<br>On critical hit from enemy's basic attack, battle skill, or special attack, consumes 3 Magic.<br>When enemy attack is not critical, grants 1 Magic.<br><br>Assist:<br>Increases all allies' SPD for 2 turns.<br>Effect increases if same type of effect already applied.<br>Consumes 5 Magic.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140030,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140030
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br>Triggers a counterattack each time own Magic reaches max.<br>Grants 1 Magic with each passing enemy turn.<br>On a non-critical hit to an ally from a basic attack, battle skill, or special attack, grants 1 Magic.<br><br>Counterattack:<br>Deals flame DMG [M] to all enemies.<br>Consumes 10 Magic.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140031,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140031
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br>When not in break, decreases DMG taken.<br>At turn start, applies a shield that decreases DMG 3 times to self.<br>While shield is active, increases break gauge depletion RES.<br>",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140032,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140032
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br><br>While the countdown is active, greatly increases break gauge depletion RES and DMG taken DOWN based on own Magic value.<br>On countdown start, grants 15 Magic.<br>While the countdown is active, consumes 1 Magic on enemy basic attack, battle skill, or special attack.<br>While the countdown is active, consumes an additional 5 Magic when an ally takes a critical hit from an enemy basic attack, battle skill, or special attack.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140033,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140033
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "The damage and effects of certain skills increase as Magic increases.<br>On critical hit from enemy's basic attack, battle skill, or special attack, consumes 3 Magic.<br>On a non-critical hit, grants 1 Magic.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140034,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140034
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases break gauge depletion RES based on own Magic value.<br>On critical hit from enemy's basic attack, battle skill, or special attack, consumes 3 Magic.<br>On a non-critical hit, grants 1 Magic.",
+        "level": 1,
+        "name": "Ability I",
+        "passiveSkillMstId": 7140035,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7140035
     },
     {
         "conditionElement": 0,
@@ -42938,6 +44198,46 @@
         "passiveSkillMstId": 8510501,
         "skillButtonIcon": "",
         "skillUniqueId": 85105
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases all allies' critical rate by 15%.<br><br>On special attack by ally with Nagisa's Helper applied:<br>Increases own SPD by 30% (1 turn).",
+        "level": 1,
+        "name": "Ascension Effects",
+        "passiveSkillMstId": 8510601,
+        "skillButtonIcon": "",
+        "skillUniqueId": 85106
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Adds 1 turn to the duration of applied debuff effects.<br><br>At 10 Magic:<br>Increases own SPD by 20%.",
+        "level": 1,
+        "name": "Ascension Effects",
+        "passiveSkillMstId": 8510701,
+        "skillButtonIcon": "",
+        "skillUniqueId": 85107
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "On own basic attack, adds 1 turn to the duration of debuff effects applied to target (Extension: Up to 3 turns max).<br><br>On own follow-up attack:<br>Increases own aqua DMG dealt by 20% (2 turns), and grants 3 MP.",
+        "level": 1,
+        "name": "Ascension Effects",
+        "passiveSkillMstId": 8510801,
+        "skillButtonIcon": "",
+        "skillUniqueId": 85108
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Adds 1 turn to the duration of buff effects applied by battle skills.<br>On attack to an enemy in break, increases charge by 10%.<br><br>On maxed enemy break bonus:<br>Grants 10 MP.",
+        "level": 1,
+        "name": "Ascension Effects",
+        "passiveSkillMstId": 8510901,
+        "skillButtonIcon": "",
+        "skillUniqueId": 85109
     },
     {
         "conditionElement": 0,
@@ -54948,5 +56248,405 @@
         "passiveSkillMstId": 9508110,
         "skillButtonIcon": "battle_icon_supportpassive_buff",
         "skillUniqueId": 95081
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 4,
+        "description": "Equipped to Buffer:<br>Increases SPD by 5% and DEF by 10%.<br>On own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+        "level": 1,
+        "name": "Guard Haste",
+        "passiveSkillMstId": 9508201,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 4,
+        "description": "Equipped to Buffer:<br>Increases SPD by 6% and DEF by 10%.<br>On own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+        "level": 2,
+        "name": "Guard Haste",
+        "passiveSkillMstId": 9508202,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 4,
+        "description": "Equipped to Buffer:<br>Increases SPD by 7% and DEF by 10%.<br>On own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+        "level": 3,
+        "name": "Guard Haste",
+        "passiveSkillMstId": 9508203,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 4,
+        "description": "Equipped to Buffer:<br>Increases SPD by 8% and DEF by 10%.<br>On own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+        "level": 4,
+        "name": "Guard Haste",
+        "passiveSkillMstId": 9508204,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 4,
+        "description": "Equipped to Buffer:<br>Increases SPD by 9% and DEF by 10%.<br>On own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+        "level": 5,
+        "name": "Guard Haste",
+        "passiveSkillMstId": 9508205,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 4,
+        "description": "Equipped to Buffer:<br>Increases SPD by 10% and DEF by 10%.<br>On own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+        "level": 6,
+        "name": "Guard Haste",
+        "passiveSkillMstId": 9508206,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 4,
+        "description": "Equipped to Buffer:<br>Increases SPD by 11% and DEF by 10%.<br>On own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+        "level": 7,
+        "name": "Guard Haste",
+        "passiveSkillMstId": 9508207,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 4,
+        "description": "Equipped to Buffer:<br>Increases SPD by 12% and DEF by 10%.<br>On own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+        "level": 8,
+        "name": "Guard Haste",
+        "passiveSkillMstId": 9508208,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 4,
+        "description": "Equipped to Buffer:<br>Increases SPD by 13% and DEF by 10%.<br>On own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+        "level": 9,
+        "name": "Guard Haste",
+        "passiveSkillMstId": 9508209,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 4,
+        "description": "Equipped to Buffer:<br>Increases SPD by 15% and DEF by 10%.<br>On own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+        "level": 10,
+        "name": "Guard Haste",
+        "passiveSkillMstId": 9508210,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95082
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 5%.<br>Increases break gauge depletion.",
+        "level": 1,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508301,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 6%.<br>Increases break gauge depletion.",
+        "level": 2,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508302,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 7%.<br>Increases break gauge depletion.",
+        "level": 3,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508303,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 8%.<br>Increases break gauge depletion.",
+        "level": 4,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508304,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 9%.<br>Increases break gauge depletion.",
+        "level": 5,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508305,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 10%.<br>Increases break gauge depletion.",
+        "level": 6,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508306,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 11%.<br>Increases break gauge depletion.",
+        "level": 7,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508307,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 12%.<br>Increases break gauge depletion.",
+        "level": 8,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508308,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 13%.<br>Increases break gauge depletion.",
+        "level": 9,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508309,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 15%.<br>Increases break gauge depletion.",
+        "level": 10,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508310,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95083
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 5,
+        "description": "Equipped to Debuffer:<br>Increases SPD by 5%.<br>When 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 4%.",
+        "level": 1,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 9508401,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 5,
+        "description": "Equipped to Debuffer:<br>Increases SPD by 6%.<br>When 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 4%.",
+        "level": 2,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 9508402,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 5,
+        "description": "Equipped to Debuffer:<br>Increases SPD by 7%.<br>When 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 5%.",
+        "level": 3,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 9508403,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 5,
+        "description": "Equipped to Debuffer:<br>Increases SPD by 8%.<br>When 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 5%.",
+        "level": 4,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 9508404,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 5,
+        "description": "Equipped to Debuffer:<br>Increases SPD by 9%.<br>When 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 6%.",
+        "level": 5,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 9508405,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 5,
+        "description": "Equipped to Debuffer:<br>Increases SPD by 10%.<br>When 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 6%.",
+        "level": 6,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 9508406,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 5,
+        "description": "Equipped to Debuffer:<br>Increases SPD by 11%.<br>When 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 7%.",
+        "level": 7,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 9508407,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 5,
+        "description": "Equipped to Debuffer:<br>Increases SPD by 12%.<br>When 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 8%.",
+        "level": 8,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 9508408,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 5,
+        "description": "Equipped to Debuffer:<br>Increases SPD by 13%.<br>When 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 8%.",
+        "level": 9,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 9508409,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 5,
+        "description": "Equipped to Debuffer:<br>Increases SPD by 15%.<br>When 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 9%.",
+        "level": 10,
+        "name": "Crash Haste",
+        "passiveSkillMstId": 9508410,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95084
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 10%, and increases break gauge depletion.<br>On own special attack, increases own critical rate by 5% (2 turns).",
+        "level": 1,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508501,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 11%, and increases break gauge depletion.<br>On own special attack, increases own critical rate by 5% (2 turns).",
+        "level": 2,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508502,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 12%, and increases break gauge depletion.<br>On own special attack, increases own critical rate by 6% (2 turns).",
+        "level": 3,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508503,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 13%, and increases break gauge depletion.<br>On own special attack, increases own critical rate by 6% (2 turns).",
+        "level": 4,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508504,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 14%, and increases break gauge depletion.<br>On own special attack, increases own critical rate by 7% (2 turns).",
+        "level": 5,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508505,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 15%, and increases break gauge depletion.<br>On own special attack, increases own critical rate by 7% (2 turns).",
+        "level": 6,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508506,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 16%, and increases break gauge depletion.<br>On own special attack, increases own critical rate by 8% (2 turns).",
+        "level": 7,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508507,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 17%, and increases break gauge depletion.<br>On own special attack, increases own critical rate by 9% (2 turns).",
+        "level": 8,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508508,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 18%, and increases break gauge depletion.<br>On own special attack, increases own critical rate by 9% (2 turns).",
+        "level": 9,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508509,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95085
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 2,
+        "description": "Equipped to Breaker:<br>Increases SPD by 20%, and increases break gauge depletion.<br>On own special attack, increases own critical rate by 10% (2 turns).",
+        "level": 10,
+        "name": "Haste Technique",
+        "passiveSkillMstId": 9508510,
+        "skillButtonIcon": "battle_icon_supportpassive_buff",
+        "skillUniqueId": 95085
     }
 ]
