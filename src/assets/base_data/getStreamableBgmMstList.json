@@ -503,5 +503,30 @@
         "cueName": "bgm_sorana_115601_theme",
         "cueSheetName": "bgm_sorana",
         "streamableBgmMstId": 101
+    },
+    {
+        "cueName": "bgm_kazumi_main_theme",
+        "cueSheetName": "bgm_kazumi",
+        "streamableBgmMstId": 102
+    },
+    {
+        "cueName": "bgm_battle_kazumi_teshita_01",
+        "cueSheetName": "bgm_battle_kazumi",
+        "streamableBgmMstId": 103
+    },
+    {
+        "cueName": "bgm_battle_kazumi_majo_01",
+        "cueSheetName": "bgm_battle_kazumi",
+        "streamableBgmMstId": 104
+    },
+    {
+        "cueName": "bgm_battle_26christmas_teshita",
+        "cueSheetName": "bgm_battle_26christmas",
+        "streamableBgmMstId": 105
+    },
+    {
+        "cueName": "bgm_battle_26christmas_majo",
+        "cueSheetName": "bgm_battle_26christmas",
+        "streamableBgmMstId": 106
     }
 ]

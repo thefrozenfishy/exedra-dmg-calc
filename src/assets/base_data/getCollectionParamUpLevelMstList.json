@@ -1861,5 +1861,50 @@
         "level": 208,
         "paramUpText": "",
         "rewardGroupId": 2005
+    },
+    {
+        "collectionParamUpLevelMstId": 208,
+        "collectionParamUpMstId": 1,
+        "conditionCount": 1925,
+        "effectGroupId": 0,
+        "level": 209,
+        "paramUpText": "",
+        "rewardGroupId": 62320011
+    },
+    {
+        "collectionParamUpLevelMstId": 209,
+        "collectionParamUpMstId": 1,
+        "conditionCount": 1925,
+        "effectGroupId": 0,
+        "level": 210,
+        "paramUpText": "",
+        "rewardGroupId": 62320011
+    },
+    {
+        "collectionParamUpLevelMstId": 210,
+        "collectionParamUpMstId": 1,
+        "conditionCount": 1925,
+        "effectGroupId": 0,
+        "level": 211,
+        "paramUpText": "",
+        "rewardGroupId": 2005
+    },
+    {
+        "collectionParamUpLevelMstId": 211,
+        "collectionParamUpMstId": 1,
+        "conditionCount": 1925,
+        "effectGroupId": 0,
+        "level": 212,
+        "paramUpText": "",
+        "rewardGroupId": 62320011
+    },
+    {
+        "collectionParamUpLevelMstId": 212,
+        "collectionParamUpMstId": 1,
+        "conditionCount": 1925,
+        "effectGroupId": 0,
+        "level": 213,
+        "paramUpText": "",
+        "rewardGroupId": 62320011
     }
 ]

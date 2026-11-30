@@ -2928,6 +2928,54 @@
         "stratumNum": 5
     },
     {
+        "fieldStageMstId": 667001,
+        "fieldStratumMstId": 6670011,
+        "isWholeFieldVisible": true,
+        "soundMstId": 3001366,
+        "stratumName": "",
+        "stratumNum": 1
+    },
+    {
+        "fieldStageMstId": 667001,
+        "fieldStratumMstId": 6670012,
+        "isWholeFieldVisible": true,
+        "soundMstId": 3001366,
+        "stratumName": "",
+        "stratumNum": 2
+    },
+    {
+        "fieldStageMstId": 667002,
+        "fieldStratumMstId": 6670021,
+        "isWholeFieldVisible": true,
+        "soundMstId": 3001366,
+        "stratumName": "",
+        "stratumNum": 1
+    },
+    {
+        "fieldStageMstId": 667002,
+        "fieldStratumMstId": 6670022,
+        "isWholeFieldVisible": true,
+        "soundMstId": 3001366,
+        "stratumName": "",
+        "stratumNum": 2
+    },
+    {
+        "fieldStageMstId": 667003,
+        "fieldStratumMstId": 6670031,
+        "isWholeFieldVisible": true,
+        "soundMstId": 3001366,
+        "stratumName": "",
+        "stratumNum": 1
+    },
+    {
+        "fieldStageMstId": 667003,
+        "fieldStratumMstId": 6670032,
+        "isWholeFieldVisible": true,
+        "soundMstId": 3001366,
+        "stratumName": "",
+        "stratumNum": 2
+    },
+    {
         "fieldStageMstId": 700004,
         "fieldStratumMstId": 7000041,
         "isWholeFieldVisible": false,

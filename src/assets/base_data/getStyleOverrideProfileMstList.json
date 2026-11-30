@@ -160,6 +160,14 @@
         "styleMstId": 10050601
     },
     {
+        "description": "A fairy protector of the town of Snowshadow. Ever since Mami found her, she has made her home with Mami in a cave nearby. She works to teach the residents how to survive the harsh winter by playing tricks on them. With her magic, she summons tiny people, who she calls her helpers.",
+        "enCapsName": "NAGISA MOMOE",
+        "name": "Nagisa Momoe",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "schoolName": "―",
+        "styleMstId": 10060201
+    },
+    {
         "description": "A Magical Girl who races alongside Homura to save Madoka. She can glimpse into the future and \"cut film\" to erase memories. After so many takes, she's perfected latte art between scenes.",
         "enCapsName": "MABAYU AKI",
         "name": "Mabayu Aki",
@@ -206,6 +214,22 @@
         "releaseTime": "2026-10-30T12:00:00+09:00",
         "schoolName": "Chuo Academy",
         "styleMstId": 10120201
+    },
+    {
+        "description": "A Magical Girl entrusted with running the Christmas market in Candlestick Town. With Momoko away, its up to her and Kaede, but she tries to make up for what she sees as her partner's clumsiness. She leaves no stone unturned inspecting the market's wares. And yes, she's tasting things for quality control—absolutely not snacking.",
+        "enCapsName": "RENA MINAMI",
+        "name": "Rena Minami",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "schoolName": "―",
+        "styleMstId": 10150201
+    },
+    {
+        "description": "A Magical Girl entrusted with running the Christmas market in Candlestick Town. With Momoko away, she has to handle the whole market alongside Rena, and she feels responsible for keeping who she considers her less-than-thorough partner on track. Incredibly cautious, she constantly counts and recounts the supplies. It seems she also has a friend she's kept a secret from everyone.",
+        "enCapsName": "KAEDE AKINO",
+        "name": "Kaede Akino",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "schoolName": "―",
+        "styleMstId": 10160201
     },
     {
         "description": "A Sorceress on a journey to reclaim Halloween. In truth, she is the future ruler of Artland and uses the magic of wishes. She cannot recall her past, but she has what Alina taught her and her love of Halloween.",

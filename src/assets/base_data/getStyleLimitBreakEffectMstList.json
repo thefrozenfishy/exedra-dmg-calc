@@ -1386,6 +1386,38 @@
     {
         "abilityEffectType": "",
         "name": "",
+        "styleLimitBreakEffectMstId": 5104,
+        "targetType": 3,
+        "value1": 8510601,
+        "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "name": "",
+        "styleLimitBreakEffectMstId": 5105,
+        "targetType": 3,
+        "value1": 8510701,
+        "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "name": "",
+        "styleLimitBreakEffectMstId": 5106,
+        "targetType": 3,
+        "value1": 8510801,
+        "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "name": "",
+        "styleLimitBreakEffectMstId": 5107,
+        "targetType": 3,
+        "value1": 8510901,
+        "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "name": "",
         "styleLimitBreakEffectMstId": 5109,
         "targetType": 3,
         "value1": 8511101,

@@ -162,6 +162,12 @@
         "value1": 10060101
     },
     {
+        "title": "Helpers on Parade",
+        "titleType": 1,
+        "userTitleMstId": 10060201,
+        "value1": 10060201
+    },
+    {
         "title": "Hollow Woman",
         "titleType": 1,
         "userTitleMstId": 10070101,
@@ -252,10 +258,22 @@
         "value1": 10150101
     },
     {
+        "title": "Infinite Cheers",
+        "titleType": 1,
+        "userTitleMstId": 10150201,
+        "value1": 10150201
+    },
+    {
         "title": "Judgement Earth",
         "titleType": 1,
         "userTitleMstId": 10160101,
         "value1": 10160101
+    },
+    {
+        "title": "Evergreen Bloom",
+        "titleType": 1,
+        "userTitleMstId": 10160201,
+        "value1": 10160201
     },
     {
         "title": "Pumpkin Death Squall",
@@ -454,6 +472,12 @@
         "titleType": 1,
         "userTitleMstId": 11460101,
         "value1": 11460101
+    },
+    {
+        "title": "Limiti Esterni",
+        "titleType": 1,
+        "userTitleMstId": 11470101,
+        "value1": 11470101
     },
     {
         "title": "Unlimited Rulebook",
@@ -1194,6 +1218,24 @@
         "value1": 0
     },
     {
+        "title": "Kazumi Magica: Hyades Daybreak Part I (Standard) Ace",
+        "titleType": 0,
+        "userTitleMstId": 21001001,
+        "value1": 0
+    },
+    {
+        "title": "Kazumi Magica: Hyades Daybreak Part I (Battler) Ace",
+        "titleType": 0,
+        "userTitleMstId": 21002001,
+        "value1": 0
+    },
+    {
+        "title": "Kazumi Magica: Hyades Daybreak Part I (Nightmare) Ace",
+        "titleType": 0,
+        "userTitleMstId": 21003001,
+        "value1": 0
+    },
+    {
         "title": "Player Match No.1",
         "titleType": 3,
         "userTitleMstId": 30010001,
@@ -1708,6 +1750,18 @@
         "titleType": 2,
         "userTitleMstId": 60000067,
         "value1": 4200110
+    },
+    {
+        "title": "Fairy Christmas Ace",
+        "titleType": 2,
+        "userTitleMstId": 60000068,
+        "value1": 4200111
+    },
+    {
+        "title": "Puella Magi Kazumi Magica Part I Ace",
+        "titleType": 2,
+        "userTitleMstId": 60000069,
+        "value1": 4200113
     },
     {
         "title": "Mirrors Ranking S☆☆☆",

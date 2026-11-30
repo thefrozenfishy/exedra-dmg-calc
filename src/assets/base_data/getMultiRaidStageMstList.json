@@ -2268,6 +2268,20 @@
         "useStaminaForRescue": 6
     },
     {
+        "comment": "The boss has extremely powerful attacks.<br><br>It uses HP percentage DMG attacks on odd-numbered turns and high-power attacks on even-numbered turns, so be sure to use healing and barriers to counteract it.<br>With each passing turn, the boss increases ATK, but it decreases break gauge depletion RES, so fend off its attacks and actively aim for the break.<br><br>The boss also uses a debuff that decreases healing received on odd-numbered turns, so be extra careful in timing your healing.<br><br>Defenders and Healers will have even more of an advantage in battle from the season buff, so it's recommended to add them to your party.<br><br>Taking on this battle solo is extremely difficult, so be sure to call on your union and friends!",
+        "difficulty": 21,
+        "dioramaBackgroundMstId": 910114,
+        "limitRoundCount": 3,
+        "loseRewardGroupId": 109,
+        "multiRaidStageMstId": 821,
+        "questRewardGroupId": 51040,
+        "questStageMstId": 1208121,
+        "scoreRewardGroupId": 112,
+        "seasonId": 8,
+        "useStaminaForPlay": 12,
+        "useStaminaForRescue": 6
+    },
+    {
         "comment": "The boss applies buffs to itself each turn.<br>Because it receives added power based on the number of buffs it has, focus on removing them to gain the advantage.<br><br>Some of the boss's skills are weakened based on the number of debuffs applied to it.<br>However, the boss has debuff resistance.<br>Debuffers can apply debuffs more easily due to the season buff, so include them in your party and apply as many debuffs as you can.<br><br>Season buffs are key to this battle.<br>Be sure to check the targets and activation conditions for buffs to make use of as many as possible during battle.",
         "difficulty": 1,
         "dioramaBackgroundMstId": 111219,

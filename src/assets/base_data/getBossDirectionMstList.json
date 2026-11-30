@@ -1974,6 +1974,34 @@
         "resourceName": ""
     },
     {
+        "bossDirectionMstId": 3901,
+        "nextBossDirectionMstId": 3902,
+        "nextSceneType": 2,
+        "objectId": 135111,
+        "resourceName": ""
+    },
+    {
+        "bossDirectionMstId": 3902,
+        "nextBossDirectionMstId": 0,
+        "nextSceneType": 1,
+        "objectId": 16390013,
+        "resourceName": ""
+    },
+    {
+        "bossDirectionMstId": 3911,
+        "nextBossDirectionMstId": 3912,
+        "nextSceneType": 2,
+        "objectId": 135316,
+        "resourceName": ""
+    },
+    {
+        "bossDirectionMstId": 3912,
+        "nextBossDirectionMstId": 0,
+        "nextSceneType": 1,
+        "objectId": 16390015,
+        "resourceName": ""
+    },
+    {
         "bossDirectionMstId": 5501,
         "nextBossDirectionMstId": 5502,
         "nextSceneType": 1,

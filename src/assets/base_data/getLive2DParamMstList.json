@@ -152,6 +152,10 @@
         "live2DParamMstId": 100931
     },
     {
+        "json": "{\"textureWidth\":768,\"height\":-90,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"水波レナre(クリスマス)_圧縮\",\"expressions\":[{\"name\":\"mtn_ex_063.exp3.json\",\"desc\":\"洗脳\"}]}",
+        "live2DParamMstId": 100963
+    },
+    {
         "json": "{\"textureWidth\":768,\"height\":-65,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"十咎ももこre_圧縮\"}",
         "live2DParamMstId": 101030
     },
@@ -166,6 +170,10 @@
     {
         "json": "{\"textureWidth\":768,\"height\":-90,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"秋野かえでre_制服\",\"expressions\":[{\"name\":\"mtn_ex_063.exp3.json\",\"desc\":\"洗脳\"}]}",
         "live2DParamMstId": 101131
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-90,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"秋野かえでre(クリスマス)_圧縮\",\"expressions\":[{\"name\":\"mtn_ex_063.exp3.json\",\"desc\":\"洗脳\"}]}",
+        "live2DParamMstId": 101163
     },
     {
         "json": "{\"height\":-40,\"textureWidth\":768,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"御園かりんre_圧縮\"}",
@@ -436,6 +444,10 @@
         "live2DParamMstId": 200566
     },
     {
+        "json": "{\"textureWidth\":512,\"height\":-70,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"巴マミre_(クリスマス)_圧縮\",\"expressions\":[{\"name\":\"mtn_ex_101.exp3.json\",\"desc\":\"真剣(ハイライトなし)\"},{\"name\":\"mtn_ex_110.exp3.json\",\"desc\":\"微笑(ハイライトなし)\"},{\"name\":\"mtn_ex_111.exp3.json\",\"desc\":\"笑顔(ハイライトなし)\"},{\"name\":\"mtn_ex_120.exp3.json\",\"desc\":\"ムカッ(ハイライトなし)\"},{\"name\":\"mtn_ex_121.exp3.json\",\"desc\":\"激昂(ハイライトなし）\"},{\"name\":\"mtn_ex_130.exp3.json\",\"desc\":\"悲哀(ハイライトなし)\"},{\"name\":\"mtn_ex_131.exp3.json\",\"desc\":\"悲愴(ハイライトなし)\"},{\"name\":\"mtn_ex_140.exp3.json\",\"desc\":\"困る(ハイライトなし)\"},{\"name\":\"mtn_ex_150.exp3.json\",\"desc\":\"驚き(ハイライトなし)\"},{\"name\":\"mtn_ex_152.exp3.json\",\"desc\":\"愕然(ハイライトなし)\"},{\"name\":\"mtn_ex_160.exp3.json\",\"desc\":\"ダメージ(ハイライトなし)\"}]}",
+        "live2DParamMstId": 200567
+    },
+    {
         "json": "{\"textureWidth\":512,\"height\":-70,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"巴マミre_(ドッペル)_圧縮\",\"expressions\":[{\"name\":\"mtn_ex_101.exp3.json\",\"desc\":\"真剣(ハイライトなし)\"},{\"name\":\"mtn_ex_110.exp3.json\",\"desc\":\"微笑(ハイライトなし)\"},{\"name\":\"mtn_ex_111.exp3.json\",\"desc\":\"笑顔(ハイライトなし)\"},{\"name\":\"mtn_ex_120.exp3.json\",\"desc\":\"ムカッ(ハイライトなし)\"},{\"name\":\"mtn_ex_121.exp3.json\",\"desc\":\"激昂(ハイライトなし）\"},{\"name\":\"mtn_ex_130.exp3.json\",\"desc\":\"悲哀(ハイライトなし)\"},{\"name\":\"mtn_ex_131.exp3.json\",\"desc\":\"悲愴(ハイライトなし)\"},{\"name\":\"mtn_ex_140.exp3.json\",\"desc\":\"困る(ハイライトなし)\"},{\"name\":\"mtn_ex_150.exp3.json\",\"desc\":\"驚き(ハイライトなし)\"},{\"name\":\"mtn_ex_152.exp3.json\",\"desc\":\"愕然(ハイライトなし)\"},{\"name\":\"mtn_ex_160.exp3.json\",\"desc\":\"ダメージ(ハイライトなし)\"}]}",
         "live2DParamMstId": 200568
     },
@@ -474,6 +486,10 @@
     {
         "json": "{\"textureWidth\":768,\"height\":-100,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"百江なぎさ(マギアデイ)re_圧縮\",\"expressions\":[{\"name\":\"mtn_ex_031.exp3.json\",\"desc\":\"悲愴\"},{\"name\":\"mtn_ex_033.exp3.json\",\"desc\":\"無表情\"},{\"name\":\"mtn_ex_034.exp3.json\",\"desc\":\"無表情(暗い)\"},{\"name\":\"mtn_ex_035.exp3.json\",\"desc\":\"悲哀(暗い)\"},{\"name\":\"mtn_ex_060.exp3.json\",\"desc\":\"ダメージ\"}]}",
         "live2DParamMstId": 200732
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-100,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"百江なぎさre（クリスマス）_圧縮\",\"expressions\":[{\"name\":\"mtn_ex_031.exp3.json\",\"desc\":\"悲愴\"},{\"name\":\"mtn_ex_033.exp3.json\",\"desc\":\"無表情\"},{\"name\":\"mtn_ex_034.exp3.json\",\"desc\":\"無表情(暗い)\"},{\"name\":\"mtn_ex_035.exp3.json\",\"desc\":\"悲哀(暗い)\"},{\"name\":\"mtn_ex_060.exp3.json\",\"desc\":\"ダメージ\"}]}",
+        "live2DParamMstId": 200733
     },
     {
         "json": "{\"textureWidth\":512,\"height\":-90,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"\",\"\",\"\",\"\"],\"charaName\":\"愛生まばゆre_圧縮\",\"expressions\":[{\"name\":\"mtn_ex_014.exp3.json\",\"desc\":\"恍惚2\"},{\"name\":\"mtn_ex_035.exp3.json\",\"desc\":\"考える\"},{\"name\":\"mtn_ex_053.exp3.json\",\"desc\":\"驚愕\"}]}",
@@ -908,6 +924,58 @@
         "live2DParamMstId": 400331
     },
     {
+        "json": "{\"height\":-50,\"textureWidth\":768,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"かずみ(魔法少女)re_圧縮\"}",
+        "live2DParamMstId": 401130
+    },
+    {
+        "json": "{\"height\":-50,\"textureWidth\":768,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"かずみ（私服）re_圧縮\"}",
+        "live2DParamMstId": 401131
+    },
+    {
+        "json": "{\"height\":-50,\"textureWidth\":768,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"かずみ（暴走魔法少女？）re\"}",
+        "live2DParamMstId": 401132
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-68,\"modelScale\":1.3,\"idleFace\":\"\",\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"御崎海香（魔法少女）re_圧縮\"}",
+        "live2DParamMstId": 401230
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-68,\"modelScale\":1.3,\"idleFace\":\"\",\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"御崎海香（制服）re\"}",
+        "live2DParamMstId": 401231
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-68,\"modelScale\":1.3,\"idleFace\":\"\",\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"御崎海香（私服）re_減色\"}",
+        "live2DParamMstId": 401232
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_012.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"牧カオル（魔法少女）_re_圧縮\"}",
+        "live2DParamMstId": 401330
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_012.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"牧カオル(制服)_re_減色\"}",
+        "live2DParamMstId": 401331
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_012.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"牧カオル(私服)_re_減色\"}",
+        "live2DParamMstId": 401332
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_001.exp3.json\",\"\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"浅海サキ(魔法少女)_re_減色\",\"expressions\":[{\"name\":\"\",\"desc\":\"\"}]}",
+        "live2DParamMstId": 401530
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_001.exp3.json\",\"\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"浅海サキ(私服)_re\",\"expressions\":[{\"name\":\"\",\"desc\":\"\"}]}",
+        "live2DParamMstId": 401531
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"idleFace\":[\"\",\"\"],\"motionFace\":[\"mtn_ex_012.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"神那ニコ（魔法少女）_re_減色\",\"expressions\":[{\"name\":\"\",\"desc\":\"\"}]}",
+        "live2DParamMstId": 401630
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"idleFace\":[\"\",\"\"],\"motionFace\":[\"mtn_ex_012.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"神那ニコ（私服）re_減色\",\"expressions\":[{\"name\":\"\",\"desc\":\"\"}]}",
+        "live2DParamMstId": 401631
+    },
+    {
         "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"idleFace\":[\"\",\"\"],\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"タルトre_圧縮\",\"expressions\":[{\"name\":\"mtn_ex_131.exp3.json\",\"desc\":\"悲愴(ハイライトなし)\"}]}",
         "live2DParamMstId": 402130
     },
@@ -1070,6 +1138,58 @@
     {
         "json": "{\"textureWidth\":768,\"height\":-68,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"charaName\":\"エリュー・アリアドネ・ミクニ(宇宙服姿の人)_re_減色\"}",
         "live2DParamMstId": 413432
+    },
+    {
+        "json": "{\"height\":-50,\"textureWidth\":768,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"和紗ミチル(魔法少女)re_圧縮\"}",
+        "live2DParamMstId": 414030
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-95,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"若葉みらい(魔法少女)_re\",\"expressions\":[{\"name\":\"mtn_ex_000.exp3.json\",\"desc\":\"真顔\"}]}",
+        "live2DParamMstId": 414130
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-95,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"若葉みらい(私服)_re_減色\",\"expressions\":[{\"name\":\"mtn_ex_000.exp3.json\",\"desc\":\"真顔\"}]}",
+        "live2DParamMstId": 414131
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-64,\"modelScale\":1.3,\"idleFace\":[\"\",\"\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"宇佐木里美re（魔法少女）_減色\",\"expressions\":[{\"name\":\"mtn_ex_053.exp3.json\",\"desc\":\"絶望\"}]}",
+        "live2DParamMstId": 414230
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-64,\"modelScale\":1.3,\"idleFace\":[\"\",\"\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"宇佐木里美re（私服）_減色\",\"expressions\":[{\"name\":\"mtn_ex_053.exp3.json\",\"desc\":\"絶望\"}]}",
+        "live2DParamMstId": 414231
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-17,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"杏里あいり(魔法少女)_re_減色\",\"expressions\":[{\"name\":\"mtn_ex_014.exp3.json\",\"desc\":\"見下し\"}]}",
+        "live2DParamMstId": 414330
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"idleFace\":\"\",\"motionFace\":[\"\",\"\",\"\",\"\"],\"charaName\":\"杏里あいり（入院着）re\"}",
+        "live2DParamMstId": 414331
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"idleFace\":\"\",\"motionFace\":[\"\",\"\",\"\",\"\"],\"charaName\":\"杏里あいり（私服）re\"}",
+        "live2DParamMstId": 414332
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-17,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"飛鳥ユウリ（私服）_re_減色\",\"expressions\":[{\"name\":\"mtn_ex_014.exp3.json\",\"desc\":\"見下し\"}]}",
+        "live2DParamMstId": 414430
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-65,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"双樹あやせ(魔法少女)_re_減色\",\"expressions\":[{\"name\":\"mtn_ex_000.exp3.json\",\"desc\":\"真顔\"}]}",
+        "live2DParamMstId": 414530
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-65,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"双樹あやせ(私服)_re\",\"expressions\":[{\"name\":\"mtn_ex_000.exp3.json\",\"desc\":\"真顔\"}]}",
+        "live2DParamMstId": 414531
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-65,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"双樹ルカ(魔法少女)_re_減色\",\"expressions\":[{\"name\":\"mtn_ex_000.exp3.json\",\"desc\":\"真顔\"}]}",
+        "live2DParamMstId": 414532
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-65,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"あやせルカ(魔法少女)_re_減色\",\"expressions\":[{\"name\":\"mtn_ex_000.exp3.json\",\"desc\":\"真顔\"}]}",
+        "live2DParamMstId": 414533
     },
     {
         "json": "{\"textureWidth\":768,\"height\":-70,\"modelScale\":1.3,\"idleFace\":[\"\",\"\"],\"motionFace\":[\"\",\"\",\"\",\"\"],\"charaName\":\"牛の魔女re\"}",
@@ -1280,12 +1400,20 @@
         "live2DParamMstId": 810030
     },
     {
+        "json": "{\"textureWidth\":768,\"height\":0,\"modelScale\":1.3,\"charaName\":\"キュゥべえ_シルエットre_圧縮\"}",
+        "live2DParamMstId": 810033
+    },
+    {
         "json": "{\"textureWidth\":768,\"height\":0,\"idleFace\":[\"mtn_ex_000.exp3.json\",\"mtn_ex_000.exp3.json\"],\"motionFace\":[\"mtn_ex_000.exp3.json\",\"mtn_ex_000.exp3.json\",\"mtn_ex_030.exp3.json\",\"mtn_ex_000.exp3.json\"],\"charaName\":\"re小キュゥべえ_圧縮\"}",
         "live2DParamMstId": 810130
     },
     {
         "json": "{\"textureWidth\":768,\"height\":-65,\"modelScale\":1.3,\"idleFace\":\"mtn_ex_010.exp3.json\",\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"中沢くん\"}",
         "live2DParamMstId": 810300
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":0,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_014.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"ジュゥべえre_圧縮\",\"expressions\":[{\"name\":\"mtn_ex_014.exp3.json\",\"desc\":\"ごきげん\"}]}",
+        "live2DParamMstId": 810430
     },
     {
         "json": "{\"textureWidth\":768,\"height\":-60,\"modelScale\":1.3,\"idleFace\":[\"\",\"\"],\"motionFace\":[\"\",\"\",\"\",\"\"],\"charaName\":\"上条恭介re_圧縮\",\"expressions\":[{\"name\":\"\",\"desc\":\"\"}]}",
@@ -1616,12 +1744,28 @@
         "live2DParamMstId": 839230
     },
     {
+        "json": "{\"textureWidth\":512,\"height\":-90,\"modelScale\":1.3,\"motionFace\":[\"mtn_ex_011.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"ナマエ_黒い記憶内の姿re_圧縮\"}",
+        "live2DParamMstId": 839231
+    },
+    {
         "json": "{\"textureWidth\":768,\"height\":0,\"modelScale\":1.3,\"charaName\":\"AQre_圧縮\"}",
         "live2DParamMstId": 839330
     },
     {
         "json": "{\"textureWidth\":768,\"height\":0,\"modelScale\":1.3,\"charaName\":\"ヨダカre_圧縮\"}",
         "live2DParamMstId": 839430
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-50,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_000.exp3.json\",\"mtn_ex_000.exp3.json\",\"mtn_ex_000.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"\",\"\",\"\"],\"charaName\":\"立花宗一郎（私服）_re\"}",
+        "live2DParamMstId": 849530
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-60,\"modelScale\":1.3,\"idleFace\":[\"\",\"\"],\"motionFace\":[\"\",\"\",\"\",\"\"],\"charaName\":\"石島美佐子(女刑事)re_減色\",\"expressions\":[{\"name\":\"mtn_ex_000.exp3.json\",\"desc\":\"真顔\"}]}",
+        "live2DParamMstId": 849630
+    },
+    {
+        "json": "{\"textureWidth\":768,\"height\":-55,\"modelScale\":1.3,\"idleFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"motionFace\":[\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\",\"mtn_ex_010.exp3.json\"],\"charaName\":\"黒猫（トト）_re\"}",
+        "live2DParamMstId": 849830
     },
     {
         "json": "{\"textureWidth\":768,\"height\":-65,\"modelScale\":1.3,\"idleFace\":[\"\",\"\"],\"motionFace\":[\"\",\"\",\"\",\"\"],\"charaName\":\"そらな母_re_減色\"}",

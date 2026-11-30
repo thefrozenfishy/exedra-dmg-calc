@@ -8469,6 +8469,132 @@
         "maxBreakedDamageReceiveRate": 5000
     },
     {
+        "breakMstId": 61500112,
+        "breakPoint": 1800,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500113,
+        "breakPoint": 1400,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500114,
+        "breakPoint": 1600,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500115,
+        "breakPoint": 1200,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500116,
+        "breakPoint": 800,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500117,
+        "breakPoint": 1000,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500118,
+        "breakPoint": 700,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500119,
+        "breakPoint": 400,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500120,
+        "breakPoint": 500,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500121,
+        "breakPoint": 270,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500122,
+        "breakPoint": 600,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500123,
+        "breakPoint": 300,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500124,
+        "breakPoint": 600,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1200,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500125,
+        "breakPoint": 400,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1400,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
         "breakMstId": 61500201,
         "breakPoint": 1150,
         "breakPointRecoveryPerTurn": 0,
@@ -8521,6 +8647,195 @@
         "breakedDamageReceiveRateIncreaseRate": 1000,
         "initialBreakedDamageReceiveRate": 4500,
         "maxBreakedDamageReceiveRate": 5000
+    },
+    {
+        "breakMstId": 61500207,
+        "breakPoint": 700,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 200,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500208,
+        "breakPoint": 800,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 200,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500209,
+        "breakPoint": 900,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 200,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500210,
+        "breakPoint": 900,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 200,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500211,
+        "breakPoint": 1200,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 200,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500212,
+        "breakPoint": 600,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500213,
+        "breakPoint": 700,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500214,
+        "breakPoint": 800,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500215,
+        "breakPoint": 1000,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500216,
+        "breakPoint": 500,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500217,
+        "breakPoint": 600,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500218,
+        "breakPoint": 700,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500219,
+        "breakPoint": 800,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500220,
+        "breakPoint": 300,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500221,
+        "breakPoint": 400,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500222,
+        "breakPoint": 450,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 600,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500223,
+        "breakPoint": 230,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500224,
+        "breakPoint": 400,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500225,
+        "breakPoint": 300,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 800,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500226,
+        "breakPoint": 400,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 800,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
+        "breakMstId": 61500227,
+        "breakPoint": 300,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1000,
+        "breakedDamageReceiveRateIncreaseRate": 1000,
+        "initialBreakedDamageReceiveRate": 6500,
+        "maxBreakedDamageReceiveRate": 7000
     },
     {
         "breakMstId": 61700101,

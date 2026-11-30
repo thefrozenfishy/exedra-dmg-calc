@@ -216,6 +216,14 @@
         "voiceCueSheetName": "cv_100601_{0}"
     },
     {
+        "characterMstId": 1006,
+        "iconName": "100602",
+        "modelName": "chara_100602_battle_unit",
+        "sortOrder": 2,
+        "styleFigureMstId": 100602,
+        "voiceCueSheetName": "cv_100602_{0}"
+    },
+    {
         "characterMstId": 1007,
         "iconName": "100701",
         "modelName": "chara_100701_battle_unit",
@@ -344,12 +352,28 @@
         "voiceCueSheetName": "cv_101501_{0}"
     },
     {
+        "characterMstId": 1015,
+        "iconName": "101502",
+        "modelName": "chara_101502_battle_unit",
+        "sortOrder": 2,
+        "styleFigureMstId": 101502,
+        "voiceCueSheetName": "cv_101502_{0}"
+    },
+    {
         "characterMstId": 1016,
         "iconName": "101601",
         "modelName": "chara_101601_battle_unit",
         "sortOrder": 0,
         "styleFigureMstId": 101601,
         "voiceCueSheetName": "cv_101601_{0}"
+    },
+    {
+        "characterMstId": 1016,
+        "iconName": "101602",
+        "modelName": "chara_101602_battle_unit",
+        "sortOrder": 2,
+        "styleFigureMstId": 101602,
+        "voiceCueSheetName": "cv_101602_{0}"
     },
     {
         "characterMstId": 1017,
@@ -782,6 +806,14 @@
         "sortOrder": 1,
         "styleFigureMstId": 114601,
         "voiceCueSheetName": "cv_114601_{0}"
+    },
+    {
+        "characterMstId": 1147,
+        "iconName": "114701",
+        "modelName": "chara_114701_battle_unit",
+        "sortOrder": 1,
+        "styleFigureMstId": 114701,
+        "voiceCueSheetName": "cv_114701_{0}"
     },
     {
         "characterMstId": 1149,

@@ -478,5 +478,65 @@
         "questStageMstId": 1408106,
         "soloRaidMstId": 8,
         "soloRaidStageMstId": 806
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>The Witch's Minions gain Magic when they don't take a critical hit, which causes the damage and effects of certain skills to increase, and they will use assists.<br>Since the Minions' Magic decreases when they take critical hits, prioritize assigning Kioku to your party who have an easy time landing critical hits to prevent them from gaining Magic.",
+        "difficulty": 1,
+        "dioramaBackgroundMstId": 310119,
+        "limitRoundCount": 5,
+        "questRewardGroupId": 60049,
+        "questStageMstId": 1409101,
+        "soloRaidMstId": 9,
+        "soloRaidStageMstId": 901
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>The Witch's Minions gain Magic when they don't take a critical hit, which causes the damage and effects of certain skills to increase, and they will use assists.<br>Since the Minions' Magic decreases when they take critical hits, prioritize assigning Kioku to your party who have an easy time landing critical hits to prevent them from gaining Magic.",
+        "difficulty": 2,
+        "dioramaBackgroundMstId": 310119,
+        "limitRoundCount": 5,
+        "questRewardGroupId": 60050,
+        "questStageMstId": 1409102,
+        "soloRaidMstId": 9,
+        "soloRaidStageMstId": 902
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>The Witch's Minions gain Magic when they don't take a critical hit, which causes the damage and effects of certain skills to increase, and they will use assists.<br>Since the Minions' Magic decreases when they take critical hits, prioritize assigning Kioku to your party who have an easy time landing critical hits to prevent them from gaining Magic.",
+        "difficulty": 3,
+        "dioramaBackgroundMstId": 310119,
+        "limitRoundCount": 4,
+        "questRewardGroupId": 60051,
+        "questStageMstId": 1409103,
+        "soloRaidMstId": 9,
+        "soloRaidStageMstId": 903
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>The Witch's Minions gain Magic when at least 3 allies don't take a critical hit simultaneously, which causes the damage and effects of certain skills to increase, and they will use assists.<br>Since the Minions' Magic decreases when at least three allies take a critical hit simultaneously, prioritize assigning Kioku to your party capable of performing all-target attacks to prevent them from gaining Magic.",
+        "difficulty": 4,
+        "dioramaBackgroundMstId": 310119,
+        "limitRoundCount": 4,
+        "questRewardGroupId": 60052,
+        "questStageMstId": 1409104,
+        "soloRaidMstId": 9,
+        "soloRaidStageMstId": 904
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>The Witch's Minions gain Magic when at least 3 allies don't take a critical hit simultaneously, which causes the damage and effects of certain skills to increase, and they will use assists.<br>Since the Minions' Magic decreases when at least three allies take a critical hit simultaneously, prioritize assigning Kioku to your party capable of performing all-target attacks to prevent them from gaining Magic.",
+        "difficulty": 5,
+        "dioramaBackgroundMstId": 310119,
+        "limitRoundCount": 3,
+        "questRewardGroupId": 60053,
+        "questStageMstId": 1409105,
+        "soloRaidMstId": 9,
+        "soloRaidStageMstId": 905
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>The Witch's Minions gain Magic when at least 3 allies don't take a critical hit simultaneously, which causes the damage and effects of certain skills to increase, and they will use assists.<br>Since the Minions' Magic decreases when at least three allies take a critical hit simultaneously, prioritize assigning Kioku to your party capable of performing all-target attacks to prevent them from gaining Magic.",
+        "difficulty": 6,
+        "dioramaBackgroundMstId": 310119,
+        "limitRoundCount": 3,
+        "questRewardGroupId": 60054,
+        "questStageMstId": 1409106,
+        "soloRaidMstId": 9,
+        "soloRaidStageMstId": 906
     }
 ]

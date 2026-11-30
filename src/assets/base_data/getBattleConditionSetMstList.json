@@ -19975,6 +19975,46 @@
         "description": "リリー専用バフが付与されているとき+行動者は自分+1以上のダメージを与えたとき"
     },
     {
+        "battleConditionMstIdCsv": "1,1981,7,2351,1363,285",
+        "battleConditionSetMstId": 4041,
+        "description": "行動者は味方+アタッカーが行動している+必殺技発動したとき+行動者が専用バフを付与されているとき+行動対象個別がIsActorか+自身の魔力が5のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2350",
+        "battleConditionSetMstId": 4042,
+        "description": "なぎさの専用バフが付与されているとき"
+    },
+    {
+        "battleConditionMstIdCsv": "973,1,281,5",
+        "battleConditionSetMstId": 4043,
+        "description": "木属性の仲間がクリティカルダメージを出したとき(通常攻撃発動したとき)"
+    },
+    {
+        "battleConditionMstIdCsv": "973,1,281,6",
+        "battleConditionSetMstId": 4044,
+        "description": "木属性の仲間がクリティカルダメージを出したとき(戦闘スキル発動したとき)"
+    },
+    {
+        "battleConditionMstIdCsv": "973,1,281,7",
+        "battleConditionSetMstId": 4045,
+        "description": "木属性の仲間がクリティカルダメージを出したとき(必殺技発動したとき)"
+    },
+    {
+        "battleConditionMstIdCsv": "5,1,281,962",
+        "battleConditionSetMstId": 4046,
+        "description": "自身以外の味方がクリティカルを発生したとき(通常攻撃)"
+    },
+    {
+        "battleConditionMstIdCsv": "6,1,281,962",
+        "battleConditionSetMstId": 4047,
+        "description": "自身以外の味方がクリティカルを発生したとき(戦闘スキル)"
+    },
+    {
+        "battleConditionMstIdCsv": "7,1,281,962",
+        "battleConditionSetMstId": 4048,
+        "description": "自身以外の味方がクリティカルを発生したとき(必殺技)"
+    },
+    {
         "battleConditionMstIdCsv": "556,2352",
         "battleConditionSetMstId": 4049,
         "description": "行動者は敵+行動者が回復した"
@@ -19983,6 +20023,11 @@
         "battleConditionMstIdCsv": "871,847",
         "battleConditionSetMstId": 4050,
         "description": "トークンが25以上30未満のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1,1981,7,2351,285",
+        "battleConditionSetMstId": 4051,
+        "description": "行動者は味方+アタッカーが行動している+必殺技発動したとき+行動者が専用バフを付与されているとき+行動対象個別がIsActorか+自身の魔力が5のとき"
     },
     {
         "battleConditionMstIdCsv": "1,6,2353",
@@ -20025,6 +20070,11 @@
         "description": "自身がブレイク状態ではなく、行動可能な状態で、味方が4体未満の場合（自分を除く）"
     },
     {
+        "battleConditionMstIdCsv": "2350,38",
+        "battleConditionSetMstId": 4060,
+        "description": "Xなぎさの専用バフが付与されているとき+HPが80%以上"
+    },
+    {
         "battleConditionMstIdCsv": "870,877",
         "battleConditionSetMstId": 4061,
         "description": "トークンが10以上20未満のとき"
@@ -20033,6 +20083,46 @@
         "battleConditionMstIdCsv": "871,878",
         "battleConditionSetMstId": 4062,
         "description": "トークンが20以上30未満のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2354",
+        "battleConditionSetMstId": 4063,
+        "description": "Xレナのフィールドが発動しているとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2355",
+        "battleConditionSetMstId": 4064,
+        "description": "Xレナのフィールドが発動していないとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1,1345,2356",
+        "battleConditionSetMstId": 4065,
+        "description": "行動者は仲間+持続ダメージが発生したユニット数1以上+水刃状態が付与されている敵に攻撃したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2357",
+        "battleConditionSetMstId": 4066,
+        "description": "Xレナ専用デバフが付与されているとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2357,522,1,281",
+        "battleConditionSetMstId": 4067,
+        "description": "Xレナ専用バフが付与されている+行動者は自身以外＋行動者は味方＋クリティカルダメージが発生した場合"
+    },
+    {
+        "battleConditionMstIdCsv": "2357,654,3",
+        "battleConditionSetMstId": 4068,
+        "description": "Xレナ専用バフが付与されているとき+行動対象がブレイク状態のとき+自分は行動者"
+    },
+    {
+        "battleConditionMstIdCsv": "2357,324,3,7",
+        "battleConditionSetMstId": 4069,
+        "description": "Xレナ専用バフが付与されているとき+行動対象がブレイク倍率最大のとき+自分は行動者+行動タイプ必殺"
+    },
+    {
+        "battleConditionMstIdCsv": "3,1345,2356",
+        "battleConditionSetMstId": 4070,
+        "description": "行動者は自身+持続ダメージが発生したユニット数1以上+水刃状態が付与されている敵に攻撃したとき"
     },
     {
         "battleConditionMstIdCsv": "1513,1505,3,5",
@@ -20070,9 +20160,29 @@
         "description": "行動者は敵、行動タイプはスキル攻撃、自身がブレイク状態ではない場合"
     },
     {
+        "battleConditionMstIdCsv": "971,1,655,5,962",
+        "battleConditionSetMstId": 4082,
+        "description": "自身以外の火属性の仲間がダメージを与えたとき(通常攻撃発動したとき)"
+    },
+    {
+        "battleConditionMstIdCsv": "971,1,655,6,962",
+        "battleConditionSetMstId": 4083,
+        "description": "自身以外の火属性の仲間がダメージを与えたとき(戦闘スキル発動したとき)"
+    },
+    {
+        "battleConditionMstIdCsv": "971,1,655,7,962",
+        "battleConditionSetMstId": 4084,
+        "description": "自身以外の火属性の仲間がダメージを与えたとき(必殺技発動したとき)"
+    },
+    {
         "battleConditionMstIdCsv": "1107,2165",
         "battleConditionSetMstId": 4085,
         "description": "トークンが30以上40未満のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1,7,2351",
+        "battleConditionSetMstId": 4086,
+        "description": "行動者は仲間 AND 行動タイプは必殺技AND Xなぎさの専用バフが付与されているとき"
     },
     {
         "battleConditionMstIdCsv": "973,7,420",
@@ -20095,6 +20205,41 @@
         "description": "行動タイプが追撃AND リリー専用バフが付与されているとき"
     },
     {
+        "battleConditionMstIdCsv": "324,2359",
+        "battleConditionSetMstId": 4091,
+        "description": "ブレイクボーナスが最大+かずみの専用デバフが付与されている"
+    },
+    {
+        "battleConditionMstIdCsv": "2359",
+        "battleConditionSetMstId": 4092,
+        "description": "かずみの専用デバフが付与されている"
+    },
+    {
+        "battleConditionMstIdCsv": "2359,6",
+        "battleConditionSetMstId": 4093,
+        "description": "かずみの専用デバフが付与されている+行動タイプが戦闘スキル"
+    },
+    {
+        "battleConditionMstIdCsv": "2,5,2362",
+        "battleConditionSetMstId": 4094,
+        "description": "行動者は敵AND 行動タイプが通常攻撃AND 一度の攻撃で自軍に3体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,6,2362",
+        "battleConditionSetMstId": 4095,
+        "description": "行動者は敵AND 行動タイプが通常攻撃AND 一度の攻撃で自軍に3体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,7,2362",
+        "battleConditionSetMstId": 4096,
+        "description": "行動者は敵AND 行動タイプが通常攻撃AND 一度の攻撃で自軍に3体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,2064,5",
+        "battleConditionSetMstId": 4097,
+        "description": "行動者は敵AND クリティカル発生が3体未満の場合AND 行動タイプが通常攻撃"
+    },
+    {
         "battleConditionMstIdCsv": "2360",
         "battleConditionSetMstId": 4098,
         "description": "自分のキャラクターが「リリー・キャンディー」"
@@ -20103,5 +20248,370 @@
         "battleConditionMstIdCsv": "3,1774",
         "battleConditionSetMstId": 4099,
         "description": "自分は行動者+ブレイク中、且つ攻撃を受けたユニットが1体以上のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2361",
+        "battleConditionSetMstId": 4100,
+        "description": "Xかえでの専用バフが付与されているとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1507,1510,393",
+        "battleConditionSetMstId": 4101,
+        "description": "自身がカウントダウン発動中のときAND カウントダウンが1以上のときAND トークンが1のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1507,1510,394",
+        "battleConditionSetMstId": 4102,
+        "description": "自身がカウントダウン発動中のときAND カウントダウンが1以上のときAND トークンが2のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1507,1510,395",
+        "battleConditionSetMstId": 4103,
+        "description": "自身がカウントダウン発動中のときAND カウントダウンが1以上のときAND トークンが3のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1507,1510,396",
+        "battleConditionSetMstId": 4104,
+        "description": "自身がカウントダウン発動中のときAND カウントダウンが1以上のときAND トークンが4のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1507,1510,285",
+        "battleConditionSetMstId": 4105,
+        "description": "自身がカウントダウン発動中のときAND カウントダウンが1以上のときAND トークンが5のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1507,1510,397",
+        "battleConditionSetMstId": 4106,
+        "description": "自身がカウントダウン発動中のときAND カウントダウンが1以上のときAND トークンが6のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1507,1510,398",
+        "battleConditionSetMstId": 4107,
+        "description": "自身がカウントダウン発動中のときAND カウントダウンが1以上のときAND トークンが7のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1507,1510,399",
+        "battleConditionSetMstId": 4108,
+        "description": "自身がカウントダウン発動中のときAND カウントダウンが1以上のときAND トークンが8のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1507,1510,400",
+        "battleConditionSetMstId": 4109,
+        "description": "自身がカウントダウン発動中のときAND カウントダウンが1以上のときAND トークンが9のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1507,1510,648",
+        "battleConditionSetMstId": 4110,
+        "description": "自身がカウントダウン発動中のときAND カウントダウンが1以上のときAND トークンが10以上のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,5,2364",
+        "battleConditionSetMstId": 4111,
+        "description": "行動者は敵AND 行動タイプが通常攻撃AND 一度の攻撃で自軍に4体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,6,2364",
+        "battleConditionSetMstId": 4112,
+        "description": "行動者は敵AND 行動タイプがスキル攻撃AND 一度の攻撃で自軍に4体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,7,2364",
+        "battleConditionSetMstId": 4113,
+        "description": "行動者は敵AND 行動タイプは必殺技AND 一度の攻撃で自軍に4体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,5,2365",
+        "battleConditionSetMstId": 4114,
+        "description": "行動者は敵AND 行動タイプが通常攻撃AND 一度の攻撃で自軍に5体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,6,2365",
+        "battleConditionSetMstId": 4115,
+        "description": "行動者は敵AND 行動タイプがスキル攻撃AND 一度の攻撃で自軍に5体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,7,2365",
+        "battleConditionSetMstId": 4116,
+        "description": "行動者は敵AND 行動タイプは必殺技AND 一度の攻撃で自軍に5体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,2064,6",
+        "battleConditionSetMstId": 4117,
+        "description": "行動者は敵AND クリティカル発生が3体未満の場合AND 行動タイプがスキル攻撃"
+    },
+    {
+        "battleConditionMstIdCsv": "2,2064,7",
+        "battleConditionSetMstId": 4118,
+        "description": "行動者は敵AND クリティカル発生が3体未満の場合AND 行動タイプは必殺技"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,1505,3,5,303",
+        "battleConditionSetMstId": 4119,
+        "description": "自身がプレイヤー側のユニットのときAND 結界対策発揮フェーズのときAND 自分は行動者AND 行動タイプが通常攻撃AND 自分はバッファー"
+    },
+    {
+        "battleConditionMstIdCsv": "580,3",
+        "battleConditionSetMstId": 4121,
+        "description": "自分にシールドが貼られていない場合AND 自分は行動者"
+    },
+    {
+        "battleConditionMstIdCsv": "2361,6",
+        "battleConditionSetMstId": 4122,
+        "description": "Xかえでの専用バフが付与されているとき AND 行動タイプがスキル攻撃"
+    },
+    {
+        "battleConditionMstIdCsv": "2361,7",
+        "battleConditionSetMstId": 4123,
+        "description": "Xかえでの専用バフが付与されているとき AND 行動タイプは必殺技"
+    },
+    {
+        "battleConditionMstIdCsv": "2361,7",
+        "battleConditionSetMstId": 4124,
+        "description": "Xかえでの専用バフが付与されているとき AND 行動タイプは必殺技"
+    },
+    {
+        "battleConditionMstIdCsv": "974,988",
+        "battleConditionSetMstId": 4125,
+        "description": "行動者は光属性AND 対象は光属性"
+    },
+    {
+        "battleConditionMstIdCsv": "974,985",
+        "battleConditionSetMstId": 4126,
+        "description": "行動者は光属性AND 対象は火属性"
+    },
+    {
+        "battleConditionMstIdCsv": "974,986",
+        "battleConditionSetMstId": 4127,
+        "description": "行動者は光属性AND 対象は水属性"
+    },
+    {
+        "battleConditionMstIdCsv": "972,986",
+        "battleConditionSetMstId": 4128,
+        "description": "行動者は水属性AND 対象は水属性"
+    },
+    {
+        "battleConditionMstIdCsv": "972,988",
+        "battleConditionSetMstId": 4129,
+        "description": "行動者は水属性AND 対象は光属性"
+    },
+    {
+        "battleConditionMstIdCsv": "789,3",
+        "battleConditionSetMstId": 4130,
+        "description": "自身のデバフ数が0+行動者は自分"
+    },
+    {
+        "battleConditionMstIdCsv": "2367",
+        "battleConditionSetMstId": 4131,
+        "description": "アクアチェインLv1のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2368",
+        "battleConditionSetMstId": 4132,
+        "description": "アクアチェインLv2のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2369",
+        "battleConditionSetMstId": 4133,
+        "description": "アクアチェインLv3のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2370",
+        "battleConditionSetMstId": 4134,
+        "description": "アクアチェインLv4のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2371",
+        "battleConditionSetMstId": 4135,
+        "description": "アクアチェインLv5のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "3,5,651",
+        "battleConditionSetMstId": 4138,
+        "description": "行動者自分+行動タイプが通常攻撃+対象は個別のメインターゲット"
+    },
+    {
+        "battleConditionMstIdCsv": "3,6,398",
+        "battleConditionSetMstId": 4139,
+        "description": "行動者自分+行動タイプが戦闘スキル+自身トークンが7"
+    },
+    {
+        "battleConditionMstIdCsv": "2357,1172",
+        "battleConditionSetMstId": 4140,
+        "description": "自身にXレナ専用デバフが付与されている+自身の状態異常数が1以上"
+    },
+    {
+        "battleConditionMstIdCsv": "2373",
+        "battleConditionSetMstId": 4141,
+        "description": "敵にXレナ専用デバフが付与されている"
+    },
+    {
+        "battleConditionMstIdCsv": "1364,962,973,5,281",
+        "battleConditionSetMstId": 4156,
+        "description": "行動者は味方か AND 行動者は自分以外 AND 行動者は木属性 AND 行動タイプが通常攻撃 AND 攻撃対象にクリティカルダメージが発生"
+    },
+    {
+        "battleConditionMstIdCsv": "1364,962,973,6,281",
+        "battleConditionSetMstId": 4157,
+        "description": "行動者は味方か AND 行動者は自分以外 AND 行動者は木属性 AND 行動タイプがスキル攻撃 AND 攻撃対象にクリティカルダメージが発生"
+    },
+    {
+        "battleConditionMstIdCsv": "1364,962,973,7,281",
+        "battleConditionSetMstId": 4158,
+        "description": "行動者は味方か AND 行動者は自分以外 AND 行動者は木属性 AND 行動タイプは必殺技 AND 攻撃対象にクリティカルダメージが発生"
+    },
+    {
+        "battleConditionMstIdCsv": "2375",
+        "battleConditionSetMstId": 4160,
+        "description": "自軍のデバフ数が3以上"
+    },
+    {
+        "battleConditionMstIdCsv": "2,5,2376",
+        "battleConditionSetMstId": 4161,
+        "description": "行動者は敵AND 行動タイプが通常攻撃AND 一度の攻撃で自軍に1体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,6,2376",
+        "battleConditionSetMstId": 4162,
+        "description": "行動者は敵AND 行動タイプがスキル攻撃AND 一度の攻撃で自軍に1体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,7,2376",
+        "battleConditionSetMstId": 4163,
+        "description": "行動者は敵AND 行動タイプは必殺技AND 一度の攻撃で自軍に1体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,5,892,1507",
+        "battleConditionSetMstId": 4164,
+        "description": "自身がプレイヤー側のユニットのときAND 自分は行動者AND 行動タイプが通常攻撃AND 攻撃された時AND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,6,892,1507",
+        "battleConditionSetMstId": 4165,
+        "description": "自身がプレイヤー側のユニットのときAND 自分は行動者AND 行動タイプが通常攻撃AND 攻撃された時AND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,7,892,1507",
+        "battleConditionSetMstId": 4166,
+        "description": "自身がプレイヤー側のユニットのときAND 自分は行動者AND 行動タイプが通常攻撃AND 攻撃された時AND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,3,5,1668",
+        "battleConditionSetMstId": 4167,
+        "description": "自身がプレイヤー側のユニットのとき、行動者は自分、通常攻撃を使用、攻撃が命中した敵数が1体以上のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,3,5,1669",
+        "battleConditionSetMstId": 4168,
+        "description": "自身がプレイヤー側のユニットのとき、行動者は自分、通常攻撃を使用、攻撃が命中した敵数が1体以上のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,3,7,1665",
+        "battleConditionSetMstId": 4169,
+        "description": "自身がプレイヤー側のユニットのとき、行動者は自分、必殺技を使用、攻撃が命中した敵数が1体以上のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,3,7,1666",
+        "battleConditionSetMstId": 4170,
+        "description": "自身がプレイヤー側のユニットのとき、行動者は自分、必殺技を使用、攻撃が命中した敵数が1体以上のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,3,7,1667",
+        "battleConditionSetMstId": 4171,
+        "description": "自身がプレイヤー側のユニットのとき、行動者は自分、必殺技を使用、攻撃が命中した敵数が1体以上のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,3,7,1668",
+        "battleConditionSetMstId": 4172,
+        "description": "自身がプレイヤー側のユニットのとき、行動者は自分、必殺技を使用、攻撃が命中した敵数が1体以上のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,3,7,1669",
+        "battleConditionSetMstId": 4173,
+        "description": "自身がプレイヤー側のユニットのとき、行動者は自分、必殺技を使用、攻撃が命中した敵数が1体以上のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1,1345",
+        "battleConditionSetMstId": 4177,
+        "description": "行動者は仲間+敵軍に持続ダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,5,2376,1507",
+        "battleConditionSetMstId": 4212,
+        "description": "行動者は敵AND 行動タイプが通常攻撃AND 一度の攻撃で自軍に1体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,6,2376,1507",
+        "battleConditionSetMstId": 4213,
+        "description": "行動者は敵AND 行動タイプがスキル攻撃AND 一度の攻撃で自軍に1体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,7,2376,1507",
+        "battleConditionSetMstId": 4214,
+        "description": "行動者は敵AND 行動タイプは必殺技AND 一度の攻撃で自軍に1体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,1101,5",
+        "battleConditionSetMstId": 4215,
+        "description": "行動者は敵AND自軍にクリティカルが発生しなかったAND行動タイプが通常ANDトークンが5のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,1101,6",
+        "battleConditionSetMstId": 4216,
+        "description": "行動者は敵AND自軍にクリティカルが発生しなかったAND行動タイプがスキルANDトークンが5のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,1101,7",
+        "battleConditionSetMstId": 4217,
+        "description": "行動者は敵AND自軍にクリティカルが発生しなかったAND行動タイプが必殺ANDトークンが5のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "893,892,2",
+        "battleConditionSetMstId": 4223,
+        "description": "自分にシールドが付与されているときAND 攻撃された時AND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "2,5,2362,1507",
+        "battleConditionSetMstId": 4225,
+        "description": "行動者は敵AND 行動タイプが通常攻撃AND 一度の攻撃で自軍に3体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,6,2362,1507",
+        "battleConditionSetMstId": 4226,
+        "description": "行動者は敵AND 行動タイプがスキル攻撃AND 一度の攻撃で自軍に3体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,7,2362,1507",
+        "battleConditionSetMstId": 4227,
+        "description": "行動者は敵AND 行動タイプは必殺技AND 一度の攻撃で自軍に3体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,5,2364,1507",
+        "battleConditionSetMstId": 4228,
+        "description": "行動者は敵AND 行動タイプが通常攻撃AND 一度の攻撃で自軍に4体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,6,2364,1507",
+        "battleConditionSetMstId": 4229,
+        "description": "行動者は敵AND 行動タイプがスキル攻撃AND 一度の攻撃で自軍に4体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,7,2364,1507",
+        "battleConditionSetMstId": 4230,
+        "description": "行動者は敵AND 行動タイプは必殺技AND 一度の攻撃で自軍に4体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,5,2365,1507",
+        "battleConditionSetMstId": 4231,
+        "description": "行動者は敵AND 行動タイプが通常攻撃AND 一度の攻撃で自軍に5体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,6,2365,1507",
+        "battleConditionSetMstId": 4232,
+        "description": "行動者は敵AND 行動タイプがスキル攻撃AND 一度の攻撃で自軍に5体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2,7,2365,1507",
+        "battleConditionSetMstId": 4233,
+        "description": "行動者は敵AND 行動タイプは必殺技AND 一度の攻撃で自軍に5体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
     }
 ]

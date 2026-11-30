@@ -912,6 +912,7 @@
                     "regionId": 5
                 }
             ],
+            "scene0SeriesReleaseTime": "2026-11-30T09:00:00+09:00",
             "series": [
                 {
                     "name": "Not set",
@@ -934,6 +935,10 @@
                     "seriesId": 4
                 },
                 {
+                    "name": "Puella Magi Madoka Magica: Scene 0",
+                    "seriesId": 5
+                },
+                {
                     "name": "Puella Magi Madoka Magica -Rebellion-",
                     "seriesId": 9
                 },
@@ -944,6 +949,10 @@
                 {
                     "name": "Sorana Magica: Our Fates, Our Futures",
                     "seriesId": 11
+                },
+                {
+                    "name": "Puella Magi Kazumi Magica: The Innocent Malice",
+                    "seriesId": 12
                 },
                 {
                     "name": "Collab",
@@ -986,6 +995,7 @@
         },
         "explorationConfig": {
             "bulkSkipReleaseTime": "2026-08-28T22:00:00+09:00",
+            "kazumiReleaseTime": "2026-11-30T12:00:00+09:00",
             "soranaReleaseTime": "2026-09-28T19:00:00+09:00",
             "totalPowerSkipRate": 100
         },
@@ -1757,11 +1767,12 @@
             "monthlyResetSkipSeriesMstIdList": [
                 1008
             ],
+            "shopRenewalReleaseTime": "2026-11-30T12:00:00+09:00",
             "timeSaleLimitHours": 72
         },
         "soloRaidConfig": {
             "aroundMyselfRankingViewNumber": 50,
-            "battleTimeLimitSec": 86400,
+            "battleTimeLimitSec": 3600,
             "commonBuffPointChargePassiveSkillMstId": 1600000,
             "maxPlayCountPerDay": 3,
             "menuReleaseTime": "2026-03-27T22:00:00+09:00",
@@ -3972,6 +3983,14 @@
                     "releaseStageName": "Corbeau",
                     "releaseTalkFlag": 185,
                     "talkId": 70000302
+                },
+                {
+                    "fieldStageMstId": 667001,
+                    "isForceIndividualDisplay": false,
+                    "releaseFlag": 243,
+                    "releaseStageName": "Hyades Daybreak Part I",
+                    "releaseTalkFlag": 244,
+                    "talkId": 70000360
                 },
                 {
                     "fieldStageMstId": 618001,

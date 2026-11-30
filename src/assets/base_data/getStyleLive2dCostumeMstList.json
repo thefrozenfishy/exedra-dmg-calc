@@ -784,6 +784,18 @@
         "defaultOption": "",
         "isDefault": true,
         "isExistVoice": true,
+        "name": "Nagisa Momoe - Christmas",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "200733",
+        "sortOrder": 100610,
+        "styleLive2dCostumeMstId": 100610,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": true,
+        "isExistVoice": true,
         "name": "Mabayu Aki - Magical Girl",
         "releaseTime": "2025-09-01T12:00:00+09:00",
         "resourceName": "200930",
@@ -1285,6 +1297,18 @@
     },
     {
         "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": true,
+        "isExistVoice": false,
+        "name": "Rena Minami - Christmas",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "100963",
+        "sortOrder": 101510,
+        "styleLive2dCostumeMstId": 101510,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
         "defaultOption": "\"\"",
         "isDefault": true,
         "isExistVoice": true,
@@ -1305,6 +1329,18 @@
         "resourceName": "101131",
         "sortOrder": 101601,
         "styleLive2dCostumeMstId": 101601,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": true,
+        "isExistVoice": false,
+        "name": "Kaede Akino - Christmas",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "101163",
+        "sortOrder": 101610,
+        "styleLive2dCostumeMstId": 101610,
         "type": 1
     },
     {
@@ -2721,6 +2757,30 @@
         "resourceName": "838431",
         "sortOrder": 114601,
         "styleLive2dCostumeMstId": 114601,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": true,
+        "isExistVoice": false,
+        "name": "Kazumi - Magical Girl",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "401130",
+        "sortOrder": 114701,
+        "styleLive2dCostumeMstId": 114701,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": false,
+        "isExistVoice": false,
+        "name": "Kazumi - Casualwear",
+        "releaseTime": "2026-11-30T12:00:00+09:00",
+        "resourceName": "401131",
+        "sortOrder": 114702,
+        "styleLive2dCostumeMstId": 114702,
         "type": 1
     },
     {

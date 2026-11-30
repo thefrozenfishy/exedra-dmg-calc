@@ -222,6 +222,30 @@
         "uniqueStatePatternMstId": 37
     },
     {
+        "iconName": "battle_icon_unique_044",
+        "name": "Nagisa's Helper",
+        "stateFlipName": "Nagisa's Helper",
+        "uniqueStatePatternMstId": 38
+    },
+    {
+        "iconName": "battle_icon_unique_043",
+        "name": "Gravita",
+        "stateFlipName": "Gravita",
+        "uniqueStatePatternMstId": 39
+    },
+    {
+        "iconName": "battle_icon_unique_045",
+        "name": "Holy Thorns",
+        "stateFlipName": "Holy Thorns",
+        "uniqueStatePatternMstId": 40
+    },
+    {
+        "iconName": "battle_icon_unique_046",
+        "name": "Star Anise",
+        "stateFlipName": "Star Anise",
+        "uniqueStatePatternMstId": 41
+    },
+    {
         "iconName": "battle_icon_unique_013",
         "name": "Dark Field",
         "stateFlipName": "Dark Field",
@@ -264,9 +288,21 @@
         "uniqueStatePatternMstId": 20002
     },
     {
+        "iconName": "battle_icon_element_damage_aqua",
+        "name": "Aqua Chain",
+        "stateFlipName": "Aqua Chain",
+        "uniqueStatePatternMstId": 20003
+    },
+    {
         "iconName": "battle_icon_element_drive_neutral",
         "name": "Void Drive",
         "stateFlipName": "Void Drive",
         "uniqueStatePatternMstId": 30001
+    },
+    {
+        "iconName": "battle_icon_element_drive_forest",
+        "name": "Forest Drive",
+        "stateFlipName": "Forest Drive",
+        "uniqueStatePatternMstId": 30002
     }
 ]

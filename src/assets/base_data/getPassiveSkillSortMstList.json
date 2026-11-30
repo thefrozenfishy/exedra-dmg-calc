@@ -1236,6 +1236,30 @@
         "sortOrder": 310
     },
     {
+        "passiveSkillSortCategoryMstId": 119,
+        "passiveSkillSortMstId": 4207,
+        "skillUniqueId": 4207,
+        "sortOrder": 200
+    },
+    {
+        "passiveSkillSortCategoryMstId": 130,
+        "passiveSkillSortMstId": 4210,
+        "skillUniqueId": 4210,
+        "sortOrder": 310
+    },
+    {
+        "passiveSkillSortCategoryMstId": 111,
+        "passiveSkillSortMstId": 4211,
+        "skillUniqueId": 4211,
+        "sortOrder": 120
+    },
+    {
+        "passiveSkillSortCategoryMstId": 130,
+        "passiveSkillSortMstId": 4212,
+        "skillUniqueId": 4212,
+        "sortOrder": 310
+    },
+    {
         "passiveSkillSortCategoryMstId": 103,
         "passiveSkillSortMstId": 5001,
         "skillUniqueId": 5001,
@@ -1780,6 +1804,30 @@
         "passiveSkillSortMstId": 5091,
         "skillUniqueId": 5091,
         "sortOrder": 50
+    },
+    {
+        "passiveSkillSortCategoryMstId": 126,
+        "passiveSkillSortMstId": 5092,
+        "skillUniqueId": 5092,
+        "sortOrder": 270
+    },
+    {
+        "passiveSkillSortCategoryMstId": 112,
+        "passiveSkillSortMstId": 5093,
+        "skillUniqueId": 5093,
+        "sortOrder": 130
+    },
+    {
+        "passiveSkillSortCategoryMstId": 123,
+        "passiveSkillSortMstId": 5094,
+        "skillUniqueId": 5094,
+        "sortOrder": 240
+    },
+    {
+        "passiveSkillSortCategoryMstId": 119,
+        "passiveSkillSortMstId": 5095,
+        "skillUniqueId": 5095,
+        "sortOrder": 200
     },
     {
         "passiveSkillSortCategoryMstId": 127,

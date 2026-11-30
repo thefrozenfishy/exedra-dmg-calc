@@ -98,5 +98,55 @@
         "characterMstId": 1155,
         "groupId": 2,
         "multiRaidExCharacterBonusMstId": 100210
+    },
+    {
+        "characterMstId": 1001,
+        "groupId": 3,
+        "multiRaidExCharacterBonusMstId": 100301
+    },
+    {
+        "characterMstId": 1003,
+        "groupId": 3,
+        "multiRaidExCharacterBonusMstId": 100302
+    },
+    {
+        "characterMstId": 1004,
+        "groupId": 3,
+        "multiRaidExCharacterBonusMstId": 100303
+    },
+    {
+        "characterMstId": 1006,
+        "groupId": 3,
+        "multiRaidExCharacterBonusMstId": 100304
+    },
+    {
+        "characterMstId": 1011,
+        "groupId": 3,
+        "multiRaidExCharacterBonusMstId": 100305
+    },
+    {
+        "characterMstId": 1015,
+        "groupId": 3,
+        "multiRaidExCharacterBonusMstId": 100306
+    },
+    {
+        "characterMstId": 1016,
+        "groupId": 3,
+        "multiRaidExCharacterBonusMstId": 100307
+    },
+    {
+        "characterMstId": 1023,
+        "groupId": 3,
+        "multiRaidExCharacterBonusMstId": 100308
+    },
+    {
+        "characterMstId": 1133,
+        "groupId": 3,
+        "multiRaidExCharacterBonusMstId": 100309
+    },
+    {
+        "characterMstId": 1150,
+        "groupId": 3,
+        "multiRaidExCharacterBonusMstId": 100310
     }
 ]

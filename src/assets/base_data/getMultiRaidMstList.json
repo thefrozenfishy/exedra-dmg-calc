@@ -328,5 +328,15 @@
         "multiRaidMstId": 33,
         "seasonId": 4,
         "startTime": "2026-11-19T12:00:00+09:00"
+    },
+    {
+        "dailyBonusLotteryRarityGroupId": 103,
+        "endTime": "2026-12-18T11:59:59+09:00",
+        "exCharacterBonusGroupId": 3,
+        "exCharacterBonusPassiveSkillMstId": 1900,
+        "multiRaidBattleBonusGroupId": 8,
+        "multiRaidMstId": 34,
+        "seasonId": 8,
+        "startTime": "2026-12-03T12:00:00+09:00"
     }
 ]

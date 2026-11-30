@@ -3402,6 +3402,13 @@
         "name": ""
     },
     {
+        "bannerLabelMstId": 14,
+        "bannerMstId": 493,
+        "destination": "Gacha",
+        "imageName": "banner_00437",
+        "name": ""
+    },
+    {
         "bannerLabelMstId": 5,
         "bannerMstId": 494,
         "destination": "",
@@ -3413,6 +3420,118 @@
         "bannerMstId": 496,
         "destination": "",
         "imageName": "banner_00433",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 4,
+        "bannerMstId": 497,
+        "destination": "",
+        "imageName": "banner_00439",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 17,
+        "bannerMstId": 498,
+        "destination": "Gacha",
+        "imageName": "banner_00436",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 9,
+        "bannerMstId": 499,
+        "destination": "Gacha",
+        "imageName": "banner_00436",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 10,
+        "bannerMstId": 500,
+        "destination": "Gacha",
+        "imageName": "banner_00436",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 8,
+        "bannerMstId": 501,
+        "destination": "Gacha",
+        "imageName": "banner_00437",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 9,
+        "bannerMstId": 502,
+        "destination": "Gacha",
+        "imageName": "banner_00437",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 11,
+        "bannerMstId": 503,
+        "destination": "Gacha",
+        "imageName": "banner_00437",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 10,
+        "bannerMstId": 504,
+        "destination": "Gacha",
+        "imageName": "banner_00437",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 10,
+        "bannerMstId": 506,
+        "destination": "Gacha",
+        "imageName": "banner_00438",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 510,
+        "destination": "StoryEvent",
+        "imageName": "banner_00434",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 511,
+        "destination": "StoryEvent",
+        "imageName": "banner_00435",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 14,
+        "bannerMstId": 512,
+        "destination": "Gacha",
+        "imageName": "banner_00444",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 513,
+        "destination": "StoryEvent",
+        "imageName": "banner_00429",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 5,
+        "bannerMstId": 515,
+        "destination": "",
+        "imageName": "banner_00441",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 5,
+        "bannerMstId": 517,
+        "destination": "",
+        "imageName": "banner_00443",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 0,
+        "bannerMstId": 518,
+        "destination": "",
+        "imageName": "banner_00446",
         "name": ""
     }
 ]

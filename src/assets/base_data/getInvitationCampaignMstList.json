@@ -34,5 +34,14 @@
         "name": "Invite-a-Friend Campaign",
         "startTime": "2026-08-28T22:00:00+09:00",
         "topImageName": "1"
+    },
+    {
+        "description": "Now's the perfect time to invite friends who are yet to play Magia Exedra and get up to 5,000 Magica Stones! Get invited by a friend to play Magia Exedra and get amazing items!",
+        "endTime": "2027-01-31T11:59:59+09:00",
+        "invitationCampaignMstId": 5,
+        "inviteeUserCreatedTime": "2026-11-23T12:00:00+09:00",
+        "name": "Invite-a-Friend Campaign",
+        "startTime": "2026-11-30T12:00:00+09:00",
+        "topImageName": "1"
     }
 ]

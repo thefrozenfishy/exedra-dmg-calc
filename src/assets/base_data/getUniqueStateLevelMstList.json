@@ -49,6 +49,30 @@
     },
     {
         "conditionCount": 3,
+        "groupId": 20003,
+        "level": 2,
+        "uniqueStateLevelMstId": 200031
+    },
+    {
+        "conditionCount": 8,
+        "groupId": 20003,
+        "level": 3,
+        "uniqueStateLevelMstId": 200032
+    },
+    {
+        "conditionCount": 10,
+        "groupId": 20003,
+        "level": 4,
+        "uniqueStateLevelMstId": 200033
+    },
+    {
+        "conditionCount": 20,
+        "groupId": 20003,
+        "level": 5,
+        "uniqueStateLevelMstId": 200034
+    },
+    {
+        "conditionCount": 3,
         "groupId": 30001,
         "level": 2,
         "uniqueStateLevelMstId": 300011
@@ -58,5 +82,17 @@
         "groupId": 30001,
         "level": 3,
         "uniqueStateLevelMstId": 300012
+    },
+    {
+        "conditionCount": 3,
+        "groupId": 30002,
+        "level": 2,
+        "uniqueStateLevelMstId": 300021
+    },
+    {
+        "conditionCount": 5,
+        "groupId": 30002,
+        "level": 3,
+        "uniqueStateLevelMstId": 300022
     }
 ]
