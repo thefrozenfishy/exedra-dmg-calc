@@ -23,7 +23,7 @@ import { PvPKioku } from "./PvPKioku";
 import { Kioku } from "./Kioku";
 import { BattleType } from "../types/enums"
 import type { RngMode } from "./BattleRng";
-import { actorSkillTypeRestriction, breakRateConditionUsed, critConditionUsed, unitCountConditionsMet } from "./BattleConditionParser";
+import { actorSkillTypeRestriction, breakRateConditionUsed, critConditionUsed, hpConditionsMet, unitCountConditionsMet } from "./BattleConditionParser";
 import type { QuestEnemyAppearance } from "./PvE";
 import { kiokuData } from "../utils/helpers";
 import { passiveDetails, skillDetailsByMstId } from "../utils/skillData";
@@ -33,7 +33,7 @@ import { computeMaxDamageEngine } from "../battle/EngineMaxDamage";
 import { E } from "../battle/engineBundle";
 import { AILMENT_STATE, BENCH_BROKEN_RATE, BENCH_DEF, BenchRng, benchBattle, benchPassive, isSetupTargetRoll, benchSkills, benchStage, benchStyle, keepAilment, keepStates, middleEnemy, type BenchPassiveRow } from "../battle/EngineBench";
 import { collectTeamEffects } from "./MaxDamage";
-import { BENCH_MAX_BREAKS, exCrysIds, kitDetails, kitHasOverBreak, kitLimits, neutralIdentity } from "./KitLimits";
+import { BENCH_FULL_HP_PERCENT, BENCH_HP_PERCENT, BENCH_MAX_BREAKS, exCrysIds, kitDetails, kitHasHpCondition, kitHasOverBreak, kitLimits, neutralIdentity } from "./KitLimits";
 
 export { BENCH_BROKEN_RATE, BENCH_DEF }
 // "Infinite" SP: topped up to this whenever time moves forward. Truly endless SP never ends a chain of battle skills
@@ -52,7 +52,9 @@ export function benchEnemies(count: number): QuestEnemyAppearance[] {
 // crit: the break chart's "100% crit" bar (every ally crits on every hit, SimOptions.teamCrit)
 // maxBreak: the dummies' broken damage rate in % (their max; default BENCH_BROKEN_RATE), the buff chart's "max break"
 // bars of Over Break kits (BENCH_MAX_BREAKS)
-export interface BenchIdentity { element?: KiokuElement, role?: KiokuRole, ailment?: Ailment, crit?: boolean, maxBreak?: number }
+// hp: every ally's HP in % of max HP for the whole run (default BENCH_HP_PERCENT = 10), the "100% HP" bars of kits with
+// own-HP conditions (kitHasHpCondition, BENCH_FULL_HP_PERCENT)
+export interface BenchIdentity { element?: KiokuElement, role?: KiokuRole, ailment?: Ailment, crit?: boolean, maxBreak?: number, hp?: number }
 
 const enemyStatesOf = (ailment?: Ailment): string[] => ailment ? [AILMENT_STATE[ailment]] : []
 
@@ -99,7 +101,7 @@ const gearCrys = (name: string, element: KiokuElement | undefined): number[] =>
 /** A bench unit: the kit at the given levels with its EX crystalis, whatever `args` carries. With `gear`, also the bench
  *  gear (header): crystalis for its stat and element (the identity's element when one is given), portrait and support;
  *  `gear: "break"` the break chart's (BENCH_BREAK_PORTRAIT above). */
-export function benchKioku(args: Omit<KiokuArgs, "crysIDs" | "subCrysIDs"> & Partial<KiokuArgs>, as?: BenchIdentity, gear: boolean | "break" = false): PvPKioku {
+export function benchKioku(args: Omit<KiokuArgs, "crysIDs" | "subCrysIDs"> & Partial<KiokuArgs>, as?: BenchIdentity, gear: boolean | "break" = false, roleStats = true): PvPKioku {
     const bare = { ...args, portrait: undefined, supportKey: undefined, crysIDs: exCrysIds(args.name), subCrysIDs: [] } as KiokuArgs
     const element = (as && "element" in as ? as.element : kiokuData[args.name]?.element) as KiokuElement | undefined
     const geared = gear === "break"
@@ -110,7 +112,8 @@ export function benchKioku(args: Omit<KiokuArgs, "crysIDs" | "subCrysIDs"> & Par
     // Lux given a role (any, Breaker included) also gets that role's stats: the average HP/ATK/DEF of its 5 stars (Lux
     // herself excluded) at her levels, so e.g. an Attacker-identity Lux hits like an average Attacker. Gear adds what the
     // portrait and support add to her own stats (support stats x 0.16, portrait stats, as in Kioku.getBase*).
-    if (as?.role && args.name === LuxMagica) {
+    // `roleStats` false: the identity only (the buff chart's dealers, see LuxBenchCharts.dealer).
+    if (as?.role && args.name === LuxMagica && roleStats) {
         const stats = averageRoleStats(as.role, args)
         if (stats) {
             const plain = gear ? new Kioku(bare) : k
@@ -198,7 +201,8 @@ function matchSupportToIdentity(k: PvPKioku) {
 // each ladder of exclusive ones. Summed per type and skill restriction over all of them, divided by their number.
 // Left out: kit-specific states (UNIQUE_BUFF*, shields, DMG taken down, ...), and buffs only for follow-ups or Ether Blows
 // (Lux has neither). Ultimate- / Battle Skill-only buffs keep that restriction; enemy-count conditions are checked for
-// the run's enemy count; every other condition counts as met (as Max Damage does).
+// the run's enemy count, own-HP conditions for the run's ally HP (hpConditionsMet; Lux's made-up passive has no
+// conditions, so the buffs are fixed per HP); every other condition counts as met (as Max Damage does).
 const SELF_BUFF_TYPES = new Set(["UP_ATK_RATIO", "UP_ATK_ACCUM_RATIO", "UP_GIV_DMG_RATIO", "UP_GIV_DMG_ACCUM_RATIO",
     "UP_CTR_FIXED", "UP_CTR_RATIO", "UP_CTR_ACCUM_RATIO", "UP_CTD_FIXED", "UP_CTD_RATIO", "UP_CTD_ACCUM_RATIO",
     "UP_SPD_RATIO", "UP_SPD_ACCUM_RATIO", "UP_WEAK_ELEMENT_DMG_RATIO", "UP_WEAK_ELEMENT_DMG_ACCUM_RATIO",
@@ -218,8 +222,8 @@ function selfBuffScope(csv: string | undefined, enemies: number): SelfBuffScope 
 
 const selfBuffCache = new Map<string, AverageSelfBuff[]>()
 /** The average self buffs of the 5 star Attackers (see above) at `levels`, against `enemies` enemies. */
-export function averageAttackerSelfBuffs(enemies: number, levels: Pick<KiokuArgs, "ascension" | "kiokuLvl" | "magicLvl" | "heartphialLvl" | "specialLvl">): AverageSelfBuff[] {
-    const key = [enemies, levels.ascension, levels.kiokuLvl, levels.magicLvl, levels.heartphialLvl, levels.specialLvl].join(":")
+export function averageAttackerSelfBuffs(enemies: number, levels: Pick<KiokuArgs, "ascension" | "kiokuLvl" | "magicLvl" | "heartphialLvl" | "specialLvl">, hp = BENCH_HP_PERCENT): AverageSelfBuff[] {
+    const key = [enemies, levels.ascension, levels.kiokuLvl, levels.magicLvl, levels.heartphialLvl, levels.specialLvl, hp].join(":")
     let v = selfBuffCache.get(key)
     if (v) return v
     const names = Object.entries(kiokuData).filter(([, d]) => d.rarity === 5 && d.role === KiokuRole.Attacker).map(([n]) => n)
@@ -230,6 +234,7 @@ export function averageAttackerSelfBuffs(enemies: number, levels: Pick<KiokuArgs
         for (const e of collectTeamEffects([x, filler, filler, filler, filler], 0)) {
             if (e.casterPos !== 0 || e.side !== "ally" || !e.applies || (e.tier && e.tier.rank > 0)) continue
             if (!SELF_BUFF_TYPES.has(e.detail.abilityEffectType)) continue
+            if (!hpConditionsMet(e.detail.startConditionSetIdCsv, hp) || !hpConditionsMet(e.detail.activeConditionSetIdCsv, hp)) continue
             const scope = selfBuffScope(e.detail.activeConditionSetIdCsv, enemies)
             if (!scope) continue
             const k = `${e.detail.abilityEffectType}|${scope}`
@@ -282,7 +287,7 @@ const ailmentOfType = (type: string): Ailment | undefined =>
  *  carries it and the team's ailment conditions are checked against it (the other conditions count as met).
  *  `immune`: ailments the enemies cannot carry (benchImmunities, as in Average Damage): the team's effects that give
  *  them are left out (Max Damage gives every effect as landed, so the dummies' parry alone would not stop them). */
-export function ultimateDamage(allies: PvPKioku[], dealerPos: number, enemyCount: number, ailment?: Ailment, immune: Ailment[] = [], maxBreak = BENCH_BROKEN_RATE): { damage: number, critChance: number } {
+export function ultimateDamage(allies: PvPKioku[], dealerPos: number, enemyCount: number, ailment?: Ailment, immune: Ailment[] = [], maxBreak = BENCH_BROKEN_RATE, hp = BENCH_HP_PERCENT): { damage: number, critChance: number } {
     const { stageId, enemies } = benchStage(enemyCount, immune, false, maxBreak)
     const excluded = immune.length ? new Set(collectTeamEffects(allies, dealerPos, { slipDamage: true })
         .filter(e => immune.includes(ailmentOfType(e.detail.abilityEffectType)!)).map(e => e.key)) : undefined
@@ -294,6 +299,7 @@ export function ultimateDamage(allies: PvPKioku[], dealerPos: number, enemyCount
         onlyPos: dealerPos,
         enemyStates: enemyStatesOf(ailment),
         excluded,
+        allyHpPercent: hp, // every ally at the run's HP, own-HP conditions evaluated (BenchIdentity.hp)
     })
     const ult = result.members[dealerPos]?.skills.find(s => s.type === TargetType.specialId)
     return { damage: ult?.total.crit ?? 0, critChance: ult?.critChance ?? 0 }
@@ -307,6 +313,7 @@ export interface SimOptions {
     ailment?: Ailment   // every enemy carries this ailment for the whole run
     immune?: Ailment[]  // ailments that never land on the enemies (100% parry on the dummies), see benchImmunities
     maxBreak?: number   // the dummies' broken damage rate in % (initial = max), default BENCH_BROKEN_RATE
+    allyHp?: number     // [BENCH] every ally's HP in % of max HP, set again before every action (default BENCH_HP_PERCENT)
     // [BENCH] Filled with the dealer's damage at these other broken rates (%), from this same battle: every hit it lands
     // on a broken dummy rescaled by (rate' + Over Break) / (rate + Over Break), see trackBrokenHits. Only valid when the
     // team plays the same at every rate (breakRateSafe); damage runs only. Scaled like the result (perAv).
@@ -511,9 +518,22 @@ export function simulatedDealerDamage(allies: PvPKioku[], dealerPos: number, ene
     let lastRefill = -1
     let primed = !breakRun
     const enemyUnits = () => [...director.battleUnitBundle.enemyList] as any[]
-    // before every action: the kept states, and (break runs) a broken dummy recovers
+    // [BENCH] Ally HP fixed at the run's share of max HP (BenchIdentity.hp), like the SP refill: set at setup (before the
+    // battle-start passives) and again before every action, so heals, HP costs and max HP changes don't move it and every
+    // own-HP condition is judged at that HP (BattleUnit.CalculationHpRate = HP * 100 / MaxHP). Rounded up so that
+    // "HP >= X%" holds at X%, at least 1.
+    const allyHp = opts.allyHp ?? BENCH_HP_PERCENT
+    const setAllyHp = (d: any) => {
+        for (const u of d.battleUnitBundle.allyList) {
+            if (u.IsDead) continue
+            const max = u._MaxHP
+            u._HP = Math.min(max, Math.max(1, Math.ceil(max * allyHp / 100)))
+        }
+    }
+    // before every action: the kept states, the allies' HP, and (break runs) a broken dummy recovers
     const prepare = (d: any) => {
         keep(d)
+        setAllyHp(d)
         if (opts.teamCrit) for (const u of d.battleUnitBundle.allyList) u._BattleParameter._CTR = Math.max(u._BattleParameter._CTR, 1000)
         if (breakRun) for (const u of enemyUnits()) if (u._BreakPoint.get_IsBreak()) recoverBreak(u)
     }
@@ -617,7 +637,7 @@ export function simulatedDealerDamage(allies: PvPKioku[], dealerPos: number, ene
 
 // ── The two Kioku Grid charts ──
 
-const identityKey = (id: BenchIdentity) => `${id.element ?? "-"}/${id.role ?? "-"}/${id.ailment ?? "-"}${id.crit ? "/crit" : ""}${id.maxBreak && id.maxBreak !== BENCH_BROKEN_RATE ? `/b${id.maxBreak}` : ""}`
+const identityKey = (id: BenchIdentity) => `${id.element ?? "-"}/${id.role ?? "-"}/${id.ailment ?? "-"}${id.crit ? "/crit" : ""}${id.maxBreak && id.maxBreak !== BENCH_BROKEN_RATE ? `/b${id.maxBreak}` : ""}${id.hp !== undefined && id.hp !== BENCH_HP_PERCENT ? `/h${id.hp}` : ""}`
 
 /** Max Burst and Average Damage: an ailment the kit reacts to is a question of whether the enemies CAN carry it, not of who puts it
  *  there. A run without that ailment makes the enemies immune to it, so a kit that applies it itself and reacts to it
@@ -670,25 +690,31 @@ export class LuxBenchCharts {
     }
 
     // The dealer / reference Lux: bench gear plus the average Attacker self buffs (they depend on the enemy count).
-    private gearedLux(as: BenchIdentity, enemies: number): PvPKioku {
-        const k = benchKioku(this.luxArgs, as, true)
-        giveSelfBuffs(k, averageAttackerSelfBuffs(enemies, this.attackerLevels))
+    // The average Attacker self buffs depend on the run's ally HP (their own-HP conditions, averageAttackerSelfBuffs).
+    private gearedLux(as: BenchIdentity, enemies: number, hp?: number, roleStats = true): PvPKioku {
+        const k = benchKioku(this.luxArgs, as, true, roleStats)
+        giveSelfBuffs(k, averageAttackerSelfBuffs(enemies, this.attackerLevels, hp))
         return k
     }
 
+    // Buff chart dealer: Lux's own stats whatever role she is tested as (user's choice, 2026-11-30): a bar then differs
+    // from the plain bar only by the effects it tests. With the role's average stats, an Attacker dealer also changed
+    // what the support's other buffs were worth (Helpers on Parade's additional DMG, one hit at 40% ATK, is a smaller
+    // share of a stronger dealer's Ultimate: her Attacker bar sat 11 points under her plain bar at 10% HP, where her
+    // Attacker-only buff does no damage). How hard each role hits is the damage dealer chart's business (roleReference).
     private dealer(id: BenchIdentity, enemies: number): PvPKioku {
-        const key = `${enemies}:${identityKey({ element: id.element, role: id.role })}`
+        const key = `${enemies}:${identityKey({ element: id.element, role: id.role, hp: id.hp })}`
         let k = this.dealers.get(key)
-        if (!k) this.dealers.set(key, k = this.gearedLux({ element: id.element, role: id.role }, enemies))
+        if (!k) this.dealers.set(key, k = this.gearedLux({ element: id.element, role: id.role }, enemies, id.hp, false))
         return k
     }
 
     // Attacker chart baseline: Lux as the dealer with the average 5 star Attacker stats, the same for every role, so the
     // bars of all roles share one 0% line (a per-role baseline made a Defender's 0% a third of an Attacker's).
-    private roleReference(role: KiokuRole, enemies: number): PvPKioku {
-        const key = `${enemies}:${role}`
+    private roleReference(role: KiokuRole, enemies: number, hp?: number): PvPKioku {
+        const key = `${enemies}:${role}:${hp ?? BENCH_HP_PERCENT}`
         let k = this.references.get(key)
-        if (!k) this.references.set(key, k = this.gearedLux({ role }, enemies))
+        if (!k) this.references.set(key, k = this.gearedLux({ role }, enemies, hp))
         return k
     }
 
@@ -702,9 +728,9 @@ export class LuxBenchCharts {
     // something else in it is random (proc chances, random targets).
     // `spOut`: filled with the dealer's SP cost over the run, averaged the same way.
     // `alt`: also the dealer's damage at these other broken rates, from the same battles (SimOptions.altBreaks).
-    private simTotal(team: PvPKioku[], enemies: number, ailment?: Ailment, immune: Ailment[] = [], measure: SimOptions["measure"] = "damage", spOut?: { cost: number }, teamCrit = false, maxBreak?: number, alt?: { rates: number[], totals: number[] }): number {
+    private simTotal(team: PvPKioku[], enemies: number, ailment?: Ailment, immune: Ailment[] = [], measure: SimOptions["measure"] = "damage", spOut?: { cost: number }, teamCrit = false, maxBreak?: number, alt?: { rates: number[], totals: number[] }, hp?: number): number {
         const expectedCrits = !team.some(k => kitReactsToCrits(k))
-        const base = { av: this.opts.av, infiniteSp: this.opts.infiniteSp, expectedCrits, ailment, immune, perAv: true, measure, teamCrit, maxBreak }
+        const base = { av: this.opts.av, infiniteSp: this.opts.infiniteSp, expectedCrits, ailment, immune, perAv: true, measure, teamCrit, maxBreak, allyHp: hp }
         const report = { random: false }
         const sp = { cost: 0 }
         const altRun = alt && { rates: alt.rates, totals: [] as number[] }
@@ -728,49 +754,52 @@ export class LuxBenchCharts {
 
     /** The dealer's average damage at each of these dummy broken rates: one set of battles at BENCH_BROKEN_RATE with the
      *  others rescaled from it when the team plays the same at every rate (breakRateSafe), else battles per rate. */
-    private simBreaks(team: PvPKioku[], enemies: number, ailment: Ailment | undefined, immune: Ailment[], rates: number[]): Map<number, number> {
+    private simBreaks(team: PvPKioku[], enemies: number, ailment: Ailment | undefined, immune: Ailment[], rates: number[], hp?: number): Map<number, number> {
         const out = new Map<number, number>()
         if (!breakRateSafe(team)) {
-            for (const r of rates) out.set(r, this.simTotal(team, enemies, ailment, immune, "damage", undefined, false, r))
+            for (const r of rates) out.set(r, this.simTotal(team, enemies, ailment, immune, "damage", undefined, false, r, undefined, hp))
             return out
         }
         const alt = { rates: rates.filter(r => r !== BENCH_BROKEN_RATE), totals: [] as number[] }
-        out.set(BENCH_BROKEN_RATE, this.simTotal(team, enemies, ailment, immune, "damage", undefined, false, BENCH_BROKEN_RATE, alt))
+        out.set(BENCH_BROKEN_RATE, this.simTotal(team, enemies, ailment, immune, "damage", undefined, false, BENCH_BROKEN_RATE, alt, hp))
         alt.rates.forEach((r, i) => out.set(r, alt.totals[i]))
         return out
     }
 
-    private cachedUlt(key: string, team: () => PvPKioku[], enemies: number, ailment?: Ailment, immune: Ailment[] = [], maxBreak?: number) {
+    private cachedUlt(key: string, team: () => PvPKioku[], enemies: number, ailment?: Ailment, immune: Ailment[] = [], maxBreak?: number, hp?: number) {
         key += `:${[...immune].sort().join(",")}`
         let v = this.ultBase.get(key)
-        if (!v) this.ultBase.set(key, v = ultimateDamage(team(), 0, enemies, ailment, immune, maxBreak))
+        if (!v) this.ultBase.set(key, v = ultimateDamage(team(), 0, enemies, ailment, immune, maxBreak, hp))
         return v
     }
 
     // cachedSim for every rate at once (simBreaks); `keyOf(rate)` is cachedSim's key of that rate
-    private cachedSimBreaks(keyOf: (rate: number) => string, team: () => PvPKioku[], enemies: number, ailment: Ailment | undefined, immune: Ailment[], rates: number[]): Map<number, number> {
+    private cachedSimBreaks(keyOf: (rate: number) => string, team: () => PvPKioku[], enemies: number, ailment: Ailment | undefined, immune: Ailment[], rates: number[], hp?: number): Map<number, number> {
         const key = (r: number) => `${keyOf(r)}:${[...immune].sort().join(",")}`
         if (rates.some(r => !this.simBase.has(key(r)))) {
-            for (const [r, v] of this.simBreaks(team(), enemies, ailment, immune, rates)) this.simBase.set(key(r), v)
+            for (const [r, v] of this.simBreaks(team(), enemies, ailment, immune, rates, hp)) this.simBase.set(key(r), v)
         }
         return new Map(rates.map(r => [r, this.simBase.get(key(r))!]))
     }
 
-    private cachedSim(key: string, team: () => PvPKioku[], enemies: number, ailment?: Ailment, immune: Ailment[] = [], maxBreak?: number) {
+    private cachedSim(key: string, team: () => PvPKioku[], enemies: number, ailment?: Ailment, immune: Ailment[] = [], maxBreak?: number, hp?: number) {
         key += `:${[...immune].sort().join(",")}`
         let v = this.simBase.get(key)
-        if (v === undefined) this.simBase.set(key, v = this.simTotal(team(), enemies, ailment, immune, "damage", undefined, false, maxBreak))
+        if (v === undefined) this.simBase.set(key, v = this.simTotal(team(), enemies, ailment, immune, "damage", undefined, false, maxBreak, undefined, hp))
         return v
     }
 
     /** Dealer identities to test a support in: none, then each element / role / element+role its kit is limited to, then
      *  each ailment its kit reacts to, alone and with each of those elements / roles. A kit with Over Break (kitHasOverBreak)
-     *  has every one of those again at each other max break rate (BENCH_MAX_BREAKS; the plain ones are at 500%). */
+     *  has every one of those again at each other max break rate (BENCH_MAX_BREAKS; the plain ones are at 500%). A kit with
+     *  own-HP conditions (kitHasHpCondition) has all of those again with every ally at full HP (withFullHp; the plain ones
+     *  are at BENCH_HP_PERCENT). */
     supportIdentities(x: PvPKioku): BenchIdentity[] {
         const { elements, roles, ailments } = kitRestrictions(x)
         const ids = this.supportIdentitiesAt(elements, roles, ailments)
-        if (!kitHasOverBreak(x)) return ids
-        return [...ids, ...BENCH_MAX_BREAKS.filter(b => b !== BENCH_BROKEN_RATE).flatMap(maxBreak => ids.map(id => ({ ...id, maxBreak })))]
+        const breaks = !kitHasOverBreak(x) ? ids
+            : [...ids, ...BENCH_MAX_BREAKS.filter(b => b !== BENCH_BROKEN_RATE).flatMap(maxBreak => ids.map(id => ({ ...id, maxBreak })))]
+        return withFullHp(x, breaks)
     }
 
     private supportIdentitiesAt(elements: KiokuElement[], roles: KiokuRole[], ailments: Ailment[]): BenchIdentity[] {
@@ -783,9 +812,10 @@ export class LuxBenchCharts {
         return [...unit, ...ailments.flatMap(ailment => unit.map(id => ({ ...id, ailment })))]
     }
 
-    /** Attacker chart: the character's own identity, then each ailment its kit reacts to. */
+    /** Attacker chart: the character's own identity, then each ailment its kit reacts to (all again at full HP for a kit
+     *  with own-HP conditions, withFullHp). */
     attackerIdentities(x: PvPKioku): BenchIdentity[] {
-        return [{}, ...kitRestrictions(x).ailments.map(ailment => ({ ailment }))]
+        return withFullHp(x, [{}, ...kitRestrictions(x).ailments.map(ailment => ({ ailment }))])
     }
 
     // The dealer's element / role when none is tested: Lux's own (Light, Breaker) unless the kit is limited to it, then
@@ -799,7 +829,7 @@ export class LuxBenchCharts {
     // A tested identity as the dealer actually is: untested parts replaced by the neutral ones.
     private resolve(id: BenchIdentity, x: PvPKioku): BenchIdentity {
         const n = this.neutral(x)
-        return { element: id.element ?? n.element, role: id.role ?? n.role, ailment: id.ailment, maxBreak: id.maxBreak }
+        return { element: id.element ?? n.element, role: id.role ?? n.role, ailment: id.ailment, maxBreak: id.maxBreak, hp: id.hp }
     }
 
     supportMax(x: PvPKioku, enemies = 1, ids = this.supportIdentities(x)): BenchRow[] {
@@ -807,8 +837,8 @@ export class LuxBenchCharts {
         return ids.map(id => {
             const dealer = this.dealer(this.resolve(id, x), enemies)
             const immune = benchImmunities(kitAilments, id.ailment)
-            const base = this.cachedUlt(`s:${enemies}:${identityKey(this.resolve(id, x))}`, () => this.team(dealer), enemies, id.ailment, immune, id.maxBreak)
-            const v = ultimateDamage(this.team(dealer, x), 0, enemies, id.ailment, immune, id.maxBreak)
+            const base = this.cachedUlt(`s:${enemies}:${identityKey(this.resolve(id, x))}`, () => this.team(dealer), enemies, id.ailment, immune, id.maxBreak, id.hp)
+            const v = ultimateDamage(this.team(dealer, x), 0, enemies, id.ailment, immune, id.maxBreak, id.hp)
             return { ...id, gain: pctGain(v.damage, base.damage), critRate: v.critChance }
         })
     }
@@ -825,14 +855,14 @@ export class LuxBenchCharts {
             const immune = benchImmunities(kitAilments, id.ailment)
             const rates = ratesOf.get(plainKey(id))!
             if (rates.length < 2) {
-                const base = this.cachedSim(`s:${enemies}:${identityKey(this.resolve(id, x))}`, () => this.team(dealer), enemies, id.ailment, immune, id.maxBreak)
-                return { ...id, gain: pctGain(this.simTotal(this.team(dealer, x), enemies, id.ailment, immune, "damage", undefined, false, id.maxBreak), base) }
+                const base = this.cachedSim(`s:${enemies}:${identityKey(this.resolve(id, x))}`, () => this.team(dealer), enemies, id.ailment, immune, id.maxBreak, id.hp)
+                return { ...id, gain: pctGain(this.simTotal(this.team(dealer, x), enemies, id.ailment, immune, "damage", undefined, false, id.maxBreak, undefined, id.hp), base) }
             }
             const rate = id.maxBreak ?? BENCH_BROKEN_RATE
             const at = (r: number): BenchIdentity => ({ ...id, maxBreak: r === BENCH_BROKEN_RATE ? undefined : r })
-            const base = this.cachedSimBreaks(r => `s:${enemies}:${identityKey(this.resolve(at(r), x))}`, () => this.team(dealer), enemies, id.ailment, immune, rates)
+            const base = this.cachedSimBreaks(r => `s:${enemies}:${identityKey(this.resolve(at(r), x))}`, () => this.team(dealer), enemies, id.ailment, immune, rates, id.hp)
             let mine = withX.get(plainKey(id))
-            if (!mine) withX.set(plainKey(id), mine = this.simBreaks(this.team(dealer, x), enemies, id.ailment, immune, rates))
+            if (!mine) withX.set(plainKey(id), mine = this.simBreaks(this.team(dealer, x), enemies, id.ailment, immune, rates, id.hp))
             return { ...id, gain: pctGain(mine.get(rate)!, base.get(rate)!) }
         })
     }
@@ -841,8 +871,8 @@ export class LuxBenchCharts {
         const kitAilments = kitRestrictions(x).ailments
         return ids.map(id => {
             const immune = benchImmunities(kitAilments, id.ailment)
-            const base = this.cachedUlt(`a:${enemies}:${id.ailment ?? "-"}`, () => this.team(this.roleReference(KiokuRole.Attacker, enemies)), enemies, id.ailment, immune)
-            const v = ultimateDamage(this.team(x), 0, enemies, id.ailment, immune)
+            const base = this.cachedUlt(`a:${enemies}:${id.ailment ?? "-"}:${id.hp ?? BENCH_HP_PERCENT}`, () => this.team(this.roleReference(KiokuRole.Attacker, enemies, id.hp)), enemies, id.ailment, immune, undefined, id.hp)
+            const v = ultimateDamage(this.team(x), 0, enemies, id.ailment, immune, undefined, id.hp)
             return { ...id, gain: pctGain(v.damage, base.damage), critRate: v.critChance }
         })
     }
@@ -851,8 +881,8 @@ export class LuxBenchCharts {
         const kitAilments = kitRestrictions(x).ailments
         return ids.map(id => {
             const immune = benchImmunities(kitAilments, id.ailment)
-            const base = this.cachedSim(`a:${enemies}:${id.ailment ?? "-"}`, () => this.team(this.roleReference(KiokuRole.Attacker, enemies)), enemies, id.ailment, immune)
-            return { ...id, gain: pctGain(this.simTotal(this.team(x), enemies, id.ailment, immune), base) }
+            const base = this.cachedSim(`a:${enemies}:${id.ailment ?? "-"}:${id.hp ?? BENCH_HP_PERCENT}`, () => this.team(this.roleReference(KiokuRole.Attacker, enemies, id.hp)), enemies, id.ailment, immune, undefined, id.hp)
+            return { ...id, gain: pctGain(this.simTotal(this.team(x), enemies, id.ailment, immune, "damage", undefined, false, undefined, undefined, id.hp), base) }
         })
     }
 
@@ -866,10 +896,14 @@ export class LuxBenchCharts {
         return ids.map(id => {
             const immune = benchImmunities(kitAilments, id.ailment)
             const sp = { cost: 0 }
-            const brk = this.simTotal(this.team(x), enemies, id.ailment, immune, "break", sp, !!id.crit)
+            const brk = this.simTotal(this.team(x), enemies, id.ailment, immune, "break", sp, !!id.crit, undefined, undefined, id.hp)
             return { ...id, gain: brk * 100 / this.opts.av, sp: sp.cost * 100 / this.opts.av }
         })
     }
 }
+
+/** Kits with own-HP conditions (kitHasHpCondition): every identity again with every ally at full HP (BenchIdentity.hp). */
+const withFullHp = (x: PvPKioku, ids: BenchIdentity[]): BenchIdentity[] =>
+    kitHasHpCondition(x) ? [...ids, ...ids.map(id => ({ ...id, hp: BENCH_FULL_HP_PERCENT }))] : ids
 
 const pctGain = (value: number, base: number) => base > 0 ? (value / base - 1) * 100 : 0

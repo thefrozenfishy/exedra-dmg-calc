@@ -25,6 +25,9 @@
 // Self / Actor: the dealer's own effects' start conditions and every state's active conditions) are kept, so the game's
 // checker evaluates them ([CONFIRMED 3.19] BattleUnitConditionChecker.Check case 2 -> BattleUnit.CalculationHpRate
 // 0x13AA310 = HP * 100 / MaxHP). The other allies stay at full HP; their own HP conditions count as met as before.
+// Ally HP (MaxDmgOptions.allyHpPercent, the Kioku Grid bench): every ally's HP is set to that share (the dealer's to
+// dealerHpPercent when both are set) and the HP-ratio conditions on Self / Actor are kept for every caster, so a
+// support's "if own HP >= 80%" is evaluated too.
 //
 // Random draws: crits forced on / off (avg = the per-enemy blend with the engine's own crit chance), every effect lands,
 // random targets go to the main target. Enemy HP is set out of reach so nothing dies mid-skill.
@@ -161,14 +164,25 @@ function clearConditions(effect: any, follow?: Set<string>, hp?: { start: boolea
 // ([CONFIRMED 3.19] UnitStateBase.IsActive(BattleUnit) 0x16dfba0), the dealer for the buffs that count.
 const DEALER_HP_CONDITION = (c: any) => c._CompareContent === 2 && (c._CompareTarget === 1 /* Self */ || c._CompareTarget === 2 /* Actor */)
 
-/** MaxDmgOptions.dealerHpPercent: the dealer's HP as that share of its current max HP (at least 1, rounded up so that
- *  "HP >= X%" holds at X%). Set again after the team's effects, which can raise the max HP (BattleUnit.UpdateParameter). */
+/** MaxDmgOptions.dealerHpPercent / allyHpPercent: the dealer's (every ally's) HP as that share of its current max HP (at
+ *  least 1, rounded up so that "HP >= X%" holds at X%). Set again after the team's effects, which can raise the max HP
+ *  (BattleUnit.UpdateParameter). */
 function setDealerHp(b: Built): void {
-    const pct = b.dealerHp
-    if (pct === undefined || !b.dealer) return
-    const max = b.dealer._MaxHP
-    b.dealer._HP = Math.min(max, Math.max(1, Math.ceil(max * Math.min(100, Math.max(0, pct)) / 100)))
+    const set = (u: any, pct: number | undefined) => {
+        if (pct === undefined || !u) return
+        const max = u._MaxHP
+        u._HP = Math.min(max, Math.max(1, Math.ceil(max * Math.min(100, Math.max(0, pct)) / 100)))
+    }
+    if (b.allyHp !== undefined) for (const u of b.allies) if (u !== b.dealer) set(u, b.allyHp)
+    set(b.dealer, b.dealerHp ?? b.allyHp)
 }
+
+/** Whether HP-ratio conditions on Self / Actor are evaluated: in start conditions of effects `caster` casts, and in
+ *  active conditions. */
+const hpKept = (b: Built, caster: any) => ({
+    start: b.allyHp !== undefined || (b.dealerHp !== undefined && caster === b.dealer),
+    active: b.allyHp !== undefined || b.dealerHp !== undefined,
+})
 
 // App rule: an active condition "the holder has state X" (Self.AbilityEffect(12) contains X) where X is a single-target
 // ally buff the team gives (e.g. Hollow Woman's ascension 2: weakness DMG +30% while the holder has CUTOUT) is kept
@@ -207,7 +221,7 @@ function keepHolderConditions(sets: any[] | null, keep: (c: any) => boolean): an
     return out
 }
 
-interface Built { d: any, dic: Map<number, any>, allies: any[], enemies: (any | undefined)[], main: any, dealer: any, dealerHp?: number }
+interface Built { d: any, dic: Map<number, any>, allies: any[], enemies: (any | undefined)[], main: any, dealer: any, dealerHp?: number, allyHp?: number }
 
 interface Ctx {
     setup: EngineBattleSetup
@@ -273,7 +287,7 @@ function buildBattle(ctx: Ctx, dealerPos: number, rnd: MaxDamageRandom): Built {
     if (ctx.ailmentGive.length) giveAilmentStates(d, enemyUnits, ctx.ailmentGive)
     const main = enemies[ctx.mainIdx] ?? enemies.find(Boolean) ?? enemyUnits[0]
     rnd.mainId = main?._Id ?? 0
-    const b: Built = { d, dic, allies, enemies, main, dealer: allies[dealerPos], dealerHp: ctx.opts.dealerHpPercent }
+    const b: Built = { d, dic, allies, enemies, main, dealer: allies[dealerPos], dealerHp: ctx.opts.dealerHpPercent, allyHp: ctx.opts.allyHpPercent }
     setDealerHp(b)
     return b
 }
@@ -409,8 +423,7 @@ function effectValueRate(caster: any, effect: any): number {
 function launchOnce(b: Built, e: MaxDmgEffect, caster: any, info: any, main: any = b.main, friend: any = b.dealer, follow?: Set<string>): number | undefined {
     const effect = E.AbilityEffectFactory.Create(info, false)
     if (!effect) return undefined
-    const hp = b.dealerHp !== undefined
-    clearConditions(effect, follow, { start: hp && caster === b.dealer, active: hp })
+    clearConditions(effect, follow, hpKept(b, caster))
     const rate = effectValueRate(caster, effect)
     const check = new E.BattleConditionUtils_ConditionCheckDataBundle().ctor()
     check._GameDirector = b.d
@@ -627,7 +640,7 @@ function runOnce(ctx: Ctx, dealerPos: number, pick: SkillPick, crit: boolean, ef
             if (!unitCountConditionsMet([eff._StartConditionSetIdCsv], ctx.allyCount, ctx.enemyApps.length)) return false
             return true
         })
-        own.forEach(eff => clearConditions(eff, undefined, b.dealerHp !== undefined ? { start: true, active: true } : undefined))
+        own.forEach(eff => clearConditions(eff, undefined, hpKept(b, b.dealer)))
         skill.launcher._AbilityEffectList = own
         const p = b.enemies.map(u => u ? Math.min(1, Math.max(0, (b.dealer.GetProcessedCtr() + u.GetProcessedRcvCtr(b.dealer)) / 100)) : 0)
         const mainP = b.main ? b.dealer.GetProcessedCtr() + b.main.GetProcessedRcvCtr(b.dealer) : 0

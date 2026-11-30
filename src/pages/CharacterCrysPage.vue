@@ -135,6 +135,11 @@ import { useSetting } from "../store/settingsStore"
 import ImageActionsToolbar from '../components/ImageActionsToolbar.vue'
 import { useFriendStore } from "../store/friendStore"
 import CrysDataImport from '../components/CrysDataImport.vue'
+import { kiokuData } from '../utils/helpers'
+
+const kiokuEpById = new Map(Object.values(kiokuData).map(k => [k.id, k.ep]))
+// MP recovery is useless without an MP gauge: 3★ kioku have ep 0, and BP users (bp > 0) run on BP instead of MP
+const MP_ONLY_CRYS = ["Mana Infusion++"].map(n => n.toLowerCase())
 
 function getCrysElement(crys: CrystalisData): KiokuElement | undefined {
     return elementMap[passiveDetails[crys.value1 * 100 + 1].element]
@@ -229,6 +234,7 @@ const rosterCharacterCrysRows = computed(() => {
             const totalCrysCount = countedCrys.length
 
             const wanted = new Set((IMPORTANT_CRYS[char.role] ?? []).map(n => n.toLowerCase()))
+            if (!kiokuEpById.get(char.id)) MP_ONLY_CRYS.forEach(n => wanted.delete(n))
             const wantsElem = wanted.has(ELEM_WILDCARD.toLowerCase())
             const wantsEX = wanted.has(EX_CRYS.toLowerCase())
 

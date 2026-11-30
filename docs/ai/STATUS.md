@@ -1,7 +1,62 @@
 # Status (update at the end of every session)
 
-_Last updated: 2026-11-30 (2): vortex rule gap (one vortex per user, strict) + Vortex bars on the Kioku Grid; before: 2026-11-30: data drop (4 kioku, Forest Drive, Crisis season 9; no engine change; scheduled run on main); before: 2026-11-27 (2): game 3.25.0 (battle code identical, @rva tags moved; scheduled run on main); before: 2026-11-27: Link Raid quest buff by the Link Raid level, EX bonus on the EX stage only; before: 2026-11-19: Kioku Grid max break bars (Over Break kits), Over Break / Break Gauge Depletion Up archetypes; before: 2026-11-18 (2): ailment toggles in the PvE Max Damage; before: 2026-11-18: enemy buff settings shared + persistent; before: 2026-11-16 (2): enemy buff settings; before: 2026-11-16: Over Break at its cap in Max Damage / Max Burst; before: 2026-11-15 (2): bench precalc speed; before: 2026-11-15: Kioku Grid extra-bar tooltips (effects only that bar gets), Over Break audit; before: 2026-11-12: game 3.24.0 (Element Drive, Drive break bonuses, Over Break ported; scheduled run on main); before: 2026-11-09: per-enemy "Alive" (PvE Simulator + Highest Dmg Calc share the enemy picker); before: 2026-11-05: Highest Dmg Calc "Adds" (enemies summoned mid-fight) toggles; before: 2026-11-02: Crisis score in the PvE Simulator timeline; before: 2026-10-31: Kioku Grid break chart for every character (not only Breakers); before: 2026-10-30 (2): stage-mode buffs in Max Damage / Highest Dmg Calc, quest buffs, Link Raid EX bonus; before: 2026-10-30: Kioku Grid damage dealer chart "Break" display; before: 2026-10-29 (5): game 3.22.0 (battle code identical, @rva tags moved; branch claude/version-3.22.0); before: 2026-10-29 (3): Best SA Team calculator speed (~60x on a large search); before: 2026-10-29 (2): Kioku Grid "Multiple ascensions", merged equal variant bars, precalculated bench file; before: 2026-10-29: Kioku Grid bench gear + average Attacker self buffs on Lux; before: 2026-10-24 (3): second-generation engine and Fight Solver removed (branch `remove-gen2`); before: 2026-10-24 (battle-start passive order: kit -> portrait -> support -> crys; before: Kioku Grid ailment bars: 112/305/309 conditions, Max Damage enemies carry Weakness/Stun); before: 2026-10-15 (game 3.21.0: dumped + decompiled by Claude on Windows, engine re-ported to 3.21.0; branch claude/version-3.21.0); before: 2026-10-14 (Max Damage + Kioku Grid bench on the 1:1 engine); before: 2026-10-10 (1:1 port in src/engine started); before: 2026-10-03 (passive states per giver, UP_HP_FIXED max HP; earlier: duplicate active-skill states); before: 2026-10-02 (game 3.19.1: version diff + newsletter, Magic Seal, break/notice team conditions, IMM_SLIP_DMG burst; branch claude/version-3.19.1)._
+_Last updated: 2026-11-30 (5): buff chart dealers keep Lux's own stats in every role; before: 2026-11-30 (4): Kioku Grid at 10% ally HP + 100% HP bars + HP Requirement archetype; before: 2026-11-30 (3): bench battles without round limit (Slow Average Damage); before: 2026-11-30 (2): vortex rule gap (one vortex per user, strict) + Vortex bars on the Kioku Grid; before: 2026-11-30: data drop (4 kioku, Forest Drive, Crisis season 9; no engine change; scheduled run on main); before: 2026-11-27 (2): game 3.25.0 (battle code identical, @rva tags moved; scheduled run on main); before: 2026-11-27: Link Raid quest buff by the Link Raid level, EX bonus on the EX stage only; before: 2026-11-19: Kioku Grid max break bars (Over Break kits), Over Break / Break Gauge Depletion Up archetypes; before: 2026-11-18 (2): ailment toggles in the PvE Max Damage; before: 2026-11-18: enemy buff settings shared + persistent; before: 2026-11-16 (2): enemy buff settings; before: 2026-11-16: Over Break at its cap in Max Damage / Max Burst; before: 2026-11-15 (2): bench precalc speed; before: 2026-11-15: Kioku Grid extra-bar tooltips (effects only that bar gets), Over Break audit; before: 2026-11-12: game 3.24.0 (Element Drive, Drive break bonuses, Over Break ported; scheduled run on main); before: 2026-11-09: per-enemy "Alive" (PvE Simulator + Highest Dmg Calc share the enemy picker); before: 2026-11-05: Highest Dmg Calc "Adds" (enemies summoned mid-fight) toggles; before: 2026-11-02: Crisis score in the PvE Simulator timeline; before: 2026-10-31: Kioku Grid break chart for every character (not only Breakers); before: 2026-10-30 (2): stage-mode buffs in Max Damage / Highest Dmg Calc, quest buffs, Link Raid EX bonus; before: 2026-10-30: Kioku Grid damage dealer chart "Break" display; before: 2026-10-29 (5): game 3.22.0 (battle code identical, @rva tags moved; branch claude/version-3.22.0); before: 2026-10-29 (3): Best SA Team calculator speed (~60x on a large search); before: 2026-10-29 (2): Kioku Grid "Multiple ascensions", merged equal variant bars, precalculated bench file; before: 2026-10-29: Kioku Grid bench gear + average Attacker self buffs on Lux; before: 2026-10-24 (3): second-generation engine and Fight Solver removed (branch `remove-gen2`); before: 2026-10-24 (battle-start passive order: kit -> portrait -> support -> crys; before: Kioku Grid ailment bars: 112/305/309 conditions, Max Damage enemies carry Weakness/Stun); before: 2026-10-15 (game 3.21.0: dumped + decompiled by Claude on Windows, engine re-ported to 3.21.0; branch claude/version-3.21.0); before: 2026-10-14 (Max Damage + Kioku Grid bench on the 1:1 engine); before: 2026-10-10 (1:1 port in src/engine started); before: 2026-10-03 (passive states per giver, UP_HP_FIXED max HP; earlier: duplicate active-skill states); before: 2026-10-02 (game 3.19.1: version diff + newsletter, Magic Seal, break/notice team conditions, IMM_SLIP_DMG burst; branch claude/version-3.19.1)._
 
+
+## 2026-11-30 (5): buff chart dealers keep Lux's own stats in every role (user's report + choice)
+
+- Helpers on Parade's Attacker bar sat under her plain bar (AoE Max Burst A5: +139.0 vs +150.4). A role identity gave
+  the Lux dealer that role's average 5 star HP/ATK/DEF (benchKioku, v15), so a role bar changed the dealer as well as
+  the effects it tests. Her ADDITIONAL_DAMAGE (one extra hit at 40% of HER ATK, AdditionalDamageUnitState: damagePower
+  = v1/10, user unit's stats) was x1.175 on the Breaker-stat dealer but x1.122 on the stronger Attacker-stat one (hits
+  grow ~ATK^2 through GetDefenseCorrectedDamage, 0.12 x (10+ATK)/(10+DEF), cap 2); every other buff of hers multiplied
+  the same. At 10% HP her Attacker-only Unique Buff does no damage (its +50% additional DMG needs HP >= 80%).
+- Now (user's choice): LuxBenchCharts.dealer passes roleStats false: every buff chart dealer has Lux's own stats, the
+  identity only decides who receives what (and the element bars still hit in that element). How hard each role hits
+  stays in the damage dealer chart (roleReference keeps the average Attacker stats). The plain dealer changes too (it
+  had Breaker stats as the neutral role).
+- Helpers on Parade AoE (5 enemies), A5, Fast, Max Burst: plain +152.6, Attacker +152.6 (folded), Attacker 100% HP
+  +201.1 (= exactly her Attacker-only additional DMG); Average Damage: plain +260.3, Attacker +326.7 (her Ultimate chain
+  buffs for Attackers, no HP condition). Tooltip line "Dealer has X stats." removed, chart texts updated, HP_TEXT added
+  to all three charts. Still LUX_BENCH_VERSION 32 (not shipped yet). Fixtures 16/16, vue-tsc 220 (unchanged).
+
+## 2026-11-30 (4): Kioku Grid at 10% ally HP, 100% HP bars, HP Requirement archetype (user's request)
+
+- Every bench run has every ally at 10% HP (BENCH_HP_PERCENT, KitLimits) with own-HP conditions evaluated (user's
+  rule: 10% and 100% are the two extremes, so every "HP below X" requirement is in the plain bars and every "HP X or
+  higher" one in the 100% HP bars; first written with 50%, which missed "HP below 50%").
+  Own-HP condition = HP ratio (CompareContent 2) on Self / Actor (BattleConditionParser.hpConditionUsed);
+  "target's HP" (MainTarget / EachTarget) is not one (the enemy in damage effects; dummies are at full HP).
+  - Max Burst: new MaxDmgOptions.allyHpPercent (EngineMaxDamage): every ally's HP set (dealerHpPercent still wins for
+    the dealer) and the Self / Actor HP conditions kept for every caster's start conditions and every active one
+    (hpKept). Before, the bench cleared them all (= met, both "HP >= 80%" and "HP < 50%" at once).
+  - Average Damage / break runs: SimOptions.allyHp, set at setup (before battle-start passives) and before every action
+    like the SP refill [BENCH]: heals, HP costs and max HP changes don't move it.
+  - The dealer / reference Lux's average 5 star Attacker self buffs are filtered by hpConditionsMet at the run's HP
+    (averageAttackerSelfBuffs `hp`): every baseline changes a little (Infinite Cheers' Vortex bar 277.8 -> 279.3).
+- Kits with own-HP conditions (kitHasHpCondition, 31 today) get every identity again at 100% HP (BenchIdentity.hp,
+  identity token `/h100`, all three charts). Helpers on Parade A5, 1 enemy, Fast, buff chart, at 50% (first version): plain Max
+  Burst +150.4 / avg +224.7, Attacker dealer +139.0 / +269.1; 100% Attacker +170.9 / +565.0 (= the old shipped full-HP numbers,
+  identical to 3 decimals). Break chart 48.3 -> 58.0 at 100%.
+- Kioku Grid: an HP bar shows a heart over "100%" under the icon, the plain bars show nothing (labelHp; user's
+  choice, unlike labelMaxBreaks); the max break number now has the small Over Break archetype icon over it. HP bars equal (< 1) to the
+  same bar at 10% are folded. Tooltip lists the effects gained / lost at 100% (KitLimits.kitHpEffects).
+- Archetype `hp` "HP Requirement" (KiokuArchetypes: rows now carry their condition sets): the same 31 kits.
+  public/archetypes/hp.png is a placeholder heart; the user picks the real icon.
+- LUX_BENCH_VERSION 32: the user reruns the whole precalc. Fixtures 16/16, vue-tsc 220 (unchanged), no src/engine change.
+
+## 2026-11-30 (3): Kioku Grid 100-turn runs hit the round limit (user's report: Limiti Esterni A0 above A1-A5)
+
+- Average Damage plays on past the run to the dealer's next turn (perAv: damage x av / nextTurn). The bench battles are
+  quests, and QuestJudgeResultReferee.get_RoundLimit is 100 (0xCB2D20): the Slow run (10,000 AV) reaches it, the battle
+  is lost (CheckBattleFinishBeforeAct 0x1516310) before the dealer's next turn, nextTurn stays 0 and the run is NOT
+  scaled (scale 1 instead of ~0.995). Whether that happens depends on the exact timing, so a faster kit could rank
+  lower: Limiti Esterni A0 (no SPD from ascensions) beat A1-A5 by ~0.5% at 5 enemies although A1's raw damage is higher.
+- Fix (bench only, `EngineBench.benchBattle` onSetup): `judgeResultReferee.get_RoundLimit = () => 0` per battle, as Max
+  Damage's raid battles pass noRoundLimit. Limiti Esterni buff chart, 5 enemies, Slow, plain: A0 26.127 -> 25.482,
+  A1-A3 25.69, A4-A5 25.981 (unchanged). Fast/Medium runs never reach round 100: unchanged. Fixtures 16/16, vue-tsc 220.
+- Shipped file: every character's Slow entries to redo (user runs it): `npx tsx scripts/sim/benchPrecalc.ts --turns 100 --force`
+  BROWSER_CACHE_REV 7.
 
 ## 2026-11-30 (2): vortex rule gap + Vortex bars on the Kioku Grid (user's report: Infinite Cheers' bar "extremely high")
 

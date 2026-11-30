@@ -444,6 +444,12 @@ export function benchBattle(allies: any[], stageId: number, rng: BenchRng, hooks
         // bonus / SPD buffs). It then stays broken at BENCH_BROKEN_RATE: broken units only recover at their own turn
         // start, and the dummies get none within a run.
         onSetup: d => {
+            // [BENCH] no round limit, as Max Damage's raid battles (EngineBattle noRoundLimit). The quest referee's
+            // RoundLimit is 100 ([CONFIRMED 3.19] QuestJudgeResultReferee.get_RoundLimit 0xCB2D20), which the 100-turn
+            // run reaches: CheckBattleFinishBeforeAct (0x1516310) lost the battle while Average Damage played on to the
+            // dealer's next turn (perAv), so some runs got no per-AV scaling and others did (Limiti Esterni A0 ranked
+            // above A1-A5, 5 enemies, Slow). 0 = no limit (the game's own check skips it).
+            d.judgeResultReferee.get_RoundLimit = () => 0
             rng.setupEvents = rng.events.length
             const main = middleEnemy(d)
             if (main) d.targetReferee.allyAttackTargetId = main._Id // the player taps the middle dummy

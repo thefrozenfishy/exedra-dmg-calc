@@ -101,6 +101,9 @@ export interface MaxDmgOptions {
     // Best SA Team calculator ("Attacker HP when using ultimate"): the dealer's HP in % of its max HP; its HP-ratio
     // conditions are evaluated against it instead of assumed met (battle/EngineMaxDamage). undefined = full HP, met.
     dealerHpPercent?: number
+    // every ally's HP in % of its max HP, HP-ratio conditions on Self / Actor evaluated for every caster (battle/EngineMaxDamage;
+    // the Kioku Grid bench: 10 by default, 100 for its HP bars). dealerHpPercent wins for the dealer.
+    allyHpPercent?: number
     // App tools (PvE page's attacker loadout search): only the numbers - no follow-ups, no UI bookkeeping (blend groups,
     // where each effect landed).
     scoreOnly?: boolean
