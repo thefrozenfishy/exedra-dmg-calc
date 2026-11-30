@@ -9,7 +9,7 @@
 // simulated in the visitor's browser.
 import type { BenchRow } from "../models/LuxBench"
 
-export const LUX_BENCH_VERSION = 31 // 8: expected-crit battles, battle length toggle; 9: Average Damage ailment immunity; 10: A0 Lux fillers; 11: element-identity dealers hit in that element; 12: Average Damage per AV; 13: EX crys, instant effects with a turn count, poison count conditions, kit special cases; 14: A0 Lux dealer in the buff chart; 15: role-identity Lux dealers get the average 5 star stats of that role; 16: Breaker included; 17: attacker chart baseline per role; 18: 1:1 engine (game-data dummies, rolled crits); 19: no filler Lux, adaptive seeds, expected-crit mod; 20: 5-unit teams again, expected crits unless a kit reacts to crits (then 10 rolled seeds); 21: Max Damage keeps who-may-hold conditions (role / element / unique buff); 22: Max Damage evaluates enemy / ally count conditions; 23: vortex always pops, one vortex per vortex user; 24: a vortex owner gets its own self buffs; 25: DoT ailments given and popped by IMM_SLIP_DMG; 26: ailment conditions 112/305/309 detected (Sacred Gift, ...), Max Damage enemies carry Weakness/Stun for real, Max Burst immunities like Average Damage, Average Damage dummies start unbroken (first hit breaks them); 27: battle-start passive order kit -> portrait -> support -> crystalis; 28: attacker chart baseline is the Attacker-stat Lux for every role; 29: forced recalc; 30: bench gear for everyone (crystalis, portrait, support) + average 5 star Attacker self buffs on the dealer / reference Lux; 31: the bench support gives its stats only, never its passive (supportStatsOnly)
+export const LUX_BENCH_VERSION = 32 // 8: expected-crit battles, battle length toggle; 9: Average Damage ailment immunity; 10: A0 Lux fillers; 11: element-identity dealers hit in that element; 12: Average Damage per AV; 13: EX crys, instant effects with a turn count, poison count conditions, kit special cases; 14: A0 Lux dealer in the buff chart; 15: role-identity Lux dealers get the average 5 star stats of that role; 16: Breaker included; 17: attacker chart baseline per role; 18: 1:1 engine (game-data dummies, rolled crits); 19: no filler Lux, adaptive seeds, expected-crit mod; 20: 5-unit teams again, expected crits unless a kit reacts to crits (then 10 rolled seeds); 21: Max Damage keeps who-may-hold conditions (role / element / unique buff); 22: Max Damage evaluates enemy / ally count conditions; 23: vortex always pops, one vortex per vortex user; 24: a vortex owner gets its own self buffs; 25: DoT ailments given and popped by IMM_SLIP_DMG; 26: ailment conditions 112/305/309 detected (Sacred Gift, ...), Max Damage enemies carry Weakness/Stun for real, Max Burst immunities like Average Damage, Average Damage dummies start unbroken (first hit breaks them); 27: battle-start passive order kit -> portrait -> support -> crystalis; 28: attacker chart baseline is the Attacker-stat Lux for every role; 29: forced recalc; 30: bench gear for everyone (crystalis, portrait, support) + average 5 star Attacker self buffs on the dealer / reference Lux; 31: the bench support gives its stats only, never its passive (supportStatsOnly); 32: every ally at 10% HP (own-HP conditions evaluated, average Attacker self buffs too), 100% HP bars for kits with own-HP conditions, buff chart dealers keep Lux's own stats in every role
 
 const STORAGE_KEY = "kiokuGridBenchCache"
 // Bumped (instead of LUX_BENCH_VERSION) when only some characters' numbers changed and the shipped file was redone for
@@ -18,8 +18,8 @@ const STORAGE_KEY = "kiokuGridBenchCache"
 // Weakness counts as limited to Weakness (KitLimits.effectLimits): Nine Phases' plain bars run without it, plus a Weakness bar;
 // 5: Over Break kits get "max break" 300/700/900 bars in the buff chart; 6: vortex: one vortex per user (dealer the
 // weakest, others the strongest), giving a vortex makes a Vortex bar (plain bars immune), the bench's kept vortex never pops
-// (Infinite Cheers, Melodia Appassionata redone).
-const BROWSER_CACHE_REV = 6
+// (Infinite Cheers, Melodia Appassionata redone); 7: bench battles have no round limit (Slow redone for everyone).
+const BROWSER_CACHE_REV = 7
 const STORED_VERSION = `${LUX_BENCH_VERSION}.${BROWSER_CACHE_REV}`
 const MAX_SETUPS = 24 // most recently used setups kept (chart x enemies x levels mode x battle length ...)
 
@@ -106,18 +106,21 @@ export function clearBenchCache(setup: BenchSetup) {
 /** public/bench-precalc.json: `v` = LUX_BENCH_VERSION it was made with; `s` = setupKey -> benchCharKey -> [max rows,
  *  avg rows] (the "break" chart: [[], [], break rows]). A max row is [gain, crit rate, identity], an avg row [gain,
  *  identity], a break row [gain, identity, SP cost]; identity = "element/role/ailment" ("" for none), plus "/crit" for the
- *  break chart's 100% crit bar and "/b300" for a buff chart "max break" bar (BenchIdentity.maxBreak). Gains keep 3 decimals. */
+ *  break chart's 100% crit bar, "/b300" for a buff chart "max break" bar (BenchIdentity.maxBreak) and "/h100" for a full HP
+ *  bar (BenchIdentity.hp; rows without it are at the bench's default ally HP). Gains keep 3 decimals. */
 type PrecalcEntry = [unknown[][], unknown[][]] | [unknown[][], unknown[][], unknown[][]]
 export interface BenchPrecalcFile { v: number, s: Record<string, Record<string, PrecalcEntry>> }
 
-const idOf = (r: BenchRow) => `${r.element ?? ""}/${r.role ?? ""}/${r.ailment ?? ""}${r.crit ? "/crit" : ""}${r.maxBreak ? `/b${r.maxBreak}` : ""}`
-const identityOf = (id: string): Pick<BenchRow, "element" | "role" | "ailment" | "crit" | "maxBreak"> => {
+const idOf = (r: BenchRow) => `${r.element ?? ""}/${r.role ?? ""}/${r.ailment ?? ""}${r.crit ? "/crit" : ""}${r.maxBreak ? `/b${r.maxBreak}` : ""}${r.hp !== undefined ? `/h${r.hp}` : ""}`
+const identityOf = (id: string): Pick<BenchRow, "element" | "role" | "ailment" | "crit" | "maxBreak" | "hp"> => {
     const [element, role, ailment, ...rest] = id.split("/")
     const brk = rest.find(t => /^b\d+$/.test(t))
+    const hp = rest.find(t => /^h\d+$/.test(t))
     return {
         ...(element ? { element } : {}), ...(role ? { role } : {}), ...(ailment ? { ailment } : {}),
         ...(rest.includes("crit") ? { crit: true } : {}), ...(brk ? { maxBreak: Number(brk.slice(1)) } : {}),
-    } as Pick<BenchRow, "element" | "role" | "ailment" | "crit" | "maxBreak">
+        ...(hp ? { hp: Number(hp.slice(1)) } : {}),
+    } as Pick<BenchRow, "element" | "role" | "ailment" | "crit" | "maxBreak" | "hp">
 }
 const round = (v: number, d: number) => Math.round(v * 10 ** d) / 10 ** d
 
@@ -143,7 +146,7 @@ export function benchEntryComplete(chart: string, e?: BenchCacheEntry): boolean 
     if (chart !== "break") return !!(e?.max && e.avg)
     const rows = e?.brk
     return !!rows && rows.every(r => r.sp !== undefined)
-        && rows.filter(r => !r.crit).every(r => rows.some(c => c.crit && c.ailment === r.ailment && c.element === r.element && c.role === r.role))
+        && rows.filter(r => !r.crit).every(r => rows.some(c => c.crit && c.ailment === r.ailment && c.element === r.element && c.role === r.role && c.hp === r.hp))
 }
 
 let precalc: BenchPrecalcFile["s"] = {}

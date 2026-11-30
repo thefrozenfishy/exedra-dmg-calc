@@ -3,7 +3,7 @@
 // per extra bar, which effects only apply there (kitLimitedEffects). App code, no engine import, so the page can use
 // it on the main thread.
 import type { PvPKioku } from "./PvPKioku";
-import { ailmentConditionValues, unitTypeConditionValues } from "./BattleConditionParser";
+import { ailmentConditionValues, hpConditionsMet, hpConditionUsed, unitTypeConditionValues } from "./BattleConditionParser";
 import { isMaxDamageState, passiveOrigin } from "./MaxDamage";
 import { crystalisesByStyle, kiokuData } from "../utils/helpers";
 import { skillDetailsByMstId } from "../utils/skillData";
@@ -84,6 +84,15 @@ export const BENCH_MAX_BREAKS = [300, 500, 700, 900] as const
 export const kitHasOverBreak = (k: PvPKioku): boolean =>
     kitDetails(k).some(d => d.abilityEffectType === "OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE")
 
+/** Whether the kit has effects that check a unit's own current HP (BattleConditionParser.hpConditionUsed, e.g. Helpers on
+ *  Parade's "if HP 80% or higher"): the bench runs every ally at BENCH_HP_PERCENT and gives these kits a 100% HP bar. */
+export const kitHasHpCondition = (k: PvPKioku): boolean =>
+    kitDetails(k).some(d => hpConditionUsed([d.startConditionSetIdCsv, d.activeConditionSetIdCsv]))
+
+/** The ally HP (% of max HP) the Kioku Grid bench runs at, and the HP of its extra "100% HP" bars. */
+export const BENCH_HP_PERCENT = 10
+export const BENCH_FULL_HP_PERCENT = 100
+
 /** Elements, roles and ailments a kit's effects are limited to (every effect of kitDetails, effectLimits). */
 export function kitLimits(k: PvPKioku): KitLimits {
     const elements = new Set<KiokuElement>(), roles = new Set<KiokuRole>(), ailments = new Set<Ailment>()
@@ -140,17 +149,36 @@ export function kitLimitedEffects(k: PvPKioku, bar: BenchDealer, plain: BenchDea
         if (g) g.rows.push(d)
         else groups.set(key, { source, rows: [d], limitedTo })
     }
-    return [...groups.values()].map(({ source, rows, limitedTo }) => {
-        const top = rows.reduce((m, d) => d.value1 > m.value1 ? d : m)
-        const name = effectName(top.abilityEffectType)
-        // effect types without a plain name ("Special buff"): the first line of the game's description instead
-        const desc = effectDescription(top).split("\n")[0]
-        // a value the description can't settle ("200 or 20%") is left out
-        const value = effectValue(top)
-        const shown = value && !value.includes(" or ") ? value : null
-        const tiers = new Set(rows.map(d => d.value1)).size > 1
-        const text = /^Special (de)?buff$/.test(name) && desc ? desc
-            : shown ? `${name}${tiers ? ", max " : " "}${shown}` : name
-        return { source, text, limitedTo, maxBurst: rows.some(isMaxDamageState) }
-    })
+    return [...groups.values()].map(({ source, rows, limitedTo }) => limitedEffect(source, rows, limitedTo))
+}
+
+/** The kit's effects with own-HP conditions (hpConditionUsed) that hold at `hp` % HP but not at `plainHp` (the bench's
+ *  full HP bars vs its default HP), e.g. Helpers on Parade's "if HP 80% or higher" at 100 vs 50. */
+export function kitHpEffects(k: PvPKioku, hp: number, plainHp: number): LimitedEffect[] {
+    const groups = new Map<string, { source: string, rows: SkillDetail[] }>()
+    for (const { detail: d, source } of kitDetailsWithSource(k)) {
+        const csvs = [d.startConditionSetIdCsv, d.activeConditionSetIdCsv]
+        if (!hpConditionUsed(csvs)) continue
+        const met = (pct: number) => csvs.every(csv => hpConditionsMet(csv, pct))
+        if (!met(hp) || met(plainHp)) continue
+        const key = `${source}|${d.abilityEffectType}`
+        const g = groups.get(key)
+        if (g) g.rows.push(d)
+        else groups.set(key, { source, rows: [d] })
+    }
+    return [...groups.values()].map(({ source, rows }) => limitedEffect(source, rows, [`${hp}% HP`]))
+}
+
+function limitedEffect(source: string, rows: SkillDetail[], limitedTo: string[]): LimitedEffect {
+    const top = rows.reduce((m, d) => d.value1 > m.value1 ? d : m)
+    const name = effectName(top.abilityEffectType)
+    // effect types without a plain name ("Special buff"): the first line of the game's description instead
+    const desc = effectDescription(top).split("\n")[0]
+    // a value the description can't settle ("200 or 20%") is left out
+    const value = effectValue(top)
+    const shown = value && !value.includes(" or ") ? value : null
+    const tiers = new Set(rows.map(d => d.value1)).size > 1
+    const text = /^Special (de)?buff$/.test(name) && desc ? desc
+        : shown ? `${name}${tiers ? ", max " : " "}${shown}` : name
+    return { source, text, limitedTo, maxBurst: rows.some(isMaxDamageState) }
 }

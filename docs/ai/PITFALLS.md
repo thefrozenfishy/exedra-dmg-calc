@@ -147,6 +147,13 @@
   vortexes stack (AllowDuplicate). A rule written as "turn off the other one of the pair" let two pop in one Ultimate
   (Kioku Grid bar +440% instead of +278%). Pick the one vortex that counts (vortexOffByDefault: strongest as a
   member, weakest as the dealer) and turn off everything else.
+- A comparison bar must change ONE thing. The buff chart's role bars also gave the dealer that role's stats, which
+  re-weighted the support's other buffs (additional DMG / vortex use the giver's ATK: a smaller share of a stronger
+  dealer) and put Helpers on Parade's Attacker bar under her plain bar. Buff chart dealers now share Lux's own stats.
+- Max Damage clears conditions it can't know as "met": with no HP given, "HP >= 80%" and "HP < 50%" both count at
+  once. The Kioku Grid bench now always passes allyHpPercent (10, or 100 for the HP bars); other callers still don't.
+- Bench battles are quests with the game's round limit (100): a 100-turn run reaches it, and anything that plays past
+  the run (Average Damage's per-AV next turn) silently stops with a lost battle. EngineBench turns the limit off.
 - A bench dummy that "carries" a vortex must never pop it: each pop is ongoing damage and fires the team's
   "on ongoing DMG" (SlipDamageTotalCount) reactions.
 

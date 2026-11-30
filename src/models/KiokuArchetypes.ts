@@ -8,6 +8,7 @@
 import { Ailment, type KiokuElement } from "../types/enums"
 import type { KiokuData } from "../types/KiokuTypes"
 import { passiveDetailsByMstId, skillDetailsByMstId } from "../utils/skillData"
+import { hpConditionUsed } from "./BattleConditionParser"
 import skillMstJson from "../assets/base_data/getSkillMstList.json"
 
 export const ARCHETYPE_ASCENSION = 2
@@ -17,6 +18,9 @@ export interface ArchetypeRow {
     abilityEffectType: string
     range: number
     element?: KiokuElement | number
+    /** the row's condition sets (rules that look at conditions, e.g. the HP archetype) */
+    startConditionSetIdCsv?: string
+    activeConditionSetIdCsv?: string
     /** where the row came from, e.g. "skill>CUTOUT" (for the audit script) */
     src: string
 }
@@ -57,7 +61,8 @@ export function kitArchetypeRows(d: KiokuData, maxAscension = ARCHETYPE_ASCENSIO
         for (const r of (passive ? passiveDetailsByMstId : skillDetailsByMstId).get(key) ?? []) {
             const t = r.abilityEffectType
             const row = (abilityEffectType: string, from = src): ArchetypeRow =>
-                ({ abilityEffectType, range: r.range, element: r.element, src: from })
+                ({ abilityEffectType, range: r.range, element: r.element, src: from,
+                    startConditionSetIdCsv: r.startConditionSetIdCsv, activeConditionSetIdCsv: r.activeConditionSetIdCsv })
             out.push(row(t))
             if (SKILL_REF_TYPES.includes(t)) add(false, r.value1, `${src}>${t}`)
             // [CONFIRMED 3.19] SwitchSkillUnitState..ctor (0x1702D20): switchSkillUniqueId = EffectValue1.
@@ -120,6 +125,9 @@ export const archetypeRules: ArchetypeRule[] = [
     { id: "ailment_remove", label: "Ailment Remove", match: e => e.abilityEffectType === "REMOVE_ALL_ABNORMAL" },
     { id: "buff_remove", label: "Buff Remove", match: e => e.abilityEffectType === "REMOVE_ALL_BUFF" },
     { id: "debuff_remove", label: "Debuff Remove", match: e => e.abilityEffectType === "REMOVE_ALL_DEBUFF" },
+    // HP requirement: an effect that checks a unit's own current HP (HP ratio on Self / Actor, e.g. Helpers on Parade's
+    // "if HP 80% or higher"); the Kioku Grid bench runs at 10% HP and gives these kits a 100% HP bar (KitLimits.kitHasHpCondition)
+    { id: "hp", label: "HP Requirement", match: e => hpConditionUsed([e.startConditionSetIdCsv, e.activeConditionSetIdCsv]) },
     // Over Break: the enemy's broken damage rate past its cap (OverBreakDamageReceiveRateDriveUnitState, e.g. Overdrive Impulse)
     { id: "overbreak", label: "Over Break", match: e => e.abilityEffectType === "OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE" },
     // Break gauge depletion up for the team: "break gauge depletion taken" debuffs on enemies (UP_RCV_BREAK_POINT_DMG_RATIO,

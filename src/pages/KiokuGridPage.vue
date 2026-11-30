@@ -341,7 +341,7 @@
                                 </span>
                                 <span v-if="bar.spLabel" class="gain-sp" title="SP the rotation costs per 100 AV">{{ bar.spLabel }}</span>
 
-                                <div v-if="bar.iconTags.length || bar.breakLabel" class="gain-tag-icons">
+                                <div v-if="bar.iconTags.length || bar.breakLabel || bar.hpLabel" class="gain-tag-icons">
                                     <template v-for="tag in bar.iconTags" :key="`${tag.kind}:${tag.value}`">
                                         <span v-if="tag.icons && tag.icons.length > 1" class="gain-tag-icon gain-tag-split"
                                             :title="tag.value" role="img" :aria-label="tag.value">
@@ -357,7 +357,15 @@
                                         <img v-else class="gain-tag-icon" :src="tag.icon" :alt="tag.value" :title="tag.value" />
                                     </template>
                                     <span v-if="bar.breakLabel" class="gain-break"
-                                        :title="`Enemy max break ${bar.breakLabel}%`">{{ bar.breakLabel }}%</span>
+                                        :title="`Enemy max break ${bar.breakLabel}%`">
+                                        <img class="gain-break-icon" src="/exedra-dmg-calc/archetypes/overbreak.png" alt="" />
+                                        {{ bar.breakLabel }}%</span>
+                                    <span v-if="bar.hpLabel" class="gain-break"
+                                        :title="`Every ally at ${bar.hpLabel}% HP`">
+                                        <svg class="gain-break-icon gain-hp-heart" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.6 4.5c2.2 0 3.9 1.2 5.4 3.1 1.5-1.9 3.2-3.1 5.4-3.1 3.7 0 5.7 4.1 4.2 7.4C19.5 16.4 12 21 12 21z" />
+                                        </svg>
+                                        {{ bar.hpLabel }}%</span>
                                 </div>
                             </div>
                         </div>
@@ -384,7 +392,7 @@ import { ScoreAttackKioku } from "../models/ScoreAttackKioku"
 import { kiokuData } from "../utils/helpers"
 import { skillDetails } from "../utils/skillData"
 import { PvPKioku } from "../models/PvPKioku"
-import { exCrysIds, kitLimitedEffects, kitLimits, neutralIdentity } from "../models/KitLimits"
+import { BENCH_HP_PERCENT, exCrysIds, kitHpEffects, kitLimitedEffects, kitLimits, neutralIdentity } from "../models/KitLimits"
 import ImageActionsToolbar from "../components/ImageActionsToolbar.vue"
 import type { ImageExportOptions } from "../utils/image"
 import { useFriendStore } from "../store/friendStore"
@@ -740,7 +748,7 @@ const toKioku = (c: Character, targetContext?: ChartTargetContext): ScoreAttackK
     )
 }
 
-type ContextKind = "element" | "role" | "ailment" | "noConsume" | "crit" | "maxBreak"
+type ContextKind = "element" | "role" | "ailment" | "noConsume" | "crit" | "maxBreak" | "hp"
 
 interface DealerTag {
     kind: ContextKind
@@ -756,6 +764,7 @@ interface DealerContext {
     noConsume?: boolean
     crit?: boolean // break chart: the whole team at 100% crit rate
     maxBreak?: number // buff chart, Over Break kits: the enemies' max break (broken damage rate, %); undefined = 500
+    hp?: number // kits with own-HP conditions: every ally's HP (%); undefined = the bench's default (BENCH_HP_PERCENT)
     tags: DealerTag[]
 }
 
@@ -780,8 +789,8 @@ const makeTag = (kind: ContextKind, value: string): DealerTag => ({
                     ? `/exedra-dmg-calc/aliments/${capitalize(value)}.png`
                     : kind === "crit"
                         ? `/exedra-dmg-calc/archetypes/crit.png` // the Crit archetype's icon
-                        : kind === "maxBreak"
-                            ? "" // shown as its number (GainRow.breakLabel), not an icon
+                        : kind === "maxBreak" || kind === "hp"
+                            ? "" // shown as its number (GainRow.breakLabel / hpLabel), not an icon
                             : `/exedra-dmg-calc/no-consume.png`,
 })
 
@@ -792,6 +801,7 @@ const makeContext = (
     noConsume = false,
     crit = false,
     maxBreak?: number,
+    hp?: number,
 ): DealerContext => ({
     element,
     role,
@@ -799,6 +809,7 @@ const makeContext = (
     noConsume,
     crit,
     maxBreak,
+    hp,
     tags: [
         element !== undefined ? makeTag("element", element) : null,
         role !== undefined ? makeTag("role", role) : null,
@@ -806,6 +817,7 @@ const makeContext = (
         noConsume ? makeTag("noConsume", "No 1 time buffs") : null,
         crit ? makeTag("crit", "100% crit") : null,
         maxBreak !== undefined ? makeTag("maxBreak", String(maxBreak)) : null,
+        hp !== undefined ? makeTag("hp", String(hp)) : null,
     ].filter((tag): tag is DealerTag => tag !== null),
 })
 
@@ -817,6 +829,7 @@ const contextKey = (context: DealerContext): string =>
         context.noConsume ?? false,
         context.crit ?? false,
         context.maxBreak ?? null,
+        context.hp ?? null,
     ])
 
 type Metric = "max" | "avg"
@@ -833,6 +846,7 @@ interface GainRow {
     ascension?: string // the ascension(s) the bar was calculated at, shown on the icon ("3", or "0-2" for merged bars)
     plain?: Pick<GainRow, "maxGain" | "avgGain"> // extra bars: the character's plain bar (for the tooltip's difference)
     breakLabel?: string // buff chart, Over Break kits: the enemies' max break this bar is at, shown under the icon
+    hpLabel?: string // kits with own-HP conditions: the allies' HP this bar is at, shown under the icon
 }
 
 interface CharGainResult {
@@ -897,10 +911,11 @@ const buildCharGainResult = (
     const noneGain = gainByContext.get(NONE_CONTEXT_KEY)
     if (!noneGain) return null
 
-    // A max break tag always stays (its bar is about that rate); a max break bar equal to the same bar at 500% is folded.
+    // A max break / HP tag always stays (its bar is about that rate / HP); a max break bar equal to the same bar at 500%,
+    // or an HP bar equal to the same bar at the default HP, is folded.
     const meaningfulTagsFor = (g: GainLike): DealerTag[] =>
         g.dealer.tags.filter(tag => {
-            if (tag.kind === "maxBreak") return true
+            if (tag.kind === "maxBreak" || tag.kind === "hp") return true
             const reducedContext: DealerContext = {
                 ...g.dealer.context,
                 [tag.kind]: undefined,
@@ -922,6 +937,10 @@ const buildCharGainResult = (
             const at500 = gainByContext.get(contextKey({ ...g.dealer.context, maxBreak: undefined }))
             if (at500 && Math.abs(gainOf(g) - gainOf(at500)) < 1) continue
         }
+        if (g.dealer.context.hp !== undefined) {
+            const atDefault = gainByContext.get(contextKey({ ...g.dealer.context, hp: undefined }))
+            if (atDefault && Math.abs(gainOf(g) - gainOf(atDefault)) < 1) continue
+        }
 
         const meaningfulTags = meaningfulTagsFor(g)
         if (!meaningfulTags.length) continue
@@ -937,7 +956,7 @@ const buildCharGainResult = (
         }
     }
 
-    return labelMaxBreaks({ main: toRow(noneGain, []), variants: [...variantMap.values()] })
+    return labelHp(labelMaxBreaks({ main: toRow(noneGain, []), variants: [...variantMap.values()] }))
 }
 
 /** Over Break kits (buff chart): every bar with a max break bar of the same identity shows its rate under the icon,
@@ -950,6 +969,16 @@ const labelMaxBreaks = (r: CharGainResult): CharGainResult => {
     const label = (row: GainRow): GainRow => {
         const tag = row.tags.find(t => t.kind === "maxBreak")
         return tag ? { ...row, breakLabel: tag.value } : withBreak.has(others(row)) ? { ...row, breakLabel: String(BENCH_PLAIN_MAX_BREAK) } : row
+    }
+    return { main: label(r.main), variants: r.variants.map(label) }
+}
+
+/** Kits with own-HP conditions: their full HP bars show the HP under the icon (a heart over the number); the bars at the
+ *  bench's default HP show nothing (user's choice). */
+const labelHp = (r: CharGainResult): CharGainResult => {
+    const label = (row: GainRow): GainRow => {
+        const tag = row.tags.find(t => t.kind === "hp")
+        return tag ? { ...row, hpLabel: tag.value } : row
     }
     return { main: label(r.main), variants: r.variants.map(label) }
 }
@@ -978,13 +1007,13 @@ const buildBarChart = (
     const span = max - min || 1
 
     const bars = sorted.map(row => {
-        const { ch, tags, gain: value, maxGain, avgGain, critRate, sp, ascension, breakLabel } = row
+        const { ch, tags, gain: value, maxGain, avgGain, critRate, sp, ascension, breakLabel, hpLabel } = row
         const gain = Number.isFinite(value) ? value : top
         return {
         id: `${idPrefix}${ch.id}:${tags.map(t => `${t.kind}-${t.value}`).join("|") || "none"}${ascension !== undefined ? `:A${ascension}` : ""}`,
 
         name: (tags.length
-            ? `${ch.name} (${tags.map(t => t.kind === "maxBreak" ? `max break ${t.value}%` : t.value).join("/")})`
+            ? `${ch.name} (${tags.map(t => t.kind === "maxBreak" ? `max break ${t.value}%` : t.kind === "hp" ? `${t.value}% HP` : t.value).join("/")})`
             : ch.name) + (ascension !== undefined ? ` A${ascension}` : ""),
 
         charId: ch.id,
@@ -1001,11 +1030,13 @@ const buildBarChart = (
         // break chart: the SP cost per 100 AV under the icon
         spLabel: sp !== undefined ? sp.toFixed(2) : "",
         breakLabel: breakLabel ?? "",
+        hpLabel: hpLabel ?? "",
         iconTags: tags.filter(t => t.icon),
         variant: tags.length > 0,
         label: format(value),
         title: [title({ avgGain, maxGain, critRate, sp }, titleLabel),
-            breakLabel ? `Enemies broken at their max break of ${breakLabel}% damage taken.` : "", note?.(row)].filter(Boolean).join("\n\n"),
+            breakLabel ? `Enemies broken at their max break of ${breakLabel}% damage taken.` : "",
+            hpLabel ? `Every ally at ${hpLabel}% HP.` : "", note?.(row)].filter(Boolean).join("\n\n"),
 
         style: gain < 0
             ? {
@@ -1111,9 +1142,9 @@ const runBench = (kind: BenchChartKind, { fresh = false } = {}) => {
         return
     }
 
-    const identityKey = (r: BenchRow) => contextKey(makeContext(r.element, r.role, r.ailment, false, r.crit, r.maxBreak))
+    const identityKey = (r: BenchRow) => contextKey(makeContext(r.element, r.role, r.ailment, false, r.crit, r.maxBreak, r.hp))
     const setMax = (id: number, rows: BenchRow[]) => results.set(id, rows.map(r => ({
-        context: makeContext(r.element, r.role, r.ailment, false, r.crit, r.maxBreak),
+        context: makeContext(r.element, r.role, r.ailment, false, r.crit, r.maxBreak, r.hp),
         maxGain: r.gain,
         critRate: r.critRate,
         sp: r.sp,
@@ -1288,7 +1319,7 @@ const mergeEqualVariants = (rows: GainRow[]): GainRow[] => {
     const out = [...plain]
     for (let list of groups.values()) {
         for (let j = 0; j < list[0].tags.length; j++) {
-            if (list[0].tags[j].kind === "maxBreak") continue // different rates are different bars
+            if (list[0].tags[j].kind === "maxBreak" || list[0].tags[j].kind === "hp") continue // different rates / HPs are different bars
             const buckets = new Map<string, GainRow[]>()
             for (const r of list) {
                 const other = r.tags.map((t, i) => i === j ? "" : t.value).join("|")
@@ -1367,7 +1398,8 @@ const variantKit = (name: string, ascension: number): PvPKioku => {
 const points = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}`
 const variantNote = (kind: BenchChartKind, row: GainRow): string => {
     const tags = row.tags.filter(t => t.kind === "element" || t.kind === "role" || t.kind === "ailment")
-    if (!tags.length) return ""
+    const hpTag = row.tags.find(t => t.kind === "hp")
+    if (!tags.length && !hpTag) return ""
     let k: PvPKioku
     try {
         k = variantKit(row.ch.name, Number((row.ascension ?? `${KiokuConstants.maxAscension}`).split("-")[0]))
@@ -1385,6 +1417,17 @@ const variantNote = (kind: BenchChartKind, row: GainRow): string => {
     if (row.plain && kind !== "break") {
         lines.push(`vs plain bar: Max Burst ${points(row.maxGain - row.plain.maxGain)}, Average ${Number.isNaN(row.avgGain) ? "…" : points(row.avgGain - row.plain.avgGain)}`)
     }
+
+    // HP bars: the kit's effects whose own-HP conditions hold at this HP but not at the bench's default
+    if (hpTag) {
+        const hp = Number(hpTag.value)
+        const gained = kitHpEffects(k, hp, BENCH_HP_PERCENT), lost = kitHpEffects(k, BENCH_HP_PERCENT, hp)
+        const line = (e: { source: string, text: string, maxBurst: boolean }) => `• ${e.source}: ${e.text}${kind !== "break" && !e.maxBurst ? " (battles only)" : ""}`
+        if (!gained.length && !lost.length) lines.push(`No effects that change at ${hp}% HP.`)
+        if (gained.length) lines.push(`Only at ${hp}% HP (plain bars: ${BENCH_HP_PERCENT}%):`, ...gained.map(line))
+        if (lost.length) lines.push(`Lost at ${hp}% HP (only at ${BENCH_HP_PERCENT}%):`, ...lost.map(line))
+    }
+    if (!tags.length) return lines.join("\n")
 
     // The dealer on this bar and on the plain bar: the support chart's Lux takes the tested element / role (the rest
     // neutral, LuxBenchCharts.resolve); the attacker chart's dealer is the character itself, only the ailment changes.
@@ -1405,7 +1448,6 @@ const variantNote = (kind: BenchChartKind, row: GainRow): string => {
         const needs = several ? ` [${e.limitedTo.map(v => Object.values(Ailment).includes(v as Ailment) ? capitalize(v) : v).join(", ")}]` : ""
         lines.push(`• ${e.source}: ${e.text}${needs}${kind !== "break" && !e.maxBurst ? " (battles only)" : ""}`)
     }
-    if (kind === "support" && role && role !== plainDealer.role) lines.push(`Dealer has ${role} stats.`)
     return lines.join("\n")
 }
 
@@ -1474,6 +1516,8 @@ const benchStatusText = (kind: BenchChartKind): string => {
 
 const enemyDamageText = () => `${benchEnemyText.value} with 3000 DEF, weak to every element and, once broken, broken for the rest of the battle (500% damage taken, x5): in Average Damage they start unbroken and the first hit breaks each of them, so on-break effects trigger once per enemy; in Max Burst they are broken from the start. They never act. Single-target and proximity skills aim at the middle enemy, so a single-target debuff covers one enemy and an AoE one all of them.`
 const AILMENT_TEXT = "Ailment bonuses get their own bar when they change the result: in it the enemies carry that ailment (Curse, Burn, ...) for the whole battle and are immune to the kit's other ailments; in every other bar they are immune to all the ailments the kit reacts to, so a character that applies an ailment itself and reacts to it shows that only in its ailment bar."
+// The allies' HP in every bench chart (LuxBench BenchIdentity.hp, KitLimits BENCH_HP_PERCENT)
+const HP_TEXT = `Every ally fights at ${BENCH_HP_PERCENT}% HP, so effects that need low HP ("HP below X%") count in every bar. Characters with effects that check their own or the damage dealer's current HP also get bars with every ally at full HP (a heart over "100%" under the icon), where the "HP X% or higher" effects count instead.`
 // What the striped bars are (buildCharGainResult / mergeEqualVariants): `what` lists the extra bars the chart has.
 const VARIANT_TEXT = (what: string) => `Striped bars are extra bars of the same character, tested as the icons under the bar show: ${what}. An extra bar only shows when it differs from the character's plain bar by at least 1 (and a combination only when it also differs from each of its parts alone; otherwise it is folded into the bar it matches). Extra bars with the same value that differ only in element or role are merged into one, with a split icon (e.g. Dark/Light).`
 
@@ -1500,16 +1544,17 @@ const benchCharts = computed(() => [
         title: "Relative buff strength",
         fightType: true,
         desc: [
-            `How much each character increases the damage of a ${LuxMagica} damage dealer. The dealer is ${LuxMagica} as her own Light Breaker (another element or role when the character's kit is limited to Light or Breakers), with the average HP, ATK and DEF of the 5 star units of that role. She is also simulated as each element and role the character's kit is limited to (striped bars, see below). Bars of +1% or less are left out. ${levelsDescription.value}`,
+            `How much each character increases the damage of a ${LuxMagica} damage dealer. The dealer is ${LuxMagica} as her own Light Breaker (another element or role when the character's kit is limited to Light or Breakers), with her own HP, ATK and DEF. She is also simulated as each element and role the character's kit is limited to (striped bars, see below), with the same stats, so a striped bar differs from the plain bar only by the effects it tests (how hard each role hits is the damage dealer chart's business). Bars of +1% or less are left out. ${levelsDescription.value}`,
             benchAverageDmg.value
                 ? `Average Damage: ${benchAv()} AV (${benchTurns.value} turns) of battle on the game's battle code with infinite SP (topped up to 5 before every turn): ultimates as soon as they are ready, Battle Skill every turn, ally-target skills on the damage dealer (a few kits have their own play, e.g. Tenebrous Arcana uses her Basic Attack at 3 Magic). The character is next to the damage dealer, with three ${LuxMagica} filling the team. ${CRIT_TEXT} Only the damage dealer's own damage counts (including additional damage it deals), never the rest of the team's. ${RATE_TEXT(benchAv())}`
                 : `Max Burst: the damage dealer's Ultimate with every buff and debuff of the team at full stacks and every hit a crit.`,
             enemyDamageText(),
             VARIANT_TEXT(`an element or role the kit is limited to (or both: e.g. a Forest Attacker), an ailment on the enemies (its icon), or an ailment together with one of those`),
             `${AILMENT_TEXT} A bonus can show in one metric only: crit rate and procs (chains, follow-ups) don't change Max Burst, and Max Burst counts every buff as already applied.`,
+            HP_TEXT,
             `Over Break (e.g. Overdrive Impulse) adds a fixed bonus on top of the enemy's max break, so it is worth more against a low max break than a high one: such characters are also tested against enemies with a max break of 300%, 700% and 900% (broken at that cap from the start), and the number under the icon is the max break of that bar (the usual bars are at 500%). Their max break bars are left out where they don't differ from the same bar at 500% by at least 1.`,
             benchAverageDmg.value
-                ? `Be aware: additional damage and vortex scale on the ATK of the character giving them, not on the damage dealer's, and the damage dealer is ${LuxMagica} with average stats, so they weigh more here than they would on an Attacker with higher ATK.`
+                ? `Be aware: additional damage and vortex scale on the ATK of the character giving them, not on the damage dealer's, and the damage dealer is ${LuxMagica} with her own stats, so they weigh more here than they would on an Attacker with higher ATK.`
                 : ``,
         ],
         chart: buildBenchChart("support"),
@@ -1529,7 +1574,7 @@ const benchCharts = computed(() => [
             `The break gauge each character removes as the damage dealer per 100 AV (one turn), over ${benchAv()} AV (${benchTurns.value} turns) of battle on the game's battle code with infinite SP (topped up to 5 before every turn): ultimates as soon as they are ready and Battle Skill every turn (Tenebrous Arcana: Basic Attack at 3 Magic), the other four units being ${LuxMagica} without gear. Not compared to ${LuxMagica}: the bar is the gauge itself, added up over every enemy the character hits; only its own hits count. A hit's break value is the skill's own when it has one, otherwise the game's table by skill (Basic Attack, Battle Skill, Ultimate), range and the attacker's role, where a Breaker's hit depletes about twice as much as any other role's. ${RATE_TEXT(100)}`,
             `Every character wears its EX crystalis, Quickstep++ (SPD +8) and Mana Infusion++ (MP recovery +10%), the portrait Proof of Friends Again (SPD +20%) and Cherry Blizzard (A5, max level) as support, which only works on Breakers: SPD +20%, and +2 MP on dealing damage while the enemies carry 2 or more debuffs.`,
             `The number under each icon is the SP the character's own actions cost per 100 AV: its Battle Skills minus the SP it generates itself (+1 per Basic Attack, its own SP gain effects). SP gained on enemy break (e.g. Tenebrous Arcana's A2) counts too: each enemy is broken once (see below). ${benchBreakPerSp.value ? "Break per SP sorts the characters from least to most SP efficient; a rotation that costs no SP shows as \"no SP\" at the end." : "Switch \"Break per\" to SP to see the break per SP spent."}`,
-            `${levelsOnlyDescription.value} ${benchEnemyText.value} with 3000 DEF, weak to every element (+20% break gauge depletion) and a break gauge that never runs out, with one exception: the damage dealer's first hit on each enemy breaks it, so on-break effects (Weakness, follow-ups, SPD, SP, ...) trigger once per enemy, as in the damage charts. The enemy recovers right away, the way a broken enemy recovers at its turn start, and is never broken again. Every hit counts the full break value the game computes for it, the breaking hit included, so the bars show what the character removes from a gauge that never runs out, plus what its on-break effects add. They never act. Single-target and proximity skills aim at the middle enemy. ${AILMENT_TEXT}`,
+            `${levelsOnlyDescription.value} ${benchEnemyText.value} with 3000 DEF, weak to every element (+20% break gauge depletion) and a break gauge that never runs out, with one exception: the damage dealer's first hit on each enemy breaks it, so on-break effects (Weakness, follow-ups, SPD, SP, ...) trigger once per enemy, as in the damage charts. The enemy recovers right away, the way a broken enemy recovers at its turn start, and is never broken again. Every hit counts the full break value the game computes for it, the breaking hit included, so the bars show what the character removes from a gauge that never runs out, plus what its on-break effects add. They never act. Single-target and proximity skills aim at the middle enemy. ${AILMENT_TEXT} ${HP_TEXT}`,
             VARIANT_TEXT("an ailment on the enemies (its icon), the 100% crit battles (the crit icon), or both"),
             `The 100% crit bars: the same battles (the main one and each ailment one) with every unit of the team critting on every hit (base crit rate set to 100%), for kits that react to crits (on-crit effects, crit-consuming buffs). Crits themselves don't change the break value. Like the other extra bars, a crit bar only shows when it changes the result, and an ailment + crit bar only when it differs from both the ailment bar and the crit bar (otherwise it is folded into the one it matches).`,
         ],
@@ -1555,6 +1600,7 @@ const benchCharts = computed(() => [
             enemyDamageText(),
             VARIANT_TEXT("an ailment on the enemies (its icon); the character always plays as its own element and role"),
             AILMENT_TEXT,
+            HP_TEXT,
             benchAverageDmg.value
                 ? `Be aware: DoT poppers (e.g. Marigold Dadaism) need a team of DoT appliers and scale on the whole team's DoTs, not just their own; with ${LuxMagica} as the rest of the team their damage is not well reflected here.`
                 : ``,
@@ -2584,8 +2630,9 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
 }
 
 .gain-break {
-    /* same box as the tag icons (28px), the number centered in it */
+    /* same box as the tag icons (28px): a small icon over the number */
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     height: 28px;
@@ -2595,6 +2642,17 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
     line-height: 1;
     color: var(--text);
     white-space: nowrap;
+}
+
+.gain-break-icon {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+    margin-bottom: 1px;
+}
+
+.gain-hp-heart {
+    fill: #e2475e;
 }
 
 .gain-tag-icons {

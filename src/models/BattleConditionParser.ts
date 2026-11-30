@@ -405,6 +405,34 @@ export function critConditionUsed(csvs: (string | undefined)[]): boolean {
     return false
 }
 
+/** Whether any of these condition sets checks a unit's own current HP: HP ratio (CompareContent 2) on Self or Actor
+ *  (the caster in a start condition, the holder in an active one). "Target's HP" (MainTarget / EachTarget) is left out:
+ *  in damage effects that is the enemy. Used by the Kioku Grid (HP archetype, the bench's 100% HP bars) and matches the
+ *  conditions engine Max Damage evaluates for allyHpPercent (EngineMaxDamage DEALER_HP_CONDITION). */
+export function hpConditionUsed(csvs: (string | undefined)[]): boolean {
+    for (const setId of csvs.flatMap(csv => (csv ?? "").split(","))) {
+        for (const condId of (battleConditionSets[setId]?.battleConditionMstIdCsv ?? "").split(",")) {
+            const c = battleConditions[condId]
+            if (c?.compareContent === 2 && (c.compareTarget === 1 || c.compareTarget === 2)) return true
+        }
+    }
+    return false
+}
+
+/** [BENCH] Whether a condition csv (sets OR'ed, each set's conditions AND'ed) holds when every unit is at `hpPercent` of
+ *  its max HP, judging only its own-HP conditions (hpConditionUsed: HP ratio on Self / Actor; the game compares
+ *  BattleUnit.CalculationHpRate = HP * 100 / MaxHP as an int, [CONFIRMED 3.19] BattleUnitConditionChecker.Check case 2);
+ *  every other condition counts as met. An empty csv holds. */
+export function hpConditionsMet(csv: string | undefined, hpPercent: number): boolean {
+    const sets = (csv ?? "").split(",").filter(Boolean)
+    if (!sets.length) return true
+    return sets.some(setId => (battleConditionSets[setId]?.battleConditionMstIdCsv ?? "").split(",").every(condId => {
+        const c = battleConditions[condId]
+        if (!(c?.compareContent === 2 && (c.compareTarget === 1 || c.compareTarget === 2))) return true
+        return compareInt(c.compareOperator as CompareOperator, hpPercent, c.compareValue)
+    }))
+}
+
 /** [BENCH] Whether any of these condition sets could play out differently when the enemies' broken damage rate (or the
  *  damage dealt) changes: the broken rate itself (21, 206, 207: BattleUnitConditionChecker / BattleUnitTeamConditionChecker
  *  read BreakedDamageReceiveRate) or a damage amount above "any damage" (101 DMG, 304 TOTAL_DAMAGE, 305
