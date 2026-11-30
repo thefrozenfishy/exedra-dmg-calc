@@ -16,8 +16,10 @@ const STORAGE_KEY = "kiokuGridBenchCache"
 // them: this browser's cache is dropped, the shipped file stays valid. 1: Tenebrous Arcana's play reads her Magic; break
 // rows carry their SP cost; 2: break runs break each dummy once (on-break effects); 3: break "100% crit" bar; 4: giving
 // Weakness counts as limited to Weakness (KitLimits.effectLimits): Nine Phases' plain bars run without it, plus a Weakness bar;
-// 5: Over Break kits get "max break" 300/700/900 bars in the buff chart.
-const BROWSER_CACHE_REV = 5
+// 5: Over Break kits get "max break" 300/700/900 bars in the buff chart; 6: vortex: one vortex per user (dealer the
+// weakest, others the strongest), giving a vortex makes a Vortex bar (plain bars immune), the bench's kept vortex never pops
+// (Infinite Cheers, Melodia Appassionata redone).
+const BROWSER_CACHE_REV = 6
 const STORED_VERSION = `${LUX_BENCH_VERSION}.${BROWSER_CACHE_REV}`
 const MAX_SETUPS = 24 // most recently used setups kept (chart x enemies x levels mode x battle length ...)
 

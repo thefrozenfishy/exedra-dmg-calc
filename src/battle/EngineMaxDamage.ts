@@ -17,7 +17,8 @@
 // conditions exclude each other (every choice is evaluated, the largest total is kept).
 //
 // Vortex (VORTEX_ATK) is an ailment that always pops in the theoretical max (vortexOffByDefault, giveEffects): only one
-// of a vortex user's skills is assumed to have set it, the other one is off unless the user turns it on.
+// of a vortex user's skills is assumed to have set it (the weakest as the dealer, the strongest as another member), every other one is off
+// unless the user turns it on.
 //
 // Dealer HP (MaxDmgOptions.dealerHpPercent, the Best SA Team calculator's "Attacker HP when using ultimate"): when set,
 // the dealer's HP is set to that share of its max HP and the HP-ratio conditions about the dealer (CompareContent 2 on
@@ -94,12 +95,31 @@ const PASSIVE_SOURCE: Record<string, number> = { Crystalis: 4, Portrait: 2, Supp
 
 const isPassiveDetail = (d: SkillDetail) => "passiveSkillDetailMstId" in d
 
-/** [APPROXIMATION] app rule (user's, as in the old calculator): a vortex user's vortex counts from ONE skill. As the dealer,
- *  the one from their Battle Skill (set before the evaluated skill pops it); as another member, the one from their
- *  Ultimate. The other vortex is off by default; `MaxDmgOptions.included` turns it back on (the UI's toggle). */
-export function vortexOffByDefault(e: MaxDmgEffect, dealerPos: number): boolean {
+/** [APPROXIMATION] app rule (user's): a vortex user's vortex counts from ONE skill. Of their vortexes, the strongest
+ *  (highest value1) is their "Ultimate vortex" and the weakest their "Battle Skill vortex" (Melodia Appassionata: her
+ *  Ultimate's 160% and her Battle Skill's 100%, as the rule was first written). As the dealer the Battle Skill vortex
+ *  counts (set before the evaluated skill pops it), as another member the Ultimate vortex. Ties: the dealer's is the
+ *  real Battle Skill's if it is among them, a member's the real Ultimate's, else any other than the Battle Skill's
+ *  (Infinite Cheers: 130% on her Battle Skill, its Switch Skill and three follow-ups, none on her Ultimate). Every other
+ *  vortex is off by default; `MaxDmgOptions.included` turns it back on (the UI's toggle). Before 2026-11-30 only "the
+ *  other of Battle Skill / Ultimate" was off, so Infinite Cheers popped two vortexes in another member's Ultimate.
+ *  `effects`: the evaluated team's effect list (the caster's other vortexes). */
+export function vortexOffByDefault(e: MaxDmgEffect, dealerPos: number, effects: readonly MaxDmgEffect[]): boolean {
     if (e.detail.abilityEffectType !== "VORTEX_ATK") return false
-    return e.casterPos === dealerPos ? e.source === "Ultimate" : e.source === "Battle Skill"
+    return countedVortex(e.casterPos, dealerPos, effects)?.key !== e.key
+}
+
+function countedVortex(casterPos: number, dealerPos: number, effects: readonly MaxDmgEffect[]): MaxDmgEffect | undefined {
+    const mine = effects.filter(x => x.casterPos === casterPos && x.detail.abilityEffectType === "VORTEX_ATK")
+    const v = (x: MaxDmgEffect) => x.detail.value1 ?? 0
+    if (casterPos === dealerPos) {
+        // weakest; on a tie the Battle Skill's
+        const rank = (x: MaxDmgEffect) => x.source === "Battle Skill" ? 0 : 1
+        return [...mine].sort((a, b) => v(a) - v(b) || rank(a) - rank(b))[0]
+    }
+    // strongest; on a tie the Ultimate's, then anything but the Battle Skill's
+    const rank = (x: MaxDmgEffect) => x.source === "Ultimate" ? 0 : x.source === "Battle Skill" ? 2 : 1
+    return [...mine].sort((a, b) => v(b) - v(a) || rank(a) - rank(b))[0]
 }
 
 /** A single-target ally buff (range 1): given to the selected friend (Triggering selectFriendUnitId), the dealer by
@@ -787,7 +807,7 @@ export function computeMaxDamageEngine(allies: PvPKioku[], stage: EngineMaxDmgSt
             if (allies) return allies.length === 0 || !!opts.excluded?.has(e.key)
             // an ailment turned off on the page (it missed): none of its effects land
             if (opts.ailmentsOff?.includes(e.detail.abilityEffectType)) return true
-            return opts.excluded?.has(e.key) || (vortexOffByDefault(e, pos) && !opts.included?.has(e.key))
+            return opts.excluded?.has(e.key) || (vortexOffByDefault(e, pos, passEffects) && !opts.included?.has(e.key))
         }
         const stacksOf = (e: MaxDmgEffect) => offOf(e) ? 0 : Math.max(0, Math.min(e.maxStacks, opts.stacks?.get(e.key) ?? e.maxStacks))
         // The wave's unit counts are known, so "while N enemies remain" conditions are evaluated, not assumed: start
@@ -817,7 +837,7 @@ export function computeMaxDamageEngine(allies: PvPKioku[], stage: EngineMaxDmgSt
             if (pos === attackerPos) {
                 e.blendGroup = blended?.get(e.key)
                 e.tierUsed = undefined; e.reach = undefined; e.rate = undefined
-                e.defaultOff = vortexOffByDefault(e, pos) || undefined
+                e.defaultOff = vortexOffByDefault(e, pos, passEffects) || undefined
                 e.forOwner = forOwner(e) || undefined
             }
             const stacks = stacksOf(e)

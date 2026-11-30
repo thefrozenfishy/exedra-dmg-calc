@@ -143,6 +143,12 @@
   (GetSlipDamageResult 0x13A7580: attackUnit = state._UserUnitId). Max Damage tools that only buff the dealer miss
   the owner's ATK / DMG dealt / vortex DMG crystalis (fixed 2026-10-24, EngineMaxDamage forOwner). Same for DoTs
   popped by IMM_SLIP_DMG; and models/MaxDamage.collectTeamEffects drops DoT ailments unless `slipDamage: true`.
+- A vortex can sit on other skills than the Battle Skill / Ultimate (Infinite Cheers: Switch Skill + follow-ups), and
+  vortexes stack (AllowDuplicate). A rule written as "turn off the other one of the pair" let two pop in one Ultimate
+  (Kioku Grid bar +440% instead of +278%). Pick the one vortex that counts (vortexOffByDefault: strongest as a
+  member, weakest as the dealer) and turn off everything else.
+- A bench dummy that "carries" a vortex must never pop it: each pop is ongoing damage and fires the team's
+  "on ongoing DMG" (SlipDamageTotalCount) reactions.
 
 ## Decompile reading
 - Ghidra names are ICF-folded: identical bodies share one name, so the `// ====` header may name another method.

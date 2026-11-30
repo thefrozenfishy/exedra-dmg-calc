@@ -1,3 +1,6 @@
+// AI SESSIONS: DO NOT RUN THIS SCRIPT. The user runs it locally on their own cores. Bump the version and tell them the
+// exact command instead (see CLAUDE.md).
+//
 // Precalculates the Kioku Grid bench charts (models/LuxBench.ts) into public/bench-precalc.json, which the site ships:
 // the page reads every character it finds there and only simulates the rest in the visitor's browser.
 //
