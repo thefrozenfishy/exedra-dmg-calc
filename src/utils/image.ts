@@ -28,9 +28,13 @@ function withExtension(filename: string, ext: string): string {
     return `${base}.${ext}`
 }
 
-const safeSettings = (el: HTMLElement, pixelRatio: number, maxBytes = Infinity) => {
+const safeSettings = (el: HTMLElement, requestedPixelRatio: number, maxBytes = Infinity) => {
     const naturalWidth = el.scrollWidth
     const naturalHeight = el.scrollHeight
+
+    // A very wide element at 2x would need a canvas wider than browsers (and WebP, max 16,383 px) allow: the export
+    // then never finished. Lower the ratio so the width fits; the height is clamped below.
+    const pixelRatio = Math.min(requestedPixelRatio, MAX_CANVAS_SIDE_PX / Math.max(1, naturalWidth))
 
     const scaledWidth = naturalWidth * pixelRatio
 

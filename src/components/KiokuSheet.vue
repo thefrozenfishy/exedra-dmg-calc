@@ -77,6 +77,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { buildSheet, fmtPart, SHEET_SECTIONS, type SheetCell, type SheetPart, type SheetRow, type SheetSection } from "../models/KiokuSheet"
+import { drawSheetImage } from "../utils/sheetCanvas"
 import { useSetting } from "../store/settingsStore"
 
 /** The Kioku to show (the page's filtered list), in order. */
@@ -135,6 +136,24 @@ const partColor = (p: SheetPart) =>
 
 const capitalize = (s: string) => s[0].toUpperCase() + s.slice(1).toLowerCase()
 
+/** The sheet as shown (sections, rows, columns, sort) drawn on a canvas, for the page's image export
+ *  (utils/sheetCanvas: the DOM-to-image export can't handle a table this big). */
+const renderImage = () => {
+    const sorted = rows.value.find(r => r.key === sortRow.value)
+    return drawSheetImage({
+        title: "Kioku Sheet",
+        subtitle: sorted ? `Sorted by ${sorted.label}` : undefined,
+        columns: columns.value,
+        sections: shownSections.value.map(sec => ({
+            label: sec.label,
+            rows: rowsOf(sec.id).map(r => ({ label: r.label, unit: r.unit, cells: columns.value.map(c => r.cells.get(c.name)) })),
+        })),
+        partColor,
+    })
+}
+defineExpose({ renderImage })
+
+
 const RANGE: Record<number, string> = { [-1]: "self", 1: "one target", 2: "proximity", 3: "all" }
 const cellTitle = (row: SheetRow, cell?: SheetCell): string => {
     if (!cell) return ""
@@ -185,6 +204,7 @@ const cellTitle = (row: SheetRow, cell?: SheetCell): string => {
     overflow: auto;
     max-height: 80vh;
 }
+
 
 .sheet {
     border-collapse: separate;

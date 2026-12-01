@@ -137,13 +137,13 @@ src/pages/BestTeamPage.vue(775,17): error TS2322: Type '{ attacker: Character; s
 src/pages/CharacterCrysEditPage.vue(88,55): error TS2550: Property 'replaceAll' does not exist on type 'string'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2021' or later.
 src/pages/CharacterCrysEditPage.vue(126,67): error TS2550: Property 'toSorted' does not exist on type 'number[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2023' or later.
 src/pages/CharacterCrysEditPage.vue(152,25): error TS6133: 'nextTick' is declared but its value is never read.
-src/pages/KiokuGridPage.vue(393,10): error TS1484: 'Character' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
-src/pages/KiokuGridPage.vue(394,33): error TS6133: 'KiokuObtain' is declared but its value is never read.
-src/pages/KiokuGridPage.vue(636,36): error TS2345: Argument of type '{ ascension: number; character_en: string; crysOptions: Record<number, CrystalisSelection>; element: KiokuElement; enabled: boolean; heartphial: string; ... 16 more ...; dupes: number; }' is not assignable to parameter of type 'KiokuArgs'.
+src/pages/KiokuGridPage.vue(401,10): error TS1484: 'Character' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/pages/KiokuGridPage.vue(402,33): error TS6133: 'KiokuObtain' is declared but its value is never read.
+src/pages/KiokuGridPage.vue(644,36): error TS2345: Argument of type '{ ascension: number; character_en: string; crysOptions: Record<number, CrystalisSelection>; element: KiokuElement; enabled: boolean; heartphial: string; ... 16 more ...; dupes: number; }' is not assignable to parameter of type 'KiokuArgs'.
   Type '{ ascension: number; character_en: string; crysOptions: Record<number, CrystalisSelection>; element: KiokuElement; enabled: boolean; heartphial: string; ... 16 more ...; dupes: number; }' is missing the following properties from type 'KiokuArgs': crysIDs, subCrysIDs
-src/pages/KiokuGridPage.vue(762,7): error TS6133: 'toKioku' is declared but its value is never read.
-src/pages/KiokuGridPage.vue(791,11): error TS6196: 'DmgResult' is declared but never used.
-src/pages/KiokuGridPage.vue(879,11): error TS6196: 'SupportGainEntry' is declared but never used.
+src/pages/KiokuGridPage.vue(770,7): error TS6133: 'toKioku' is declared but its value is never read.
+src/pages/KiokuGridPage.vue(799,11): error TS6196: 'DmgResult' is declared but never used.
+src/pages/KiokuGridPage.vue(887,11): error TS6196: 'SupportGainEntry' is declared but never used.
 src/pages/LinkRaid.vue(51,37): error TS18046: 'err' is of type 'unknown'.
 src/pages/OldBestTeamPage.vue(299,35): error TS1484: 'ComputedRef' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
 src/pages/OldBestTeamPage.vue(308,10): error TS1484: 'Character' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.

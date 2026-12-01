@@ -16,6 +16,14 @@
             </div>
         </section>
 
+        <section v-if="view === 'sheet'" class="toolbar card">
+            <div class="toolbar-left">
+                <!-- the sheet draws its own image (KiokuSheet renderImage, utils/sheetCanvas) -->
+                <ImageActionsToolbar target=".sheet-scroll" filename="sheet.png" :canvas="() => sheetRef?.renderImage()"
+                    :share-options="shareOptionsForSheet" />
+            </div>
+        </section>
+
         <section class="filters card">
             <span class="filters-heading">Roster</span>
             <label class="filter-chip" :class="{ active: show5stars }">
@@ -120,7 +128,7 @@
         </div>
         <div v-if="view === 'sheet'" class="sheet-host"
             :style="{ width: `${viewportWidth}px`, marginLeft: `calc(50% - ${viewportWidth / 2}px)` }">
-            <KiokuSheet :characters="sheetCharacters" />
+            <KiokuSheet ref="sheetRef" :characters="sheetCharacters" />
         </div>
 
         <div v-if="view === 'grid'" class="grid-scroll"
@@ -1778,6 +1786,13 @@ const exportOpts = { exportClass: "exporting" }
 
 const shareOptionsForGrid = () => ({
     title: `${useFriendStore().getFormattedDisplayNamePossessive()} Kioku Grid`,
+    backUrl: window.location.href,
+})
+
+const sheetRef = ref<InstanceType<typeof KiokuSheet> | null>(null)
+
+const shareOptionsForSheet = () => ({
+    title: `${useFriendStore().getFormattedDisplayNamePossessive()} Kioku Sheet`,
     backUrl: window.location.href,
 })
 
