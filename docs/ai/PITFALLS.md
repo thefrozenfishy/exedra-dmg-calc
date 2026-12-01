@@ -417,9 +417,13 @@
   team inflicts, no generic state), never the stage's "can land" list as enemyStates (counted Weakness for free, 2026-11-16).
 - Since 3.25.0 `baselib.dll` is not Crackproof-protected: Senbei exits 1 ("not a Crackproof-protected file"). unpack_version.sh
   copies the plain file as `baselib.unpack.dll`, so `verdiff bin` shows its size change as CODE CHANGED once (3.24.0 -> 3.25.0).
-- The Cowork VM's home (/sessions) is shared and can be full ("No space left on device" from verdiff's tar, npm, uv):
-  run with `TMPDIR=/tmp npm_config_cache=/tmp/npm XDG_CACHE_HOME=/tmp/xdg` (/ has space). Python 3.12 for wikicheck /
-  the wiki generators may already be in /tmp/uvpy (`uv python install` with UV_PYTHON_INSTALL_DIR=/tmp/uvpy); tqdm for
-  importing generator_kioku_pages: `pip install --target /tmp/cl/pylib tqdm` + PYTHONPATH (2026-11-30).
+- The Cowork VM's home (/sessions) is a fixed ~10 GB disk shared by every past session's home and runs full (2026-12-01:
+  12 MB free; Senbei then silently writes nothing, verdiff's tar / npm / uv fail with "No space left on device").
+  Never put anything in $HOME: unpack_version.sh and verdiff.py use /tmp themselves, Python 3.12 is
+  `bash scripts/ai/py312.sh <script>` (installs into /tmp/uvpy), and other commands run with
+  `TMPDIR=/tmp npm_config_cache=/tmp/npm XDG_CACHE_HOME=/tmp/xdg`. /tmp is on / (3+ GB free) and is wiped when the VM
+  restarts, so a run killed by a timeout leaves nothing behind for good. tqdm for importing generator_kioku_pages:
+  `pip install --target /tmp/cl/pylib tqdm` + PYTHONPATH (2026-11-30). Freeing /sessions is the user's: /storage or
+  Help -> Troubleshooting -> "Free Up Cowork Disk Space" in the desktop app.
 - verdiff's "engine coverage" (MISSING effect types / conditions) reads src/models, not src/engine: check
   UnitStateFactory / AbilityEffectFactory / the condition checkers in src/engine before porting anything.

@@ -3,9 +3,9 @@
 
 Checks ../ma-ex-data/wiki/condition_parser.py (get_parsed_condition) and wiki_helpers.py (_formatValue) against
 every row in ../ma-ex-data/gamedata/manifests/en-Latn (the newest downloaded data). Needs Python 3.12 (the wiki code
-uses nested f-string quotes); in the Cowork VM: `pip install uv && ~/.local/bin/uv python install 3.12` once, then
+uses nested f-string quotes); in the Cowork VM scripts/ai/py312.sh installs it into /tmp on first use:
 
-    cd $HOME/mnt/ma-ex-data && ~/.local/bin/python3.12 $HOME/mnt/exedra-dmg-calc/scripts/ai/wikicheck.py
+    cd $HOME/mnt/ma-ex-data && bash $HOME/mnt/exedra-dmg-calc/scripts/ai/py312.sh $HOME/mnt/exedra-dmg-calc/scripts/ai/wikicheck.py
 
 Reports, worst first:
   COND MISSING   a compareContent the parser has no name for (-> "__MISSING COND__" on the wiki)

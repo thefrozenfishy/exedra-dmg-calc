@@ -268,7 +268,9 @@ def funcs_diff(old_dll, new_dll, old_script, new_script, prefix="ReDriveBattleCo
 def mst_dir(ref):
     if os.path.isdir(ref):
         return ref
-    tmp = tempfile.mkdtemp(prefix=f"mst_{re.sub(r'[^A-Za-z0-9]', '_', ref)}_")
+    # Cowork VM: $HOME (/sessions) is a small shared disk that runs full; /tmp is on / and wiped on VM restart.
+    tdir = "/tmp" if os.path.isdir("/sessions") and os.access("/tmp", os.W_OK) else None
+    tmp = tempfile.mkdtemp(prefix=f"mst_{re.sub(r'[^A-Za-z0-9]', '_', ref)}_", dir=tdir)
     atexit.register(shutil.rmtree, tmp, True)  # ~100 MB base_data copy per ref; the VM session disk is small
     subprocess.run(f'git -C "{REPO}" archive "{ref}" {BASE_REL} | tar -x -C "{tmp}"', shell=True, check=True)
     return os.path.join(tmp, BASE_REL)

@@ -199,8 +199,8 @@ of the class: `xq effect <TYPE>`, `decomp.py fn '<Class>\$\$\.ctor'`), ids are r
 skillUniqueId, kioku, characters, unique-state patterns), and per-mille fields are shown as %. A slot the game code
 never reads is labelled as unused, not "ValueN". Comment each rule with the class / RVA it comes from.
 ```
-pip install uv -q && ~/.local/bin/uv python install 3.12      # once per VM (the wiki code needs Python 3.12)
-cd $HOME/mnt/ma-ex-data && ~/.local/bin/python3.12 $HOME/mnt/exedra-dmg-calc/scripts/ai/wikicheck.py
+# py312.sh installs Python 3.12 (the wiki code needs it) into /tmp on first use, never into $HOME (PITFALLS: /sessions full)
+cd $HOME/mnt/ma-ex-data && bash $HOME/mnt/exedra-dmg-calc/scripts/ai/py312.sh $HOME/mnt/exedra-dmg-calc/scripts/ai/wikicheck.py
 ```
 Re-run until it prints OK (VALUE UNKNOWN only for slots the engine itself has no meaning for). Edit only
 condition_parser.py / wiki_helpers.py (keep their line endings); don't run the page generators or the uploader and
