@@ -29,7 +29,7 @@
   `$HOME/mnt/il2cpp_reverse_engineering`. Load it with ToolSearch `select:mcp__remote-devices__device_bash` first.
 - Each call is a fresh `bash -c` (no cwd carried over): start every command with `cd $HOME/mnt/exedra-dmg-calc &&`.
 - Default timeout 120 s, max `timeout_ms: 180000`. Split long jobs.
-- The VM has python3.10, node 22, git, ~4 GB RAM, no display. Python 3.12 (the ma-ex-data wiki code needs it): `pip install uv -q && ~/.local/bin/uv python install 3.12`, run `~/.local/bin/python3.12`. capstone: `pip install capstone`. Network only to allow-listed hosts (npm works).
+- The VM has python3.10, node 22, git, ~4 GB RAM, no display. Python 3.12 (the ma-ex-data wiki code needs it): `bash scripts/ai/py312.sh <script> [args]` (installs into /tmp on first use; never install into $HOME, see PITFALLS: /sessions is full). capstone: `pip install capstone`. Network only to allow-listed hosts (npm works).
 - **Deleting is blocked** in connected folders (`rm` -> "Operation not permitted") until the user approves
   `mcp__remote-devices__device_request_delete_permission` (ask once, with a reason). Without it: don't create temp
   files in the repo; put probes in `$HOME` (outside mnt) or `scripts/sim/_probe.ts` and ask before deleting.
