@@ -17,6 +17,9 @@
                 <line x1="10" y1="14" x2="21" y2="3" />
             </svg>
         </a>
+
+        <div class="external-link">Now also on android! <NewBadge id="android-import-crys-data" /></div>
+
     </section>
 
     <CrysImportModal v-model="showImportModal" :diff-characters="importDiff" @apply="onApplyImport"
@@ -160,58 +163,10 @@ function onApplyImport(selectedKeys: Set<string>) {
     display: none;
 }
 
-.btn {
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.4em 0.9em;
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-family: inherit;
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text);
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
 
-.btn:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: var(--border-strong);
-}
 
-.btn-sm {
-    padding: 0.28rem 0.65rem;
-    font-size: 0.78rem;
-}
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
-.external-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-size: 0.74rem;
-    color: var(--accent-soft);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    margin-right: 2px;
-    transition: color 0.15s ease;
-}
 
-.external-link:hover {
-    color: var(--accent);
-}
 
-.external-link-icon {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-}
 </style>

@@ -148,12 +148,9 @@ defineExpose({ selection })
     color: var(--muted);
     flex-shrink: 0;
     opacity: 0.8;
+    margin-right: 0;
 }
 
-.row-hint {
-    font-size: 0.78rem;
-    color: var(--muted);
-}
 
 .chip {
     display: inline-flex;
@@ -171,15 +168,13 @@ defineExpose({ selection })
     user-select: none;
 }
 
-.chip input {
-    display: none;
-}
-
 .chip.active {
     background: var(--accent-glow);
     border-color: var(--border-strong);
     color: var(--accent);
 }
+
+
 
 .derived-row {
     display: flex;
@@ -205,9 +200,4 @@ defineExpose({ selection })
     margin-left: 1rem;
 }
 
-.elem-icon {
-    width: 16px;
-    height: 16px;
-    vertical-align: -3px;
-}
 </style>

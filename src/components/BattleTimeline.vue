@@ -615,9 +615,6 @@ function healTo(state: BattleSnapshot, isAllies: boolean, pos: number, name: str
     font-size: 0.95em;
 }
 
-.muted {
-    color: var(--muted);
-}
 
 .distance.has-ailment {
     color: var(--warning);

@@ -1013,17 +1013,7 @@ const downloadFullHistoryHorizontal = async () => {
 
 
 <style scoped>
-.setup-page {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 0 4rem;
-}
 
-.page-title {
-    font-size: 2rem;
-    margin: 0 0 1.25rem;
-    color: var(--text);
-}
 
 .card {
     background: var(--panel);
@@ -1037,29 +1027,8 @@ const downloadFullHistoryHorizontal = async () => {
     gap: 0.75rem;
 }
 
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    color: var(--muted);
-    transition: background 0.12s, border-color 0.12s, color 0.12s;
-    user-select: none;
-}
 
-.chip input {
-    display: none;
-}
 
-.chip.active {
-    background: var(--accent-glow);
-    border-color: var(--border-strong);
-    color: var(--accent);
-}
 
 .banner-presets {
     align-items: center;
@@ -1071,15 +1040,6 @@ const downloadFullHistoryHorizontal = async () => {
     opacity: 0.85;
 }
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
 .hint {
     flex-basis: 100%;
@@ -1097,34 +1057,9 @@ const downloadFullHistoryHorizontal = async () => {
 }
 
 /* ── Buttons ── */
-.btn {
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.4em 0.9em;
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-family: inherit;
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text);
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
 
-.btn:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: var(--border-strong);
-}
 
-.btn-accent {
-    background: var(--accent-glow);
-    border: 1px solid var(--border-strong);
-    color: var(--accent);
-}
 
-.btn-accent:hover {
-    background: var(--accent-glow-strong);
-    border-color: var(--accent);
-}
 
 .numeric-row {
     align-items: flex-end;
@@ -1137,10 +1072,6 @@ const downloadFullHistoryHorizontal = async () => {
     font-size: 0.85rem;
 }
 
-.field-label {
-    font-size: 0.74rem;
-    color: var(--muted);
-}
 
 .field input[type="number"] {
     width: 100px;

@@ -833,6 +833,7 @@ async function copyToClipboard(text: string) {
 .toolbar-left {
     display: flex;
     align-items: center;
+    gap: normal;
 }
 
 .toolbar-right {
@@ -1077,10 +1078,6 @@ async function copyToClipboard(text: string) {
     font-size: 0.85rem;
 }
 
-.field-label {
-    font-size: 0.74rem;
-    color: var(--muted);
-}
 
 .field input {
     width: 80px;

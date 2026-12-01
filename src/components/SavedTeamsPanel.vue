@@ -200,15 +200,6 @@ function resetDrag() {
     gap: 0.5rem;
 }
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
 .chip {
     display: inline-flex;
@@ -226,15 +217,13 @@ function resetDrag() {
     font-family: inherit;
 }
 
-.chip input {
-    display: none;
-}
-
 .chip.active {
     background: var(--accent-glow);
     border-color: var(--border-strong);
     color: var(--accent);
 }
+
+
 
 .chip.disabled {
     opacity: 0.5;
@@ -337,14 +326,6 @@ function resetDrag() {
     border: 1px solid var(--border-strong);
 }
 
-.viewing-label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--accent-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    flex-shrink: 0;
-}
 
 .viewing-name {
     font-weight: 700;
@@ -397,8 +378,7 @@ function resetDrag() {
     background: rgba(255, 255, 255, 0.04);
 }
 
-.save-copy-btn,
-.back-to-own {
+.save-copy-btn {
     padding: 0.3rem 0.75rem;
     background: var(--accent-glow);
     border: 1px solid var(--border-strong);
@@ -413,8 +393,7 @@ function resetDrag() {
     flex-shrink: 0;
 }
 
-.save-copy-btn:hover,
-.back-to-own:hover {
+.save-copy-btn:hover {
     background: var(--accent-glow-strong);
 }
 

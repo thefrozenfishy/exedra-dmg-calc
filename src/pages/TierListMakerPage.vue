@@ -932,13 +932,10 @@ function retrySync() {
 <style scoped>
 .setup-page {
     padding: 0 0 4rem;
+    max-width: none;
+    margin: 0;
 }
 
-.page-title {
-    font-size: 2rem;
-    margin: 0 0 1.25rem;
-    color: var(--text);
-}
 
 .card {
     background: var(--panel);
@@ -956,21 +953,7 @@ function retrySync() {
     justify-content: space-between;
 }
 
-.toolbar-left {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
 .chip {
     display: inline-flex;
@@ -988,20 +971,18 @@ function retrySync() {
     font-family: inherit;
 }
 
-.chip input {
-    display: none;
+.chip.active {
+    background: var(--accent-glow);
+    border-color: var(--border-strong);
+    color: var(--accent);
 }
+
 
 .sort-inverse-chip {
     width: 10rem;
     justify-content: center;
 }
 
-.chip.active {
-    background: var(--accent-glow);
-    border-color: var(--border-strong);
-    color: var(--accent);
-}
 
 .list-chip {
     font-weight: 600;
@@ -1080,6 +1061,10 @@ function retrySync() {
     align-items: center;
     gap: 0.75rem;
     padding: 2rem 1rem;
+    color: inherit;
+    font-size: inherit;
+    opacity: 1;
+    text-align: inherit;
 }
 
 /* ── Tier board ── */
@@ -1318,9 +1303,6 @@ function retrySync() {
     background: var(--panel-strong);
 }
 
-.chip-img.limited-border {
-    border-color: red !important;
-}
 
 .chip-img.default-border {
     border-color: rgba(255, 255, 255, 0.18);
@@ -1521,26 +1503,7 @@ function retrySync() {
     cursor: default;
 }
 
-.viewing-banner {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    margin-bottom: 1rem;
-    padding: 0.6rem 0.9rem;
-    border-radius: var(--radius-sm);
-    background: var(--panel);
-    border: 1px solid var(--border-strong);
-}
 
-.viewing-label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--accent-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    flex-shrink: 0;
-}
 
 .viewing-name {
     font-weight: 700;
@@ -1552,8 +1515,7 @@ function retrySync() {
     color: var(--muted);
 }
 
-.save-copy-btn,
-.back-to-own {
+.save-copy-btn {
     padding: 0.3rem 0.75rem;
     background: var(--accent-glow);
     border: 1px solid var(--border-strong);
@@ -1568,8 +1530,7 @@ function retrySync() {
     flex-shrink: 0;
 }
 
-.save-copy-btn:hover,
-.back-to-own:hover {
+.save-copy-btn:hover {
     background: var(--accent-glow-strong);
 }
 

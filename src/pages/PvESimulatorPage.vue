@@ -1986,6 +1986,7 @@ watch(() => saved.currentTeam.value?.id ?? '', (id, old) => {
     color: var(--muted);
     flex-shrink: 0;
     opacity: 0.8;
+    margin-right: 0;
 }
 
 .hint-text {
@@ -1996,7 +1997,6 @@ watch(() => saved.currentTeam.value?.id ?? '', (id, old) => {
     margin: 0 auto 1rem;
 }
 
-.row-hint,
 .col-hint,
 .table-note {
     font-size: 0.78rem;
@@ -2019,9 +2019,6 @@ watch(() => saved.currentTeam.value?.id ?? '', (id, old) => {
     margin: 0.5rem 0;
 }
 
-.muted {
-    color: var(--muted);
-}
 
 .small {
     font-size: 0.8rem;
@@ -2044,15 +2041,13 @@ watch(() => saved.currentTeam.value?.id ?? '', (id, old) => {
     user-select: none;
 }
 
-.chip input {
-    display: none;
-}
-
 .chip.active {
     background: var(--accent-glow);
     border-color: var(--border-strong);
     color: var(--accent);
 }
+
+
 
 .chip-count {
     opacity: 0.7;
@@ -2089,6 +2084,7 @@ watch(() => saved.currentTeam.value?.id ?? '', (id, old) => {
     color: var(--accent);
 }
 
+
 .btn-accent:hover:not(:disabled) {
     background: var(--accent-glow-strong);
     border-color: var(--accent);
@@ -2123,10 +2119,6 @@ watch(() => saved.currentTeam.value?.id ?? '', (id, old) => {
     gap: 0.4rem;
 }
 
-.field-label {
-    font-size: 0.74rem;
-    color: var(--muted);
-}
 
 .field input {
     width: 8rem;
@@ -2148,6 +2140,7 @@ watch(() => saved.currentTeam.value?.id ?? '', (id, old) => {
 .toolbar-left {
     display: flex;
     align-items: center;
+    gap: normal;
 }
 
 .share-card-actions {
@@ -2565,11 +2558,6 @@ watch(() => saved.currentTeam.value?.id ?? '', (id, old) => {
     font-size: 0.78rem;
 }
 
-.elem-icon {
-    width: 16px;
-    height: 16px;
-    vertical-align: -3px;
-}
 
 .weak {
     color: var(--success);

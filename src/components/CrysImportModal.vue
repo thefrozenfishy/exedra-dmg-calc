@@ -361,35 +361,16 @@ function onApply() {
 .toolbar-right {
     display: flex;
     gap: 0.4rem;
+    align-items: normal;
 }
 
-.btn {
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.4em 0.9em;
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-family: inherit;
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text);
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
 
-.btn:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: var(--border-strong);
-}
 
 .btn:disabled {
     opacity: 0.4;
     cursor: default;
 }
 
-.btn-sm {
-    padding: 0.28rem 0.65rem;
-    font-size: 0.78rem;
-}
 
 .btn-primary {
     background: var(--accent-glow);
@@ -408,13 +389,6 @@ function onApply() {
     flex: 1;
 }
 
-.empty-state {
-    padding: 2rem 1rem;
-    text-align: center;
-    color: var(--muted);
-    opacity: 0.7;
-    font-size: 0.9rem;
-}
 
 .char-diff-section {
     margin-bottom: 0.9rem;

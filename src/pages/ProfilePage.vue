@@ -1557,7 +1557,9 @@ watch(
 </script>
 <style scoped>
 .profile-page {
-    max-width: 960px;
+    /* 1100px like every page (.setup-page): until the shared styles moved to style.css, a later scoped .setup-page rule
+       overrode this 960px, so 1100px is what the page always showed */
+    max-width: 1100px;
     margin: 0 auto;
     color: var(--text);
 }
@@ -1567,17 +1569,7 @@ pre {
     margin: 0;
 }
 
-.setup-page {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 0 4rem;
-}
 
-.page-title {
-    font-size: 2rem;
-    margin: 0 0 1.25rem;
-    color: var(--text);
-}
 
 .card {
     background: var(--panel);
@@ -1603,15 +1595,6 @@ pre {
     flex-wrap: wrap;
 }
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
 .section-title {
     margin: 0 0 0.75rem;
@@ -1626,10 +1609,6 @@ pre {
     font-size: 0.85rem;
 }
 
-.field-label {
-    font-size: 0.74rem;
-    color: var(--muted);
-}
 
 .btn-accent {
     background: var(--accent-glow);
@@ -1641,6 +1620,7 @@ pre {
     background: var(--accent-glow-strong);
     border-color: var(--accent);
 }
+
 
 .btn-toggle-graph {
     margin-bottom: 0.75rem;

@@ -101,9 +101,6 @@ const enemyImage = (enemyMstId: number) => `/exedra-dmg-calc/enemy/${enemyMstId}
     .enemy-card.pos-5 { grid-column: 5; }
 }
 
-.muted {
-    color: var(--muted);
-}
 
 .chip {
     display: inline-flex;
@@ -121,15 +118,13 @@ const enemyImage = (enemyMstId: number) => `/exedra-dmg-calc/enemy/${enemyMstId}
     user-select: none;
 }
 
-.chip input {
-    display: none;
-}
-
 .chip.active {
     background: var(--accent-glow);
     border-color: var(--border-strong);
     color: var(--accent);
 }
+
+
 
 .chip.locked {
     cursor: not-allowed;
@@ -247,11 +242,6 @@ const enemyImage = (enemyMstId: number) => `/exedra-dmg-calc/enemy/${enemyMstId}
     font-size: 0.78rem;
 }
 
-.elem-icon {
-    width: 16px;
-    height: 16px;
-    vertical-align: -3px;
-}
 
 .weak {
     color: var(--success);

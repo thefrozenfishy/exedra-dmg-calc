@@ -337,17 +337,7 @@ const onSelectCharacter = (char: Character) => {
     background: rgba(255, 255, 255, 0.09);
 }
 
-.setup-page {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 0 4rem;
-}
 
-.page-title {
-    font-size: 2rem;
-    margin: 0 0 1.25rem;
-    color: var(--text);
-}
 
 .card {
     background: var(--panel);
@@ -369,29 +359,8 @@ const onSelectCharacter = (char: Character) => {
     flex-wrap: wrap;
 }
 
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    color: var(--muted);
-    transition: background 0.12s, border-color 0.12s, color 0.12s;
-    user-select: none;
-}
 
-.chip input {
-    display: none;
-}
 
-.chip.active {
-    background: var(--accent-glow);
-    border-color: var(--border-strong);
-    color: var(--accent);
-}
 
 .filters-heading {
     font-size: 0.68rem;
@@ -402,6 +371,7 @@ const onSelectCharacter = (char: Character) => {
     flex-shrink: 0;
     width: 100px;
     min-width: 100px;
+    margin-right: 0;
 }
 
 /* CrysDataImport renders its own "Import" heading span internally, so its
@@ -436,33 +406,9 @@ const onSelectCharacter = (char: Character) => {
     flex-wrap: wrap;
 }
 
-.filter-group-label {
-    font-size: 0.74rem;
-    color: var(--muted);
-    margin-right: 2px;
-}
 
-.external-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-size: 0.74rem;
-    color: var(--accent-soft);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    margin-right: 2px;
-    transition: color 0.15s ease;
-}
 
-.external-link:hover {
-    color: var(--accent);
-}
 
-.external-link-icon {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-}
 
 .element-chip-icon {
     width: 18px;
@@ -478,47 +424,11 @@ const onSelectCharacter = (char: Character) => {
     filter: none;
 }
 
-.btn {
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.4em 0.9em;
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-family: inherit;
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text);
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
 
-.btn:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: var(--border-strong);
-}
 
-.btn-sm {
-    padding: 0.28rem 0.65rem;
-    font-size: 0.78rem;
-}
 
-.clear-chip {
-    background: none;
-    border-color: transparent;
-    color: var(--muted);
-    padding: 0.1rem 0.4rem;
-    opacity: 0.7;
-}
 
-.clear-chip:hover {
-    opacity: 1;
-    color: var(--danger);
-    border-color: transparent;
-    background: none;
-}
 
-.clear-all-btn {
-    margin-left: auto;
-}
 
 .list-header {
     display: grid;
@@ -626,11 +536,4 @@ const onSelectCharacter = (char: Character) => {
     width: 770px !important;
 }
 
-.empty-state {
-    padding: 2rem 1rem;
-    text-align: center;
-    color: var(--muted);
-    opacity: 0.7;
-    font-size: 0.9rem;
-}
 </style>

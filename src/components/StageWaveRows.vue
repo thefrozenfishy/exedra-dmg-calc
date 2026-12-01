@@ -49,12 +49,9 @@ const fmt = (n: number) => Math.round(n).toLocaleString()
     color: var(--muted);
     flex-shrink: 0;
     opacity: 0.8;
+    margin-right: 0;
 }
 
-.row-hint {
-    font-size: 0.78rem;
-    color: var(--muted);
-}
 
 .chip {
     display: inline-flex;
@@ -72,15 +69,13 @@ const fmt = (n: number) => Math.round(n).toLocaleString()
     user-select: none;
 }
 
-.chip input {
-    display: none;
-}
-
 .chip.active {
     background: var(--accent-glow);
     border-color: var(--border-strong);
     color: var(--accent);
 }
+
+
 
 .chip-count {
     opacity: 0.7;

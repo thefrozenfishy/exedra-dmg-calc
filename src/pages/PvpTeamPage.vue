@@ -475,6 +475,7 @@ async function importBattle(ev: Event) {
     color: var(--accent);
 }
 
+
 .btn-accent:hover:not(:disabled) {
     background: var(--accent-glow-strong);
     border-color: var(--accent);
@@ -559,6 +560,7 @@ async function importBattle(ev: Event) {
 .toolbar-left {
     display: flex;
     align-items: center;
+    gap: normal;
 }
 
 .exporting {
