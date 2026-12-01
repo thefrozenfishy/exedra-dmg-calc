@@ -112,6 +112,8 @@ const group1Paths = [
     '/character-crys',
     '/portraits',
     '/kioku-grid',
+    '/kioku-bars',
+    '/kioku-sheet',
 ].filter(Boolean)
 const group2Paths = [
     '/profile',
