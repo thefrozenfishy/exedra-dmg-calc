@@ -20613,5 +20613,20 @@
         "battleConditionMstIdCsv": "2,7,2365,1507",
         "battleConditionSetMstId": 4233,
         "description": "行動者は敵AND 行動タイプは必殺技AND 一度の攻撃で自軍に5体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,3,5,1665",
+        "battleConditionSetMstId": 4239,
+        "description": "自身がプレイヤー側のユニットのときAND 自分は行動者AND 行動タイプが通常攻撃AND 攻撃が命中した敵数が1体のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,3,5,1666",
+        "battleConditionSetMstId": 4240,
+        "description": "自身がプレイヤー側のユニットのときAND 自分は行動者AND 行動タイプが通常攻撃AND 攻撃が命中した敵数が2体のとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1513,3,5,1667",
+        "battleConditionSetMstId": 4241,
+        "description": "自身がプレイヤー側のユニットのときAND 自分は行動者AND 行動タイプが通常攻撃AND 攻撃が命中した敵数が3体のとき"
     }
 ]
