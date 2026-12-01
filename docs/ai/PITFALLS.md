@@ -157,6 +157,11 @@
 - A bench dummy that "carries" a vortex must never pop it: each pop is ongoing damage and fires the team's
   "on ongoing DMG" (SlipDamageTotalCount) reactions.
 
+- "A DEF down does nothing" is usually the DEF factor cap, not a missing effect: `min((10+ATK)/(10+DEF) x 0.12, 2)`
+  (MECHANICS section 2 step 3) is at 2 once ATK is about 16.7x the debuffed DEF (late Score Attack: 16.6k ATK vs ~700
+  DEF). Check the trace (MaxDmgOptions.trace: enemies[i].def, dealer.atk) before hunting for a bug (2026-12-01,
+  Infinite Cheers' support).
+
 ## Decompile reading
 - Ghidra names are ICF-folded: identical bodies share one name, so the `// ====` header may name another method.
   **Trust the `C#:` line** (and the RVA).

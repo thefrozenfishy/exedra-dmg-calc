@@ -81,6 +81,7 @@ import {
     copyImageToClipboardOrShareLink,
     copyCanvasToClipboard,
     copyTextToClipboard,
+    downloadCanvas,
     type ImageExportOptions,
     type ShareLinkOptions,
 } from "../utils/image"
@@ -89,7 +90,9 @@ type MaybeFn<T> = T | (() => T)
 
 const props = withDefaults(defineProps<{
     target: MaybeFn<string | HTMLElement>
-    canvas?: MaybeFn<HTMLCanvasElement | undefined>
+    // An image drawn by the page itself (download / copy / share use it instead of rendering `target`); may be async,
+    // e.g. while its images load (the Kioku Sheet draws its table, utils/sheetCanvas)
+    canvas?: MaybeFn<HTMLCanvasElement | undefined | Promise<HTMLCanvasElement | undefined>>
     filename: MaybeFn<string>
     exportOptions?: MaybeFn<ImageExportOptions>
     shareOptions?: MaybeFn<ShareLinkOptions>
@@ -126,6 +129,12 @@ const handleDownload = async () => {
 
     try {
         const filename = resolve(props.filename) ?? "image.png"
+        const canvas = await resolve(props.canvas)
+        if (canvas) {
+            await downloadCanvas(filename, canvas)
+            return
+        }
+
         const target = resolve(props.target)
         const exportOptions = resolve(props.exportOptions) ?? {}
 
@@ -143,7 +152,7 @@ const handleCopyImage = async () => {
     copyImageLoading.value = true
 
     try {
-        const canvas = resolve(props.canvas)
+        const canvas = await resolve(props.canvas)
         const shareOptions = resolve(props.shareOptions) ?? {}
 
         if (canvas) {
@@ -181,7 +190,7 @@ const handleShare = async () => {
         }
 
         const shareOptions = resolve(props.shareOptions) ?? {}
-        const canvas = resolve(props.canvas)
+        const canvas = await resolve(props.canvas)
 
         if (canvas) {
             shareLinkUrl.value = await generateShareLinkFromCanvas(canvas, shareOptions)

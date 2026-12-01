@@ -10,12 +10,16 @@
 // - a buff / debuff strength amplifier on the holder (isEffectValueType: Flame Waltz, Désintégration, Vinctio☆Magica),
 //   which scales every buff / debuff that member gives;
 // and the row is not one that only changes turns, MP or survival (SPD, action advance, MP, HP, heals, barriers,
-// parry, DEF up / damage taken down on allies). Conditions are not looked at (the max assumes them met).
+// parry, DEF up / damage taken down on allies), nor one restricted to other skill types than the Ultimate (the
+// calculator scores the attacker's Ultimate; Max Damage drops e.g. Luce della Speranza's follow-up-only DMG dealt +15%,
+// active condition set 591 ActorSkillType == AdditionalSkill, from it: actorSkillTypeRestriction). Other conditions
+// are not looked at (the max assumes them met).
 // A support that only buffs its holder (e.g. Atomo Arrabbiato's own DMG dealt +20%) changes nothing for the attacker.
 import { kiokuData } from "../utils/helpers"
 import { passiveDetailsByMstId } from "../utils/skillData"
 import { isFriendlyEffect, isOpponentEffect } from "./EffectSide"
 import { isEffectValueType, isMaxDamageState } from "./MaxDamage"
+import { actorSkillTypeRestriction } from "./BattleConditionParser"
 import { KiokuRole } from "../types/enums"
 import { targetRange, type SkillDetail } from "../types/KiokuTypes"
 
@@ -35,6 +39,8 @@ export function supportHelpsAttacker(rows: readonly SkillDetail[]): boolean {
     return rows.some(d => {
         const t = d.abilityEffectType
         if (!isMaxDamageState(d) || NOT_DAMAGE.test(t)) return false
+        const only = actorSkillTypeRestriction(d.activeConditionSetIdCsv)
+        if (only && !only.has("SpecialAttack")) return false
         if (isEffectValueType(t)) return true
         if (d.range === targetRange.SELF) return false
         if (isFriendlyEffect(t)) return !NOT_DAMAGE_ALLY.test(t)
