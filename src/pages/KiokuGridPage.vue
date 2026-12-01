@@ -1,8 +1,15 @@
 <template>
     <div class="setup-page">
-        <h1 class="page-title">Kioku Grid</h1>
+        <h1 class="page-title">{{ view === "bars" ? "Bars" : view === "sheet" ? "Sheet" : "Kioku Grid" }}</h1>
 
-        <section class="toolbar card">
+        <section v-if="view === 'bars'" class="filters card">
+            <label class="filter-chip" :class="{ active: hideBarsExplanation }"
+                title="Hides the explanation text of every chart below">
+                <input type="checkbox" v-model="hideBarsExplanation" /> Hide explanation
+            </label>
+        </section>
+
+        <section v-if="view === 'grid'" class="toolbar card">
             <div class="toolbar-left">
                 <ImageActionsToolbar target=".grid-scroll" filename="grid.png" :export-options="exportOpts"
                     :share-options="shareOptionsForGrid" />
@@ -47,7 +54,7 @@
             </label>
         </section>
 
-        <section class="card axis-row">
+        <section v-if="view === 'grid'" class="card axis-row">
             <span class="filters-heading">Axes</span>
             <label class="field">
                 <span class="field-label">Rows</span>
@@ -111,7 +118,13 @@
                 </button>
             </div>
         </div>
-        <div class="grid-scroll">
+        <div v-if="view === 'sheet'" class="sheet-host"
+            :style="{ width: `${viewportWidth}px`, marginLeft: `calc(50% - ${viewportWidth / 2}px)` }">
+            <KiokuSheet :characters="sheetCharacters" />
+        </div>
+
+        <div v-if="view === 'grid'" class="grid-scroll"
+            :style="{ width: `${viewportWidth}px`, marginLeft: `calc(50% - ${viewportWidth / 2}px)` }">
             <table class="er-grid">
                 <thead>
                     <tr>
@@ -206,16 +219,6 @@
             </table>
         </div>
 
-        <section class="card bench-toggle-section">
-            <label class="filter-chip" :class="{ active: showBenchCharts }"
-                title="Runs a battle simulation for every Kioku in the background. Heavy on phones and low-memory devices.">
-                <input type="checkbox" v-model="showBenchCharts" /> Show damage simulation charts
-            </label>
-            <p v-if="!showBenchCharts" class="gain-desc">The Lux support and damage dealer charts load precalculated
-                results and simulate whatever is missing in your browser, which can use a lot of memory (may crash the tab
-                on some phones).</p>
-        </section>
-
         <section v-for="bc in (showBenchCharts ? benchCharts : [])" :key="bc.sectionClass" class="card gain-section" :class="bc.sectionClass">
             <div class="chart-export-toolbar">
                 <ImageActionsToolbar :target="`.${bc.sectionClass}`" :filename="bc.filename"
@@ -223,7 +226,9 @@
                     :share-options="shareOptionsForBenchChart(bc.title)" :disabled="!bc.chart.bars.length" />
             </div>
             <div class="gain-header filters-heading">{{ bc.title }} <span class="beta-badge">New engine</span></div>
-            <p v-for="line in bc.desc" :key="line" class="gain-desc">{{ line }}</p>
+            <template v-if="!hideBarsExplanation">
+                <p v-for="line in bc.desc" :key="line" class="gain-desc">{{ line }}</p>
+            </template>
 
             <div class="gain-bar-options">
                 <div class="fight-mode-row">
@@ -388,6 +393,7 @@ import { useCharacterStore } from "../store/characterStore"
 import { Character, KiokuConstants, withMaxLevelsForPlayerLevel } from "../types/KiokuTypes"
 import { Ailment, KiokuElement, KiokuObtain, KiokuRole, LuxMagica, obtainBorderClass } from '../types/enums'
 import { useSetting } from "../store/settingsStore"
+import KiokuSheet from "../components/KiokuSheet.vue"
 import { ScoreAttackKioku } from "../models/ScoreAttackKioku"
 import { kiokuData } from "../utils/helpers"
 import { skillDetails } from "../utils/skillData"
@@ -478,7 +484,12 @@ const fightModeIndex = computed(() => fightModeOptions.findIndex(opt => opt.valu
 
 // Beta charts (battle engine): opt-in, because they spin up several workers per chart that each load the game data,
 // which crashes the tab on low-memory phones ("Aw, Snap!" on Android Chrome).
-const showBenchCharts = useSetting("gridShowBenchCharts", false)
+// The Kioku Grid, Bars and Sheet pages are this one component (router: /kioku-grid, /kioku-bars and /kioku-sheet, prop
+// `view`), so they share every filter (useSetting keys). Only the Bars page shows, and runs, the bench charts.
+const props = withDefaults(defineProps<{ view?: "grid" | "bars" | "sheet" }>(), { view: "grid" })
+const view = computed(() => props.view)
+const showBenchCharts = computed(() => props.view === "bars")
+const hideBarsExplanation = useSetting("barsHideExplanation", false)
 // Beta charts (battle engine): their own metric toggle, since "average" means something else there.
 const benchAverageDmg = useSetting("gridBenchAverageDmg", false)
 const benchMetricOptions = [
@@ -678,6 +689,15 @@ const allChars = computed(() =>
             return c._archetypes.some(a => activeArchetypes.value.includes(a.id))
         })
 )
+
+// Sheet columns: the filtered Kioku by role (the role chips' order), then element, rarity and name
+const sheetCharacters = computed(() => {
+    const roleIdx = (c: (typeof allChars.value)[number]) => allVirtualRoleValues.value.indexOf(virtualRoleForChar(c))
+    const elIdx = (c: (typeof allChars.value)[number]) => Object.values(KiokuElement).indexOf(c.element as KiokuElement)
+    return [...allChars.value]
+        .sort((a, b) => roleIdx(a) - roleIdx(b) || elIdx(a) - elIdx(b) || b.rarity - a.rarity || a.name.localeCompare(b.name))
+        .map(c => ({ id: c.id, name: c.name, borderClass: c._borderClass }))
+})
 
 const ROLE_COLORS: Record<string, string> = {
     [KiokuRole.Attacker]: "#926262",
@@ -1639,13 +1659,20 @@ const toggleBarTip = (bar: { id: string; title: string }, e: MouseEvent) => {
     }
 }
 
+// The grid spans the browser's width (not the page column): centred when it fits, otherwise its left edge sits at the
+// browser's left edge and the rest scrolls sideways. clientWidth leaves out the vertical scrollbar (100vw doesn't).
+const viewportWidth = ref(document.documentElement.clientWidth)
+const viewportObserver = new ResizeObserver(() => { viewportWidth.value = document.documentElement.clientWidth })
+
 onMounted(() => {
+    viewportObserver.observe(document.documentElement)
     document.addEventListener("click", closeBarTip)
     window.addEventListener("scroll", closeBarTip, true) // capture: also fires for the chart's own scroll
     window.addEventListener("resize", closeBarTip)
 })
 
 onBeforeUnmount(() => {
+    viewportObserver.disconnect()
     document.removeEventListener("click", closeBarTip)
     window.removeEventListener("scroll", closeBarTip, true)
     window.removeEventListener("resize", closeBarTip)
@@ -1939,6 +1966,7 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
 .grid-scroll.exporting {
     display: block !important;
     width: max-content !important;
+    margin-left: 0 !important;
 }
 
 .er-grid {
@@ -2126,17 +2154,10 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
     min-width: max-content;
 }
 
+/* width / margin-left set inline (viewportWidth): the browser's full width; the table is centred in it by its
+   margin: 0 auto and scrolls to the right when wider */
 .grid-scroll {
-    display: flex;
-    justify-content: center;
-    overflow-x: visible;
-}
-
-@media (max-width: 768px) {
-    .grid-scroll {
-        display: block;
-        overflow-x: auto;
-    }
+    overflow-x: auto;
 }
 
 .corner-cell,

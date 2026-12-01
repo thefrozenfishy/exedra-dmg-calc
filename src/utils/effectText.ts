@@ -78,6 +78,13 @@ const NAMES: Record<string, string> = {
     DRIVE_UP_BREAK_POINT_DMG_RATIO: "Break gauge depletion up at a Drive level",
     OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE: "Over Break (break bonus past its cap)",
     GAIN_EP_FIXED: "MP gain",
+    GAIN_EP_RATIO: "MP gain (% of max)",
+    GAIN_SP_FIXED: "SP gain",
+    HASTE: "Action advance",
+    SLOW: "Action delay",
+    DWN_AIM_GIV_DMG_RATIO: "Element DMG dealt down",
+    UP_GIV_VORTEX_DMG_RATIO: "Vortex DMG up",
+    UP_RCV_CTD_RATIO: "Crit DMG taken up",
 }
 
 const WORDS: Record<string, string> = {

@@ -6,7 +6,7 @@
 // Conditions are not evaluated: a conditional or triggered row still gives the archetype (it is something the
 // Kioku can do). Run `npx tsx scripts/audit/archetypeAudit.ts` after a data update to see what changed.
 import { Ailment, type KiokuElement } from "../types/enums"
-import type { KiokuData } from "../types/KiokuTypes"
+import type { KiokuData, SkillDetail } from "../types/KiokuTypes"
 import { passiveDetailsByMstId, skillDetailsByMstId } from "../utils/skillData"
 import { hpConditionUsed } from "./BattleConditionParser"
 import skillMstJson from "../assets/base_data/getSkillMstList.json"
@@ -21,6 +21,8 @@ export interface ArchetypeRow {
     /** the row's condition sets (rules that look at conditions, e.g. the HP archetype) */
     startConditionSetIdCsv?: string
     activeConditionSetIdCsv?: string
+    /** the skill / passive detail row itself (absent on rows made up for composite states, e.g. CUTOUT's HASTE) */
+    detail?: SkillDetail
     /** where the row came from, e.g. "skill>CUTOUT" (for the audit script) */
     src: string
 }
@@ -63,7 +65,7 @@ export function kitArchetypeRows(d: KiokuData, maxAscension = ARCHETYPE_ASCENSIO
             const row = (abilityEffectType: string, from = src): ArchetypeRow =>
                 ({ abilityEffectType, range: r.range, element: r.element, src: from,
                     startConditionSetIdCsv: r.startConditionSetIdCsv, activeConditionSetIdCsv: r.activeConditionSetIdCsv })
-            out.push(row(t))
+            out.push({ ...row(t), detail: r as SkillDetail })
             if (SKILL_REF_TYPES.includes(t)) add(false, r.value1, `${src}>${t}`)
             // [CONFIRMED 3.19] SwitchSkillUnitState..ctor (0x1702D20): switchSkillUniqueId = EffectValue1.
             // Both the original and the switched skill count (the switch is usually conditional).
