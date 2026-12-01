@@ -20,6 +20,7 @@ import type { FindBestTeamOptions } from "../types/BestTeamTypes"
 import { combinations, generateRoleDistributions, getKioku, permute } from "./BestTeamCalculator"
 import { portraitsBestOnly, getBestCrystalises, KiokuConstants, getEX, relevantCrys, SupportIdealPortrait, type Character, type KiokuArgs } from "../types/KiokuTypes"
 import type { ScoreAttackKioku } from "./ScoreAttackKioku"
+import { relevantSupportSupports } from "./SupportRelevance"
 import { KiokuElement, KiokuRole, type SupportKey } from "../types/enums"
 import type { TeamScore, TeamScoreScenario } from "../battle/EngineTeamScore"
 
@@ -37,13 +38,11 @@ const SUPPORT_PORTRAIT = "The Savior's Apostle"
 // the attacker pops DoTs (IMM_SLIP_DMG), DoT appliers (SupportIdealPortrait.DOT_APPLIER). Their slip damage counts in the
 // attacker's Ultimate and goes through the OWNER's damage pipeline (its ATK, its self buffs), so each one's support,
 // portrait and crystalis are picked by a prepass (slipPreset below), starting from the DoT applier loadout: The
-// Savior's Apostle, their EX + these crystalis, a Debuffer's supports (RELEVANT_SUPPORT_SUPPORTS) whatever their role.
+// Savior's Apostle, their EX + these crystalis, a Debuffer's supports (relevantSupportSupports) whatever their role.
 const VORTEX_SUPPORT_CRYS = ["Towering Offense++", "Dominant Blow++"]
 
-const RELEVANT_SUPPORT_SUPPORTS = {
-    [KiokuRole.Buffer]: ["Flame Waltz", "Buon Natale Grazioso", "Pluvia☆Neujahr", "L'Ombre", "Scorchin' Summer Spike"],
-    [KiokuRole.Debuffer]: ["Désintégration", "Splashin' Kyubey Blast", "Vinctio☆Magica"],
-}
+// Supports tried on Buffer / Debuffer members: read from the data (SupportRelevance.relevantSupportSupports, app rule),
+// no longer a hand-kept list.
 
 export function scenarioOf(o: FindBestTeamOptions): TeamScoreScenario {
     return {
@@ -112,7 +111,7 @@ export async function findBestTeamEngine(o: FindBestTeamOptions, score: TeamScor
         for (const c of all5Star) if (c?.data.support_target == key) supportKeysFor[key as SupportKey].push(c.getKey())
     }
     const relevantSupportData: Partial<Record<KiokuRole, any[][]>> = {}
-    for (const [role, names] of Object.entries(RELEVANT_SUPPORT_SUPPORTS) as [KiokuRole, string[]][]) {
+    for (const [role, names] of Object.entries(relevantSupportSupports()) as [KiokuRole, string[]][]) {
         relevantSupportData[role] = names.map(n => enabledCharacters.find(c => c.name === n)).filter(Boolean).map(c => meta(c as Character).getKey())
     }
     const vortexUsers = new Map<string, boolean>()

@@ -308,17 +308,7 @@ const shareOptions = () => ({
 </script>
 
 <style scoped>
-.setup-page {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 0 4rem;
-}
 
-.page-title {
-    font-size: 2rem;
-    margin: 0 0 1.25rem;
-    color: var(--text);
-}
 
 .card {
     background: var(--panel);
@@ -355,23 +345,7 @@ const shareOptions = () => ({
     vertical-align: center;
 }
 
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    color: var(--muted);
-    transition: background 0.12s, border-color 0.12s, color 0.12s;
-    user-select: none;
-}
 
-.chip input {
-    display: none;
-}
 
 .chip.active {
     background: rgba(246, 212, 133, 0.1);
@@ -379,29 +353,8 @@ const shareOptions = () => ({
     color: var(--accent);
 }
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
-.filter-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    border-left: 1px solid var(--border);
-    padding-left: 0.65rem;
-}
 
-.filter-group-label {
-    font-size: 0.74rem;
-    color: var(--muted);
-    margin-right: 2px;
-}
 
 .heartphial-list {
     display: flex;
@@ -462,13 +415,6 @@ const shareOptions = () => ({
     flex-direction: column;
 }
 
-.empty-state {
-    padding: 2rem 1rem;
-    text-align: center;
-    color: var(--muted);
-    opacity: 0.7;
-    font-size: 0.9rem;
-}
 
 .stage-picker-wrapper {
     position: relative;

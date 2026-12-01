@@ -355,17 +355,7 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.setup-page {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 0 4rem;
-}
 
-.page-title {
-    font-size: 2rem;
-    margin: 0 0 1.25rem;
-    color: var(--text);
-}
 
 .calc-progress {
     display: flex;
@@ -397,11 +387,6 @@ export default defineComponent({
     animation: pulse 2s infinite;
 }
 
-.progress-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
 
 .progress-bar {
     width: 140px;
@@ -491,39 +476,13 @@ export default defineComponent({
     justify-content: space-between;
 }
 
-.toolbar-left,
-.toolbar-right {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
 
-.btn {
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.4em 0.9em;
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-family: inherit;
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text);
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
 
-.btn:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: var(--border-strong);
-}
 
 .btn input[type="file"] {
     display: none;
 }
 
-.btn-sm {
-    padding: 0.28rem 0.65rem;
-    font-size: 0.78rem;
-}
 
 .btn-apply {
     background: rgba(246, 212, 133, 0.1);
@@ -537,58 +496,12 @@ export default defineComponent({
     border-color: var(--accent-strong);
 }
 
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    color: var(--muted);
-    transition: background 0.12s, border-color 0.12s, color 0.12s;
-    user-select: none;
-}
 
-.chip input {
-    display: none;
-}
 
-.chip.active {
-    background: var(--accent-glow);
-    border-color: var(--border-strong);
-    color: var(--accent);
-}
 
-.clear-chip {
-    background: none;
-    border-color: transparent;
-    color: var(--muted);
-    padding: 0.1rem 0.4rem;
-    opacity: 0.7;
-}
 
-.clear-chip:hover {
-    opacity: 1;
-    color: var(--danger);
-    border-color: transparent;
-    background: none;
-}
 
-.clear-all-btn {
-    margin-left: auto;
-}
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
 .group-by-options {
     display: inline-flex;
@@ -598,19 +511,7 @@ export default defineComponent({
     padding-left: 0.65rem;
 }
 
-.filter-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    border-left: 1px solid var(--border);
-    padding-left: 0.65rem;
-}
 
-.filter-group-label {
-    font-size: 0.74rem;
-    color: var(--muted);
-    margin-right: 2px;
-}
 
 .bulk-fields {
     display: flex;
@@ -940,27 +841,8 @@ export default defineComponent({
     margin-left: 0;
 }
 
-.external-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-size: 0.74rem;
-    color: var(--accent-soft);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    margin-right: 2px;
-    transition: color 0.15s ease;
-}
 
-.external-link:hover {
-    color: var(--accent);
-}
 
-.external-link-icon {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-}
 
 .role-effect-label {
     font-size: 0.8rem;

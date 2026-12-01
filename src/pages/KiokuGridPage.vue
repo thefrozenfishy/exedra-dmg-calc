@@ -1814,17 +1814,7 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
     gap: 0.5rem;
 }
 
-.setup-page {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 0 4rem;
-}
 
-.page-title {
-    font-size: 2rem;
-    margin: 0 0 1.25rem;
-    color: var(--text);
-}
 
 .card {
     background: var(--panel);
@@ -1850,44 +1840,10 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
     margin: 0 auto;
 }
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
-.filter-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    color: var(--muted);
-    transition: background 0.12s, border-color 0.12s, color 0.12s;
-    user-select: none;
-}
 
-.filter-chip input {
-    display: none;
-}
 
-.filter-chip.active {
-    background: var(--accent-glow);
-    border-color: var(--border-strong);
-    color: var(--accent);
-}
 
-.filter-chip.disabled {
-    opacity: 0.5;
-    cursor: default;
-}
 
 .fight-mode-row {
     display: inline-flex;
@@ -1954,10 +1910,6 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
     align-items: flex-start;
 }
 
-.field-label {
-    font-size: 0.74rem;
-    color: var(--muted);
-}
 
 .exporting {
     overflow: visible !important;
@@ -2095,6 +2047,10 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
     cursor: pointer;
     opacity: 0.55;
     transition: opacity 0.15s, background 0.15s;
+    color: inherit;
+    font-size: inherit;
+    gap: normal;
+    user-select: auto;
 }
 
 .chip--visible {
@@ -2228,13 +2184,7 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
     transform: scale(1.1);
 }
 
-.limited-border.char-img {
-    border: 2px solid red;
-}
 
-.limited-border.gain-char-icon {
-    border: 1px solid red;
-}
 
 .default-border {
     border: 2px solid transparent;

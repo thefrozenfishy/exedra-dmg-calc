@@ -208,6 +208,25 @@
 - `git stash show -p stash@{0} -- <path>` fails ("Too many revisions"); use `git diff 'stash@{0}^1' 'stash@{0}' -- <path>`.
 - Checked-out branch != engine branch: use `xq --branch battle-engine-3.19 ...` / `git show branch:path`.
 
+## Styling (site-wide CSS, 2026-12-01)
+
+- Shared building blocks live in src/style.css ("Shared page building blocks": .setup-page, .page-title,
+  .filters-heading, .chip / .filter-chip and their .active / input, .toolbar-left/right, .btn family, .field-label,
+  .external-link, .back-to-own, .clear-chip, .progress-wrapper, .empty-state, .viewing-banner, .filter-group, ...) and
+  the obtain borders (.limited-border / .free-border / .event-border). Don't copy them into a page's <style scoped>.
+- A page's scoped rule beats a global one of the same selector (the [data-v] attribute adds specificity), and two
+  rules of equal specificity are decided by source order. Consequences when a style goes global:
+  - a page that keeps its own base variant (e.g. `.chip { background: transparent }`) must keep its modifiers
+    (`.chip.active`, `.btn-accent`) local too, or the scoped base wins over the global modifier;
+  - a scoped rule written BEFORE a removed duplicate and overlapping it now wins (Profile's .profile-page 960px used
+    to lose to a later .setup-page 1100px; TeamSetup's .btn-active background used to lose to a later .btn);
+  - a global rule adds every property it sets to a page variant that doesn't set it: reset those in the variant.
+- Check style moves with computed styles of every element of every page before / after (headless Chrome,
+  getComputedStyle by DOM path), not only screenshots: they show default-state changes the pixels hide.
+- Classes used in a component without any rule of its own pick up a global rule: .btn in RngControls and ProfilePage
+  became the standard button (intended). `.card` (global = a plain panel used by several components) keeps the pages'
+  flex-row layout local; .field, .toolbar, .default-border stay local for the same reason.
+
 ## Process
 - Research in parallel with subagents only with a shared preamble (RESEARCH.md) and ask for a compact spec back;
   subagents that hit a rate limit must be resumed (SendMessage), not restarted.

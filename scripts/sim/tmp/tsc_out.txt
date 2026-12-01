@@ -202,8 +202,8 @@ src/pages/TeamSetupPage.vue(819,54): error TS2345: Argument of type 'string | un
   Type 'undefined' is not assignable to type 'KiokuElement'.
 src/pages/TierListMakerPage.vue(270,10): error TS1484: 'Character' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
 src/router/index.ts(15,69): error TS7016: Could not find a declaration file for module '../pages/Pvp101Page.vue'. '/sessions/rcw-0189axwq1xkfbet2zqgbhvel/mnt/exedra-dmg-calc/src/pages/Pvp101Page.vue' implicitly has an 'any' type.
-src/router/index.ts(26,72): error TS7016: Could not find a declaration file for module '../pages/TierLists.vue'. '/sessions/rcw-0189axwq1xkfbet2zqgbhvel/mnt/exedra-dmg-calc/src/pages/TierLists.vue' implicitly has an 'any' type.
-src/router/index.ts(29,76): error TS7016: Could not find a declaration file for module '../pages/GachaRatePage.vue'. '/sessions/rcw-0189axwq1xkfbet2zqgbhvel/mnt/exedra-dmg-calc/src/pages/GachaRatePage.vue' implicitly has an 'any' type.
+src/router/index.ts(24,72): error TS7016: Could not find a declaration file for module '../pages/TierLists.vue'. '/sessions/rcw-0189axwq1xkfbet2zqgbhvel/mnt/exedra-dmg-calc/src/pages/TierLists.vue' implicitly has an 'any' type.
+src/router/index.ts(27,76): error TS7016: Could not find a declaration file for module '../pages/GachaRatePage.vue'. '/sessions/rcw-0189axwq1xkfbet2zqgbhvel/mnt/exedra-dmg-calc/src/pages/GachaRatePage.vue' implicitly has an 'any' type.
 src/store/betaStore.ts(2,20): error TS6133: 'ref' is declared but its value is never read.
 src/store/characterStore.ts(3,10): error TS1484: 'Character' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
 src/store/characterStore.ts(50,11): error TS2322: Type '{ [k: string]: { name: string; id: number; role: KiokuRole; element: KiokuElement; supportTarget: SupportKey; supportDescription: string; character_en: string; ... 6 more ...; isLimitedChar: boolean; }; }' is not assignable to type 'Record<string, Character>'.

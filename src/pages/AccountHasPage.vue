@@ -879,13 +879,10 @@ const onTouchEnd = (e: TouchEvent) => {
 /* ── Page (shared design system) ── */
 .setup-page {
     padding: 0 0 4rem;
+    max-width: none;
+    margin: 0;
 }
 
-.page-title {
-    font-size: 2rem;
-    margin: 0 0 1.25rem;
-    color: var(--text);
-}
 
 .card {
     background: var(--panel);
@@ -903,36 +900,9 @@ const onTouchEnd = (e: TouchEvent) => {
     justify-content: space-between;
 }
 
-.toolbar-left,
-.toolbar-right {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
 
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    color: var(--muted);
-    transition: background 0.12s, border-color 0.12s, color 0.12s;
-    user-select: none;
-}
 
-.chip input {
-    display: none;
-}
 
-.chip.active {
-    background: var(--accent-glow);
-    border-color: var(--border-strong);
-    color: var(--accent);
-}
 
 .player-level-chip {
     cursor: default;
@@ -954,15 +924,6 @@ const onTouchEnd = (e: TouchEvent) => {
     cursor: default;
 }
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
 /* ── Stats / about cards ── */
 .stats-card,
@@ -1131,9 +1092,6 @@ td {
     transform: scale(1.08);
 }
 
-.limited-border {
-    border-color: red !important;
-}
 
 .completed-glow {
     border-color: rgba(255, 215, 0, 0.7);
@@ -1418,27 +1376,7 @@ td {
     padding: 1px;
 }
 
-.viewing-banner {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
 
-    margin-bottom: 1rem;
-    padding: 0.6rem 0.9rem;
-    border-radius: var(--radius-sm);
-    background: var(--panel);
-    border: 1px solid var(--border-strong);
-}
-
-.viewing-label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--accent-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    flex-shrink: 0;
-}
 
 .back-to-own {
     margin-left: auto;
@@ -1458,6 +1396,7 @@ td {
 .back-to-own:hover {
     background: var(--accent-glow-strong);
 }
+
 
 .compare-to-own {
     margin-right: auto;

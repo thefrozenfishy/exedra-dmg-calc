@@ -148,7 +148,7 @@ const cellTitle = (row: SheetRow, cell?: SheetCell): string => {
 </script>
 
 <style scoped>
-/* the page's card / chip look (KiokuGridPage, scoped there) */
+/* a centred card without the page cards' flex row (the chips use the global .filter-chip) */
 .card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -159,40 +159,9 @@ const cellTitle = (row: SheetRow, cell?: SheetCell): string => {
     box-sizing: border-box;
 }
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
-.filter-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: none;
-    font: inherit;
-    font-size: 0.8rem;
-    cursor: pointer;
-    color: var(--muted);
-    user-select: none;
-}
 
-.filter-chip input {
-    display: none;
-}
 
-.filter-chip.active {
-    background: var(--accent-glow);
-    border-color: var(--border-strong);
-    color: var(--accent);
-}
 
 .sheet-controls {
     display: flex;
@@ -272,6 +241,8 @@ const cellTitle = (row: SheetRow, cell?: SheetCell): string => {
     border-radius: 50%;
     display: block;
     margin: 0 auto;
+    box-sizing: border-box;
+    border: 2px solid transparent;
 }
 
 .sheet-section-label {

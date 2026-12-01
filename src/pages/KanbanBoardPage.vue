@@ -396,7 +396,10 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.setup-page { padding: 0 0 4rem; }
+.setup-page { padding: 0 0 4rem;
+    max-width: none;
+    margin: 0;
+}
 
 .page-title {
     font-size: 2rem;
@@ -483,6 +486,8 @@ button:disabled { opacity: 0.5; cursor: default; }
     letter-spacing: 0.08em;
     color: var(--muted);
     opacity: 0.7;
+    margin-right: 0;
+    flex-shrink: 1;
 }
 .chip {
     display: inline-flex;
@@ -494,12 +499,14 @@ button:disabled { opacity: 0.5; cursor: default; }
     cursor: pointer;
     color: var(--muted);
     user-select: none;
+    gap: normal;
+    transition: none;
 }
+
 .chip.active { background: var(--accent-glow); border-color: var(--border-strong); color: var(--accent); }
 .spacer { flex: 1; }
 .dim { color: var(--muted); opacity: 0.8; }
 .small { font-size: 0.8rem; }
-.error-message { color: var(--danger); }
 
 .board {
     display: grid;

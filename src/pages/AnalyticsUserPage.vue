@@ -371,13 +371,10 @@ watch(() => route.query.user, async (val) => {
 /* ── Page (shared design system) ── */
 .setup-page {
     padding: 0 0 4rem;
+    max-width: none;
+    margin: 0;
 }
 
-.page-title {
-    font-size: 2rem;
-    margin: 0 0 1.25rem;
-    color: var(--text);
-}
 
 .card {
     background: var(--panel);
@@ -391,39 +388,9 @@ watch(() => route.query.user, async (val) => {
     gap: 0.5rem;
 }
 
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    color: var(--muted);
-    transition: background 0.12s, border-color 0.12s, color 0.12s;
-    user-select: none;
-}
 
-.chip input {
-    display: none;
-}
 
-.chip.active {
-    background: var(--accent-glow);
-    border-color: var(--border-strong);
-    color: var(--accent);
-}
 
-.filters-heading {
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 0.25rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-}
 
 button {
     background: rgba(255, 255, 255, 0.06);
@@ -448,9 +415,6 @@ button:disabled {
     margin-left: auto;
 }
 
-.error-message {
-    color: var(--danger);
-}
 
 .no-errors {
     color: var(--success);

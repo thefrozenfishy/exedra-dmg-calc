@@ -832,9 +832,6 @@ button:hover {
     background: rgba(255, 255, 255, 0.12);
 }
 
-.error-message {
-    color: var(--danger);
-}
 
 .user-tag-link {
     text-decoration: none;
