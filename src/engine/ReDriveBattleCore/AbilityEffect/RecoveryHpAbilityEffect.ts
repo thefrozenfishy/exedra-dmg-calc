@@ -27,12 +27,12 @@ export class RecoveryHpAbilityEffect extends RecoveryHpAbilityEffectBase {
     get_RecoveryFixed(): int { return this._RecoveryFixed; /* auto-property */ }
     /** @rva 0x8AB2F0  public void set_RecoveryFixed(int value) { } */
     set_RecoveryFixed(value: int): void { this._RecoveryFixed = value; /* auto-property */ }
-    /** @rva 0x1975110  protected void .ctor() { } */
+    /** @rva 0x1975C40  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1975160  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1975C90  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._TargetSide = 0 as AbilityEffectBase_TargetSideType;
@@ -40,7 +40,7 @@ export class RecoveryHpAbilityEffect extends RecoveryHpAbilityEffectBase {
         this._RecoveryFixed = info._EffectValue2;
         return this;
     }
-    /** @rva 0x1974F60 slot 8  public override Decimal GetBaseRecoveryValue(BattleUnit userUnit) { } */
+    /** @rva 0x1975A90 slot 8  public override Decimal GetBaseRecoveryValue(BattleUnit userUnit) { } */
     GetBaseRecoveryValue(userUnit: BattleUnit): Decimal {
         const value = Decimal.fromInt(userUnit._MaxHP).mul(Decimal.fromInt(this._RecoveryRatio).div(Decimal.fromInt(1000))).add(Decimal.fromInt(this._RecoveryFixed));
         if (value.lt(Decimal.Zero)) return Decimal.Zero;

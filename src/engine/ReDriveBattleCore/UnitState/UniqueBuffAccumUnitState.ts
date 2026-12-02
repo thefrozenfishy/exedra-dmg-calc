@@ -12,17 +12,17 @@ export class UniqueBuffAccumUnitState extends UniqueAccumUnitStateBase {  // imp
     static readonly __interfaces: readonly string[] = ['IBuff'];
     /** @rva 0x74C1D0 slot 6  public override UnitStateBase.DirectionType get_Direction() { } */
     get_Direction(): UnitStateBase_DirectionType { return 0 as UnitStateBase_DirectionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x174E850 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x174EC80 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_buff_appear_001";
     }
-    /** @rva 0x174E7A0  protected void .ctor() { } */
+    /** @rva 0x174EBD0  protected void .ctor() { } */
     ctor(): this {
         this._AccumCount = 1;
         super.ctor();
         return this;
     }
-    /** @rva 0x174E7C0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x174EBF0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         this._AccumCount = 1;
         this.iconName = "";

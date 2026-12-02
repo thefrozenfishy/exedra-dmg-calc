@@ -24,20 +24,20 @@ export abstract class UpSpeedUnitStateBase extends ParameterVariationUnitStateBa
     get_Direction(): UnitStateBase_DirectionType { return 0 as UnitStateBase_DirectionType; /* asm: xor eax, eax; ret */ }
     /** @rva 0x74C1D0 slot 27  public override AdditionType get_Addition() { } */
     get_Addition(): AdditionType { return 0 as AdditionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x17588C0 slot 7  public override string get_IconName() { } */
+    /** @rva 0x1758CF0 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "battle_icon_up_spd";
     }
-    /** @rva 0x1758890 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1758CC0 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_buff_appear_001";
     }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x162B810  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x162BC30  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpdateableEffectValue = f32(info._EffectValue1);
@@ -45,7 +45,7 @@ export abstract class UpSpeedUnitStateBase extends ParameterVariationUnitStateBa
     }
     /** @rva -1 slot 33  public abstract Decimal GetSpeedVariationValue(BattleUnit unit, Decimal processingValue); */
     abstract GetSpeedVariationValue$BattleUnit_Decimal(unit: BattleUnit, processingValue: Decimal): Decimal;
-    /** @rva 0x1758630 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x1758A60 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
     GetUnitFilterFuncOrder(userUnit: BattleUnit, candidateUnits: IEnumerable<BattleUnit>): AISkillTargetSelector_UnitFilterFuncOrder {
         const list: List<(a0: IEnumerable<BattleUnit>) => IEnumerable<BattleUnit>> = [];
         list.push(AISkillTargetSelector.UnitFilterByMainTarget);
@@ -55,8 +55,8 @@ export abstract class UpSpeedUnitStateBase extends ParameterVariationUnitStateBa
     }
     /** @rva -1 slot 34  public abstract Decimal GetSpeedVariationValue(BattleUnitData unit, Decimal processingValue); */
     abstract GetSpeedVariationValue$BattleUnitData_Decimal(unit: any /* BattleUnitData */, processingValue: Decimal): Decimal;
-    /** @rva 0x173E710 slot 32  public bool CanAddTo(BattleUnitData targetUnit) { } */
-    CanAddTo$BattleUnitData(targetUnit: any /* BattleUnitData */): boolean { return notPorted("UpSpeedUnitStateBase.CanAddTo", 0x173E710); }
+    /** @rva 0x173EB40 slot 32  public bool CanAddTo(BattleUnitData targetUnit) { } */
+    CanAddTo$BattleUnitData(targetUnit: any /* BattleUnitData */): boolean { return notPorted("UpSpeedUnitStateBase.CanAddTo", 0x173EB40); }
     /** ISpeedVariation.GetSpeedVariationValue (interface slot 1): the C# overload taking BattleUnit; the name is suffixed
      * here because of the BattleUnitData overload, so interface calls are forwarded to it. */
     GetSpeedVariationValue(unit: BattleUnit, processingValue: Decimal): Decimal { return this.GetSpeedVariationValue$BattleUnit_Decimal(unit, processingValue); }

@@ -146,7 +146,7 @@ export class BattleParameter {
     set_BreakedDamageReceiveRateIncreaseRate(value: int): void { this._BreakedDamageReceiveRateIncreaseRate = value; /* auto-property */ }
     /** @rva 0x7395E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x13F0680  public void .ctor(in int atk, in int def, in int ctr, in int ctd, in int hp, in int speed, in int healRate, in int effectHitRate, in int effectParryRate, in ElementDamageRate[] elementDamageRates, in ElementResistRate[] elementResistRates) { } */
+    /** @rva 0x13F0A30  public void .ctor(in int atk, in int def, in int ctr, in int ctd, in int hp, in int speed, in int healRate, in int effectHitRate, in int effectParryRate, in ElementDamageRate[] elementDamageRates, in ElementResistRate[] elementResistRates) { } */
     ctor$int_int_int_int_int_int_int_int_int_ElementDamageRate_ElementResistRate(atk: int, def: int, ctr: int, ctd: int, hp: int, speed: int, healRate: int, effectHitRate: int, effectParryRate: int, elementDamageRates: ElementDamageRate[], elementResistRates: ElementResistRate[]): this {
         // asm 0x1381740 (Ghidra dropped the last stack argument)
         this._EffectParryRate = effectParryRate;

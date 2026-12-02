@@ -59,7 +59,7 @@ export class CommandSkill extends CommandExecuteActBase {
     get AddEnemyInfos(): AddEnemyInfo[] { return this.get_AddEnemyInfos(); }
     set AddEnemyInfos(v: AddEnemyInfo[]) { this.set_AddEnemyInfos(v); }
     get IsRandomAttack(): boolean { return this.get_IsRandomAttack(); }
-    /** @rva 0xDC4700 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xDC4A50 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 3 as CommandType; /* asm: mov eax, 3; ret */ }
     /** @rva 0x76C820  public int get_UserUnitId() { } */
     get_UserUnitId(): int { return this._ActUnitId; /* asm: mov eax, dword ptr [rcx + 0x18]; ret */ }
@@ -99,13 +99,13 @@ export class CommandSkill extends CommandExecuteActBase {
     get_AddEnemyInfos(): AddEnemyInfo[] { return this._AddEnemyInfos; /* auto-property */ }
     /** @rva 0x740A50  public void set_AddEnemyInfos(AddEnemyInfo[] value) { } */
     set_AddEnemyInfos(value: AddEnemyInfo[]): void { this._AddEnemyInfos = value; /* auto-property */ }
-    /** @rva 0x1858DC0  public bool get_IsRandomAttack() { } */
+    /** @rva 0x1859200  public bool get_IsRandomAttack() { } */
     get_IsRandomAttack(): boolean {
         return this.GetRandomDamageInternal().length > 0; // Any()
     }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1858420  public void .ctor(int id, int mainTargetUnitId, int sp, int beforeApplyPassiveSkillSp, int skillMstId, List<AffectedUnitNotice> noticeList, Dictionary<int, BattleUnit> battleUnitDic, List<GainSoloRaidBuffPointNotice> gainSoloRaidBuffPointNoticeList) { } */
+    /** @rva 0x1858860  public void .ctor(int id, int mainTargetUnitId, int sp, int beforeApplyPassiveSkillSp, int skillMstId, List<AffectedUnitNotice> noticeList, Dictionary<int, BattleUnit> battleUnitDic, List<GainSoloRaidBuffPointNotice> gainSoloRaidBuffPointNoticeList) { } */
     ctor$int_int_int_int_int_ListAffectedUnitNotice_DictionaryintBattleUnit_ListGainSoloRaidBuffPointNotice(id: int, mainTargetUnitId: int, sp: int, beforeApplyPassiveSkillSp: int, skillMstId: int, noticeList: List<AffectedUnitNotice>, battleUnitDic: Dictionary<int, BattleUnit>, gainSoloRaidBuffPointNoticeList: List<GainSoloRaidBuffPointNotice>): this {
         this._ActUnitId = id;
         this._MainTargetUnitId = mainTargetUnitId;
@@ -166,11 +166,11 @@ export class CommandSkill extends CommandExecuteActBase {
         this._HasStepUpSkill = actUnit.Condition.GetUnitStateList<StepUpSkillUnitState>(StepUpSkillUnitState).length > 0; // Any()
         return this;
     }
-    /** @rva 0x18583D0  public ValueTuple<int, AffectedUnitNotice.DamageInfo>[] GetRandomDamages() { } */
+    /** @rva 0x1858810  public ValueTuple<int, AffectedUnitNotice.DamageInfo>[] GetRandomDamages() { } */
     GetRandomDamages(): any /* ValueTuple<int, AffectedUnitNotice.DamageInfo> */[] {
         return [...this.GetRandomDamageInternal()];
     }
-    /** @rva 0x18580A0  private IEnumerable<ValueTuple<int, AffectedUnitNotice.DamageInfo>> GetRandomDamageInternal() { } */
+    /** @rva 0x18584E0  private IEnumerable<ValueTuple<int, AffectedUnitNotice.DamageInfo>> GetRandomDamageInternal() { } */
     GetRandomDamageInternal(): IEnumerable<any /* ValueTuple<int, AffectedUnitNotice.DamageInfo> */> {
         const all = this.AffectedUnitNoticeList.flatMap(notice => [...notice.BarrierDamages, ...notice.Damages] // <>c.b__32_0
             .map(info => [info.DamageValue, info] as [int, AffectedUnitNotice_DamageInfo])); // <>c.b__32_1

@@ -9,26 +9,26 @@ import { f32 } from "../../runtime";
 
 // ---- ReDriveBattleCore.UnitState.BurnUnitStateBase  (TypeDefIndex 498, public abstract class) ----
 export abstract class BurnUnitStateBase extends ReceiveSlipDamageUnitStateBase {
-    /** @rva 0x1626980 slot 7  public override string get_IconName() { } */
+    /** @rva 0x1626DA0 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "burn";
     }
-    /** @rva 0x1626950 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1626D70 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_statehit_001";
     }
-    /** @rva 0x16269B0 slot 33  public override string get_SlipDamageVisualEffectName() { } */
+    /** @rva 0x1626DD0 slot 33  public override string get_SlipDamageVisualEffectName() { } */
     get_SlipDamageVisualEffectName(): string {
         return "eff_cmn_act_state_burn_001";
     }
     /** @rva 0x762B30 slot 31  public override TargetElementType get_AttackElement() { } */
     get_AttackElement(): TargetElementType { return 1 as TargetElementType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x1626630  protected void .ctor() { } */
+    /** @rva 0x1626A50  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x16265B0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x16269D0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpdateableEffectValue = f32(info._EffectValue1);

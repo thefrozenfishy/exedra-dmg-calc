@@ -98,7 +98,7 @@ export abstract class AbilityEffectBase {
     get_ActiveConditionSetIdCsv(): string { return this._ActiveConditionSetIdCsv; /* auto-property */ }
     /** @rva 0x73FA00  public void set_ActiveConditionSetIdCsv(string value) { } */
     set_ActiveConditionSetIdCsv(value: string): void { this._ActiveConditionSetIdCsv = value; /* auto-property */ }
-    /** @rva 0x1963B60  public List<BattleConditionUtils.ConditionSet> get_StartConditionSetList() { } */
+    /** @rva 0x1964690  public List<BattleConditionUtils.ConditionSet> get_StartConditionSetList() { } */
     get_StartConditionSetList(): List<BattleConditionUtils_ConditionSet> {
         if (this.startConditionSetList == null) {
             this.startConditionSetList = BattleConditionUtils.GetConditionSetListByIdCsv(this._StartConditionSetIdCsv);
@@ -109,21 +109,21 @@ export abstract class AbilityEffectBase {
     get_DetailMstId(): int { return this._DetailMstId; /* auto-property */ }
     /** @rva 0x740DF0  public void set_DetailMstId(int value) { } */
     set_DetailMstId(value: int): void { this._DetailMstId = value; /* auto-property */ }
-    /** @rva 0x1963AD0  public bool get_IsConditionActivation() { } */
+    /** @rva 0x1964600  public bool get_IsConditionActivation() { } */
     get_IsConditionActivation(): boolean {
         if (!(this._StartTimings.length > 0)) return false;
         // Count != 1 || First() != 1
         if (this._StartTimings.length !== 1) return true;
         return this._StartTimings[0] !== 1;
     }
-    /** @rva 0x1963A00  protected void .ctor() { } */
+    /** @rva 0x1964530  protected void .ctor() { } */
     ctor(): this {
         this._TargetSide = 1 as AbilityEffectBase_TargetSideType;
         this._TargetUnitIdList = [];
         this._StartTimings = [];
         return this;
     }
-    /** @rva 0x19638A0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x19643D0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         this._TargetSide = 1 as AbilityEffectBase_TargetSideType;
         this._TargetUnitIdList = [];
@@ -138,11 +138,11 @@ export abstract class AbilityEffectBase {
         this._DetailMstId = info._MstId;
         return this;
     }
-    /** @rva 0x1962AB0  public bool CheckStartConditionSets(BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle) { } */
+    /** @rva 0x19635E0  public bool CheckStartConditionSets(BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle) { } */
     CheckStartConditionSets(conditionCheckDataBundle: BattleConditionUtils_ConditionCheckDataBundle): boolean {
         return BattleConditionUtils.IsMatchConditionSets$ListBattleConditionUtilsConditionSet_ConditionCheckDataBundle_ConditionUseType(this.get_StartConditionSetList() /* inlined in the game */, conditionCheckDataBundle, 1 as ConditionUseType);
     }
-    /** @rva 0x1963050 slot 4  public virtual void SelectTargets(BattleUnit userUnit, Dictionary<int, BattleUnit> targetUnitDic, int selectFriendUnitId, int attackTargetId = 0) { } */
+    /** @rva 0x1963B80 slot 4  public virtual void SelectTargets(BattleUnit userUnit, Dictionary<int, BattleUnit> targetUnitDic, int selectFriendUnitId, int attackTargetId = 0) { } */
     SelectTargets(userUnit: BattleUnit, targetUnitDic: Dictionary<int, BattleUnit>, selectFriendUnitId: int, attackTargetId?: int /* = 0 */): void {
         attackTargetId = attackTargetId ?? 0;
         // <>c__DisplayClass49_0: 0x10 targetTeam, 0x14 selectUnitId, 0x18 mainTarget
@@ -184,7 +184,7 @@ export abstract class AbilityEffectBase {
             if (units[i] != null) this._TargetUnitIdList.push(units[i]!._Id);
         }
     }
-    /** @rva 0x1962DA0  public void SelectTargetsConditionCheck(Dictionary<int, BattleUnit> targetUnitDic, BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle) { } */
+    /** @rva 0x19638D0  public void SelectTargetsConditionCheck(Dictionary<int, BattleUnit> targetUnitDic, BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle) { } */
     SelectTargetsConditionCheck(targetUnitDic: Dictionary<int, BattleUnit>, conditionCheckDataBundle: BattleConditionUtils_ConditionCheckDataBundle): void {
         const list: List<int> = [];
         for (const id of this._TargetUnitIdList) {
@@ -202,7 +202,7 @@ export abstract class AbilityEffectBase {
     GetAIFilteredTargets(userUnit: BattleUnit, targetUnitList: List<BattleUnit>, skillType: SkillType, gameDirector: GameDirectorBase): List<BattleUnit> {
         return targetUnitList;
     }
-    /** @rva 0x1962B80 slot 7  public virtual int SelectTargetInAIAction(BattleUnit userUnit, List<BattleUnit> targetUnitList) { } */
+    /** @rva 0x19636B0 slot 7  public virtual int SelectTargetInAIAction(BattleUnit userUnit, List<BattleUnit> targetUnitList) { } */
     SelectTargetInAIAction(userUnit: BattleUnit, targetUnitList: List<BattleUnit>): int {
         const unit = orderByNewGuid(targetUnitList.filter(u => !u.get_IsDead()) /* <>c.b__53_0 */, "target", [userUnit, this])[0] ?? null; // OrderBy(_ => Guid.NewGuid()) <>c.b__53_1
         if (unit != null) return unit._Id;

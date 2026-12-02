@@ -18,12 +18,12 @@ export class UpRecoveryEpRateRatioRatioUnitState extends UpRecoveryEpRateRatioUn
     get_UpRatio(): float { return this._UpRatio; /* auto-property */ }
     /** @rva 0x75D810  public void set_UpRatio(float value) { } */
     set_UpRatio(value: float): void { this._UpRatio = value; /* auto-property */ }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x1740A00  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1740E30  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpdateableEffectValue = f32(info._EffectValue1);

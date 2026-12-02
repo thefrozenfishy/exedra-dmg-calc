@@ -10,7 +10,7 @@ import type { RequestType } from "./RequestType";
 export class ChangeAutoControlRequest extends RequestBase {
     /** 0x10 public AutoType autoType */
     autoType: AutoType = 0 as AutoType;
-    /** @rva 0x1097640 slot 4  public override RequestType get_RequestType() { } */
+    /** @rva 0x1097990 slot 4  public override RequestType get_RequestType() { } */
     get_RequestType(): RequestType { return 7 as RequestType; /* asm: mov eax, 7; ret */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }

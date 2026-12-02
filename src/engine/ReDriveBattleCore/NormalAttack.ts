@@ -16,13 +16,13 @@ import type { SkillMstModel } from "./Model/SkillMstModel";
 export class NormalAttack extends ActiveSkillBase {
     /** @rva 0x7395E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x13E4900  public void .ctor(int skillMstId) { } */
+    /** @rva 0x13E4CB0  public void .ctor(int skillMstId) { } */
     ctor$int(skillMstId: int): this { super.ctor$int(skillMstId); return this; }
-    /** @rva 0x13E45C0  public void .ctor(int id, int uniqueId, int level, string name, int consumeSP) { } */
+    /** @rva 0x13E4970  public void .ctor(int id, int uniqueId, int level, string name, int consumeSP) { } */
     ctor$int_int_int_string_int(id: int, uniqueId: int, level: int, name: string, consumeSP: int): this { super.ctor$int_int_int_string_int(id, uniqueId, level, name, consumeSP); return this; }
-    /** @rva 0x13FAE60  public void .ctor(SkillMstModel skillMst, List<SkillDetailMstModel> skillDetailMstList) { } */
+    /** @rva 0x13FB210  public void .ctor(SkillMstModel skillMst, List<SkillDetailMstModel> skillDetailMstList) { } */
     ctor$SkillMstModel_ListSkillDetailMstModel(skillMst: SkillMstModel, skillDetailMstList: List<SkillDetailMstModel>): this { super.ctor$SkillMstModel_ListSkillDetailMstModel(skillMst, skillDetailMstList); return this; }
-    /** @rva 0x13FAD80 slot 4  public override AffectedUnitNoticeBundle Execute(GameDirectorBase gameDirector, int attackTargetId, BattleUnit userUnit, int selectFriendUnitId, bool isForcedAct = False) { } */
+    /** @rva 0x13FB130 slot 4  public override AffectedUnitNoticeBundle Execute(GameDirectorBase gameDirector, int attackTargetId, BattleUnit userUnit, int selectFriendUnitId, bool isForcedAct = False) { } */
     Execute(gameDirector: GameDirectorBase, attackTargetId: int, userUnit: BattleUnit, selectFriendUnitId: int, isForcedAct: boolean = false): AffectedUnitNoticeBundle {
         EpCharger.ChargeByNormalAttack(userUnit);
         BpCharger.ChargeByNormalAttack(userUnit);

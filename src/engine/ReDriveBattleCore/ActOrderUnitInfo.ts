@@ -66,7 +66,7 @@ export class ActOrderUnitInfo {
     set_IsDecided(value: boolean): void { this._IsDecided = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x13E3660  public void .ctor(ActBase act) { } */
+    /** @rva 0x13E3A10  public void .ctor(ActBase act) { } */
     ctor$ActBase(act: ActBase): this {
         if (act == null) return this;
         this._ActId = act.id;
@@ -77,7 +77,7 @@ export class ActOrderUnitInfo {
         if (act instanceof SkillDecisionActBase) this._IsDecided = act._IsDecided;
         return this;
     }
-    /** @rva 0x13E34A0  public DisplayActType GetDisplayActType(ActBase act) { } */
+    /** @rva 0x13E3850  public DisplayActType GetDisplayActType(ActBase act) { } */
     GetDisplayActType(act: ActBase): DisplayActType {
         if (act instanceof TurnUnitAct) return 1 as DisplayActType;
         if (act instanceof SpecialAttackAct) return 2 as DisplayActType;

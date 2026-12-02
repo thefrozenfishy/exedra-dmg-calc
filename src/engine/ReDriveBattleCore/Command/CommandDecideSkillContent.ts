@@ -60,7 +60,7 @@ export class CommandDecideSkillContent extends CommandBase {
     get CanStepUpSkill(): boolean { return this.get_CanStepUpSkill(); }
     set HasStepUpSkill(v: boolean) { this.set_HasStepUpSkill(v); }
     get HasStepUpSkill(): boolean { return this.get_HasStepUpSkill(); }
-    /** @rva 0x1856500 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0x1856940 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 17 as CommandType; /* asm: mov eax, 0x11; ret */ }
     /** @rva 0x8027F0  public bool get_IsSpecialAttack() { } */
     get_IsSpecialAttack(): boolean { return this._IsSpecialAttack; /* auto-property */ }
@@ -90,20 +90,20 @@ export class CommandDecideSkillContent extends CommandBase {
     get_SwitchedActiveSkillInfo(): SwitchedActiveSkillInfo { return this._SwitchedActiveSkillInfo; /* auto-property */ }
     /** @rva 0x73FA30  public void set_SwitchedActiveSkillInfo(SwitchedActiveSkillInfo value) { } */
     set_SwitchedActiveSkillInfo(value: SwitchedActiveSkillInfo): void { this._SwitchedActiveSkillInfo = value; /* auto-property */ }
-    /** @rva 0xA09230  public void set_CanStepUpSkill(bool value) { } */
+    /** @rva 0xA09160  public void set_CanStepUpSkill(bool value) { } */
     set_CanStepUpSkill(value: boolean): void { this._CanStepUpSkill = value; /* auto-property */ }
-    /** @rva 0xA09220  public bool get_CanStepUpSkill() { } */
+    /** @rva 0xA09150  public bool get_CanStepUpSkill() { } */
     get_CanStepUpSkill(): boolean { return this._CanStepUpSkill; /* auto-property */ }
     /** @rva 0x90AAE0  public void set_HasStepUpSkill(bool value) { } */
     set_HasStepUpSkill(value: boolean): void { this._HasStepUpSkill = value; /* auto-property */ }
     /** @rva 0x90AAA0  public bool get_HasStepUpSkill() { } */
     get_HasStepUpSkill(): boolean { return this._HasStepUpSkill; /* auto-property */ }
-    /** @rva 0x1856880  public void .ctor() { } */
+    /** @rva 0x1856CC0  public void .ctor() { } */
     ctor(): this {
         this._EffectValueVariations = [];
         return this;
     }
-    /** @rva 0x1856510  public void .ctor(int unitId, bool isSpecialAttack, bool isAdditionalTurnAct, bool isReActionTurnAct, Dictionary<int, BattleUnit> unitDic) { } */
+    /** @rva 0x1856950  public void .ctor(int unitId, bool isSpecialAttack, bool isAdditionalTurnAct, bool isReActionTurnAct, Dictionary<int, BattleUnit> unitDic) { } */
     ctor$int_bool_bool_bool_DictionaryintBattleUnit(unitId: int, isSpecialAttack: boolean, isAdditionalTurnAct: boolean, isReActionTurnAct: boolean, unitDic: Dictionary<int, BattleUnit>): this {
         this._EffectValueVariations = [];
         this._IsReActionTurnAct = isReActionTurnAct;
@@ -125,7 +125,7 @@ export class CommandDecideSkillContent extends CommandBase {
         }
         return this;
     }
-    /** @rva 0x18561B0  public static CommandDecideSkillContent Create(ActBase currentAct, Dictionary<int, BattleUnit> unitDic, SpReferee spReferee) { } */
+    /** @rva 0x18565F0  public static CommandDecideSkillContent Create(ActBase currentAct, Dictionary<int, BattleUnit> unitDic, SpReferee spReferee) { } */
     static Create(currentAct: ActBase, unitDic: Dictionary<int, BattleUnit>, spReferee: SpReferee): CommandDecideSkillContent {
         const unitId = currentAct.actUnitId;
         const command = new CommandDecideSkillContent().ctor$int_bool_bool_bool_DictionaryintBattleUnit(unitId,

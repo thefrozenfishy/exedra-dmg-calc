@@ -25,20 +25,20 @@ export abstract class UpRcvCtdUnitStateBase extends ParameterVariationUnitStateB
     get_Direction(): UnitStateBase_DirectionType { return 1 as UnitStateBase_DirectionType; /* asm: mov eax, 1; ret */ }
     /** @rva 0x74C1D0 slot 27  public override AdditionType get_Addition() { } */
     get_Addition(): AdditionType { return 0 as AdditionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x1757840 slot 7  public override string get_IconName() { } */
+    /** @rva 0x1757C70 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "battle_icon_up_rcv_ctd";
     }
-    /** @rva 0x1757810 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1757C40 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_debuff_appear_001";
     }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x162B810  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x162BC30  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpdateableEffectValue = f32(info._EffectValue1);
@@ -48,20 +48,20 @@ export abstract class UpRcvCtdUnitStateBase extends ParameterVariationUnitStateB
     abstract GetRcvCtdVariationValue(attackUnit: BattleUnit, processingValue: float): float;
     /** @rva 0x778830 slot 21  public override bool CanAddTo(BattleUnit targetUnit) { } */
     CanAddTo(targetUnit: BattleUnit): boolean { return true; /* asm: mov al, 1; ret */ }
-    /** @rva 0x1757330 slot 23  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, RangeType effectRange, GameDirectorBase gameDirector) { } */
+    /** @rva 0x1757760 slot 23  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, RangeType effectRange, GameDirectorBase gameDirector) { } */
     GetAIFilteredTargets(userUnit: BattleUnit, targetUnitList: List<BattleUnit>, skillType: SkillType, effectRange: RangeType, gameDirector: GameDirectorBase): List<BattleUnit> {
         let list = targetUnitList.filter(x => !x.get_IsDead()); // <>c.b__12_0
         if (list.length > 0) list = list.filter(unit => this.$GetAIFilteredTargets$b__12_1(unit));
         return list;
     }
-    /** @rva 0x17574F0 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x1757920 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
     GetUnitFilterFuncOrder(userUnit: BattleUnit, candidateUnits: IEnumerable<BattleUnit>): AISkillTargetSelector_UnitFilterFuncOrder {
         const list: List<(a0: IEnumerable<BattleUnit>) => IEnumerable<BattleUnit>> = [];
         list.push(AISkillTargetSelector.UnitFilterByMainTarget);
         list.push(AISkillTargetSelector.UnitFilterWithMaxAtk);
         return new AISkillTargetSelector_UnitFilterFuncOrder().ctor$ListFuncIEnumerableBattleUnitIEnumerableBattleUnit(list);
     }
-    /** @rva 0x17576C0  private bool <GetAIFilteredTargets>b__12_1(BattleUnit unit) { } */
+    /** @rva 0x1757AF0  private bool <GetAIFilteredTargets>b__12_1(BattleUnit unit) { } */
     $GetAIFilteredTargets$b__12_1(unit: BattleUnit): boolean {
         return !unit._Condition.GetSameStateList(this, false).some(state => state._EffectTurn === UnitStateBase.EffectTurnOfPermanent || state._RemainingTurn > 1); // <>c.b__12_2
     }

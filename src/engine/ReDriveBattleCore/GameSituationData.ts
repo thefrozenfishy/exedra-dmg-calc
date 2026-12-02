@@ -13,7 +13,7 @@ export class GameSituationData {
     get_BattleUnitSituationDatas(): BattleUnitSituationData[] { return this._BattleUnitSituationDatas; /* auto-property */ }
     /** @rva 0x739C60  public void set_BattleUnitSituationDatas(BattleUnitSituationData[] value) { } */
     set_BattleUnitSituationDatas(value: BattleUnitSituationData[]): void { this._BattleUnitSituationDatas = value; /* auto-property */ }
-    /** @rva 0x150E8C0  public void .ctor() { } */
+    /** @rva 0x150EC80  public void .ctor() { } */
     ctor(): this {
         this._BattleUnitSituationDatas = []; // Array.Empty<BattleUnitSituationData>()
         return this;

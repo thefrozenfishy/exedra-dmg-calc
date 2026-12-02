@@ -9,7 +9,7 @@ import { SoloGameDirectorBase } from "./SoloGameDirectorBase";
 export class QuestGameDirector extends SoloGameDirectorBase {
     /** @rva 0x762B30 slot 4  public override BattleType get_BattleType() { } */
     get_BattleType(): BattleType { return 1 as BattleType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x15161A0  public void .ctor() { } */
+    /** @rva 0x1516560  public void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;

@@ -60,21 +60,21 @@ export abstract class ChangeBuffDebuffTurnAbilityEffectBase extends AbilityEffec
     get_IsTurnAdd(): boolean { return this._IsTurnAdd; /* auto-property */ }
     /** @rva 0xAF9910 slot 9  public virtual void set_IsTurnAdd(bool value) { } */
     set_IsTurnAdd(value: boolean): void { this._IsTurnAdd = value; /* auto-property */ }
-    /** @rva 0x196AC60 slot 10  public virtual bool get_IsTargetBuff() { } */
+    /** @rva 0x196B790 slot 10  public virtual bool get_IsTargetBuff() { } */
     get_IsTargetBuff(): boolean { return this._IsTargetBuff; /* auto-property */ }
-    /** @rva 0x196AC70 slot 11  public virtual void set_IsTargetBuff(bool value) { } */
+    /** @rva 0x196B7A0 slot 11  public virtual void set_IsTargetBuff(bool value) { } */
     set_IsTargetBuff(value: boolean): void { this._IsTargetBuff = value; /* auto-property */ }
     /** @rva 0x740A20 slot 12  public virtual string get_DisplayEffectType() { } */
     get_DisplayEffectType(): string { return this._DisplayEffectType; /* auto-property */ }
     /** @rva 0x740A60 slot 13  public virtual void set_DisplayEffectType(string value) { } */
     set_DisplayEffectType(value: string): void { this._DisplayEffectType = value; /* auto-property */ }
-    /** @rva 0x1968370  protected void .ctor() { } */
+    /** @rva 0x1968EA0  protected void .ctor() { } */
     ctor(): this {
         this._DisplayEffectType = "";
         super.ctor();
         return this;
     }
-    /** @rva 0x196ABE0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x196B710  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         this._DisplayEffectType = "";
         super.ctor$AbilityEffectInfo(info);
@@ -83,7 +83,7 @@ export abstract class ChangeBuffDebuffTurnAbilityEffectBase extends AbilityEffec
         this._MaxChangeCount = info._EffectValue3;
         return this;
     }
-    /** @rva 0x196A7C0 slot 5  public override AffectedUnitNoticeBundle Triggering(EffectOriginType origin, BattleUnit userUnit, Dictionary<int, BattleUnit> targetUnitDic, GameDirectorBase gameDirector) { } */
+    /** @rva 0x196B2F0 slot 5  public override AffectedUnitNoticeBundle Triggering(EffectOriginType origin, BattleUnit userUnit, Dictionary<int, BattleUnit> targetUnitDic, GameDirectorBase gameDirector) { } */
     Triggering(origin: EffectOriginType, userUnit: BattleUnit, targetUnitDic: Dictionary<int, BattleUnit>, gameDirector: GameDirectorBase): AffectedUnitNoticeBundle {
         const bundle = new AffectedUnitNoticeBundle().ctor();
         for (const targetUnitId of this._TargetUnitIdList) {
@@ -100,12 +100,12 @@ export abstract class ChangeBuffDebuffTurnAbilityEffectBase extends AbilityEffec
         }
         return bundle;
     }
-    /** @rva 0x1969E10 slot 6  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, GameDirectorBase gameDirector) { } */
+    /** @rva 0x196A940 slot 6  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, GameDirectorBase gameDirector) { } */
     GetAIFilteredTargets(userUnit: BattleUnit, targetUnitList: List<BattleUnit>, skillType: SkillType, gameDirector: GameDirectorBase): List<BattleUnit> {
         const list = targetUnitList.filter(x => !x.get_IsDead()); // <>c.b__27_0
         return list.filter(unit => this.$GetAIFilteredTargets$b__27_1(unit));
     }
-    /** @rva 0x196A4B0 slot 7  public override int SelectTargetInAIAction(BattleUnit userUnit, List<BattleUnit> targetUnitList) { } */
+    /** @rva 0x196AFE0 slot 7  public override int SelectTargetInAIAction(BattleUnit userUnit, List<BattleUnit> targetUnitList) { } */
     SelectTargetInAIAction(userUnit: BattleUnit, targetUnitList: List<BattleUnit>): int {
         const candidateUnits = targetUnitList.filter(unit => !unit.get_IsDead()); // <>c.b__28_0
         const funcList = [AISkillTargetSelector.UnitFilterByMainTarget, AISkillTargetSelector.UnitFilterWithMaxAtk];
@@ -113,7 +113,7 @@ export abstract class ChangeBuffDebuffTurnAbilityEffectBase extends AbilityEffec
         if (unit != null) return unit._Id;
         return 0;
     }
-    /** @rva 0x196A330  private bool IsChangeableUnitState(UnitStateBase targetState) { } */
+    /** @rva 0x196AE60  private bool IsChangeableUnitState(UnitStateBase targetState) { } */
     IsChangeableUnitState(targetState: UnitStateBase): boolean {
         if (targetState == null || targetState._EffectOrigin !== 1) return false;
         if (targetState.get_IsPermanent()) return false;
@@ -121,16 +121,16 @@ export abstract class ChangeBuffDebuffTurnAbilityEffectBase extends AbilityEffec
         if (targetState instanceof AbnormalUnitStateBase || targetState instanceof AddTurnUnitStateBase || targetState instanceof CutoutUnitState) return false;
         return this.IsChangeableBySkillUniqueId(targetState); // inlined in the game
     }
-    /** @rva 0x196A280  private bool IsBuffDebuff(UnitStateBase targetState) { } */
+    /** @rva 0x196ADB0  private bool IsBuffDebuff(UnitStateBase targetState) { } */
     IsBuffDebuff(targetState: UnitStateBase): boolean {
         return isImpl(targetState, this.get_IsTargetBuff() ? "IBuff" : "IDebuff"); // vslot 10
     }
-    /** @rva 0x196A300  private bool IsChangeableBySkillUniqueId(UnitStateBase targetState) { } */
+    /** @rva 0x196AE30  private bool IsChangeableBySkillUniqueId(UnitStateBase targetState) { } */
     IsChangeableBySkillUniqueId(targetState: UnitStateBase): boolean {
         if (this._TargetSkillUniqueId === 0) return true;
         return targetState._SkillUniqueId === this._TargetSkillUniqueId;
     }
-    /** @rva 0x1969FA0  private void IncreaseTurn(List<UnitStateBase> targetStates) { } */
+    /** @rva 0x196AAD0  private void IncreaseTurn(List<UnitStateBase> targetStates) { } */
     IncreaseTurn(targetStates: List<UnitStateBase>): void {
         if (targetStates == null) return;
         for (const state of targetStates.filter(ts => this.$IncreaseTurn$b__32_0(ts))) {
@@ -139,7 +139,7 @@ export abstract class ChangeBuffDebuffTurnAbilityEffectBase extends AbilityEffec
             if (turn > 0) state.AddRemainingTurn(turn);
         }
     }
-    /** @rva 0x1969C50  private void DecreaseTurn(List<UnitStateBase> targetStates, BattleUnit targetUnit) { } */
+    /** @rva 0x196A780  private void DecreaseTurn(List<UnitStateBase> targetStates, BattleUnit targetUnit) { } */
     DecreaseTurn(targetStates: List<UnitStateBase>, targetUnit: BattleUnit): void {
         if (targetStates == null) return;
         const removeList: UnitStateBase[] = [];
@@ -149,11 +149,11 @@ export abstract class ChangeBuffDebuffTurnAbilityEffectBase extends AbilityEffec
         }
         targetUnit._Condition.RemoveUnitState$BattleUnit_ListUnitStateBase(targetUnit, removeList);
     }
-    /** @rva 0x196AB10  private bool <GetAIFilteredTargets>b__27_1(BattleUnit targetUnit) { } */
+    /** @rva 0x196B640  private bool <GetAIFilteredTargets>b__27_1(BattleUnit targetUnit) { } */
     $GetAIFilteredTargets$b__27_1(targetUnit: BattleUnit): boolean {
         return targetUnit._Condition._StateList.some(state => this.IsChangeableUnitState(state));
     }
-    /** @rva 0x196ABC0  private bool <IncreaseTurn>b__32_0(UnitStateBase ts) { } */
+    /** @rva 0x196B6F0  private bool <IncreaseTurn>b__32_0(UnitStateBase ts) { } */
     $IncreaseTurn$b__32_0(ts: UnitStateBase): boolean {
         if (ts == null) return false;
         return ts._RemainingTurn < this._MaxChangeCount;

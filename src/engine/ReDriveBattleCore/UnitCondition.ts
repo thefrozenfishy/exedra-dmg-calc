@@ -145,11 +145,11 @@ export class UnitCondition {
     set_CanNotUseSkill(value: boolean): void { this._CanNotUseSkill = value; /* auto-property */ }
     /** @rva 0xA6BB90  public bool get_CanNotUseSpecialAttack() { } */
     get_CanNotUseSpecialAttack(): boolean { return this._CanNotUseSpecialAttack; /* auto-property */ }
-    /** @rva 0xC1A5C0  public void set_CanNotUseSpecialAttack(bool value) { } */
+    /** @rva 0xC1A850  public void set_CanNotUseSpecialAttack(bool value) { } */
     set_CanNotUseSpecialAttack(value: boolean): void { this._CanNotUseSpecialAttack = value; /* auto-property */ }
-    /** @rva 0xC1A5A0  public bool get_IsAbnormalState() { } */
+    /** @rva 0xC1A830  public bool get_IsAbnormalState() { } */
     get_IsAbnormalState(): boolean { return this._IsAbnormalState; /* auto-property */ }
-    /** @rva 0xC1A5B0  public void set_IsAbnormalState(bool value) { } */
+    /** @rva 0xC1A840  public void set_IsAbnormalState(bool value) { } */
     set_IsAbnormalState(value: boolean): void { this._IsAbnormalState = value; /* auto-property */ }
     /** @rva 0x8FCEF0  public int get_BarrierEndurance() { } */
     get_BarrierEndurance(): int { return this._BarrierEndurance; /* auto-property */ }
@@ -207,7 +207,7 @@ export class UnitCondition {
     SetGameDirector(gameDirector: GameDirectorBase): void {
         this.gameDirector = gameDirector;
     }
-    /** @rva 0x1638320  public bool AddUnitState(UnitStateBase state, BattleUnit targetUnit, int turnOrderPriority, BattleUnit userUnit, bool isProbabilityIgnored = False) { } */
+    /** @rva 0x1638740  public bool AddUnitState(UnitStateBase state, BattleUnit targetUnit, int turnOrderPriority, BattleUnit userUnit, bool isProbabilityIgnored = False) { } */
     AddUnitState(state: UnitStateBase, targetUnit: BattleUnit, turnOrderPriority: int, userUnit: BattleUnit, isProbabilityIgnored: boolean = false): boolean {
         if (targetUnit.IsDead) return false;
         if (!state.CanAddTo(targetUnit)) return false;
@@ -250,7 +250,7 @@ export class UnitCondition {
         state.OnAddedToCondition(targetUnit, this.gameDirector);
         return result;
     }
-    /** @rva 0x1639F10  public void RemoveUnitState(BattleUnit unit, Type stateType, EffectOriginType origin = 0, BattleUnit userUnit, Nullable<UnitStateBase.DirectionType> directionType, Func<UnitStateBase, bool> predicate) { } */
+    /** @rva 0x163A330  public void RemoveUnitState(BattleUnit unit, Type stateType, EffectOriginType origin = 0, BattleUnit userUnit, Nullable<UnitStateBase.DirectionType> directionType, Func<UnitStateBase, bool> predicate) { } */
     RemoveUnitState$BattleUnit_Type_EffectOriginType_BattleUnit_NullableUnitStateBaseDirectionType_FuncUnitStateBasebool(unit: BattleUnit, stateType: Type, origin: EffectOriginType /* = 0 */, userUnit: BattleUnit, directionType: Nullable<UnitStateBase_DirectionType>, predicate: ((a0: UnitStateBase) => boolean)): void {
         for (const state of this._StateList) {
             if (stateType != null && !(state instanceof (stateType as any))) continue; // GetType() == T || IsSubclassOf(T)
@@ -261,12 +261,12 @@ export class UnitCondition {
         }
         this.RemoveUnitState$BattleUnit_FuncUnitStateBasebool(unit, state => state.ShouldBeRemovedNow); // b__87_0
     }
-    /** @rva 0x163A2E0  public void RemoveUnitState(BattleUnit unit, Func<UnitStateBase, bool> predicate) { } */
+    /** @rva 0x163A700  public void RemoveUnitState(BattleUnit unit, Func<UnitStateBase, bool> predicate) { } */
     RemoveUnitState$BattleUnit_FuncUnitStateBasebool(unit: BattleUnit, predicate: ((a0: UnitStateBase) => boolean)): void {
         for (const state of this._StateList.filter(predicate)) state.OnRemovingFromCondition(unit, this.gameDirector);
         removeAll(this._StateList, predicate);
     }
-    /** @rva 0x163A560  public void RemoveUnitState(BattleUnit unit, List<UnitStateBase> removeStateList) { } */
+    /** @rva 0x163A980  public void RemoveUnitState(BattleUnit unit, List<UnitStateBase> removeStateList) { } */
     RemoveUnitState$BattleUnit_ListUnitStateBase(unit: BattleUnit, removeStateList: List<UnitStateBase>): void {
         for (const state of this._StateList) {
             if (removeStateList.includes(state)) state.ShouldBeRemovedNow = true;
@@ -278,11 +278,11 @@ export class UnitCondition {
         // generic instance 0x270b8f0
         this.RemoveUnitState$BattleUnit_Type_EffectOriginType_BattleUnit_NullableUnitStateBaseDirectionType_FuncUnitStateBasebool(unit, T$, origin, null!, null, null!);
     }
-    /** @rva 0x163A2B0  public void RemoveUnitState(BattleUnit unit, EffectOriginType origin, BattleUnit userUnit, Func<UnitStateBase, bool> predicate) { } */
+    /** @rva 0x163A6D0  public void RemoveUnitState(BattleUnit unit, EffectOriginType origin, BattleUnit userUnit, Func<UnitStateBase, bool> predicate) { } */
     RemoveUnitState$BattleUnit_EffectOriginType_BattleUnit_FuncUnitStateBasebool(unit: BattleUnit, origin: EffectOriginType, userUnit: BattleUnit, predicate: ((a0: UnitStateBase) => boolean)): void {
         this.RemoveUnitState$BattleUnit_Type_EffectOriginType_BattleUnit_NullableUnitStateBaseDirectionType_FuncUnitStateBasebool(unit, null!, origin, userUnit, null, predicate);
     }
-    /** @rva 0x16393F0  public void Refresh(BattleUnit unit) { } */
+    /** @rva 0x1639810  public void Refresh(BattleUnit unit) { } */
     Refresh(unit: BattleUnit): void {
         const icons: StateIconData[] = [];
         const visualEffects = new Set<string>();
@@ -334,7 +334,7 @@ export class UnitCondition {
         this._CanNotUseSpecialAttack = canNotUseSpecialAttack;
         this._IsAbnormalState = isAbnormal;
     }
-    /** @rva 0x16391A0  public void PassingTurn(int turnNum, BattleUnit unit) { } */
+    /** @rva 0x16395C0  public void PassingTurn(int turnNum, BattleUnit unit) { } */
     PassingTurn(turnNum: int, unit: BattleUnit): void {
         for (const state of this._StateList) {
             if (state.IsPermanent) continue;
@@ -343,7 +343,7 @@ export class UnitCondition {
         }
         this.RemoveUnitState$BattleUnit_FuncUnitStateBasebool(unit, state => state.ShouldBeRemovedNow); // b__93_0
     }
-    /** @rva 0x1638F60  public List<UnitStateBase> GetUnitState(Type stateType, bool doWithoutInheritance = False) { } */
+    /** @rva 0x1639380  public List<UnitStateBase> GetUnitState(Type stateType, bool doWithoutInheritance = False) { } */
     GetUnitState$2(stateType: Type, doWithoutInheritance: boolean = false): List<UnitStateBase> {
         const list: UnitStateBase[] = [];
         for (const state of this._StateList) {
@@ -368,7 +368,7 @@ export class UnitCondition {
         unitState.v = this.GetUnitStateList(T$, false)[0] ?? null!;
         return unitState.v != null;
     }
-    /** @rva 0x1638880  public UnitStateBase GetDuplicateUnitState(UnitStateBase compareState) { } */
+    /** @rva 0x1638CA0  public UnitStateBase GetDuplicateUnitState(UnitStateBase compareState) { } */
     GetDuplicateUnitState(compareState: UnitStateBase): UnitStateBase {
         if (compareState.AllowDuplicate) return null!;
         const accum = compareState instanceof UniqueAccumUnitStateBase ? compareState : null;
@@ -398,7 +398,7 @@ export class UnitCondition {
             && s.UserUnitId === compareState.UserUnitId && s.TargetRole === compareState.TargetRole
             && s.TargetElement === compareState.TargetElement && s.ActiveConditionSetIdCsv === compareState.ActiveConditionSetIdCsv) ?? null!;
     }
-    /** @rva 0x1638C10  public ComboUnitState GetMaximumActionNumComboUnitState(BattleUnit battleUnit) { } */
+    /** @rva 0x1639030  public ComboUnitState GetMaximumActionNumComboUnitState(BattleUnit battleUnit) { } */
     GetMaximumActionNumComboUnitState(battleUnit: BattleUnit): ComboUnitState {
         let best: ComboUnitState = null!;
         let max = -1;
@@ -410,13 +410,13 @@ export class UnitCondition {
         }
         return best;
     }
-    /** @rva 0x163A7C0  public bool TryModifyCountPointBy(int deltaCountPoint) { } */
+    /** @rva 0x163ABE0  public bool TryModifyCountPointBy(int deltaCountPoint) { } */
     TryModifyCountPointBy(deltaCountPoint: int): boolean {
         if (!this._StateList.some(s => s instanceof CountUnitState)) return false;
         this._CountPoint = clamp(this._CountPoint + deltaCountPoint, 0, this._MaxCountPoint); // Math.Clamp 0xbaf550
         return true;
     }
-    /** @rva 0x1638DB0  public List<UnitStateBase> GetSameStateList(UnitStateBase compareState, bool doWithoutInheritance = False) { } */
+    /** @rva 0x16391D0  public List<UnitStateBase> GetSameStateList(UnitStateBase compareState, bool doWithoutInheritance = False) { } */
     GetSameStateList(compareState: UnitStateBase, doWithoutInheritance: boolean = false): List<UnitStateBase> {
         let list = this.GetUnitState$2(compareState.constructor, doWithoutInheritance);
         const unique = compareState instanceof UniqueUnitStateBase ? compareState : null;
@@ -426,13 +426,13 @@ export class UnitCondition {
         }
         return list;
     }
-    /** @rva 0x163A7B0  public void ResetZoneStatePatternMstId() { } */
+    /** @rva 0x163ABD0  public void ResetZoneStatePatternMstId() { } */
     ResetZoneStatePatternMstId(): void {
         // one qword store at +0x68 clears both pattern ids
         this._ExpandZoneUnitStatePatternMstId = 0;
         this._ReleaseZoneUnitStatePatternMstId = 0;
     }
-    /** @rva 0x163A890  public void .ctor() { } */
+    /** @rva 0x163ACB0  public void .ctor() { } */
     ctor(): this {
         this._StateList = [];
         this._StateIcons = [];

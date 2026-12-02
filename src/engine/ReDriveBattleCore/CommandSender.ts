@@ -12,23 +12,23 @@ export class CommandSender {  // implements IObservable<IReadOnlyList<CommandBas
     observerList: List<any /* IObserver<IReadOnlyList<CommandBase>> */> = null!;
     /** 0x18 private readonly Queue<CommandBase> commandQueue */
     commandQueue: CommandBase[] = null!; // Queue<CommandBase>
-    /** @rva 0x1504F30 slot 4  public IDisposable Subscribe(IObserver<IReadOnlyList<CommandBase>> observer) { } */
+    /** @rva 0x15052F0 slot 4  public IDisposable Subscribe(IObserver<IReadOnlyList<CommandBase>> observer) { } */
     Subscribe(observer: any /* IObserver<IReadOnlyList<CommandBase>> */): any /* IDisposable */ {
         this.observerList.push(observer);
         return new CommandSender_Subscription().ctor$IObserverIReadOnlyListCommandBase_ListIObserverIReadOnlyListCommandBase(observer, this.observerList);
     }
-    /** @rva 0x1504ED0  internal void StoreCommand(CommandBase commandBase) { } */
+    /** @rva 0x1505290  internal void StoreCommand(CommandBase commandBase) { } */
     StoreCommand(commandBase: CommandBase): void {
         this.commandQueue.push(commandBase); // Queue.Enqueue (inlined)
     }
-    /** @rva 0x1504CB0  internal void Flush() { } */
+    /** @rva 0x1505070  internal void Flush() { } */
     Flush(): void {
         if (!(this.commandQueue.length > 0)) return;
         const commands = [...this.commandQueue]; // Queue.ToArray
         this.commandQueue.length = 0; // Queue.Clear
         for (const observer of this.observerList) observer.IObserver$OnNext(commands);
     }
-    /** @rva 0x1505040  public void .ctor() { } */
+    /** @rva 0x1505400  public void .ctor() { } */
     ctor(): this {
         this.observerList = [];
         this.commandQueue = [];
@@ -49,7 +49,7 @@ export class CommandSender_Subscription {  // implements IDisposable
         this.subscribeList = subscribeList;
         return this;
     }
-    /** @rva 0x151A9F0 slot 4  public void Dispose() { } */
+    /** @rva 0x151ADB0 slot 4  public void Dispose() { } */
     Dispose(): void {
         listRemove(this.subscribeList, this.observer); // List.Remove (inlined: IndexOf + RemoveAt)
     }

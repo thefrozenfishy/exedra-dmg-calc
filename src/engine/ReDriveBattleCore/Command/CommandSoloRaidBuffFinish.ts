@@ -27,7 +27,7 @@ export class CommandSoloRaidBuffFinish extends CommandBase {
     get ActiveMaxSeasonBuffPoint(): int { return this.get_ActiveMaxSeasonBuffPoint(); }
     get ActiveCurrentSeasonBuffTurnGaugeValue(): float { return this.get_ActiveCurrentSeasonBuffTurnGaugeValue(); }
     get ActiveMaxSeasonBuffTurnGaugeValue(): int { return this.get_ActiveMaxSeasonBuffTurnGaugeValue(); }
-    /** @rva 0xF22D90 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xF230E0 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 31 as CommandType; /* asm: mov eax, 0x1f; ret */ }
     /** @rva 0x8027F0  public bool get_IsSeasonBuffActive() { } */
     get_IsSeasonBuffActive(): boolean { return this._IsSeasonBuffActive; /* auto-property */ }
@@ -37,13 +37,13 @@ export class CommandSoloRaidBuffFinish extends CommandBase {
     get_MaxSeasonBuffPoint(): int { return this._MaxSeasonBuffPoint; /* auto-property */ }
     /** @rva 0x763830  public int get_ActiveMaxSeasonBuffPoint() { } */
     get_ActiveMaxSeasonBuffPoint(): int { return this._ActiveMaxSeasonBuffPoint; /* auto-property */ }
-    /** @rva 0x9997B0  public float get_ActiveCurrentSeasonBuffTurnGaugeValue() { } */
+    /** @rva 0x9996D0  public float get_ActiveCurrentSeasonBuffTurnGaugeValue() { } */
     get_ActiveCurrentSeasonBuffTurnGaugeValue(): float { return this._ActiveCurrentSeasonBuffTurnGaugeValue; /* auto-property */ }
     /** @rva 0x867530  public int get_ActiveMaxSeasonBuffTurnGaugeValue() { } */
     get_ActiveMaxSeasonBuffTurnGaugeValue(): int { return this._ActiveMaxSeasonBuffTurnGaugeValue; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1858E90  public void .ctor(SoloRaidBuffReferee soloRaidBuffReferee) { } */
+    /** @rva 0x18592D0  public void .ctor(SoloRaidBuffReferee soloRaidBuffReferee) { } */
     ctor$SoloRaidBuffReferee(soloRaidBuffReferee: SoloRaidBuffReferee): this {
         if (soloRaidBuffReferee == null) return this;
         this._IsSeasonBuffActive = soloRaidBuffReferee.isSeasonBuffActive;

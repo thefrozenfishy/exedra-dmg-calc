@@ -30,7 +30,7 @@ export class AddEnemyInfo {
     get_PositionId(): int { return this._PositionId; /* auto-property */ }
     /** @rva 0x8AB240  public void set_PositionId(int value) { } */
     set_PositionId(value: int): void { this._PositionId = value; /* auto-property */ }
-    /** @rva 0x9C6F00  public void .ctor(int id, int mstId, int pos) { } */
+    /** @rva 0x9C6E20  public void .ctor(int id, int mstId, int pos) { } */
     ctor$int_int_int(id: int, mstId: int, pos: int): this {
         this._BattleUnitId = id;
         this._QuestEnemyAppearanceMstId = mstId;

@@ -104,7 +104,7 @@ export class CommandInitialize extends CommandBase {
     set ModeChangeCurrentStep(v: int) { this.set_ModeChangeCurrentStep(v); }
     get GameSituationData(): GameSituationData { return this.get_GameSituationData(); }
     set GameSituationData(v: GameSituationData) { this.set_GameSituationData(v); }
-    /** @rva 0xF24EC0 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xF25210 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 13 as CommandType; /* asm: mov eax, 0xd; ret */ }
     /** @rva 0x73CE90  public BattleUnitInfo[] get_UnitInfoArray() { } */
     get_UnitInfoArray(): BattleUnitInfo[] { return this._UnitInfoArray; /* auto-property */ }
@@ -146,9 +146,9 @@ export class CommandInitialize extends CommandBase {
     get_IsForcedAutomatic(): boolean { return this._IsForcedAutomatic; /* auto-property */ }
     /** @rva 0x90AAE0  public void set_IsForcedAutomatic(bool value) { } */
     set_IsForcedAutomatic(value: boolean): void { this._IsForcedAutomatic = value; /* auto-property */ }
-    /** @rva 0xA09220  public bool get_IsSeasonBuffActive() { } */
+    /** @rva 0xA09150  public bool get_IsSeasonBuffActive() { } */
     get_IsSeasonBuffActive(): boolean { return this._IsSeasonBuffActive; /* auto-property */ }
-    /** @rva 0xA09230  public void set_IsSeasonBuffActive(bool value) { } */
+    /** @rva 0xA09160  public void set_IsSeasonBuffActive(bool value) { } */
     set_IsSeasonBuffActive(value: boolean): void { this._IsSeasonBuffActive = value; /* auto-property */ }
     /** @rva 0x90AAC0  public int get_CurrentSeasonBuffPoint() { } */
     get_CurrentSeasonBuffPoint(): int { return this._CurrentSeasonBuffPoint; /* auto-property */ }
@@ -162,9 +162,9 @@ export class CommandInitialize extends CommandBase {
     get_ActiveMaxSeasonBuffPoint(): int { return this._ActiveMaxSeasonBuffPoint; /* auto-property */ }
     /** @rva 0x90AB10  public void set_ActiveMaxSeasonBuffPoint(int value) { } */
     set_ActiveMaxSeasonBuffPoint(value: int): void { this._ActiveMaxSeasonBuffPoint = value; /* auto-property */ }
-    /** @rva 0xF144F0  public float get_ActiveCurrentSeasonBuffTurnGaugeValue() { } */
+    /** @rva 0xF14840  public float get_ActiveCurrentSeasonBuffTurnGaugeValue() { } */
     get_ActiveCurrentSeasonBuffTurnGaugeValue(): float { return this._ActiveCurrentSeasonBuffTurnGaugeValue; /* auto-property */ }
-    /** @rva 0x1856C10  public void set_ActiveCurrentSeasonBuffTurnGaugeValue(float value) { } */
+    /** @rva 0x1857050  public void set_ActiveCurrentSeasonBuffTurnGaugeValue(float value) { } */
     set_ActiveCurrentSeasonBuffTurnGaugeValue(value: float): void { this._ActiveCurrentSeasonBuffTurnGaugeValue = value; /* auto-property */ }
     /** @rva 0x8AB210  public int get_ActiveMaxSeasonBuffTurnGaugeValue() { } */
     get_ActiveMaxSeasonBuffTurnGaugeValue(): int { return this._ActiveMaxSeasonBuffTurnGaugeValue; /* auto-property */ }
@@ -200,7 +200,7 @@ export class CommandInitialize extends CommandBase {
     set_GameSituationData(value: GameSituationData): void { this._GameSituationData = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1856B80  public void .ctor(BattleUnitInfo[] battleUnitInfoArray, int allyAttackTargetId, int allyFriendTargetId, int enemyAttackTargetId, int enemyFriendTargetId, int allySp, int enemySp, bool isForcedAutomatic, GameSituationData gameSituationData) { } */
+    /** @rva 0x1856FC0  public void .ctor(BattleUnitInfo[] battleUnitInfoArray, int allyAttackTargetId, int allyFriendTargetId, int enemyAttackTargetId, int enemyFriendTargetId, int allySp, int enemySp, bool isForcedAutomatic, GameSituationData gameSituationData) { } */
     ctor$BattleUnitInfo_int_int_int_int_int_int_bool_GameSituationData(battleUnitInfoArray: BattleUnitInfo[], allyAttackTargetId: int, allyFriendTargetId: int, enemyAttackTargetId: int, enemyFriendTargetId: int, allySp: int, enemySp: int, isForcedAutomatic: boolean, gameSituationData: GameSituationData): this {
         this._UnitInfoArray = battleUnitInfoArray;
         this._EnemyAttackTargetId = enemyAttackTargetId;
@@ -213,12 +213,12 @@ export class CommandInitialize extends CommandBase {
         this._GameSituationData = gameSituationData;
         return this;
     }
-    /** @rva 0x1856B70  public void SetWave(int maxWave, int currentWave) { } */
+    /** @rva 0x1856FB0  public void SetWave(int maxWave, int currentWave) { } */
     SetWave(maxWave: int, currentWave: int): void {
         this._MaxWave = maxWave;
         this._CurrentWave = currentWave;
     }
-    /** @rva 0x1856B40  public void SetSoloRaidBuffInfo(bool isSeasonBuffActive, int currentSeasonBuffPoint, int maxSeasonBuffPoint, int activeMaxSeasonBuffPoint, float activeCurrentSeasonBuffTurnGaugeValue, int activeMaxSeasonBuffTurnGaugeValue) { } */
+    /** @rva 0x1856F80  public void SetSoloRaidBuffInfo(bool isSeasonBuffActive, int currentSeasonBuffPoint, int maxSeasonBuffPoint, int activeMaxSeasonBuffPoint, float activeCurrentSeasonBuffTurnGaugeValue, int activeMaxSeasonBuffTurnGaugeValue) { } */
     SetSoloRaidBuffInfo(isSeasonBuffActive: boolean, currentSeasonBuffPoint: int, maxSeasonBuffPoint: int, activeMaxSeasonBuffPoint: int, activeCurrentSeasonBuffTurnGaugeValue: float, activeMaxSeasonBuffTurnGaugeValue: int): void {
         this._ActiveMaxSeasonBuffPoint = activeMaxSeasonBuffPoint;
         this._ActiveMaxSeasonBuffTurnGaugeValue = activeMaxSeasonBuffTurnGaugeValue;
@@ -227,14 +227,14 @@ export class CommandInitialize extends CommandBase {
         this._CurrentSeasonBuffPoint = currentSeasonBuffPoint;
         this._MaxSeasonBuffPoint = maxSeasonBuffPoint;
     }
-    /** @rva 0x1856AD0  public void SetLinkHp(LinkHpType linkHpType, string linkHpName, int currentLinkHp, int maxLinkHp) { } */
+    /** @rva 0x1856F10  public void SetLinkHp(LinkHpType linkHpType, string linkHpName, int currentLinkHp, int maxLinkHp) { } */
     SetLinkHp(linkHpType: LinkHpType, linkHpName: string, currentLinkHp: int, maxLinkHp: int): void {
         this._LinkHpType = linkHpType;
         this._LinkHpName = linkHpName;
         this._MaxLinkHp = maxLinkHp;
         this._CurrentLinkHp = currentLinkHp;
     }
-    /** @rva 0x1856B10  public void SetModeChangeData(List<ModeChangeReferee.ModeChangeInfo> modeChangeInfoList, int modeChangeCurrentStep) { } */
+    /** @rva 0x1856F50  public void SetModeChangeData(List<ModeChangeReferee.ModeChangeInfo> modeChangeInfoList, int modeChangeCurrentStep) { } */
     SetModeChangeData(modeChangeInfoList: List<ModeChangeReferee_ModeChangeInfo>, modeChangeCurrentStep: int): void {
         this._ModeChangeInfoList = modeChangeInfoList;
         this._ModeChangeCurrentStep = modeChangeCurrentStep;

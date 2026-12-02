@@ -9,6 +9,6 @@ import { SkillDecisionActBase } from "./SkillDecisionActBase";
 export class SpecialAttackAct extends SkillDecisionActBase {
     /** @rva 0x8AB230  public void SetDecisionContent(int friendUnitId) { } */
     SetDecisionContent(friendUnitId: int): void { this.targetFriendUnitId = friendUnitId; /* asm: mov dword ptr [rcx + 0x20], edx; ret */ }
-    /** @rva 0x1963BE0  public void .ctor() { } */
+    /** @rva 0x1964710  public void .ctor() { } */
     ctor(): this { return super.ctor(); /* folded: ActBase..ctor */ }
 }

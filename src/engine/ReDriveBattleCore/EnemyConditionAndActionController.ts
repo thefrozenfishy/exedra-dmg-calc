@@ -36,13 +36,13 @@ export class EnemyConditionAndActionController {
     get_EnemyStartConditionTimingActionList(): List<EnemyConditionAndActionController_StartConditionTimingAction> { return this._EnemyStartConditionTimingActionList; /* auto-property */ }
     /** @rva 0x73FA50  public void set_EnemyStartConditionTimingActionList(List<EnemyConditionAndActionController.StartConditionTimingAction> value) { } */
     set_EnemyStartConditionTimingActionList(value: List<EnemyConditionAndActionController_StartConditionTimingAction>): void { this._EnemyStartConditionTimingActionList = value; /* auto-property */ }
-    /** @rva 0x15086A0  protected void .ctor() { } */
+    /** @rva 0x1508A60  protected void .ctor() { } */
     ctor(): this {
         this._CachedSkillMstIds = [];
         this._EnemyStartConditionTimingActionList = [];
         return this;
     }
-    /** @rva 0x1508760  public void .ctor(int enemyConditionSkillSetId) { } */
+    /** @rva 0x1508B20  public void .ctor(int enemyConditionSkillSetId) { } */
     ctor$int(enemyConditionSkillSetId: int): this {
         this._CachedSkillMstIds = [];
         this._EnemyStartConditionTimingActionList = [];
@@ -55,7 +55,7 @@ export class EnemyConditionAndActionController {
         this.LoadStartTimingConditionAction();
         return this;
     }
-    /** @rva 0x15077F0  public Nullable<int> GetAction(BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle, int actionCount = 1) { } */
+    /** @rva 0x1507BB0  public Nullable<int> GetAction(BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle, int actionCount = 1) { } */
     GetAction(conditionCheckDataBundle: BattleConditionUtils_ConditionCheckDataBundle, actionCount?: int /* = 1 */): Nullable<int> {
         actionCount = actionCount ?? 1;
         if (actionCount === 1 && 0 < this._CachedSkillMstIds.length) {
@@ -77,7 +77,7 @@ export class EnemyConditionAndActionController {
         }
         return null;
     }
-    /** @rva 0x1507D40  private void LoadStartTimingConditionAction() { } */
+    /** @rva 0x1508100  private void LoadStartTimingConditionAction() { } */
     LoadStartTimingConditionAction(): void {
         for (const conditionSetsAndAction of this._conditionAndActionList) {
             const conditionSetList = BattleConditionUtils.GetConditionSetListByIdCsv(conditionSetsAndAction.get_ConditionSetsAndActionMstModel().get_ConditionSetMstIdCsv());
@@ -96,7 +96,7 @@ export class EnemyConditionAndActionController {
             }
         }
     }
-    /** @rva 0x1508430  public void SetEnabledActiveStartConditionTimingAction(EnemyConditionAndActionController.EnemyStartConditionTimingType timingType) { } */
+    /** @rva 0x15087F0  public void SetEnabledActiveStartConditionTimingAction(EnemyConditionAndActionController.EnemyStartConditionTimingType timingType) { } */
     SetEnabledActiveStartConditionTimingAction(timingType: EnemyConditionAndActionController_EnemyStartConditionTimingType): void {
         for (const action of this._EnemyStartConditionTimingActionList) {
             if (action._StartConditionTimingType === timingType && !action._CanActivate) {
@@ -104,7 +104,7 @@ export class EnemyConditionAndActionController {
             }
         }
     }
-    /** @rva 0x1508310  public void RegisterStartConditionTimingAction(int timingTypeValue, int skillMstId) { } */
+    /** @rva 0x15086D0  public void RegisterStartConditionTimingAction(int timingTypeValue, int skillMstId) { } */
     RegisterStartConditionTimingAction(timingTypeValue: int, skillMstId: int): void {
         for (const action of this._EnemyStartConditionTimingActionList) {
             if (action._StartConditionTimingType === timingTypeValue && action._SkillMstId === skillMstId) {
@@ -112,20 +112,20 @@ export class EnemyConditionAndActionController {
             }
         }
     }
-    /** @rva 0x1507C20  public bool HasAnyCanActivateStartConditionTimingAction() { } */
+    /** @rva 0x1507FE0  public bool HasAnyCanActivateStartConditionTimingAction() { } */
     HasAnyCanActivateStartConditionTimingAction(): boolean {
         return this._EnemyStartConditionTimingActionList.some(x => x._CanActivate && !x._IsRegistered); // <>c.b__20_0
     }
-    /** @rva 0x1507B40  public List<EnemyConditionAndActionController.StartConditionTimingAction> GetCanActivateStartConditionTimingActionList(EnemyConditionAndActionController.EnemyStartConditionTimingType timingType) { } */
+    /** @rva 0x1507F00  public List<EnemyConditionAndActionController.StartConditionTimingAction> GetCanActivateStartConditionTimingActionList(EnemyConditionAndActionController.EnemyStartConditionTimingType timingType) { } */
     GetCanActivateStartConditionTimingActionList(timingType: EnemyConditionAndActionController_EnemyStartConditionTimingType): List<EnemyConditionAndActionController_StartConditionTimingAction> {
         // <>c__DisplayClass21_0.b__0
         return this._EnemyStartConditionTimingActionList.filter(x => x._StartConditionTimingType === timingType && x._CanActivate && !x._IsRegistered);
     }
-    /** @rva 0x1508550  private void <GetAction>b__15_0(int x) { } */
+    /** @rva 0x1508910  private void <GetAction>b__15_0(int x) { } */
     $GetAction$b__15_0(x: int): void {
         this._CachedSkillMstIds.push(x); // Enqueue
     }
-    /** @rva 0x15085B0  private void <LoadStartTimingConditionAction>g__AddAction|17_0(int skillMstId, int timingTypeValue) { } */
+    /** @rva 0x1508970  private void <LoadStartTimingConditionAction>g__AddAction|17_0(int skillMstId, int timingTypeValue) { } */
     $LoadStartTimingConditionAction$g__AddAction_17_0(skillMstId: int, timingTypeValue: int): void {
         const action = new EnemyConditionAndActionController_StartConditionTimingAction().ctor();
         action._SkillMstId = skillMstId;
@@ -172,9 +172,9 @@ export class EnemyConditionAndActionController_StartConditionTimingAction {
     get_CanActivate(): boolean { return this._CanActivate; /* auto-property */ }
     /** @rva 0x802810  public void set_CanActivate(bool value) { } */
     set_CanActivate(value: boolean): void { this._CanActivate = value; /* auto-property */ }
-    /** @rva 0x9D46E0  public bool get_IsRegistered() { } */
+    /** @rva 0x9D4600  public bool get_IsRegistered() { } */
     get_IsRegistered(): boolean { return this._IsRegistered; /* auto-property */ }
-    /** @rva 0x1257BC0  public void set_IsRegistered(bool value) { } */
+    /** @rva 0x1257F40  public void set_IsRegistered(bool value) { } */
     set_IsRegistered(value: boolean): void { this._IsRegistered = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
@@ -200,7 +200,7 @@ export class EnemyConditionAndActionController_ConditionSetsAndAction {
     get_EnemyConditionSetsAndActionMstId(): int { return this._EnemyConditionSetsAndActionMstId; /* auto-property */ }
     /** @rva 0x742D00  public void set_EnemyConditionSetsAndActionMstId(int value) { } */
     set_EnemyConditionSetsAndActionMstId(value: int): void { this._EnemyConditionSetsAndActionMstId = value; /* auto-property */ }
-    /** @rva 0x15054B0  public EnemyConditionSetsAndActionMstModel get_ConditionSetsAndActionMstModel() { } */
+    /** @rva 0x1505870  public EnemyConditionSetsAndActionMstModel get_ConditionSetsAndActionMstModel() { } */
     get_ConditionSetsAndActionMstModel(): EnemyConditionSetsAndActionMstModel {
         if (this.enemyConditionSetsAndActionMstModel == null) {
             this.enemyConditionSetsAndActionMstModel = BattleMstReaderBase.get_Instance<EnemyConditionSetsAndActionMstModel, EnemyConditionSetsAndActionMstRecord, int>(EnemyConditionSetsAndActionMstModel)
@@ -212,21 +212,21 @@ export class EnemyConditionAndActionController_ConditionSetsAndAction {
     get_Action(): EnemyConditionAndActionController_ActionBase { return this._Action; /* auto-property */ }
     /** @rva 0x73FA50  public void set_Action(EnemyConditionAndActionController.ActionBase value) { } */
     set_Action(value: EnemyConditionAndActionController_ActionBase): void { this._Action = value; /* auto-property */ }
-    /** @rva 0x1505600  public int get_Priority() { } */
+    /** @rva 0x15059C0  public int get_Priority() { } */
     get_Priority(): int {
         return this.get_ConditionSetsAndActionMstModel().get_Priority();
     }
-    /** @rva 0x15055B0  public bool get_IsAvailable() { } */
+    /** @rva 0x1505970  public bool get_IsAvailable() { } */
     get_IsAvailable(): boolean {
         return this._Action._IsAvailable;
     }
-    /** @rva 0x15055D0  public bool get_IsSkillBundle() { } */
+    /** @rva 0x1505990  public bool get_IsSkillBundle() { } */
     get_IsSkillBundle(): boolean {
         return this.get_ConditionSetsAndActionMstModel().get_IsSkillBundle();
     }
     /** @rva 0x7395E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1505180  public void .ctor(int ConditionSetsAndActionMstId) { } */
+    /** @rva 0x1505540  public void .ctor(int ConditionSetsAndActionMstId) { } */
     ctor$int(ConditionSetsAndActionMstId: int): this {
         this._EnemyConditionSetsAndActionMstId = ConditionSetsAndActionMstId;
         const skillMstIds = this.get_ConditionSetsAndActionMstModel().get_SkillMstIdCsv().split(",")
@@ -239,7 +239,7 @@ export class EnemyConditionAndActionController_ConditionSetsAndAction {
         }
         return this;
     }
-    /** @rva 0x1505100  public bool CheckCondition(BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle) { } */
+    /** @rva 0x15054C0  public bool CheckCondition(BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle) { } */
     CheckCondition(conditionCheckDataBundle: BattleConditionUtils_ConditionCheckDataBundle): boolean {
         const csv = this.get_ConditionSetsAndActionMstModel().get_ConditionSetMstIdCsv();
         if (isNullOrEmpty(csv)) return true;
@@ -269,13 +269,13 @@ export abstract class EnemyConditionAndActionController_ActionBase {
     get_IsSkillResuable(): boolean { return this._IsSkillResuable; /* auto-property */ }
     /** @rva 0x802810  public void set_IsSkillResuable(bool value) { } */
     set_IsSkillResuable(value: boolean): void { this._IsSkillResuable = value; /* auto-property */ }
-    /** @rva 0x9D46E0  public bool get_IsAvailable() { } */
+    /** @rva 0x9D4600  public bool get_IsAvailable() { } */
     get_IsAvailable(): boolean { return this._IsAvailable; /* auto-property */ }
-    /** @rva 0x1257BC0  public void set_IsAvailable(bool value) { } */
+    /** @rva 0x1257F40  public void set_IsAvailable(bool value) { } */
     set_IsAvailable(value: boolean): void { this._IsAvailable = value; /* auto-property */ }
     /** @rva 0x7395E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x15019F0  public void .ctor(List<int> skillMstIds, bool isSkillResuable) { } */
+    /** @rva 0x1501DB0  public void .ctor(List<int> skillMstIds, bool isSkillResuable) { } */
     ctor$Listint_bool(skillMstIds: List<int>, isSkillResuable: boolean): this {
         this._SkillMstIds = skillMstIds;
         this._IsSkillResuable = isSkillResuable;
@@ -288,14 +288,14 @@ export abstract class EnemyConditionAndActionController_ActionBase {
 export class EnemyConditionAndActionController_BundleAction extends EnemyConditionAndActionController_ActionBase {
     /** @rva 0x7395E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x15019F0  public void .ctor(List<int> skillMstIds, bool isSkillResuable) { } */
+    /** @rva 0x1501DB0  public void .ctor(List<int> skillMstIds, bool isSkillResuable) { } */
     ctor$Listint_bool(skillMstIds: List<int>, isSkillResuable: boolean): this {
         this._SkillMstIds = skillMstIds;
         this._IsSkillResuable = isSkillResuable;
         this._IsAvailable = true;
         return this;
     }
-    /** @rva 0x15049B0  public List<int> GetActions(int actionCount) { } */
+    /** @rva 0x1504D70  public List<int> GetActions(int actionCount) { } */
     GetActions(actionCount: int): List<int> {
         if (this._SkillMstIds.length < actionCount) actionCount = this._SkillMstIds.length;
         const result = this._SkillMstIds.slice(0, actionCount); // GetRange(0, actionCount)
@@ -308,14 +308,14 @@ export class EnemyConditionAndActionController_BundleAction extends EnemyConditi
 export class EnemyConditionAndActionController_SingleAction extends EnemyConditionAndActionController_ActionBase {
     /** @rva 0x7395E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x15019F0  public void .ctor(List<int> skillMstIds, bool isSkillResuable) { } */
+    /** @rva 0x1501DB0  public void .ctor(List<int> skillMstIds, bool isSkillResuable) { } */
     ctor$Listint_bool(skillMstIds: List<int>, isSkillResuable: boolean): this {
         this._SkillMstIds = skillMstIds;
         this._IsSkillResuable = isSkillResuable;
         this._IsAvailable = true;
         return this;
     }
-    /** @rva 0x15166F0  public int GetAction() { } */
+    /** @rva 0x1516AB0  public int GetAction() { } */
     GetAction(): int {
         if (!this._IsSkillResuable) this._IsAvailable = false;
         return orderByNewGuid(this._SkillMstIds, "skill", [this])[0] ?? 0; // OrderBy(_ => Guid.NewGuid()).FirstOrDefault() <>c.b__2_0

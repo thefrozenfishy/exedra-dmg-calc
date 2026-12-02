@@ -44,7 +44,7 @@ export class BackupAgent {  // implements IObserver<IReadOnlyList<CommandBase>>
     get BackupData(): BackupData { return this.get_BackupData(); }
     get AllLogCommandList(): List<CommandBase> { return this.get_AllLogCommandList(); }
     get LogCommandListForBackup(): List<CommandBase> { return this.get_LogCommandListForBackup(); }
-    /** @rva 0x13E9E60  public void .ctor(GameDirectorBase backupTarget) { } */
+    /** @rva 0x13EA210  public void .ctor(GameDirectorBase backupTarget) { } */
     ctor$GameDirectorBase(backupTarget: GameDirectorBase): this {
         this.backupData = new BackupData().ctor();
         this.allLogCommandList = [];
@@ -62,9 +62,9 @@ export class BackupAgent {  // implements IObserver<IReadOnlyList<CommandBase>>
     static SerializeObject<T>(obj: T, withEncrypt?: boolean /* = True */, isLog?: boolean /* = False */): string { return notPorted("BackupAgent.SerializeObject", 0); }
     /** @rva -1  public static T DeserializeObject<T>(string json, bool withDecrypt = True) { } */
     static DeserializeObject<T>(T$: abstract new (...args: any[]) => T, json: string, withDecrypt?: boolean /* = True */): T { return notPorted("BackupAgent.DeserializeObject", 0); }
-    /** @rva 0x13E8CE0  public void MakeBackup(IReadOnlyList<CommandBase> commands) { } */
-    MakeBackup(commands: IReadOnlyList<CommandBase>): void { return notPorted("BackupAgent.MakeBackup", 0x13E8CE0); }
-    /** @rva 0x13E9010  private void RecordLogCommands(IReadOnlyList<CommandBase> commands) { } */
+    /** @rva 0x13E9090  public void MakeBackup(IReadOnlyList<CommandBase> commands) { } */
+    MakeBackup(commands: IReadOnlyList<CommandBase>): void { return notPorted("BackupAgent.MakeBackup", 0x13E9090); }
+    /** @rva 0x13E93C0  private void RecordLogCommands(IReadOnlyList<CommandBase> commands) { } */
     RecordLogCommands(commands: IReadOnlyList<CommandBase>): void {
         for (let i = 0; i < commands.length; i++) {
             const command = commands[i];
@@ -74,9 +74,9 @@ export class BackupAgent {  // implements IObserver<IReadOnlyList<CommandBase>>
             }
         }
     }
-    /** @rva 0x13E8EF0  public static bool NeedBackup(IReadOnlyList<CommandBase> commands) { } */
-    static NeedBackup(commands: IReadOnlyList<CommandBase>): boolean { return notPorted("BackupAgent.NeedBackup", 0x13E8EF0); }
-    /** @rva 0x13E9250  public void RefreshPrevBackup() { } */
+    /** @rva 0x13E92A0  public static bool NeedBackup(IReadOnlyList<CommandBase> commands) { } */
+    static NeedBackup(commands: IReadOnlyList<CommandBase>): boolean { return notPorted("BackupAgent.NeedBackup", 0x13E92A0); }
+    /** @rva 0x13E9600  public void RefreshPrevBackup() { } */
     RefreshPrevBackup(): void {
         const figureUnits: List<BattleUnit> = [];
         const byPosition = new Map<int, BattleUnit>();
@@ -95,24 +95,24 @@ export class BackupAgent {  // implements IObserver<IReadOnlyList<CommandBase>>
         this.prevSituation = GameDirectorBase_GameSituationDataCreator.Create(this.backupTarget);
         this.prevTurnOrder = this.backupTarget.turnActSystem.CreateTurnActUnitOrderInfo(this.backupTarget.ActiveUnitList, this.backupTarget);
     }
-    /** @rva 0x13E98A0  public static GameDirectorBase RestoreGameDirector(BackupData backupData) { } */
-    static RestoreGameDirector(backupData: BackupData): GameDirectorBase { return notPorted("BackupAgent.RestoreGameDirector", 0x13E98A0); }
-    /** @rva 0x13E97D0  public List<CommandBase> RestoreCommands() { } */
+    /** @rva 0x13E9C50  public static GameDirectorBase RestoreGameDirector(BackupData backupData) { } */
+    static RestoreGameDirector(backupData: BackupData): GameDirectorBase { return notPorted("BackupAgent.RestoreGameDirector", 0x13E9C50); }
+    /** @rva 0x13E9B80  public List<CommandBase> RestoreCommands() { } */
     RestoreCommands(): List<CommandBase> {
         if (isNullOrEmpty(this.backupData.commandsJson)) return [];
         return BackupAgent.DeserializeObject<List<CommandBase>>(Array as any, this.backupData.commandsJson, true);
     }
-    /** @rva 0x13E9720  public BattleUnitInfo[] RestoreBattleUnitInfoArray() { } */
+    /** @rva 0x13E9AD0  public BattleUnitInfo[] RestoreBattleUnitInfoArray() { } */
     RestoreBattleUnitInfoArray(): BattleUnitInfo[] {
         if (isNullOrEmpty(this.backupData.prevUnitsJson)) return []; // Array.Empty<BattleUnitInfo>()
         return BackupAgent.DeserializeObject<BattleUnitInfo[]>(Array as any, this.backupData.prevUnitsJson, true);
     }
-    /** @rva 0x13E9A40  public GameSituationData RestorePrevSituationData() { } */
+    /** @rva 0x13E9DF0  public GameSituationData RestorePrevSituationData() { } */
     RestorePrevSituationData(): GameSituationData {
         if (isNullOrEmpty(this.backupData.prevSituationJson)) return null!;
         return BackupAgent.DeserializeObject<GameSituationData>(GameSituationData, this.backupData.prevSituationJson, true);
     }
-    /** @rva 0x13E9AD0  public TurnActOrderUnitInfo RestoreTurnActOrderUnitInfo() { } */
+    /** @rva 0x13E9E80  public TurnActOrderUnitInfo RestoreTurnActOrderUnitInfo() { } */
     RestoreTurnActOrderUnitInfo(): TurnActOrderUnitInfo {
         if (isNullOrEmpty(this.backupData.turnOrderJson)) return new TurnActOrderUnitInfo().ctor();
         return BackupAgent.DeserializeObject<TurnActOrderUnitInfo>(TurnActOrderUnitInfo, this.backupData.turnOrderJson, true);
@@ -121,13 +121,13 @@ export class BackupAgent {  // implements IObserver<IReadOnlyList<CommandBase>>
     RestoreLogCommands<T>(logCommandsJsons: T): void { return notPorted("BackupAgent.RestoreLogCommands", 0); }
     /** @rva 0x739170 slot 6  private void System.IObserver<System.Collections.Generic.IReadOnlyList<ReDriveBattleCore.Command.CommandBase>>.OnCompleted() { } */
     IObserver$OnCompleted(): void { /* asm: ret 0 */ }
-    /** @rva 0x13E9B90 slot 4  private void System.IObserver<System.Collections.Generic.IReadOnlyList<ReDriveBattleCore.Command.CommandBase>>.OnNext(IReadOnlyList<CommandBase> commands) { } */
+    /** @rva 0x13E9F40 slot 4  private void System.IObserver<System.Collections.Generic.IReadOnlyList<ReDriveBattleCore.Command.CommandBase>>.OnNext(IReadOnlyList<CommandBase> commands) { } */
     IObserver$OnNext(commands: IReadOnlyList<CommandBase>): void {
         this.RecordLogCommands(commands); // inlined in the game
     }
     /** @rva 0x739170 slot 5  private void System.IObserver<System.Collections.Generic.IReadOnlyList<ReDriveBattleCore.Command.CommandBase>>.OnError(Exception e) { } */
     IObserver$OnError(e: any /* Exception */): void { /* asm: ret 0 */ }
-    /** @rva 0x13E9BA0  private static void .cctor() { } */
+    /** @rva 0x13E9F50  private static void .cctor() { } */
     static cctor(): void {
         BackupAgent.EnableEncryption = true;
         // JsonSerializerSettings / JsonSerializerSettingsForLog (Newtonsoft TypeNameHandling etc.) are client serialization
@@ -139,10 +139,10 @@ export class BackupAgent {  // implements IObserver<IReadOnlyList<CommandBase>>
 // base type DefaultContractResolver is outside the ported set
 // ---- ReDriveBattleCore.BackupAgent.ReDriveDefaultContractResolver  (TypeDefIndex 319, private class) ----
 export class BackupAgent_ReDriveDefaultContractResolver {
-    /** @rva 0x13FB200 slot 19  protected override IList<JsonProperty> CreateProperties(Type type, MemberSerialization memberSerialization) { } */
-    CreateProperties(type_: Type, memberSerialization: any /* MemberSerialization */): IList<any /* JsonProperty */> { return notPorted("BackupAgent_ReDriveDefaultContractResolver.CreateProperties", 0x13FB200); }
-    /** @rva 0x13FB390  public void .ctor() { } */
-    ctor(): this { return notPorted("BackupAgent_ReDriveDefaultContractResolver..ctor", 0x13FB390); }
+    /** @rva 0x13FB5B0 slot 19  protected override IList<JsonProperty> CreateProperties(Type type, MemberSerialization memberSerialization) { } */
+    CreateProperties(type_: Type, memberSerialization: any /* MemberSerialization */): IList<any /* JsonProperty */> { return notPorted("BackupAgent_ReDriveDefaultContractResolver.CreateProperties", 0x13FB5B0); }
+    /** @rva 0x13FB740  public void .ctor() { } */
+    ctor(): this { return notPorted("BackupAgent_ReDriveDefaultContractResolver..ctor", 0x13FB740); }
 }
 
 // ---- ReDriveBattleCore.BackupAgent.TypeDontSerializePropertyInfo  (TypeDefIndex 320, private class) ----
@@ -151,8 +151,8 @@ export class BackupAgent_TypeDontSerializePropertyInfo {
     type_: Type = null!;
     /** 0x18 public List<string> propertyNameList */
     propertyNameList: List<string> = null!;
-    /** @rva 0x13FC0D0  public bool ShouldRemoveProperty(JsonProperty jsonProperty) { } */
-    ShouldRemoveProperty(jsonProperty: any /* JsonProperty */): boolean { return notPorted("BackupAgent_TypeDontSerializePropertyInfo.ShouldRemoveProperty", 0x13FC0D0); }
+    /** @rva 0x13FC480  public bool ShouldRemoveProperty(JsonProperty jsonProperty) { } */
+    ShouldRemoveProperty(jsonProperty: any /* JsonProperty */): boolean { return notPorted("BackupAgent_TypeDontSerializePropertyInfo.ShouldRemoveProperty", 0x13FC480); }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
 }
@@ -161,12 +161,12 @@ export class BackupAgent_TypeDontSerializePropertyInfo {
 export class BackupAgent_ReDriveLogContractResolver extends BackupAgent_ReDriveDefaultContractResolver {
     /** 0x0 private static readonly List<BackupAgent.TypeDontSerializePropertyInfo> TypeDontSerializePropertyInfoList */
     static TypeDontSerializePropertyInfoList: List<BackupAgent_TypeDontSerializePropertyInfo> = null!;
-    /** @rva 0x13FB3E0 slot 19  protected override IList<JsonProperty> CreateProperties(Type type, MemberSerialization memberSerialization) { } */
-    CreateProperties(type_: Type, memberSerialization: any /* MemberSerialization */): IList<any /* JsonProperty */> { return notPorted("BackupAgent_ReDriveLogContractResolver.CreateProperties", 0x13FB3E0); }
-    /** @rva 0x13FB390  public void .ctor() { } */
-    ctor(): this { return notPorted("BackupAgent_ReDriveLogContractResolver..ctor", 0x13FB390); }
-    /** @rva 0x13FB790  private static void .cctor() { } */
-    static cctor(): void { return notPorted("BackupAgent_ReDriveLogContractResolver..cctor", 0x13FB790); }
+    /** @rva 0x13FB790 slot 19  protected override IList<JsonProperty> CreateProperties(Type type, MemberSerialization memberSerialization) { } */
+    CreateProperties(type_: Type, memberSerialization: any /* MemberSerialization */): IList<any /* JsonProperty */> { return notPorted("BackupAgent_ReDriveLogContractResolver.CreateProperties", 0x13FB790); }
+    /** @rva 0x13FB740  public void .ctor() { } */
+    ctor(): this { return notPorted("BackupAgent_ReDriveLogContractResolver..ctor", 0x13FB740); }
+    /** @rva 0x13FBB40  private static void .cctor() { } */
+    static cctor(): void { return notPorted("BackupAgent_ReDriveLogContractResolver..cctor", 0x13FBB40); }
 }
 
 // ---- ReDriveBattleCore.BackupAgent.GameDirectorSerializeWrapper  (TypeDefIndex 322, private class) ----

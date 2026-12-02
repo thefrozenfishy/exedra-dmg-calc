@@ -17,7 +17,7 @@ export class BattleConditionMstModel extends MstModelBase<BattleConditionMstReco
     get CompareContent(): CompareContent { return this.get_CompareContent(); }
     get CompareOperator(): CompareOperator { return this.get_CompareOperator(); }
     get CompareValue(): string { return this.get_CompareValue(); }
-    /** @rva 0x173C030  public void .ctor(BattleConditionMstRecord record) { } */
+    /** @rva 0x173C460  public void .ctor(BattleConditionMstRecord record) { } */
     ctor$BattleConditionMstRecord(record: BattleConditionMstRecord): this {
         super.ctor$TRecord(record);
         return this;
@@ -26,11 +26,11 @@ export class BattleConditionMstModel extends MstModelBase<BattleConditionMstReco
     get_Id(): int { return this.record.battleConditionMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x901785; mov eax, dword ptr [rax + 0x10]; add rsp, 0x28; ret */ }
     /** @rva 0x867540  public string get_Description() { } */
     get_Description(): string { return this.record.description; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x85e556; mov rax, qword ptr [rax + 0x18]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09160  public CompareTarget get_CompareTarget() { } */
+    /** @rva 0xA09090  public CompareTarget get_CompareTarget() { } */
     get_CompareTarget(): CompareTarget { return this.record.compareTarget as CompareTarget; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0d855; mov eax, dword ptr [rax + 0x20]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09680  public CompareContent get_CompareContent() { } */
+    /** @rva 0xA095B0  public CompareContent get_CompareContent() { } */
     get_CompareContent(): CompareContent { return this.record.compareContent as CompareContent; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7e5; mov eax, dword ptr [rax + 0x24]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09640  public CompareOperator get_CompareOperator() { } */
+    /** @rva 0xA09570  public CompareOperator get_CompareOperator() { } */
     get_CompareOperator(): CompareOperator { return this.record.compareOperator as CompareOperator; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7a5; mov eax, dword ptr [rax + 0x28]; add rsp, 0x28; ret */ }
     /** @rva 0x802BC0  public string get_CompareValue() { } */
     get_CompareValue(): string { return this.record.compareValue; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x7f9bd6; mov rax, qword ptr [rax + 0x30]; add rsp, 0x28; ret */ }

@@ -49,7 +49,7 @@ export class TurnOrderUnitInfo {
     set_TeamType(value: BattleUnit_TeamType): void { this._TeamType = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1631390  public void .ctor(BattleUnit unit) { } */
+    /** @rva 0x16317B0  public void .ctor(BattleUnit unit) { } */
     ctor$BattleUnit(unit: BattleUnit): this {
         this._BattleUnitId = unit.Id;
         this._GaugeValue = unit.TurnGauge.GaugeValue;
@@ -59,7 +59,7 @@ export class TurnOrderUnitInfo {
         if (combo != null) this._ComboActionNum = combo.actionNum;
         return this;
     }
-    /** @rva 0x16312A0  public static List<TurnOrderUnitInfo> CreateList(List<int> turnOrderUnitIdList, Dictionary<int, BattleUnit> battleUnitDic) { } */
+    /** @rva 0x16316C0  public static List<TurnOrderUnitInfo> CreateList(List<int> turnOrderUnitIdList, Dictionary<int, BattleUnit> battleUnitDic) { } */
     static CreateList(turnOrderUnitIdList: List<int>, battleUnitDic: Dictionary<int, BattleUnit>): List<TurnOrderUnitInfo> {
         return turnOrderUnitIdList.map(id => new TurnOrderUnitInfo().ctor$BattleUnit(dictGet(battleUnitDic, id))); // DisplayClass22_0.b__0 (ctor inlined)
     }

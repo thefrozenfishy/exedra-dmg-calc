@@ -12,7 +12,7 @@ export class SoloRaidPartyBuffMstModel extends MstModelBase<SoloRaidPartyBuffMst
     get GroupId(): int { return this.get_GroupId(); }
     get PassiveSkillMstId(): int { return this.get_PassiveSkillMstId(); }
     get BuffPointChargePassiveSkillMstId(): int { return this.get_BuffPointChargePassiveSkillMstId(); }
-    /** @rva 0x1748460  public void .ctor(SoloRaidPartyBuffMstRecord record) { } */
+    /** @rva 0x1748890  public void .ctor(SoloRaidPartyBuffMstRecord record) { } */
     ctor$SoloRaidPartyBuffMstRecord(record: SoloRaidPartyBuffMstRecord): this {
         super.ctor$TRecord(record);
         return this;

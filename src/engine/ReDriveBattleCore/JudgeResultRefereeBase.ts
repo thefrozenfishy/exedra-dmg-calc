@@ -27,7 +27,7 @@ export abstract class JudgeResultRefereeBase {
     get HasRoundLimit(): boolean { return this.get_HasRoundLimit(); }
     /** @rva 0x73F4F0  public ResultStatus get_Result() { } */
     get_Result(): ResultStatus { return this.result; /* asm: mov eax, dword ptr [rcx + 0x10]; ret */ }
-    /** @rva 0x1510350  protected void set_Result(ResultStatus value) { } */
+    /** @rva 0x1510710  protected void set_Result(ResultStatus value) { } */
     set_Result(value: ResultStatus): void {
         if (this.result === ResultStatus.None) this.result = value;
     }
@@ -37,11 +37,11 @@ export abstract class JudgeResultRefereeBase {
     set_BattleFinishByRoundLimit(value: boolean): void { this._BattleFinishByRoundLimit = value; /* auto-property */ }
     /** @rva 0x85B2A0  public bool get_BattleFinishByTimeLimit() { } */
     get_BattleFinishByTimeLimit(): boolean { return this._BattleFinishByTimeLimit; /* auto-property */ }
-    /** @rva 0x9A7260  protected void set_BattleFinishByTimeLimit(bool value) { } */
+    /** @rva 0x9A7180  protected void set_BattleFinishByTimeLimit(bool value) { } */
     set_BattleFinishByTimeLimit(value: boolean): void { this._BattleFinishByTimeLimit = value; /* auto-property */ }
     /** @rva -1 slot 4  public abstract int get_RoundLimit(); */
     abstract get_RoundLimit(): int;
-    /** @rva 0x1510360  private bool get_HasRoundLimit() { } */
+    /** @rva 0x1510720  private bool get_HasRoundLimit() { } */
     get_HasRoundLimit(): boolean {
         return 0 < this.get_RoundLimit();
     }
@@ -57,14 +57,14 @@ export abstract class JudgeResultRefereeBase {
     }
     /** @rva -1 slot 5  public abstract void CheckMainTargetEnemyDead(BattleUnit deathUnit); */
     abstract CheckMainTargetEnemyDead(deathUnit: BattleUnit): void;
-    /** @rva 0x15102F0 slot 6  public virtual void CheckBattleFinishBeforeAct(int nextActRound) { } */
+    /** @rva 0x15106B0 slot 6  public virtual void CheckBattleFinishBeforeAct(int nextActRound) { } */
     CheckBattleFinishBeforeAct(nextActRound: int): void {
         if (0 < this.get_RoundLimit() && this.get_RoundLimit() < nextActRound) { // HasRoundLimit inlined
             if (this.result === ResultStatus.None) this.result = ResultStatus.Losing;
             this._BattleFinishByRoundLimit = true;
         }
     }
-    /** @rva 0x15100F0 slot 7  public virtual void CheckBattleFinishAfterAct(List<BattleUnit> activeUnitList) { } */
+    /** @rva 0x15104B0 slot 7  public virtual void CheckBattleFinishAfterAct(List<BattleUnit> activeUnitList) { } */
     CheckBattleFinishAfterAct(activeUnitList: List<BattleUnit>): void {
         if (!activeUnitList.some(unit => unit.Team === BattleUnit_TeamType.Enemy)) { // <>c.b__22_0
             if (this.result === ResultStatus.None) this.result = ResultStatus.Winning;
@@ -74,7 +74,7 @@ export abstract class JudgeResultRefereeBase {
     }
     /** @rva 0x739170 slot 8  public virtual void CheckBattleFinishByTimeLimit(DateTimeOffset currentTime) { } */
     CheckBattleFinishByTimeLimit(currentTime: any /* DateTimeOffset */): void { /* asm: ret 0 */ }
-    /** @rva 0x1510350  public void SetResult(ResultStatus result) { } */
+    /** @rva 0x1510710  public void SetResult(ResultStatus result) { } */
     SetResult(result: ResultStatus): void {
         if (this.result === ResultStatus.None) this.result = result; // same code as set_Result
     }

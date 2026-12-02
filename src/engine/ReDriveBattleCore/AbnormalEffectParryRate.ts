@@ -26,11 +26,11 @@ export class AbnormalEffectParryRate {
         this._ParryRate = parryRate;
         return this;
     }
-    /** @rva 0x13E3460 slot 4  public virtual string get_TypeName() { } */
+    /** @rva 0x13E3810 slot 4  public virtual string get_TypeName() { } */
     get_TypeName(): string { return ""; /* string.Empty */ }
     /** @rva 0x74C1D0 slot 5  public virtual Type get_AbnormalUnitStateBaseType() { } */
     get_AbnormalUnitStateBaseType(): Type { return null!; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x13E33E0  public bool TryGetAbnormalType(out AbnormalType abnormalType) { } */
+    /** @rva 0x13E3790  public bool TryGetAbnormalType(out AbnormalType abnormalType) { } */
     TryGetAbnormalType(abnormalType: Ref<AbnormalType>): boolean {
         return AbnormalUnitStateBase.TryGetAbnormalTypeOfState(this.get_AbnormalUnitStateBaseType(), abnormalType);
     }

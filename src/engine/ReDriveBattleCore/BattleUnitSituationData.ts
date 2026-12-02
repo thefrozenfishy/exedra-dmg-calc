@@ -145,9 +145,9 @@ export class BattleUnitSituationData {
     get_breakedDamageReceiveRate(): int { return this._breakedDamageReceiveRate; /* auto-property */ }
     /** @rva 0x8AB250  public void set_breakedDamageReceiveRate(int value) { } */
     set_breakedDamageReceiveRate(value: int): void { this._breakedDamageReceiveRate = value; /* auto-property */ }
-    /** @rva 0x9A7200  public void set_maxOverBreakBonusValue(float value) { } */
+    /** @rva 0x9A7120  public void set_maxOverBreakBonusValue(float value) { } */
     set_maxOverBreakBonusValue(value: float): void { this._maxOverBreakBonusValue = value; /* auto-property */ }
-    /** @rva 0x9A7190  public float get_maxOverBreakBonusValue() { } */
+    /** @rva 0x9A70B0  public float get_maxOverBreakBonusValue() { } */
     get_maxOverBreakBonusValue(): float { return this._maxOverBreakBonusValue; /* auto-property */ }
     /** @rva 0xA463B0  public void set_overBreakBonusValue(float value) { } */
     set_overBreakBonusValue(value: float): void { this._overBreakBonusValue = value; /* auto-property */ }
@@ -185,13 +185,13 @@ export class BattleUnitSituationData {
     get_canNotUseSkill(): boolean { return this._canNotUseSkill; /* auto-property */ }
     /** @rva 0x90B0B0  public void set_canNotUseSkill(bool value) { } */
     set_canNotUseSkill(value: boolean): void { this._canNotUseSkill = value; /* auto-property */ }
-    /** @rva 0xBA3A00  public bool get_canNotUseSpecialAttack() { } */
+    /** @rva 0xBA3A10  public bool get_canNotUseSpecialAttack() { } */
     get_canNotUseSpecialAttack(): boolean { return this._canNotUseSpecialAttack; /* auto-property */ }
-    /** @rva 0xBA3A90  public void set_canNotUseSpecialAttack(bool value) { } */
+    /** @rva 0xBA3AA0  public void set_canNotUseSpecialAttack(bool value) { } */
     set_canNotUseSpecialAttack(value: boolean): void { this._canNotUseSpecialAttack = value; /* auto-property */ }
-    /** @rva 0xBA3A10  public bool get_isAbnormalState() { } */
+    /** @rva 0xBA3A20  public bool get_isAbnormalState() { } */
     get_isAbnormalState(): boolean { return this._isAbnormalState; /* auto-property */ }
-    /** @rva 0xBA3AA0  public void set_isAbnormalState(bool value) { } */
+    /** @rva 0xBA3AB0  public void set_isAbnormalState(bool value) { } */
     set_isAbnormalState(value: boolean): void { this._isAbnormalState = value; /* auto-property */ }
     /** @rva 0x75D4F0  public int get_barrierEndurance() { } */
     get_barrierEndurance(): int { return this._barrierEndurance; /* auto-property */ }

@@ -19,7 +19,7 @@ export class PassiveSkillMstModel extends MstModelBase<PassiveSkillMstRecord> { 
     get ConditionElement(): TargetElementType { return this.get_ConditionElement(); }
     get ConditionRole(): TargetRoleType { return this.get_ConditionRole(); }
     get SkillButtonIcon(): string { return this.get_SkillButtonIcon(); }
-    /** @rva 0x17438E0  public void .ctor(PassiveSkillMstRecord record) { } */
+    /** @rva 0x1743D10  public void .ctor(PassiveSkillMstRecord record) { } */
     ctor$PassiveSkillMstRecord(record: PassiveSkillMstRecord): this {
         super.ctor$TRecord(record);
         return this;
@@ -38,6 +38,6 @@ export class PassiveSkillMstModel extends MstModelBase<PassiveSkillMstRecord> { 
     get_ConditionElement(): TargetElementType { return this.record.conditionElement as TargetElementType; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x901955; mov eax, dword ptr [rax + 0x30]; add rsp, 0x28; ret */ }
     /** @rva 0x90C170  public TargetRoleType get_ConditionRole() { } */
     get_ConditionRole(): TargetRoleType { return this.record.conditionRole as TargetRoleType; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e825; mov eax, dword ptr [rax + 0x34]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09390  public string get_SkillButtonIcon() { } */
+    /** @rva 0xA092C0  public string get_SkillButtonIcon() { } */
     get_SkillButtonIcon(): string { return this.record.skillButtonIcon; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x901766; mov rax, qword ptr [rax + 0x38]; add rsp, 0x28; ret */ }
 }

@@ -23,7 +23,7 @@ export class CommandExecuteCommonAct extends CommandExecuteActBase {
     set_ContinuousRecoveryInfo(value: ContinuousRecoveryInfo): void { this._ContinuousRecoveryInfo = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x18568E0  public static CommandExecuteCommonAct CreateByTurnBegin(int id, List<AffectedUnitNotice> noticeList, ContinuousRecoveryInfo continuousRecoveryInfo, List<GainSoloRaidBuffPointNotice> gainSoloRaidBuffPointNoticeList) { } */
+    /** @rva 0x1856D20  public static CommandExecuteCommonAct CreateByTurnBegin(int id, List<AffectedUnitNotice> noticeList, ContinuousRecoveryInfo continuousRecoveryInfo, List<GainSoloRaidBuffPointNotice> gainSoloRaidBuffPointNoticeList) { } */
     static CreateByTurnBegin(id: int, noticeList: List<AffectedUnitNotice>, continuousRecoveryInfo: ContinuousRecoveryInfo, gainSoloRaidBuffPointNoticeList: List<GainSoloRaidBuffPointNotice>): CommandExecuteCommonAct {
         const command = new CommandExecuteCommonAct();
         command._ActUnitId = id;
@@ -32,14 +32,14 @@ export class CommandExecuteCommonAct extends CommandExecuteActBase {
         command._GainSoloRaidBuffPointNoticeList = gainSoloRaidBuffPointNoticeList;
         return command;
     }
-    /** @rva 0x18569A0  public static CommandExecuteCommonAct CreateByTurnEnd(int id, List<AffectedUnitNotice> noticeList) { } */
+    /** @rva 0x1856DE0  public static CommandExecuteCommonAct CreateByTurnEnd(int id, List<AffectedUnitNotice> noticeList) { } */
     static CreateByTurnEnd(id: int, noticeList: List<AffectedUnitNotice>): CommandExecuteCommonAct {
         const command = new CommandExecuteCommonAct();
         command._ActUnitId = id;
         command._AffectedUnitNoticeList = noticeList;
         return command;
     }
-    /** @rva 0x1856A20  public static CommandExecuteCommonAct CreateNoAct(int id) { } */
+    /** @rva 0x1856E60  public static CommandExecuteCommonAct CreateNoAct(int id) { } */
     static CreateNoAct(id: int): CommandExecuteCommonAct {
         const command = new CommandExecuteCommonAct();
         command._ActUnitId = id;

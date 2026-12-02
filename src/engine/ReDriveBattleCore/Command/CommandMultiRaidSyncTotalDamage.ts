@@ -16,7 +16,7 @@ export class CommandMultiRaidSyncTotalDamage extends CommandBase {
     set TotalDamage(v: int) { this.set_TotalDamage(v); }
     get IsInitialize(): boolean { return this.get_IsInitialize(); }
     set IsInitialize(v: boolean) { this.set_IsInitialize(v); }
-    /** @rva 0xF25340 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xF25690 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 25 as CommandType; /* asm: mov eax, 0x19; ret */ }
     /** @rva 0x76C820  public int get_TotalDamage() { } */
     get_TotalDamage(): int { return this._TotalDamage; /* auto-property */ }
@@ -26,7 +26,7 @@ export class CommandMultiRaidSyncTotalDamage extends CommandBase {
     get_IsInitialize(): boolean { return this._IsInitialize; /* auto-property */ }
     /** @rva 0x90ADC0  public void set_IsInitialize(bool value) { } */
     set_IsInitialize(value: boolean): void { this._IsInitialize = value; /* auto-property */ }
-    /** @rva 0x1856D90  public void .ctor(int totalDamage, bool isInitialize) { } */
+    /** @rva 0x18571D0  public void .ctor(int totalDamage, bool isInitialize) { } */
     ctor$int_bool(totalDamage: int, isInitialize: boolean): this {
         this._TotalDamage = totalDamage;
         this._IsInitialize = isInitialize;

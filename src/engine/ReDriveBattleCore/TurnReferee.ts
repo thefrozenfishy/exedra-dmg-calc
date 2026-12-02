@@ -43,22 +43,22 @@ export class TurnReferee {
     get_CurrentTurn(): int { return this._CurrentTurn; /* auto-property */ }
     /** @rva 0x80C540  public void set_CurrentTurn(int value) { } */
     set_CurrentTurn(value: int): void { this._CurrentTurn = value; /* auto-property */ }
-    /** @rva 0x16323E0  public int get_NextTurnOrderPriority() { } */
+    /** @rva 0x1632800  public int get_NextTurnOrderPriority() { } */
     get_NextTurnOrderPriority(): int {
         return ++this.turnOrderPriority;
     }
-    /** @rva 0x9A71A0  public float get_DeltaActionTime() { } */
+    /** @rva 0x9A70C0  public float get_DeltaActionTime() { } */
     get_DeltaActionTime(): float { return this.deltaActionTime; /* asm: movss xmm0, dword ptr [rcx + 0x20]; ret */ }
-    /** @rva 0x1632380  public int get_CurrentRound() { } */
+    /** @rva 0x16327A0  public int get_CurrentRound() { } */
     get_CurrentRound(): int {
         return TurnReferee.CalculateCurrentRound(this.elapsedActionTime);
     }
-    /** @rva 0x1631410  private static int CalculateCurrentRound(float totalActionTime) { } */
+    /** @rva 0x1631830  private static int CalculateCurrentRound(float totalActionTime) { } */
     static CalculateCurrentRound(totalActionTime: float): int {
         if (totalActionTime < TurnReferee.FirstRoundTime) return 1;
         return Math.trunc(f32(f32(totalActionTime - TurnReferee.FirstRoundTime) / TurnReferee.DefaultRoundTime)) + 2;
     }
-    /** @rva 0x16314B0  public int CalculateNextRound(List<BattleUnit> activeUnitList) { } */
+    /** @rva 0x16318D0  public int CalculateNextRound(List<BattleUnit> activeUnitList) { } */
     CalculateNextRound(activeUnitList: List<BattleUnit>): int {
         const list = [...activeUnitList];
         let time: float;
@@ -70,7 +70,7 @@ export class TurnReferee {
         }
         return TurnReferee.CalculateCurrentRound(time); // inlined in the game
     }
-    /** @rva 0x1631820  public List<int> ShiftNextTurn(List<BattleUnit> activeUnitList, GameDirectorBase gameDirector) { } */
+    /** @rva 0x1631C40  public List<int> ShiftNextTurn(List<BattleUnit> activeUnitList, GameDirectorBase gameDirector) { } */
     ShiftNextTurn(activeUnitList: List<BattleUnit>, gameDirector: GameDirectorBase): List<int> {
         this._CurrentTurn = this._CurrentTurn + 1;
         const list = [...activeUnitList];
@@ -100,15 +100,15 @@ export class TurnReferee {
         this.deltaActionTime = elapsed;
         return sorted.map(u => u.Id); // <ShiftNextTurn>b__22_0
     }
-    /** @rva 0x1632210  public void UpdateTurnOrder(List<BattleUnit> activeUnitList) { } */
+    /** @rva 0x1632630  public void UpdateTurnOrder(List<BattleUnit> activeUnitList) { } */
     UpdateTurnOrder(activeUnitList: List<BattleUnit>): void {
         for (const unit of activeUnitList) unit.UpdateTurnGaugeBySpeed();
     }
-    /** @rva 0x16316C0  public List<TurnOrderUnitInfo> GetTurnOrderUnitInfoList(List<BattleUnit> activeUnitList) { } */
+    /** @rva 0x1631AE0  public List<TurnOrderUnitInfo> GetTurnOrderUnitInfoList(List<BattleUnit> activeUnitList) { } */
     GetTurnOrderUnitInfoList(activeUnitList: List<BattleUnit>): List<TurnOrderUnitInfo> {
         return TurnReferee.SortByTurnOrder(activeUnitList).map(u => new TurnOrderUnitInfo().ctor$BattleUnit(u)); // b__24_0 (ctor inlined)
     }
-    /** @rva 0x1632070  public static bool TryGetNextAllyTurnUnitId(List<BattleUnit> candidateUnitList, out int nextAllyTurnUnitId) { } */
+    /** @rva 0x1632490  public static bool TryGetNextAllyTurnUnitId(List<BattleUnit> candidateUnitList, out int nextAllyTurnUnitId) { } */
     static TryGetNextAllyTurnUnitId(candidateUnitList: List<BattleUnit>, nextAllyTurnUnitId: Ref<int>): boolean {
         nextAllyTurnUnitId.v = 0;
         const allies = candidateUnitList.filter(u => u.Team === BattleUnit_TeamType.Ally); // b__25_0
@@ -116,12 +116,12 @@ export class TurnReferee {
         nextAllyTurnUnitId.v = TurnReferee.SortByTurnOrder(allies)[0].Id;
         return true;
     }
-    /** @rva 0x16315E0  public float GetGaugeValueToNextRound() { } */
+    /** @rva 0x1631A00  public float GetGaugeValueToNextRound() { } */
     GetGaugeValueToNextRound(): float {
         if (this.elapsedActionTime < TurnReferee.FirstRoundTime) return f32(TurnReferee.FirstRoundTime - this.elapsedActionTime);
         return f32(TurnReferee.DefaultRoundTime - fmodf(f32(this.elapsedActionTime - TurnReferee.FirstRoundTime), TurnReferee.DefaultRoundTime));
     }
-    /** @rva 0x1631CF0  public static IEnumerable<BattleUnit> SortByTurnOrder(IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x1632110  public static IEnumerable<BattleUnit> SortByTurnOrder(IEnumerable<BattleUnit> candidateUnits) { } */
     static SortByTurnOrder(candidateUnits: IEnumerable<BattleUnit>): IEnumerable<BattleUnit> {
         // OrderBy(gauge) ThenByDescending(TurnOrderPriority) ThenBy(Team == Enemy) ThenBy(Id); LINQ ordering is stable
         return [...candidateUnits].sort((a, b) =>
@@ -132,7 +132,7 @@ export class TurnReferee {
     }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1632310  private static void .cctor() { } */
+    /** @rva 0x1632730  private static void .cctor() { } */
     static cctor(): void {
         TurnReferee.AddValueToEnemySequence = 1000;
         TurnReferee.FirstRoundTime = 150;

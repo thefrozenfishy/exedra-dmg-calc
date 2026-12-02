@@ -13,7 +13,7 @@ export class HpGaugeReviveAct extends ActBase {
     get_Priority(): int { return this._Priority$HpGaugeReviveAct; /* auto-property */ }
     /** @rva 0x87D5A0 slot 5  public override void set_Priority(int value) { } */
     set_Priority(value: int): void { this._Priority$HpGaugeReviveAct = value; /* auto-property */ }
-    /** @rva 0x1972210  public void .ctor() { } */
+    /** @rva 0x1972D40  public void .ctor() { } */
     ctor(): this {
         this._Priority$HpGaugeReviveAct = ActBase_Define.HpGaugeReviveActPriority;
         return super.ctor();

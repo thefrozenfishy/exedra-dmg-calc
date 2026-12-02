@@ -36,7 +36,7 @@ export class CommandStepUpSkill extends CommandBase {
     set ExpectedConsumeSp(v: int) { this.set_ExpectedConsumeSp(v); }
     get CanStepUpFurther(): boolean { return this.get_CanStepUpFurther(); }
     set CanStepUpFurther(v: boolean) { this.set_CanStepUpFurther(v); }
-    /** @rva 0x1858F70 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0x18593B0 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 34 as CommandType; /* asm: mov eax, 0x22; ret */ }
     /** @rva 0x76C820  public int get_UnitId() { } */
     get_UnitId(): int { return this._UnitId; /* auto-property */ }

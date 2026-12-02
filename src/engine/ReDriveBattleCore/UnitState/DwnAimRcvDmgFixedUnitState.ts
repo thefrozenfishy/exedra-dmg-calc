@@ -12,14 +12,14 @@ export class DwnAimRcvDmgFixedUnitState extends DownAimReceiveDamageUnitStateBas
     get DownFixed(): float { return this.get_DownFixed(); }
     /** @rva 0x762B30 slot 27  public override DamageVariationUnitStateBase.CalculationType get_Calculation() { } */
     get_Calculation(): DamageVariationUnitStateBase_CalculationType { return 1 as DamageVariationUnitStateBase_CalculationType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0xCB8FA0  public float get_DownFixed() { } */
+    /** @rva 0xCB92F0  public float get_DownFixed() { } */
     get_DownFixed(): float { return this._UpdateableEffectValue; /* asm: movss xmm0, dword ptr [rcx + 0x88]; ret */ }
-    /** @rva 0x16240D0  protected void .ctor() { } */
+    /** @rva 0x16244F0  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1625880  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1625CA0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;

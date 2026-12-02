@@ -37,7 +37,7 @@ export class CommandBattlePhase extends CommandBase {
     GetCommandType(): CommandType { return 1 as CommandType; /* asm: mov eax, 1; ret */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1855BD0  public void .ctor(in Phase phase, CommandBattlePhase.ReadyPhaseData readyPhase, CommandBattlePhase.FinishPhaseData finishPhase) { } */
+    /** @rva 0x1856010  public void .ctor(in Phase phase, CommandBattlePhase.ReadyPhaseData readyPhase, CommandBattlePhase.FinishPhaseData finishPhase) { } */
     ctor$Phase_ReadyPhaseData_FinishPhaseData(phase: Phase, readyPhase: CommandBattlePhase_ReadyPhaseData, finishPhase: CommandBattlePhase_FinishPhaseData): this {
         this._Phase = phase;
         this._ReadyPhase = readyPhase;

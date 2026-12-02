@@ -21,7 +21,7 @@ export class CommandRefreshTurnActUnitOrder extends CommandBase {
     set ReasonType(v: CommandRefreshTurnActUnitOrder_RefreshReasonType) { this.set_ReasonType(v); }
     get ReasonUnitId(): int { return this.get_ReasonUnitId(); }
     set ReasonUnitId(v: int) { this.set_ReasonUnitId(v); }
-    /** @rva 0x1857F60 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0x18583A0 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 18 as CommandType; /* asm: mov eax, 0x12; ret */ }
     /** @rva 0x73CE90  public TurnActOrderUnitInfo get_TurnActOrderUnitInfo() { } */
     get_TurnActOrderUnitInfo(): TurnActOrderUnitInfo { return this._TurnActOrderUnitInfo; /* auto-property */ }
@@ -37,7 +37,7 @@ export class CommandRefreshTurnActUnitOrder extends CommandBase {
     set_ReasonUnitId(value: int): void { this._ReasonUnitId = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1857F70  public void .ctor(TurnActOrderUnitInfo info, CommandRefreshTurnActUnitOrder.RefreshReasonType reasonType = 0, int reasonUnitId = 0) { } */
+    /** @rva 0x18583B0  public void .ctor(TurnActOrderUnitInfo info, CommandRefreshTurnActUnitOrder.RefreshReasonType reasonType = 0, int reasonUnitId = 0) { } */
     ctor$TurnActOrderUnitInfo_RefreshReasonType_int(info: TurnActOrderUnitInfo, reasonType?: CommandRefreshTurnActUnitOrder_RefreshReasonType /* = 0 */, reasonUnitId?: int /* = 0 */): this {
         this._TurnActOrderUnitInfo = info;
         this._ReasonType = (reasonType ?? 0);

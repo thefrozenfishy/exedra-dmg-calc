@@ -115,10 +115,10 @@ export class CommandPack {
     get_CommandTypeOrder(): CommandType[] { return this._CommandTypeOrder; /* auto-property */ }
     /** @rva 0x740A70  public void set_CommandTypeOrder(CommandType[] value) { } */
     set_CommandTypeOrder(value: CommandType[]): void { this._CommandTypeOrder = value; /* auto-property */ }
-    /** @rva 0x18572F0  public void SetCommands(IReadOnlyList<CommandBase> commands) { } */
-    SetCommands(commands: IReadOnlyList<CommandBase>): void { return notPorted("CommandPack.SetCommands", 0x18572F0); }
-    /** @rva 0x1856DD0  public CommandBase[] RestoreCommands() { } */
-    RestoreCommands(): CommandBase[] { return notPorted("CommandPack.RestoreCommands", 0x1856DD0); }
+    /** @rva 0x1857730  public void SetCommands(IReadOnlyList<CommandBase> commands) { } */
+    SetCommands(commands: IReadOnlyList<CommandBase>): void { return notPorted("CommandPack.SetCommands", 0x1857730); }
+    /** @rva 0x1857210  public CommandBase[] RestoreCommands() { } */
+    RestoreCommands(): CommandBase[] { return notPorted("CommandPack.RestoreCommands", 0x1857210); }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
 }

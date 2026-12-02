@@ -14,7 +14,7 @@ export class QuestEnemySkillSetMstModel extends MstModelBase<QuestEnemySkillSetM
     get WeightValue(): int { return this.get_WeightValue(); }
     get HpGaugeValue(): int { return this.get_HpGaugeValue(); }
     get IsDescriptionHidden(): boolean { return this.get_IsDescriptionHidden(); }
-    /** @rva 0x1745780  public void .ctor(QuestEnemySkillSetMstRecord record) { } */
+    /** @rva 0x1745BB0  public void .ctor(QuestEnemySkillSetMstRecord record) { } */
     ctor$QuestEnemySkillSetMstRecord(record: QuestEnemySkillSetMstRecord): this {
         super.ctor$TRecord(record);
         return this;
@@ -27,8 +27,8 @@ export class QuestEnemySkillSetMstModel extends MstModelBase<QuestEnemySkillSetM
     get_SkillMstId(): int { return this.record.skillMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x902c85; mov eax, dword ptr [rax + 0x18]; add rsp, 0x28; ret */ }
     /** @rva 0x90B1C0  public int get_WeightValue() { } */
     get_WeightValue(): int { return this.record.weightValue; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x902c65; mov eax, dword ptr [rax + 0x1c]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09160  public int get_HpGaugeValue() { } */
+    /** @rva 0xA09090  public int get_HpGaugeValue() { } */
     get_HpGaugeValue(): int { return this.record.hpGaugeValue; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0d855; mov eax, dword ptr [rax + 0x20]; add rsp, 0x28; ret */ }
-    /** @rva 0xA0ABE0  public bool get_IsDescriptionHidden() { } */
+    /** @rva 0xA0AB10  public bool get_IsDescriptionHidden() { } */
     get_IsDescriptionHidden(): boolean { return this.record.isDescriptionHidden; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa11cf6; movzx eax, byte ptr [rax + 0x24]; add rsp, 0x28; ret */ }
 }

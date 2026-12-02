@@ -7,7 +7,7 @@ import type { CommandType } from "./CommandType";
 
 // ---- ReDriveBattleCore.Command.CommandEndWave  (TypeDefIndex 986, public sealed class) ----
 export class CommandEndWave extends CommandBase {
-    /** @rva 0xDEFEF0 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xDF0240 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 8 as CommandType; /* asm: mov eax, 8; ret */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }

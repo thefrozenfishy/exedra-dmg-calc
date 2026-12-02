@@ -38,7 +38,7 @@ export class QuestStageMstModel extends MstModelBase<QuestStageMstRecord> {
     get Element(): ElementType { return this.get_Element(); }
     get IsAutoModeOff(): boolean { return this.get_IsAutoModeOff(); }
     get SelectionAbilityLotteryMstId(): int { return this.get_SelectionAbilityLotteryMstId(); }
-    /** @rva 0x17458A0  public void .ctor(QuestStageMstRecord record) { } */
+    /** @rva 0x1745CD0  public void .ctor(QuestStageMstRecord record) { } */
     ctor$QuestStageMstRecord(record: QuestStageMstRecord): this {
         super.ctor$TRecord(record);
         this.recommendationElements = isNullOrEmpty(record.recommendationElementCsv)
@@ -62,40 +62,40 @@ export class QuestStageMstModel extends MstModelBase<QuestStageMstRecord> {
     get_ConditionGroupId(): int { return this.record.conditionGroupId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d3205; mov eax, dword ptr [rax + 0x3c]; add rsp, 0x28; ret */ }
     /** @rva 0x90C0D0  public int get_QuestMissionGroupId() { } */
     get_QuestMissionGroupId(): int { return this.record.questMissionGroupId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x901975; mov eax, dword ptr [rax + 0x40]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745B50  public object get_Difficulty() { } */
+    /** @rva 0x1745F80  public object get_Difficulty() { } */
     get_Difficulty(): any { return this.record.difficulty; /* boxed int */ }
-    /** @rva 0x1745CA0  public string get_StagePrefabName() { } */
+    /** @rva 0x17460D0  public string get_StagePrefabName() { } */
     get_StagePrefabName(): string { return this.record.stagePrefabName; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5c39; mov rax, qword ptr [rax + 0x98]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745B30  public string get_BgmCueSheetName() { } */
+    /** @rva 0x1745F60  public string get_BgmCueSheetName() { } */
     get_BgmCueSheetName(): string { return this.record.bgmCueSheetName; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5ac9; mov rax, qword ptr [rax + 0x88]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745B10  public string get_BgmCueName() { } */
+    /** @rva 0x1745F40  public string get_BgmCueName() { } */
     get_BgmCueName(): string { return this.record.bgmCueName; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5aa9; mov rax, qword ptr [rax + 0x90]; add rsp, 0x28; ret */ }
     /** @rva 0x802C00  public string get_ResourceName() { } */
     get_ResourceName(): string { return this.record.resourceName; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x7f9c16; mov rax, qword ptr [rax + 0x48]; add rsp, 0x28; ret */ }
-    /** @rva 0x1744460  public int get_RewardGroupId() { } */
+    /** @rva 0x1744890  public int get_RewardGroupId() { } */
     get_RewardGroupId(): int { return this.record.rewardGroupId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d4355; mov eax, dword ptr [rax + 0x5c]; add rsp, 0x28; ret */ }
-    /** @rva 0x1744F00  public int get_FirstClearRewardGroupId() { } */
+    /** @rva 0x1745330  public int get_FirstClearRewardGroupId() { } */
     get_FirstClearRewardGroupId(): int { return this.record.firstClearRewardGroupId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d4df5; mov eax, dword ptr [rax + 0x60]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745C60  public ElementType get_RecommendationElement() { } */
+    /** @rva 0x1746090  public ElementType get_RecommendationElement() { } */
     get_RecommendationElement(): ElementType { return this.record.recommendationElement as ElementType; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5bf8; mov eax, dword ptr [rax + 0xcc]; add rsp, 0x28; ret */ }
     /** @rva 0x73CE90  public ElementType[] get_RecommendationElements() { } */
     get_RecommendationElements(): ElementType[] { return this.recommendationElements; /* asm: mov rax, qword ptr [rcx + 0x18]; ret */ }
-    /** @rva 0x1741780  public int get_RecommendationPartyPower() { } */
+    /** @rva 0x1741BB0  public int get_RecommendationPartyPower() { } */
     get_RecommendationPartyPower(): int { return this.record.recommendationPartyPower; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d0b35; mov eax, dword ptr [rax + 0x58]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745AF0  public int get_BeforeBattleScenarioMstId() { } */
+    /** @rva 0x1745F20  public int get_BeforeBattleScenarioMstId() { } */
     get_BeforeBattleScenarioMstId(): int { return this.record.beforeBattleScenarioMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5a88; mov eax, dword ptr [rax + 0xa8]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745AD0  public int get_AfterBattleScenarioMstId() { } */
+    /** @rva 0x1745F00  public int get_AfterBattleScenarioMstId() { } */
     get_AfterBattleScenarioMstId(): int { return this.record.afterBattleScenarioMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5a68; mov eax, dword ptr [rax + 0xac]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745C00  public JudgeResultType get_JudgeResultType() { } */
+    /** @rva 0x1746030  public JudgeResultType get_JudgeResultType() { } */
     get_JudgeResultType(): JudgeResultType { return this.record.judgeResultType as JudgeResultType; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5b98; mov eax, dword ptr [rax + 0xa0]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745C20  public int get_JudgeResultValue() { } */
+    /** @rva 0x1746050  public int get_JudgeResultValue() { } */
     get_JudgeResultValue(): int { return this.record.judgeResultValue; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5bb8; mov eax, dword ptr [rax + 0xa4]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745C40  public string get_OverrideComponentPrefabName() { } */
+    /** @rva 0x1746070  public string get_OverrideComponentPrefabName() { } */
     get_OverrideComponentPrefabName(): string { return this.record.overrideComponentPrefabName; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5bd9; mov rax, qword ptr [rax + 0xb8]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745BB0  public ElementType get_Element() { } */
+    /** @rva 0x1745FE0  public ElementType get_Element() { } */
     get_Element(): ElementType { return this.record.element as ElementType; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5b48; mov eax, dword ptr [rax + 0xc8]; add rsp, 0x28; ret */ }
-    /** @rva 0x1745BD0  public bool get_IsAutoModeOff() { } */
+    /** @rva 0x1746000  public bool get_IsAutoModeOff() { } */
     get_IsAutoModeOff(): boolean { return this.record.isAutoModeOff === 1; }
-    /** @rva 0x1745C80  public int get_SelectionAbilityLotteryMstId() { } */
+    /** @rva 0x17460B0  public int get_SelectionAbilityLotteryMstId() { } */
     get_SelectionAbilityLotteryMstId(): int { return this.record.selectionAbilityLotteryMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d5c18; mov eax, dword ptr [rax + 0xc4]; add rsp, 0x28; ret */ }
 }

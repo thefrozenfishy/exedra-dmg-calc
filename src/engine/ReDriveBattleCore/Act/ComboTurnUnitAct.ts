@@ -15,6 +15,6 @@ export class ComboTurnUnitAct extends TurnUnitAct {
     get_ActionStep(): int { return this._ActionStep; /* auto-property */ }
     /** @rva 0x8AB2B0  public void set_ActionStep(int value) { } */
     set_ActionStep(value: int): void { this._ActionStep = value; /* auto-property */ }
-    /** @rva 0x1963BE0  public void .ctor() { } */
+    /** @rva 0x1964710  public void .ctor() { } */
     ctor(): this { return super.ctor(); /* folded: ActBase..ctor */ }
 }

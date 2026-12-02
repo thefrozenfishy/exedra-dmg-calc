@@ -17,7 +17,7 @@ export abstract class ConditionCheckerBase {
     }
     /** @rva -1 slot 4  public abstract bool Check(); */
     abstract Check(): boolean;
-    /** @rva 0x18599F0  private static void .cctor() { } */
+    /** @rva 0x1859E30  private static void .cctor() { } */
     static cctor(): void {
         ConditionCheckerBase.CompareValueDelimiter = ",";
     }

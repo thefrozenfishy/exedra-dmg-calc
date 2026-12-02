@@ -12,7 +12,7 @@ import type { EffectOriginType } from "../UnitState/EffectOriginType";
 
 // ---- ReDriveBattleCore.AbilityEffect.CountdownCancelAbilityEffect  (TypeDefIndex 1161, public class) ----
 export class CountdownCancelAbilityEffect extends AbilityEffectBase {
-    /** @rva 0x1969C30  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x196A760  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;

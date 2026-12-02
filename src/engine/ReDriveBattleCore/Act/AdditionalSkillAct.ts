@@ -19,7 +19,7 @@ export class AdditionalSkillAct extends ActBase {
     get_Priority(): int { return this._Priority$AdditionalSkillAct; /* auto-property */ }
     /** @rva 0x87D5A0 slot 5  public override void set_Priority(int value) { } */
     set_Priority(value: int): void { this._Priority$AdditionalSkillAct = value; /* auto-property */ }
-    /** @rva 0x19698B0  public void .ctor() { } */
+    /** @rva 0x196A3E0  public void .ctor() { } */
     ctor(): this {
         this._Priority$AdditionalSkillAct = ActBase_Define.AdditionalSkillDefaultPriority;
         return super.ctor();

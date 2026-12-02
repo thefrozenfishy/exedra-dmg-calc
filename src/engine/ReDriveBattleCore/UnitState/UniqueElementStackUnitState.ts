@@ -11,13 +11,13 @@ import { UniqueLvDebuffUnitStateBase } from "./UniqueLvDebuffUnitStateBase";
 export class UniqueElementStackUnitState extends UniqueLvDebuffUnitStateBase {  // implements ILvUp
     static readonly __interfaces: readonly string[] = ['ILvUp'];
     get TargetLvUpType(): ILvUp_LvUpType { return this.get_TargetLvUpType(); }
-    /** @rva 0x174EE80  protected void .ctor() { } */
+    /** @rva 0x174F2B0  protected void .ctor() { } */
     ctor(): this {
         this._Lv = 1;
         super.ctor();
         return this;
     }
-    /** @rva 0x174EF80  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x174F3B0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         this._Lv = 1;
         this.iconName = "";
@@ -28,7 +28,7 @@ export class UniqueElementStackUnitState extends UniqueLvDebuffUnitStateBase {  
     }
     /** @rva 0x762B30 slot 29  public ILvUp.LvUpType get_TargetLvUpType() { } */
     get_TargetLvUpType(): ILvUp_LvUpType { return 1 as ILvUp_LvUpType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x174EF40 slot 31  public void LvUpProcess(BattleUnit userUnit, BattleUnit targetUnit, int skillMstId) { } */
+    /** @rva 0x174F370 slot 31  public void LvUpProcess(BattleUnit userUnit, BattleUnit targetUnit, int skillMstId) { } */
     LvUpProcess(userUnit: BattleUnit, targetUnit: BattleUnit, skillMstId: int): void {
         // 3.24.0: skillMstId added (unused here)
         if (!userUnit.IsMatch$TargetElementType(this._TargetElement)) return;

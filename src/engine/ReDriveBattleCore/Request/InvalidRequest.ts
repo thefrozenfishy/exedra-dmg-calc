@@ -13,9 +13,9 @@ export class InvalidRequest extends RequestBase {
     get_RequestType(): RequestType { return 0 as RequestType; /* asm: xor eax, eax; ret */ }
     /** @rva 0x7395E0  private void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1742740  public static InvalidRequest get_Default() { } */
+    /** @rva 0x1742B70  public static InvalidRequest get_Default() { } */
     static get_Default(): InvalidRequest { return InvalidRequest._Default; /* auto-property */ }
-    /** @rva 0x17426D0  private static void .cctor() { } */
+    /** @rva 0x1742B00  private static void .cctor() { } */
     static cctor(): void {
         InvalidRequest._Default = new InvalidRequest().ctor();
     }

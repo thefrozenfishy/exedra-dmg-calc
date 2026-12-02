@@ -113,7 +113,7 @@ export class BattleUnitStructure {
     set_BreakTurnGaugeSlowRatio(value: int): void { this._BreakTurnGaugeSlowRatio = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x18532F0  public void .ctor(int mstId, int styleMstId, int maxHP, int speed, int specialAttackMstId, int[] activeSkillAttackMstIds, int normalAttackMstId, BattleUnitStructure.PassiveSkillInfo[] passiveSkills, int breakPoint, int initialBreakDamageReceiveRatio, int maxBreakDamageReceiveRatio, int breakTurnGaugeSlowRatio) { } */
+    /** @rva 0x1853730  public void .ctor(int mstId, int styleMstId, int maxHP, int speed, int specialAttackMstId, int[] activeSkillAttackMstIds, int normalAttackMstId, BattleUnitStructure.PassiveSkillInfo[] passiveSkills, int breakPoint, int initialBreakDamageReceiveRatio, int maxBreakDamageReceiveRatio, int breakTurnGaugeSlowRatio) { } */
     ctor$int_int_int_int_int_int_int_PassiveSkillInfo_int_int_int_int(mstId: int, styleMstId: int, maxHP: int, speed: int, specialAttackMstId: int, activeSkillAttackMstIds: int[], normalAttackMstId: int, passiveSkills: BattleUnitStructure_PassiveSkillInfo[], breakPoint: int, initialBreakDamageReceiveRatio: int, maxBreakDamageReceiveRatio: int, breakTurnGaugeSlowRatio: int): this {
         this._Speed = speed;
         this._SpecialAttackMstId = specialAttackMstId;

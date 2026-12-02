@@ -17,7 +17,7 @@ export class CommandSyncModeChange extends CommandBase {
     set ModeChangeInfoList(v: List<ModeChangeReferee_ModeChangeInfo>) { this.set_ModeChangeInfoList(v); }
     get ModeChangeCurrentStep(): int { return this.get_ModeChangeCurrentStep(); }
     set ModeChangeCurrentStep(v: int) { this.set_ModeChangeCurrentStep(v); }
-    /** @rva 0x1858FF0 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0x1859430 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 33 as CommandType; /* asm: mov eax, 0x21; ret */ }
     /** @rva 0x73CE90  public List<ModeChangeReferee.ModeChangeInfo> get_ModeChangeInfoList() { } */
     get_ModeChangeInfoList(): List<ModeChangeReferee_ModeChangeInfo> { return this._ModeChangeInfoList; /* auto-property */ }
@@ -29,7 +29,7 @@ export class CommandSyncModeChange extends CommandBase {
     set_ModeChangeCurrentStep(value: int): void { this._ModeChangeCurrentStep = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1859000  public void .ctor(List<ModeChangeReferee.ModeChangeInfo> modeChangeInfoList, int modeChangeCurrentStep) { } */
+    /** @rva 0x1859440  public void .ctor(List<ModeChangeReferee.ModeChangeInfo> modeChangeInfoList, int modeChangeCurrentStep) { } */
     ctor$ListModeChangeRefereeModeChangeInfo_int(modeChangeInfoList: List<ModeChangeReferee_ModeChangeInfo>, modeChangeCurrentStep: int): this {
         this._ModeChangeInfoList = modeChangeInfoList;
         this._ModeChangeCurrentStep = modeChangeCurrentStep;

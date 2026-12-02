@@ -26,29 +26,29 @@ export class SwitchSkillUnitState extends UnitStateBase {
     get SkillType(): SkillType { return this.get_SkillType(); }
     /** @rva 0x74C1D0 slot 6  public override UnitStateBase.DirectionType get_Direction() { } */
     get_Direction(): UnitStateBase_DirectionType { return 0 as UnitStateBase_DirectionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x1749000 slot 7  public override string get_IconName() { } */
+    /** @rva 0x1749430 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "battle_icon_switch_skill";
     }
-    /** @rva 0xCB2D20 slot 8  public override int get_IconPriority() { } */
+    /** @rva 0xCB3070 slot 8  public override int get_IconPriority() { } */
     get_IconPriority(): int { return 100; /* asm: mov eax, 0x64; ret */ }
     /** @rva 0x778830 slot 9  public override bool get_ShowStateIconAttachedByPassiveSkill() { } */
     get_ShowStateIconAttachedByPassiveSkill(): boolean { return true; /* asm: mov al, 1; ret */ }
     /** @rva 0x90A7B0  public int get_SwitchSkillUniqueId() { } */
     get_SwitchSkillUniqueId(): int { return this.switchSkillUniqueId; /* asm: mov eax, dword ptr [rcx + 0x88]; ret */ }
-    /** @rva 0xA0A120  public int get_VisualEffectNo() { } */
+    /** @rva 0xA0A050  public int get_VisualEffectNo() { } */
     get_VisualEffectNo(): int { return this.visualEffectNo; /* asm: mov eax, dword ptr [rcx + 0x8c]; ret */ }
-    /** @rva 0x1749030  public SkillType get_SkillType() { } */
+    /** @rva 0x1749460  public SkillType get_SkillType() { } */
     get_SkillType(): SkillType {
         if (enumIsDefined(SkillType, this.skillType)) return this.skillType;
         return 1 as SkillType;
     }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x1748EC0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x17492F0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this.switchSkillUniqueId = info._EffectValue1;
@@ -60,7 +60,7 @@ export class SwitchSkillUnitState extends UnitStateBase {
         this.skillType = 1 as SkillType;
         return this;
     }
-    /** @rva 0x1748E30 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x1749260 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
     GetUnitFilterFuncOrder(userUnit: BattleUnit, candidateUnits: IEnumerable<BattleUnit>): AISkillTargetSelector_UnitFilterFuncOrder {
         const list: List<(a0: IEnumerable<BattleUnit>) => IEnumerable<BattleUnit>> = [];
         return new AISkillTargetSelector_UnitFilterFuncOrder().ctor$ListFuncIEnumerableBattleUnitIEnumerableBattleUnit(list);

@@ -41,11 +41,11 @@ export class WaveReferee {
     get_MaxWave(): int { return this.maxWave; /* asm: mov eax, dword ptr [rcx + 0x18]; ret */ }
     /** @rva 0x802800  public int get_CurrentWave() { } */
     get_CurrentWave(): int { return this.currentWave; /* asm: mov eax, dword ptr [rcx + 0x1c]; ret */ }
-    /** @rva 0x1641CA0  public bool get_HasNextWave() { } */
+    /** @rva 0x16420C0  public bool get_HasNextWave() { } */
     get_HasNextWave(): boolean { return this.currentWave < this.maxWave; }
     /** @rva 0x8B50D0  public bool get_IsDuringTransition() { } */
     get_IsDuringTransition(): boolean { return this.isDuringTransition; /* asm: movzx eax, byte ptr [rcx + 0x20]; ret */ }
-    /** @rva 0x1641900  public void Init(int questStageMstId, int initialWave = 1) { } */
+    /** @rva 0x1641D20  public void Init(int questStageMstId, int initialWave = 1) { } */
     Init(questStageMstId: int, initialWave?: int /* = 1 */): void {
         this.questStageMstId = questStageMstId;
         const list = [...BattleMstReaderBase.get_Instance<QuestEnemyAppearanceMstModel, QuestEnemyAppearanceMstRecord, int>(QuestEnemyAppearanceMstModel)
@@ -56,17 +56,17 @@ export class WaveReferee {
             this.currentWave = initialWave ?? 1;
         }
     }
-    /** @rva 0x1641590  public void BeginTransition() { } */
+    /** @rva 0x16419B0  public void BeginTransition() { } */
     BeginTransition(): void {
         if (this.mode !== 0) this.isDuringTransition = true;
     }
-    /** @rva 0xBE64A0  public void EndTransition() { } */
+    /** @rva 0xBE6730  public void EndTransition() { } */
     EndTransition(): void { this.isDuringTransition = false; /* asm: mov byte ptr [rcx + 0x20], 0; ret */ }
-    /** @rva 0x1641C20  public void ShiftNextWave() { } */
+    /** @rva 0x1642040  public void ShiftNextWave() { } */
     ShiftNextWave(): void {
         if (this.mode !== 0 && this.isDuringTransition && this.currentWave < this.maxWave) this.currentWave = this.currentWave + 1;
     }
-    /** @rva 0x1641750  public List<BattleUnit> CreateEnemyUnitList(AdditionalEnemyReferee additionalEnemyReferee) { } */
+    /** @rva 0x1641B70  public List<BattleUnit> CreateEnemyUnitList(AdditionalEnemyReferee additionalEnemyReferee) { } */
     CreateEnemyUnitList(additionalEnemyReferee: AdditionalEnemyReferee): List<BattleUnit> {
         const wave = this.mode === 1 ? this.currentWave : WaveReferee.NoneWaveValue; // <>c__DisplayClass23_0
         const models = QuestEnemyAppearanceMstReader.GetModelListForBattleStart(this.questStageMstId, wave);
@@ -79,7 +79,7 @@ export class WaveReferee {
         additionalEnemyReferee.RegisterEndlessEnemy(models, 0);
         return additionalEnemyReferee.CreateEndlessEnemyUnitListForBattleStart();
     }
-    /** @rva 0x16415A0  public List<BattleUnit> CreateEnemyUnitListFromEnemyInfos(AdditionalEnemyReferee additionalEnemyReferee, EnemyInfo[] enemyInfos, int nextEnemyIndex) { } */
+    /** @rva 0x16419C0  public List<BattleUnit> CreateEnemyUnitListFromEnemyInfos(AdditionalEnemyReferee additionalEnemyReferee, EnemyInfo[] enemyInfos, int nextEnemyIndex) { } */
     CreateEnemyUnitListFromEnemyInfos(additionalEnemyReferee: AdditionalEnemyReferee, enemyInfos: EnemyInfo[], nextEnemyIndex: int): List<BattleUnit> {
         const wave = this.mode === 1 ? this.currentWave : WaveReferee.NoneWaveValue; // <>c__DisplayClass24_0
         const models = QuestEnemyAppearanceMstReader.GetModelListForBattleStart(this.questStageMstId, wave);
@@ -90,13 +90,13 @@ export class WaveReferee {
         else additionalEnemyReferee.RegisterEndlessEnemy(models, nextEnemyIndex);
         return additionalEnemyReferee.CreateEnemyUnitListFromEnemyInfo(enemyInfos, isEndless); // inlined in the game
     }
-    /** @rva 0x1641C40  public void .ctor() { } */
+    /** @rva 0x1642060  public void .ctor() { } */
     ctor(): this {
         this.maxWave = WaveReferee.NoneWaveValue;
         this.currentWave = WaveReferee.NoneWaveValue;
         return this;
     }
-    /** @rva 0xEAF770  private bool <Init>b__19_0(QuestEnemyAppearanceMstRecord mst) { } */
+    /** @rva 0xEAFAC0  private bool <Init>b__19_0(QuestEnemyAppearanceMstRecord mst) { } */
     $Init$b__19_0(mst: QuestEnemyAppearanceMstRecord): boolean { return mst.questStageMstId === this.questStageMstId; }
 }
 

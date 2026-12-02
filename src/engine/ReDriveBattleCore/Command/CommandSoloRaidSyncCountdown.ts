@@ -41,7 +41,7 @@ export class CommandSoloRaidSyncCountdown extends CommandBase {
     set CanActiveSkillMstId(v: int) { this.set_CanActiveSkillMstId(v); }
     get CanActiveSkillDetailMstId(): int { return this.get_CanActiveSkillDetailMstId(); }
     set CanActiveSkillDetailMstId(v: int) { this.set_CanActiveSkillDetailMstId(v); }
-    /** @rva 0x1858EF0 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0x1859330 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 29 as CommandType; /* asm: mov eax, 0x1d; ret */ }
     /** @rva 0x76C820  public int get_MaxCountdown() { } */
     get_MaxCountdown(): int { return this._MaxCountdown; /* auto-property */ }
@@ -77,7 +77,7 @@ export class CommandSoloRaidSyncCountdown extends CommandBase {
     set_CanActiveSkillDetailMstId(value: int): void { this._CanActiveSkillDetailMstId = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1858F00  public void .ctor(CountdownReferee countdownReferee, int syncTypeNum) { } */
+    /** @rva 0x1859340  public void .ctor(CountdownReferee countdownReferee, int syncTypeNum) { } */
     ctor$CountdownReferee_int(countdownReferee: CountdownReferee, syncTypeNum: int): this {
         if (countdownReferee == null) return this;
         this._MaxCountdown = countdownReferee.maxCountdown;

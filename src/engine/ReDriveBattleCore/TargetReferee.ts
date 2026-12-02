@@ -32,7 +32,7 @@ export class TargetReferee {
     get_EnemyFriendTargetId(): int { return this.enemyFriendTargetId; /* asm: mov eax, dword ptr [rcx + 0x1c]; ret */ }
     /** @rva 0x767D70  public int get_AttackTargetIdBeforeEndlessSupply() { } */
     get_AttackTargetIdBeforeEndlessSupply(): int { return this.attackTargetIdBeforeEndlessSupply; /* asm: mov eax, dword ptr [rcx + 0x20]; ret */ }
-    /** @rva 0x16306B0  public void ChangeTarget(BattleUnit.TeamType targetTeam, TargetReferee.TargetType targetType, int targetUnitId) { } */
+    /** @rva 0x1630AD0  public void ChangeTarget(BattleUnit.TeamType targetTeam, TargetReferee.TargetType targetType, int targetUnitId) { } */
     ChangeTarget(targetTeam: BattleUnit_TeamType, targetType: TargetReferee_TargetType, targetUnitId: int): void {
         if (targetTeam === BattleUnit_TeamType.Ally) {
             if (targetType === TargetReferee_TargetType.Attack) { this.allyAttackTargetId = targetUnitId; return; }
@@ -42,19 +42,19 @@ export class TargetReferee {
             if (targetType === TargetReferee_TargetType.Friend) this.enemyFriendTargetId = targetUnitId;
         }
     }
-    /** @rva 0x16306F0  public int GetAttackTargetId(BattleUnit.TeamType teamType) { } */
+    /** @rva 0x1630B10  public int GetAttackTargetId(BattleUnit.TeamType teamType) { } */
     GetAttackTargetId(teamType: BattleUnit_TeamType): int {
         if (teamType === BattleUnit_TeamType.Ally) return this.allyAttackTargetId;
         if (teamType === BattleUnit_TeamType.Enemy) return this.enemyAttackTargetId;
         throw new Error(`存在しない TeamType：${teamType}`);
     }
-    /** @rva 0x16307A0  public int GetFriendTargetId(BattleUnit.TeamType teamType) { } */
+    /** @rva 0x1630BC0  public int GetFriendTargetId(BattleUnit.TeamType teamType) { } */
     GetFriendTargetId(teamType: BattleUnit_TeamType): int {
         if (teamType === BattleUnit_TeamType.Ally) return this.allyFriendTargetId;
         if (teamType === BattleUnit_TeamType.Enemy) return this.enemyFriendTargetId;
         throw new Error(`存在しない TeamType：${teamType}`);
     }
-    /** @rva 0x16306A0  public void CacheAttackTargetBeforeEndlessSupply() { } */
+    /** @rva 0x1630AC0  public void CacheAttackTargetBeforeEndlessSupply() { } */
     CacheAttackTargetBeforeEndlessSupply(): void {
         this.attackTargetIdBeforeEndlessSupply = this.allyAttackTargetId;
     }

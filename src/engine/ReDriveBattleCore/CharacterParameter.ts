@@ -80,9 +80,9 @@ export class CharacterParameter extends BattleParameter {
     get_BP(): int { return this._BP; /* auto-property */ }
     /** @rva 0x90B660  public void set_BP(int value) { } */
     set_BP(value: int): void { this._BP = value; /* auto-property */ }
-    /** @rva 0x9999E0  public int get_BreakDamageRate() { } */
+    /** @rva 0x999900  public int get_BreakDamageRate() { } */
     get_BreakDamageRate(): int { return this._BreakDamageRate; /* auto-property */ }
-    /** @rva 0x9999F0  public void set_BreakDamageRate(int value) { } */
+    /** @rva 0x999910  public void set_BreakDamageRate(int value) { } */
     set_BreakDamageRate(value: int): void { this._BreakDamageRate = value; /* auto-property */ }
     /** @rva 0x90AD20  public int get_RecoveryEpRate() { } */
     get_RecoveryEpRate(): int { return this._RecoveryEpRate; /* auto-property */ }
@@ -90,7 +90,7 @@ export class CharacterParameter extends BattleParameter {
     set_RecoveryEpRate(value: int): void { this._RecoveryEpRate = value; /* auto-property */ }
     /** @rva 0x7395E0  private void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x13FA7A0  public void .ctor(in int atk, in int def, in int ctr, in int ctd, in int hp, in int speed, in int healRate, in int effectHitRate, in int effectParryRate, in ElementDamageRate[] elementDamageRates, in ElementResistRate[] elementResistRates, in int levelReactionBreakDamageValue, in int levelReactionSlipDamageValue, in int breakDamageRate, in int recoveryEpRate, in StyleMstModel styleMst, in bool isPvpOrGvg = False) { } */
+    /** @rva 0x13FAB50  public void .ctor(in int atk, in int def, in int ctr, in int ctd, in int hp, in int speed, in int healRate, in int effectHitRate, in int effectParryRate, in ElementDamageRate[] elementDamageRates, in ElementResistRate[] elementResistRates, in int levelReactionBreakDamageValue, in int levelReactionSlipDamageValue, in int breakDamageRate, in int recoveryEpRate, in StyleMstModel styleMst, in bool isPvpOrGvg = False) { } */
     ctor$int_int_int_int_int_int_int_int_int_ElementDamageRate_ElementResistRate_int_int_int_int_StyleMstModel_bool(atk: int, def: int, ctr: int, ctd: int, hp: int, speed: int, healRate: int, effectHitRate: int, effectParryRate: int, elementDamageRates: ElementDamageRate[], elementResistRates: ElementResistRate[], levelReactionBreakDamageValue: int, levelReactionSlipDamageValue: int, breakDamageRate: int, recoveryEpRate: int, styleMst: StyleMstModel, isPvpOrGvg: boolean = false): this {
         super.ctor$int_int_int_int_int_int_int_int_int_ElementDamageRate_ElementResistRate(atk, def, ctr, ctd, hp, speed, healRate, effectHitRate, effectParryRate, elementDamageRates, elementResistRates);
         this._StyleMstId = styleMst.StyleMstId;
@@ -121,7 +121,7 @@ export class CharacterParameter extends BattleParameter {
         this._BreakedDamageReceiveRateIncreaseRate = 1000;
         return this;
     }
-    /** @rva 0x13FA3C0  private static int CalculateBreakPoint(int rarity, RoleType roleType) { } */
+    /** @rva 0x13FA770  private static int CalculateBreakPoint(int rarity, RoleType roleType) { } */
     static CalculateBreakPoint(rarity: int, roleType: RoleType): int {
         const reader = () => BattleMstReaderBase.get_Instance<CalculationPointPolicyMstModel, CalculationPointPolicyMstRecord, int>(CalculationPointPolicyMstModel);
         const baseMst = reader().GetModel(x => x.coefficientName === "baseBreakGaugeValue");                                  // <CalculateBreakPoint>b__38_0

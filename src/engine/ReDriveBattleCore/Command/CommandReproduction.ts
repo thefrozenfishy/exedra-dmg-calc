@@ -38,7 +38,7 @@ export class CommandReproduction extends CommandBase {
     set_CommandInitialize(value: CommandInitialize): void { this._CommandInitialize = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1857FD0  public void .ctor(TurnActOrderUnitInfo turnActOrderUnitInfo, GameSituationData gameSituationData, CommandInitialize commandInitialize) { } */
+    /** @rva 0x1858410  public void .ctor(TurnActOrderUnitInfo turnActOrderUnitInfo, GameSituationData gameSituationData, CommandInitialize commandInitialize) { } */
     ctor$TurnActOrderUnitInfo_GameSituationData_CommandInitialize(turnActOrderUnitInfo: TurnActOrderUnitInfo, gameSituationData: GameSituationData, commandInitialize: CommandInitialize): this {
         this._GameSituationData = gameSituationData;
         this._TurnActOrderUnitInfo = turnActOrderUnitInfo;

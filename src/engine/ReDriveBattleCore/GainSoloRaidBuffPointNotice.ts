@@ -41,7 +41,7 @@ export class GainSoloRaidBuffPointNotice {
     set_AbilitySource(value: AbilitySourceType): void { this._AbilitySource = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1348D20  public void .ctor(string iconName, int gainPoint, int afterPoint, AbilitySourceType abilitySource) { } */
+    /** @rva 0x13490C0  public void .ctor(string iconName, int gainPoint, int afterPoint, AbilitySourceType abilitySource) { } */
     ctor$string_int_int_AbilitySourceType(iconName: string, gainPoint: int, afterPoint: int, abilitySource: AbilitySourceType): this {
         this._IconName = iconName;
         this._AfterPoint = afterPoint;
