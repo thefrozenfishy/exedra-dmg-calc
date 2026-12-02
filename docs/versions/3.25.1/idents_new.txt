@@ -1,0 +1,8 @@
+CancelManage
+ConvertGachaPtItemPeriod
+SetItemIconImageCancelingLoad
+SetSpriteCancelingLoad
+ShouldCancelLoadingOnSpriteSet
+get_ShouldCancelLoadingOnSpriteSet
+set_ShouldCancelLoadingOnSpriteSet
+shouldCancelLoadingOnSpriteSet
