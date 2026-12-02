@@ -79,7 +79,7 @@ export class BattleUnitSkillSet {
     get_StepUpSkills(): ActiveSkillBase[] { return this._StepUpSkills; /* auto-property */ }
     /** @rva 0x7395E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x13F1D40  public void .ctor(ActiveSkill[] activeSkills, SpecialAttack specialAttack, NormalAttack normalAttack, AdditionalSkill[] additionalSkills, ActiveSkillBase[] switchableSkills, ActiveSkillBase[] stepUpSkills) { } */
+    /** @rva 0x13F20F0  public void .ctor(ActiveSkill[] activeSkills, SpecialAttack specialAttack, NormalAttack normalAttack, AdditionalSkill[] additionalSkills, ActiveSkillBase[] switchableSkills, ActiveSkillBase[] stepUpSkills) { } */
     ctor$ActiveSkill_SpecialAttack_NormalAttack_AdditionalSkill_ActiveSkillBase_ActiveSkillBase(activeSkills: ActiveSkill[], specialAttack: SpecialAttack, normalAttack: NormalAttack, additionalSkills: AdditionalSkill[], switchableSkills: ActiveSkillBase[], stepUpSkills: ActiveSkillBase[]): this {
         this._ActiveSkills = activeSkills;
         this._SpecialAttack = specialAttack;
@@ -89,7 +89,7 @@ export class BattleUnitSkillSet {
         this._StepUpSkills = stepUpSkills ?? []; // [UNCERTAIN] the store goes through a helper call (Array.Empty when null?)
         return this;
     }
-    /** @rva 0x13F0790  public List<ActiveSkillBase> GetList() { } */
+    /** @rva 0x13F0B40  public List<ActiveSkillBase> GetList() { } */
     GetList(): List<ActiveSkillBase> {
         const list: ActiveSkillBase[] = [];
         if (this.ActiveSkills != null) for (const s of this.ActiveSkills) list.push(s);
@@ -100,12 +100,12 @@ export class BattleUnitSkillSet {
         if (this._StepUpSkills != null) for (const s of this._StepUpSkills) list.push(s); // 3.21.0
         return list;
     }
-    /** @rva 0x13F0B70  public ActiveSkillBase GetSkill(int skillMstId) { } */
+    /** @rva 0x13F0F20  public ActiveSkillBase GetSkill(int skillMstId) { } */
     GetSkill(skillMstId: int): ActiveSkillBase {
         return this.GetList().find(skill => skill.Id === skillMstId) ?? null!; // DisplayClass23_0 <GetSkill>b__0
     }
-    /** @rva 0x13F1460  public void OnSerializing(StreamingContext _) { } */
-    OnSerializing(_: any /* StreamingContext */): void { return notPorted("BattleUnitSkillSet.OnSerializing", 0x13F1460); }
-    /** @rva 0x13F0C40  public void OnDeserialized(StreamingContext _) { } */
-    OnDeserialized(_: any /* StreamingContext */): void { return notPorted("BattleUnitSkillSet.OnDeserialized", 0x13F0C40); }
+    /** @rva 0x13F1810  public void OnSerializing(StreamingContext _) { } */
+    OnSerializing(_: any /* StreamingContext */): void { return notPorted("BattleUnitSkillSet.OnSerializing", 0x13F1810); }
+    /** @rva 0x13F0FF0  public void OnDeserialized(StreamingContext _) { } */
+    OnDeserialized(_: any /* StreamingContext */): void { return notPorted("BattleUnitSkillSet.OnDeserialized", 0x13F0FF0); }
 }

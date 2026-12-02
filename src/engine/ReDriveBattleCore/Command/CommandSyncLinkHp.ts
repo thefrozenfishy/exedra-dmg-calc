@@ -25,7 +25,7 @@ export class CommandSyncLinkHp extends CommandBase {
     set CurrentLinkHp(v: int) { this.set_CurrentLinkHp(v); }
     get MaxLinkHp(): int { return this.get_MaxLinkHp(); }
     set MaxLinkHp(v: int) { this.set_MaxLinkHp(v); }
-    /** @rva 0x1858F80 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0x18593C0 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 32 as CommandType; /* asm: mov eax, 0x20; ret */ }
     /** @rva 0x76C820  public LinkHpType get_LinkHpType() { } */
     get_LinkHpType(): LinkHpType { return this._LinkHpType; /* auto-property */ }
@@ -45,7 +45,7 @@ export class CommandSyncLinkHp extends CommandBase {
     set_MaxLinkHp(value: int): void { this._MaxLinkHp = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1858F90  public void .ctor(LinkHpType linkHpType, string linkHpName, int currentLinkHp, int maxLinkHp) { } */
+    /** @rva 0x18593D0  public void .ctor(LinkHpType linkHpType, string linkHpName, int currentLinkHp, int maxLinkHp) { } */
     ctor$LinkHpType_string_int_int(linkHpType: LinkHpType, linkHpName: string, currentLinkHp: int, maxLinkHp: int): this {
         this._LinkHpType = linkHpType;
         this._LinkHpName = linkHpName;

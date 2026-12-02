@@ -14,9 +14,9 @@ export class CommandInvalid extends CommandBase {
     GetCommandType(): CommandType { return 0 as CommandType; /* asm: xor eax, eax; ret */ }
     /** @rva 0x7395E0  private void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1856C90  public static CommandInvalid get_Default() { } */
+    /** @rva 0x18570D0  public static CommandInvalid get_Default() { } */
     static get_Default(): CommandInvalid { return CommandInvalid._Default; /* auto-property */ }
-    /** @rva 0x1856C20  private static void .cctor() { } */
+    /** @rva 0x1857060  private static void .cctor() { } */
     static cctor(): void {
         CommandInvalid._Default = new CommandInvalid().ctor();
     }

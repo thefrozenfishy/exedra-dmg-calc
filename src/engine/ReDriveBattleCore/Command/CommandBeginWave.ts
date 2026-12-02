@@ -33,7 +33,7 @@ export class CommandBeginWave extends CommandBase {
     set TurnActOrderUnitInfo(v: TurnActOrderUnitInfo) { this.set_TurnActOrderUnitInfo(v); }
     get HasBossEnemy(): boolean { return this.get_HasBossEnemy(); }
     set HasBossEnemy(v: boolean) { this.set_HasBossEnemy(v); }
-    /** @rva 0xE25560 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xE258B0 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 9 as CommandType; /* asm: mov eax, 9; ret */ }
     /** @rva 0x76C820  public int get_QuestStageMstId() { } */
     get_QuestStageMstId(): int { return this._QuestStageMstId; /* auto-property */ }
@@ -57,7 +57,7 @@ export class CommandBeginWave extends CommandBase {
     set_HasBossEnemy(value: boolean): void { this._HasBossEnemy = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1855E60  public void .ctor(in int questStageMstId, in int wave, in List<BattleUnit> enemyUnitList, in TurnActOrderUnitInfo turnActOrderUnitInfo) { } */
+    /** @rva 0x18562A0  public void .ctor(in int questStageMstId, in int wave, in List<BattleUnit> enemyUnitList, in TurnActOrderUnitInfo turnActOrderUnitInfo) { } */
     ctor$int_int_ListBattleUnit_TurnActOrderUnitInfo(questStageMstId: int, wave: int, enemyUnitList: List<BattleUnit>, turnActOrderUnitInfo: TurnActOrderUnitInfo): this {
         this._QuestStageMstId = questStageMstId;
         this._Wave = wave;

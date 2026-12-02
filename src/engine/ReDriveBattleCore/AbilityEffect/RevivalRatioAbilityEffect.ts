@@ -23,12 +23,12 @@ export class RevivalRatioAbilityEffect extends RevivalAbilityEffectBase {
     get_RecoveryRatio(): int { return this._RecoveryRatio; /* auto-property */ }
     /** @rva 0x8AB2D0  public void set_RecoveryRatio(int value) { } */
     set_RecoveryRatio(value: int): void { this._RecoveryRatio = value; /* auto-property */ }
-    /** @rva 0x1969C40  protected void .ctor() { } */
+    /** @rva 0x196A770  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1977680  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x19781B0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._TargetSide = 0 as AbilityEffectBase_TargetSideType;
@@ -36,7 +36,7 @@ export class RevivalRatioAbilityEffect extends RevivalAbilityEffectBase {
         this._RecoveryRatio = info._EffectValue1;
         return this;
     }
-    /** @rva 0x1977330 slot 5  public override AffectedUnitNoticeBundle Triggering(EffectOriginType origin, BattleUnit userUnit, Dictionary<int, BattleUnit> targetUnitDic, GameDirectorBase gameDirector) { } */
+    /** @rva 0x1977E60 slot 5  public override AffectedUnitNoticeBundle Triggering(EffectOriginType origin, BattleUnit userUnit, Dictionary<int, BattleUnit> targetUnitDic, GameDirectorBase gameDirector) { } */
     Triggering(origin: EffectOriginType, userUnit: BattleUnit, targetUnitDic: Dictionary<int, BattleUnit>, gameDirector: GameDirectorBase): AffectedUnitNoticeBundle {
         const bundle = new AffectedUnitNoticeBundle().ctor();
         for (const targetUnitId of this._TargetUnitIdList) {

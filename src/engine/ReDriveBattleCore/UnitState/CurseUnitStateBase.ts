@@ -9,26 +9,26 @@ import { f32 } from "../../runtime";
 
 // ---- ReDriveBattleCore.UnitState.CurseUnitStateBase  (TypeDefIndex 500, public abstract class) ----
 export abstract class CurseUnitStateBase extends ReceiveSlipDamageUnitStateBase {
-    /** @rva 0x1627B00 slot 7  public override string get_IconName() { } */
+    /** @rva 0x1627F20 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "curse";
     }
-    /** @rva 0x1627AD0 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1627EF0 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_statehit_005";
     }
-    /** @rva 0x1627B30 slot 33  public override string get_SlipDamageVisualEffectName() { } */
+    /** @rva 0x1627F50 slot 33  public override string get_SlipDamageVisualEffectName() { } */
     get_SlipDamageVisualEffectName(): string {
         return "eff_cmn_act_state_curse_001";
     }
-    /** @rva 0x10A1AB0 slot 31  public override TargetElementType get_AttackElement() { } */
+    /** @rva 0x10A1E00 slot 31  public override TargetElementType get_AttackElement() { } */
     get_AttackElement(): TargetElementType { return 5 as TargetElementType; /* asm: mov eax, 5; ret */ }
-    /** @rva 0x1626630  protected void .ctor() { } */
+    /** @rva 0x1626A50  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x16265B0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x16269D0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpdateableEffectValue = f32(info._EffectValue1);

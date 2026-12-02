@@ -40,7 +40,7 @@ export class LinkHpReferee {
     get_CurrentLinkHp(): int { return this.currentLinkHp; /* asm: mov eax, dword ptr [rcx + 0x20]; ret */ }
     /** @rva 0x763830  public int get_MaxLinkHp() { } */
     get_MaxLinkHp(): int { return this.maxLinkHp; /* asm: mov eax, dword ptr [rcx + 0x24]; ret */ }
-    /** @rva 0x15109D0  public void Init(int questStageMstId, int currentWave, List<BattleUnit> enemyUnitList, Nullable<int> initialLinkHp) { } */
+    /** @rva 0x1510D90  public void Init(int questStageMstId, int currentWave, List<BattleUnit> enemyUnitList, Nullable<int> initialLinkHp) { } */
     Init(questStageMstId: int, currentWave: int, enemyUnitList: List<BattleUnit>, initialLinkHp: Nullable<int>): void {
         const wave = BattleMstReaderBase.get_Instance<QuestEnemyWaveMstModel, QuestEnemyWaveMstRecord, int>(QuestEnemyWaveMstModel)
             .GetModel(r => r.questStageMstId === questStageMstId && r.wave === currentWave); // <>c__DisplayClass13_0.b__0
@@ -64,7 +64,7 @@ export class LinkHpReferee {
             this.SyncEnemyHp$ListBattleUnit(enemyUnitList);
         }
     }
-    /** @rva 0x1511180  public void UpdateLinkHp(List<AffectedUnitNotice> noticeList, Dictionary<int, BattleUnit> battleUnitDic, List<BattleUnit> enemyUnitList, GameDirectorBase gameDirector) { } */
+    /** @rva 0x1511540  public void UpdateLinkHp(List<AffectedUnitNotice> noticeList, Dictionary<int, BattleUnit> battleUnitDic, List<BattleUnit> enemyUnitList, GameDirectorBase gameDirector) { } */
     UpdateLinkHp(noticeList: List<AffectedUnitNotice>, battleUnitDic: Dictionary<int, BattleUnit>, enemyUnitList: List<BattleUnit>, gameDirector: GameDirectorBase): void {
         const type = this.linkHpType;
         if (type === 0) return;
@@ -76,7 +76,7 @@ export class LinkHpReferee {
             this.UpdateAffectedUnitListIsDeadFlag(enemyUnitList, noticeList); // inlined in the game
         }
     }
-    /** @rva 0x15107E0  private int CalculateNormalLinkHpDelta(List<AffectedUnitNotice> noticeList, Dictionary<int, BattleUnit> battleUnitDic) { } */
+    /** @rva 0x1510BA0  private int CalculateNormalLinkHpDelta(List<AffectedUnitNotice> noticeList, Dictionary<int, BattleUnit> battleUnitDic) { } */
     CalculateNormalLinkHpDelta(noticeList: List<AffectedUnitNotice>, battleUnitDic: Dictionary<int, BattleUnit>): int {
         let delta = 0;
         if (noticeList == null) return delta;
@@ -90,7 +90,7 @@ export class LinkHpReferee {
         }
         return delta;
     }
-    /** @rva 0x1510410  private int CalculateBossLinkHpDelta(List<AffectedUnitNotice> noticeList, Dictionary<int, BattleUnit> battleUnitDic, GameDirectorBase gameDirector) { } */
+    /** @rva 0x15107D0  private int CalculateBossLinkHpDelta(List<AffectedUnitNotice> noticeList, Dictionary<int, BattleUnit> battleUnitDic, GameDirectorBase gameDirector) { } */
     CalculateBossLinkHpDelta(noticeList: List<AffectedUnitNotice>, battleUnitDic: Dictionary<int, BattleUnit>, gameDirector: GameDirectorBase): int {
         let delta = 0;
         if (noticeList == null) return delta;
@@ -110,16 +110,16 @@ export class LinkHpReferee {
         }
         return delta;
     }
-    /** @rva 0x1510390  private void AddLinkHpDelta(int hpDelta) { } */
+    /** @rva 0x1510750  private void AddLinkHpDelta(int hpDelta) { } */
     AddLinkHpDelta(hpDelta: int): void {
         this.currentLinkHp = clamp(this.currentLinkHp + hpDelta, 0, this.maxLinkHp);
     }
-    /** @rva 0x1510D40  public void SetCurrentLinkHp(int hp, List<BattleUnit> enemyUnitList) { } */
+    /** @rva 0x1511100  public void SetCurrentLinkHp(int hp, List<BattleUnit> enemyUnitList) { } */
     SetCurrentLinkHp(hp: int, enemyUnitList: List<BattleUnit>): void {
         this.currentLinkHp = clamp(hp, 0, this.maxLinkHp); // Math.Clamp
         this.SyncEnemyHp$ListBattleUnit(enemyUnitList); // inlined in the game
     }
-    /** @rva 0x1510DD0  private void SyncEnemyHp(List<BattleUnit> enemyUnitList) { } */
+    /** @rva 0x1511190  private void SyncEnemyHp(List<BattleUnit> enemyUnitList) { } */
     SyncEnemyHp$ListBattleUnit(enemyUnitList: List<BattleUnit>): void {
         if (enemyUnitList == null) return;
         for (const unit of enemyUnitList) {
@@ -127,12 +127,12 @@ export class LinkHpReferee {
             unit.SetHP(this.currentLinkHp);
         }
     }
-    /** @rva 0x1510EF0  public void SyncEnemyHp(BattleUnit enemyUnit) { } */
+    /** @rva 0x15112B0  public void SyncEnemyHp(BattleUnit enemyUnit) { } */
     SyncEnemyHp$BattleUnit(enemyUnit: BattleUnit): void {
         if (this.linkHpType !== 2) return;
         enemyUnit.SetHP(this.currentLinkHp); // inlined in the game
     }
-    /** @rva 0x1510F20  private void UpdateAffectedUnitListIsDeadFlag(List<BattleUnit> enemyUnitList, List<AffectedUnitNotice> affectedUnitNoticeList) { } */
+    /** @rva 0x15112E0  private void UpdateAffectedUnitListIsDeadFlag(List<BattleUnit> enemyUnitList, List<AffectedUnitNotice> affectedUnitNoticeList) { } */
     UpdateAffectedUnitListIsDeadFlag(enemyUnitList: List<BattleUnit>, affectedUnitNoticeList: List<AffectedUnitNotice>): void {
         if (enemyUnitList == null) return;
         for (const unit of enemyUnitList) { // <>c__DisplayClass20_0
@@ -149,7 +149,7 @@ export class LinkHpReferee {
     }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1511220  private static void .cctor() { } */
+    /** @rva 0x15115E0  private static void .cctor() { } */
     static cctor(): void {
         LinkHpReferee.MaxNormalLinkHp = 100;
     }

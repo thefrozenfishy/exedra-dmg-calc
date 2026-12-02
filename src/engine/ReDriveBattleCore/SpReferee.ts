@@ -20,12 +20,12 @@ export class SpReferee {
     get_AllySp(): int { return this.allySp; /* asm: mov eax, dword ptr [rcx + 0x10]; ret */ }
     /** @rva 0x80C350  public int get_EnemySp() { } */
     get_EnemySp(): int { return this.enemySp; /* asm: mov eax, dword ptr [rcx + 0x14]; ret */ }
-    /** @rva 0x162EB80  public void Init() { } */
+    /** @rva 0x162EFA0  public void Init() { } */
     Init(): void {
         this.allySp = 5;
         this.enemySp = 5;
     }
-    /** @rva 0x162E9A0  public void AddSp(BattleUnit.TeamType targetTeam, int sp) { } */
+    /** @rva 0x162EDC0  public void AddSp(BattleUnit.TeamType targetTeam, int sp) { } */
     AddSp(targetTeam: BattleUnit_TeamType, sp: int): void {
         if (targetTeam === BattleUnit_TeamType.Ally) {
             const v = this.allySp + sp;
@@ -37,7 +37,7 @@ export class SpReferee {
             this.enemySp = v < 0 ? 0 : (v < 7 ? v : 6);
         }
     }
-    /** @rva 0x162EAD0  public int GetSp(BattleUnit.TeamType targetTeam) { } */
+    /** @rva 0x162EEF0  public int GetSp(BattleUnit.TeamType targetTeam) { } */
     GetSp(targetTeam: BattleUnit_TeamType): int {
         if (targetTeam === BattleUnit_TeamType.Ally) return this.allySp;
         if (targetTeam === BattleUnit_TeamType.Enemy) return this.enemySp;

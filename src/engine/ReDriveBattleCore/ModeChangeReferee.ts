@@ -22,7 +22,7 @@ export class ModeChangeReferee {
     get_ModeChangeInfoList(): List<ModeChangeReferee_ModeChangeInfo> { return this.modeChangeInfoList; /* asm: mov rax, qword ptr [rcx + 0x10]; ret */ }
     /** @rva 0x76C820  public int get_CurrentModeChangeStep() { } */
     get_CurrentModeChangeStep(): int { return this.currentModeChangeStep; /* asm: mov eax, dword ptr [rcx + 0x18]; ret */ }
-    /** @rva 0x15118D0  public void Init(int questStageMstId, int wave, List<BattleUnit> enemyList) { } */
+    /** @rva 0x1511C90  public void Init(int questStageMstId, int wave, List<BattleUnit> enemyList) { } */
     Init(questStageMstId: int, wave: int, enemyList: List<BattleUnit>): void {
         // <>c__DisplayClass8_0 { questStageMstId, wave, mainUnit }
         this.modeChangeInfoList.length = 0;
@@ -47,7 +47,7 @@ export class ModeChangeReferee {
         }
         this.currentModeChangeStep = first(this.modeChangeInfoList, info => info.QuestEnemyAppearanceMstId === mainUnit.serializedEnemyParameterMstId).Step; // DisplayClass8_0.b__5
     }
-    /** @rva 0x1511390  public ValueTuple<bool, BattleUnit, int> CanModeChange(List<BattleUnit> enemyList) { } */
+    /** @rva 0x1511750  public ValueTuple<bool, BattleUnit, int> CanModeChange(List<BattleUnit> enemyList) { } */
     CanModeChange(enemyList: List<BattleUnit>): any /* ValueTuple<bool, BattleUnit, int> */ {
         if (this.modeChangeInfoList.length !== 0 && enemyList != null && enemyList.some(u => u.IsMainTargetEnemy())) { // <>c.b__9_0
             const unit = first(enemyList, u => u.IsMainTargetEnemy()); // <>c.b__9_1
@@ -58,15 +58,15 @@ export class ModeChangeReferee {
         }
         return [false, null, 0];
     }
-    /** @rva 0x15116D0  public ModeChangeReferee.ModeChangeInfo GetCurrentModeChangeInfo() { } */
+    /** @rva 0x1511A90  public ModeChangeReferee.ModeChangeInfo GetCurrentModeChangeInfo() { } */
     GetCurrentModeChangeInfo(): ModeChangeReferee_ModeChangeInfo {
         return this.modeChangeInfoList.find(info => this.$GetCurrentModeChangeInfo$b__10_0(info)) ?? null!;
     }
-    /** @rva 0x15116C0  public void ExecuteModeChange() { } */
+    /** @rva 0x1511A80  public void ExecuteModeChange() { } */
     ExecuteModeChange(): void {
         this.currentModeChangeStep = this.currentModeChangeStep + 1; // asm: inc dword ptr [rcx + 0x18]
     }
-    /** @rva 0x1511760  public int GetNextModeChangeDamageCutDamage(BattleUnit unit, int damage) { } */
+    /** @rva 0x1511B20  public int GetNextModeChangeDamageCutDamage(BattleUnit unit, int damage) { } */
     GetNextModeChangeDamageCutDamage(unit: BattleUnit, damage: int): int {
         if (this.modeChangeInfoList.length === 0) return damage;
         if (this.GetCurrentModeChangeInfo() == null) return damage;
@@ -78,7 +78,7 @@ export class ModeChangeReferee {
         if ((unit.HP - damage | 0) <= threshold) return unit.HP - threshold;
         return damage;
     }
-    /** @rva 0x1512020  public static List<QuestEnemyAppearanceMstModel> RemoveModeChangeFirstOther(List<QuestEnemyAppearanceMstModel> questEnemyAppearanceMstModels) { } */
+    /** @rva 0x15123E0  public static List<QuestEnemyAppearanceMstModel> RemoveModeChangeFirstOther(List<QuestEnemyAppearanceMstModel> questEnemyAppearanceMstModels) { } */
     static RemoveModeChangeFirstOther(questEnemyAppearanceMstModels: List<QuestEnemyAppearanceMstModel>): List<QuestEnemyAppearanceMstModel> {
         return questEnemyAppearanceMstModels.filter(mst => { // <>c.b__13_0
             const mc = BattleMstReaderBase.get_Instance<QuestEnemyModeChangeMstModel, QuestEnemyModeChangeMstRecord, int>(QuestEnemyModeChangeMstModel)
@@ -87,16 +87,16 @@ export class ModeChangeReferee {
             return mc.Step === 1;
         });
     }
-    /** @rva 0x1512170  public void .ctor() { } */
+    /** @rva 0x1512530  public void .ctor() { } */
     ctor(): this {
         this.modeChangeInfoList = [];
         return this;
     }
-    /** @rva 0x1512150  private bool <CanModeChange>b__9_2(ModeChangeReferee.ModeChangeInfo info) { } */
+    /** @rva 0x1512510  private bool <CanModeChange>b__9_2(ModeChangeReferee.ModeChangeInfo info) { } */
     $CanModeChange$b__9_2(info: ModeChangeReferee_ModeChangeInfo): boolean { return info.Step === this.currentModeChangeStep + 1; }
-    /** @rva 0xB6A860  private bool <GetCurrentModeChangeInfo>b__10_0(ModeChangeReferee.ModeChangeInfo info) { } */
+    /** @rva 0xB6A870  private bool <GetCurrentModeChangeInfo>b__10_0(ModeChangeReferee.ModeChangeInfo info) { } */
     $GetCurrentModeChangeInfo$b__10_0(info: ModeChangeReferee_ModeChangeInfo): boolean { return info.Step === this.currentModeChangeStep; }
-    /** @rva 0x1512150  private bool <GetNextModeChangeDamageCutDamage>b__12_0(ModeChangeReferee.ModeChangeInfo info) { } */
+    /** @rva 0x1512510  private bool <GetNextModeChangeDamageCutDamage>b__12_0(ModeChangeReferee.ModeChangeInfo info) { } */
     $GetNextModeChangeDamageCutDamage$b__12_0(info: ModeChangeReferee_ModeChangeInfo): boolean { return info.Step === this.currentModeChangeStep + 1; }
 }
 
@@ -143,7 +143,7 @@ export class ModeChangeReferee_ModeChangeInfo {
     set_ThresholdValue(value: int): void { this._ThresholdValue = value; /* auto-property */ }
     /** @rva 0x7395E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1511320  public void .ctor(QuestEnemyModeChangeMstModel mstModel) { } */
+    /** @rva 0x15116E0  public void .ctor(QuestEnemyModeChangeMstModel mstModel) { } */
     ctor$QuestEnemyModeChangeMstModel(mstModel: QuestEnemyModeChangeMstModel): this {
         if (mstModel == null) return this;
         this._QuestEnemyAppearanceMstId = mstModel.QuestEnemyAppearanceMstId;

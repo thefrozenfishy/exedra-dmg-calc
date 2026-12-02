@@ -21,7 +21,7 @@ export class CommandDebug extends CommandBase {
     set DebugOptions(v: any /* OptionBase */[]) { this.set_DebugOptions(v); }
     get IsStopTime(): boolean { return this.get_IsStopTime(); }
     set IsStopTime(v: boolean) { this.set_IsStopTime(v); }
-    /** @rva 0xF2F620 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xF2F970 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 12 as CommandType; /* asm: mov eax, 0xc; ret */ }
     /** @rva 0x73CE90  public List<BattleUnit> get_BattleUnitList() { } */
     get_BattleUnitList(): List<BattleUnit> { return this._BattleUnitList; /* auto-property */ }
@@ -37,7 +37,7 @@ export class CommandDebug extends CommandBase {
     set_IsStopTime(value: boolean): void { this._IsStopTime = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1856140  public void .ctor(in List<BattleUnit> battleUnitList, OptionBase[] debugOptions, bool isStopTime) { } */
+    /** @rva 0x1856580  public void .ctor(in List<BattleUnit> battleUnitList, OptionBase[] debugOptions, bool isStopTime) { } */
     ctor$ListBattleUnit_OptionBase_bool(battleUnitList: List<BattleUnit>, debugOptions: any /* OptionBase */[], isStopTime: boolean): this {
         this._BattleUnitList = battleUnitList;
         this._DebugOptions = debugOptions;

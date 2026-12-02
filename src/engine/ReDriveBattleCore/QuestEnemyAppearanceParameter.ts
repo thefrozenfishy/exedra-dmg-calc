@@ -48,9 +48,9 @@ export class QuestEnemyAppearanceParameter extends BattleParameter {
     get_QuestEnemyAppearanceMstId(): int { return this._QuestEnemyAppearanceMstId; /* auto-property */ }
     /** @rva 0x8AB2D0  public void set_QuestEnemyAppearanceMstId(int value) { } */
     set_QuestEnemyAppearanceMstId(value: int): void { this._QuestEnemyAppearanceMstId = value; /* auto-property */ }
-    /** @rva 0xC39220  public bool get_IsMainTargetEnemy() { } */
+    /** @rva 0xC394B0  public bool get_IsMainTargetEnemy() { } */
     get_IsMainTargetEnemy(): boolean { return this._IsMainTargetEnemy; /* auto-property */ }
-    /** @rva 0xC39270  public void set_IsMainTargetEnemy(bool value) { } */
+    /** @rva 0xC39500  public void set_IsMainTargetEnemy(bool value) { } */
     set_IsMainTargetEnemy(value: boolean): void { this._IsMainTargetEnemy = value; /* auto-property */ }
     /** @rva 0x740A30  public ElementType[] get_WeakElements() { } */
     get_WeakElements(): ElementType[] { return this._WeakElements; /* auto-property */ }
@@ -78,7 +78,7 @@ export class QuestEnemyAppearanceParameter extends BattleParameter {
     set_LinkHpWeight(value: int): void { this._LinkHpWeight = value; /* auto-property */ }
     /** @rva 0x7395E0  private void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x13FAE70  public void .ctor(in QuestEnemyAppearanceMstModel mst, BreakMstModel breakMstModel) { } */
+    /** @rva 0x13FB220  public void .ctor(in QuestEnemyAppearanceMstModel mst, BreakMstModel breakMstModel) { } */
     ctor$QuestEnemyAppearanceMstModel_BreakMstModel(mst: QuestEnemyAppearanceMstModel, breakMstModel: BreakMstModel): this {
         // base .ctor(atk, def, ctr, ctd, hp, speed, healRate, effectHitRate, effectParryRate, damageRates, resistRates) inlined
         const hp = mst.HP, atk = mst.ATK, def = mst.DEF, ctr = mst.CriticalRate, ctd = mst.CriticalDamageRate, speed = mst.Speed;

@@ -11,7 +11,7 @@ export class BattleConditionSetMstModel extends MstModelBase<BattleConditionSetM
     get Id(): int { return this.get_Id(); }
     get Description(): string { return this.get_Description(); }
     get BattleConditionMstIdCsv(): string { return this.get_BattleConditionMstIdCsv(); }
-    /** @rva 0x173C0C0  public void .ctor(BattleConditionSetMstRecord record) { } */
+    /** @rva 0x173C4F0  public void .ctor(BattleConditionSetMstRecord record) { } */
     ctor$BattleConditionSetMstRecord(record: BattleConditionSetMstRecord): this {
         super.ctor$TRecord(record);
         return this;

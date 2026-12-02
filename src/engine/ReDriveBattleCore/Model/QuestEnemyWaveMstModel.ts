@@ -17,7 +17,7 @@ export class QuestEnemyWaveMstModel extends MstModelBase<QuestEnemyWaveMstRecord
     get StagePrefabName(): string { return this.get_StagePrefabName(); }
     get DioramaBackGroundMstId(): int { return this.get_DioramaBackGroundMstId(); }
     get EnemyTipsText(): string { return this.get_EnemyTipsText(); }
-    /** @rva 0x1745810  public void .ctor(QuestEnemyWaveMstRecord record) { } */
+    /** @rva 0x1745C40  public void .ctor(QuestEnemyWaveMstRecord record) { } */
     ctor$QuestEnemyWaveMstRecord(record: QuestEnemyWaveMstRecord): this {
         super.ctor$TRecord(record);
         return this;
@@ -36,6 +36,6 @@ export class QuestEnemyWaveMstModel extends MstModelBase<QuestEnemyWaveMstRecord
     get_StagePrefabName(): string { return this.record.stagePrefabName; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x116ec46; mov rax, qword ptr [rax + 0x28]; add rsp, 0x28; ret */ }
     /** @rva 0x90C130  public int get_DioramaBackGroundMstId() { } */
     get_DioramaBackGroundMstId(): int { return this.record.dioramaBackGroundMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x901955; mov eax, dword ptr [rax + 0x30]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09390  public string get_EnemyTipsText() { } */
+    /** @rva 0xA092C0  public string get_EnemyTipsText() { } */
     get_EnemyTipsText(): string { return this.record.enemyTipsText; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x901766; mov rax, qword ptr [rax + 0x38]; add rsp, 0x28; ret */ }
 }

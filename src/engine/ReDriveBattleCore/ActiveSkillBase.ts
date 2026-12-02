@@ -65,7 +65,7 @@ export abstract class ActiveSkillBase {
     set_ConsumeSP(value: int): void { this._ConsumeSP = value; /* auto-property */ }
     /** @rva 0x7395E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x13E4410  public void .ctor(int skillMstId) { } */
+    /** @rva 0x13E47C0  public void .ctor(int skillMstId) { } */
     ctor$int(skillMstId: int): this {
         const skillMst = BattleMstReaderBase.get_Instance<SkillMstModel, SkillMstRecord, int>(SkillMstModel).GetModelByKey(skillMstId);
         const details = SkillDetailMstReader.GetDetailModelsByMstId(skillMstId);
@@ -79,7 +79,7 @@ export abstract class ActiveSkillBase {
         this.launcher = new AbilityEffectLauncher().ctor$ListAbilityEffectInfo_SkillType_int(infos, skillMst.Type, skillMst.SkillMstId);
         return this;
     }
-    /** @rva 0x13E45C0  public void .ctor(int id, int uniqueId, int level, string name, int consumeSp) { } */
+    /** @rva 0x13E4970  public void .ctor(int id, int uniqueId, int level, string name, int consumeSp) { } */
     ctor$int_int_int_string_int(id: int, uniqueId: int, level: int, name: string, consumeSp: int): this {
         this._Name = name;
         this._Id = id;
@@ -88,7 +88,7 @@ export abstract class ActiveSkillBase {
         this._ConsumeSP = consumeSp;
         return this;
     }
-    /** @rva 0x13E4620  public void .ctor(SkillMstModel skillMst, List<SkillDetailMstModel> skillDetailMstList) { } */
+    /** @rva 0x13E49D0  public void .ctor(SkillMstModel skillMst, List<SkillDetailMstModel> skillDetailMstList) { } */
     ctor$SkillMstModel_ListSkillDetailMstModel(skillMst: SkillMstModel, skillDetailMstList: List<SkillDetailMstModel>): this {
         if (skillMst == null) return this;
         this._Id = skillMst.SkillMstId;
@@ -100,7 +100,7 @@ export abstract class ActiveSkillBase {
         this.launcher = new AbilityEffectLauncher().ctor$ListAbilityEffectInfo_SkillType_int(infos, skillMst.Type, skillMst.SkillMstId);
         return this;
     }
-    /** @rva 0x13E4170  protected AffectedUnitNoticeBundle Triggering(GameDirectorBase gameDirector, int attackTargetId, BattleUnit userUnit, int selectFriendUnitId) { } */
+    /** @rva 0x13E4520  protected AffectedUnitNoticeBundle Triggering(GameDirectorBase gameDirector, int attackTargetId, BattleUnit userUnit, int selectFriendUnitId) { } */
     Triggering(gameDirector: GameDirectorBase, attackTargetId: int, userUnit: BattleUnit, selectFriendUnitId: int): AffectedUnitNoticeBundle {
         const noticeBundle = new AffectedUnitNoticeBundle().ctor();
         if (gameDirector == null) return noticeBundle;
@@ -121,9 +121,9 @@ export abstract class ActiveSkillBase {
     }
     /** @rva -1 slot 4  public abstract AffectedUnitNoticeBundle Execute(GameDirectorBase gameDirector, int attackTargetId, BattleUnit userUnit, int selectFriendUnitId, bool isForcedAct = False); */
     abstract Execute(gameDirector: GameDirectorBase, attackTargetId: int, userUnit: BattleUnit, selectFriendUnitId: int, isForcedAct?: boolean /* = False */): AffectedUnitNoticeBundle;
-    /** @rva 0xD97A10  public List<AbilityEffectBase> GetAbilityEffectList() { } */
+    /** @rva 0xD97D60  public List<AbilityEffectBase> GetAbilityEffectList() { } */
     GetAbilityEffectList(): List<AbilityEffectBase> { return this.launcher.AbilityEffectList; }
-    /** @rva 0x13E3E90  public ActiveSkillBase.TargetSideType GetSkillTargetSideType() { } */
+    /** @rva 0x13E4240  public ActiveSkillBase.TargetSideType GetSkillTargetSideType() { } */
     GetSkillTargetSideType(): ActiveSkillBase_TargetSideType {
         const list = this.launcher.AbilityEffectList;
         if (list.every(x => x.TargetSide === 1)) return 1 as ActiveSkillBase_TargetSideType;  // <GetSkillTargetSideType>b__29_0

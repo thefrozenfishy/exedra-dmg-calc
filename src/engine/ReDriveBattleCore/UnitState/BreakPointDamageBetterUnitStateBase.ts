@@ -12,16 +12,16 @@ export abstract class BreakPointDamageBetterUnitStateBase extends BreakPointDama
     static readonly __interfaces: readonly string[] = ['IBuff'];
     /** @rva 0x74C1D0 slot 6  public override UnitStateBase.DirectionType get_Direction() { } */
     get_Direction(): UnitStateBase_DirectionType { return 0 as UnitStateBase_DirectionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x1626800 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1626C20 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_buff_appear_001";
     }
-    /** @rva 0x16240D0  protected void .ctor() { } */
+    /** @rva 0x16244F0  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1625880  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1625CA0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;

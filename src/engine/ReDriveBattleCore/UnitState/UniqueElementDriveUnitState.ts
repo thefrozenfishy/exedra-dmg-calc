@@ -38,12 +38,12 @@ export class UniqueElementDriveUnitState extends UniqueLvUnitStateBase {  // imp
     get_INeutralState$DontRemoveOnPassiveSkillUserLeaveBattle(): boolean { return true; /* asm: mov al, 1; ret */ }
     /** @rva 0x778830 slot 34  private bool ReDriveBattleCore.UnitState.INeutralState.get_DontRemoveOnUserUnitDeath() { } */
     get_INeutralState$DontRemoveOnUserUnitDeath(): boolean { return true; /* asm: mov al, 1; ret */ }
-    /** @rva 0x174EE80  protected void .ctor() { } */
+    /** @rva 0x174F2B0  protected void .ctor() { } */
     ctor(): this {
         super.ctor(); // UniqueLvUnitStateBase..ctor (same RVA)
         return this;
     }
-    /** @rva 0x174EEA0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x174F2D0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info); // Lv = 1, iconName = "", UnitStateBase..ctor, pattern = EffectValue1, level group = EffectValue2 (inlined in the game)
         this.roleBonusExp = info._EffectValue3;
@@ -51,7 +51,7 @@ export class UniqueElementDriveUnitState extends UniqueLvUnitStateBase {  // imp
     }
     /** @rva 0x7EAAD0 slot 30  public ILvUp.LvUpType get_TargetLvUpType() { } */
     get_TargetLvUpType(): ILvUp_LvUpType { return 2 as ILvUp_LvUpType; /* asm: mov eax, 2; ret (AfterActiveSkill) */ }
-    /** @rva 0x174ED20 slot 31  public void LvUpProcess(BattleUnit userUnit, BattleUnit targetUnit, int skillMstId) { } */
+    /** @rva 0x174F150 slot 31  public void LvUpProcess(BattleUnit userUnit, BattleUnit targetUnit, int skillMstId) { } */
     LvUpProcess(userUnit: BattleUnit, targetUnit: BattleUnit, skillMstId: int): void {
         const skillMst = BattleMstReaderBase.get_Instance<SkillMstModel, SkillMstRecord, int>(SkillMstModel).GetModelByKey(skillMstId); // IBattleMstReader slot 0
         if (skillMst == null) return;
@@ -69,7 +69,7 @@ export class UniqueElementDriveUnitState extends UniqueLvUnitStateBase {  // imp
             exp--;
         } while (exp !== 0);
     }
-    /** @rva 0x174E9A0 slot 21  public override bool CanAddTo(BattleUnit unit) { } */
+    /** @rva 0x174EDD0 slot 21  public override bool CanAddTo(BattleUnit unit) { } */
     CanAddTo(unit: BattleUnit): boolean {
         // <>c__DisplayClass15_0 { unit }
         const states = unit.Condition.StateList.filter((s): s is UniqueElementDriveUnitState => s instanceof UniqueElementDriveUnitState) // OfType
@@ -77,7 +77,7 @@ export class UniqueElementDriveUnitState extends UniqueLvUnitStateBase {  // imp
         if (states.length === 0) return true; // !Any()
         return states[0]._UserUnitId === this._UserUnitId; // First()
     }
-    /** @rva 0x174EB30 slot 23  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, RangeType effectRange, GameDirectorBase gameDirector) { } */
+    /** @rva 0x174EF60 slot 23  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, RangeType effectRange, GameDirectorBase gameDirector) { } */
     GetAIFilteredTargets(userUnit: BattleUnit, targetUnitList: List<BattleUnit>, skillType: SkillType, effectRange: RangeType, gameDirector: GameDirectorBase): List<BattleUnit> {
         return targetUnitList
             .filter(unit => !unit.get_IsDead()) // <>c.b__16_0

@@ -102,9 +102,9 @@ export class UnitStateData {
     get_IsActive(): boolean { return this._IsActive; /* auto-property */ }
     /** @rva 0x90AAE0  public void set_IsActive(bool value) { } */
     set_IsActive(value: boolean): void { this._IsActive = value; /* auto-property */ }
-    /** @rva 0xA09220  public bool get_ShowStateDetailAttachedByPassiveSkill() { } */
+    /** @rva 0xA09150  public bool get_ShowStateDetailAttachedByPassiveSkill() { } */
     get_ShowStateDetailAttachedByPassiveSkill(): boolean { return this._ShowStateDetailAttachedByPassiveSkill; /* auto-property */ }
-    /** @rva 0xA09230  public void set_ShowStateDetailAttachedByPassiveSkill(bool value) { } */
+    /** @rva 0xA09160  public void set_ShowStateDetailAttachedByPassiveSkill(bool value) { } */
     set_ShowStateDetailAttachedByPassiveSkill(value: boolean): void { this._ShowStateDetailAttachedByPassiveSkill = value; /* auto-property */ }
     /** @rva 0x90AAC0  public int get_DetailDisplayPriority() { } */
     get_DetailDisplayPriority(): int { return this._DetailDisplayPriority; /* auto-property */ }
@@ -124,7 +124,7 @@ export class UnitStateData {
     set_MaxHitCounter(value: int): void { this._MaxHitCounter = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x185F240  public void .ctor(UnitStateBase unitState, bool isActive) { } */
+    /** @rva 0x185F680  public void .ctor(UnitStateBase unitState, bool isActive) { } */
     ctor$UnitStateBase_bool(unitState: UnitStateBase, isActive: boolean): this {
         if (unitState == null) return this;
         this._AbilitySource = unitState.AbilitySource;

@@ -12,12 +12,12 @@ import type { IBattleUnitProvider } from "./IBattleUnitProvider";
 export class PvpGameDirector extends GameDirectorBase {
     /** @rva 0x7EAAD0 slot 4  public override BattleType get_BattleType() { } */
     get_BattleType(): BattleType { return 2 as BattleType; /* asm: mov eax, 2; ret */ }
-    /** @rva 0x1516150  public void .ctor() { } */
+    /** @rva 0x1516510  public void .ctor() { } */
     ctor(): this {
         super.ctor(); // GameDirectorBase..ctor (tail call)
         return this;
     }
-    /** @rva 0x1515FE0  public void SetupBattleStage(IBattleUnitProvider unitProvider, int timeLimit = 0) { } */
+    /** @rva 0x15163A0  public void SetupBattleStage(IBattleUnitProvider unitProvider, int timeLimit = 0) { } */
     SetupBattleStage(unitProvider: IBattleUnitProvider, timeLimit: int = 0): void {
         this.elapsedTime = 0;
         this.isForcedAutomatic = true;

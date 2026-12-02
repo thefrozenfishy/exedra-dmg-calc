@@ -11,22 +11,22 @@ import { DownSpeedUnitStateBase } from "./DownSpeedUnitStateBase";
 // ---- ReDriveBattleCore.UnitState.DwnSpdFixedUnitState  (TypeDefIndex 622, public class) ----
 export class DwnSpdFixedUnitState extends DownSpeedUnitStateBase {
     get DownFixed(): float { return this.get_DownFixed(); }
-    /** @rva 0xCB8FA0  public float get_DownFixed() { } */
+    /** @rva 0xCB92F0  public float get_DownFixed() { } */
     get_DownFixed(): float { return this._UpdateableEffectValue; /* asm: movss xmm0, dword ptr [rcx + 0x88]; ret */ }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x162B810  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x162BC30  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;
     }
-    /** @rva 0x1741270 slot 33  public override Decimal GetSpeedVariationValue(BattleUnit unit, Decimal processingValue) { } */
+    /** @rva 0x17416A0 slot 33  public override Decimal GetSpeedVariationValue(BattleUnit unit, Decimal processingValue) { } */
     GetSpeedVariationValue$BattleUnit_Decimal(unit: BattleUnit, processingValue: Decimal): Decimal {
         return Decimal.fromFloat(this._UpdateableEffectValue).neg();
     }
-    /** @rva 0x1741310 slot 34  public override Decimal GetSpeedVariationValue(BattleUnitData unit, Decimal processingValue) { } */
-    GetSpeedVariationValue$BattleUnitData_Decimal(unit: any /* BattleUnitData */, processingValue: Decimal): Decimal { return notPorted("DwnSpdFixedUnitState.GetSpeedVariationValue", 0x1741310); }
+    /** @rva 0x1741740 slot 34  public override Decimal GetSpeedVariationValue(BattleUnitData unit, Decimal processingValue) { } */
+    GetSpeedVariationValue$BattleUnitData_Decimal(unit: any /* BattleUnitData */, processingValue: Decimal): Decimal { return notPorted("DwnSpdFixedUnitState.GetSpeedVariationValue", 0x1741740); }
 }

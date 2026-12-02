@@ -22,11 +22,11 @@ export abstract class SkillDecisionActBase extends ActBase {
     get_IsCanInterrupt(): boolean { return false; /* asm: xor al, al; ret */ }
     /** @rva 0xB022E0  public void Decide() { } */
     Decide(): void { this._IsDecided = true; /* asm: mov byte ptr [rcx + 0x30], 1; ret */ }
-    /** @rva 0x19776C0  public void ResetDecision() { } */
+    /** @rva 0x19781F0  public void ResetDecision() { } */
     ResetDecision(): void {
         this._IsDecided = false;
         this.skillMstId = 0;
     }
-    /** @rva 0x1963BE0  protected void .ctor() { } */
+    /** @rva 0x1964710  protected void .ctor() { } */
     ctor(): this { return super.ctor(); /* folded: ActBase..ctor */ }
 }

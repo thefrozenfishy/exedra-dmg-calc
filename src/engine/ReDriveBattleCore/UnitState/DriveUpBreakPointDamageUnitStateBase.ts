@@ -30,14 +30,14 @@ export abstract class DriveUpBreakPointDamageUnitStateBase extends UnitStateBase
     get_Addition(): AdditionType { return 0 as AdditionType; /* asm: xor eax, eax; ret */ }
     /** @rva 0x90A7B0  public int get_TargetLevel() { } */
     get_TargetLevel(): int { return this.targetLevel; /* asm: mov eax, dword ptr [rcx + 0x88]; ret */ }
-    /** @rva 0xA0A120  public DriveUpBreakPointDamageUnitStateBase.TargetAttackType get_TargetAttack() { } */
+    /** @rva 0xA0A050  public DriveUpBreakPointDamageUnitStateBase.TargetAttackType get_TargetAttack() { } */
     get_TargetAttack(): DriveUpBreakPointDamageUnitStateBase_TargetAttackType { return this.targetAttack; /* asm: mov eax, dword ptr [rcx + 0x8c]; ret */ }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x173EFA0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x173F3D0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this.targetLevel = info._EffectValue1;
@@ -49,13 +49,13 @@ export abstract class DriveUpBreakPointDamageUnitStateBase extends UnitStateBase
         this.targetAttack = 0 as DriveUpBreakPointDamageUnitStateBase_TargetAttackType;
         return this;
     }
-    /** @rva 0x16286D0 slot 21  public override bool CanAddTo(BattleUnit targetUnit) { } */
+    /** @rva 0x1628AF0 slot 21  public override bool CanAddTo(BattleUnit targetUnit) { } */
     CanAddTo(targetUnit: BattleUnit): boolean {
         // DamageBetterUnitStateBase.CanAddTo (folded)
         if (!targetUnit.IsMatch$TargetRoleType(this._TargetRole)) return false;
         return targetUnit.IsMatch$TargetElementType(this._TargetElement);
     }
-    /** @rva 0x173ECC0  protected bool IsTargetAttack(SkillType skillType) { } */
+    /** @rva 0x173F0F0  protected bool IsTargetAttack(SkillType skillType) { } */
     IsTargetAttack(skillType: SkillType): boolean {
         const t = this.targetAttack as number;
         if (t === 0) {
@@ -67,21 +67,21 @@ export abstract class DriveUpBreakPointDamageUnitStateBase extends UnitStateBase
         }
         return (skillType as number) === 3; // Selectable also takes normal attacks
     }
-    /** @rva 0x173ED10  protected bool IsTargetUnit(IEnumerable<UnitStateBase> targetUnitStates) { } */
+    /** @rva 0x173F140  protected bool IsTargetUnit(IEnumerable<UnitStateBase> targetUnitStates) { } */
     IsTargetUnit(targetUnitStates: IEnumerable<UnitStateBase>): boolean {
         for (const state of targetUnitStates) {
             if (state instanceof UniqueElementDriveUnitState && state._UserUnitId === this._UserUnitId && state._Lv === this.targetLevel) return true;
         }
         return false;
     }
-    /** @rva 0x173EF50  public bool IsTarget(IEnumerable<UnitStateBase> defenceUnitStates, SkillType skillType) { } */
+    /** @rva 0x173F380  public bool IsTarget(IEnumerable<UnitStateBase> defenceUnitStates, SkillType skillType) { } */
     IsTarget(defenceUnitStates: IEnumerable<UnitStateBase>, skillType: SkillType): boolean {
         if (!this.IsTargetAttack(skillType)) return false; // inlined in the game
         return this.IsTargetUnit(defenceUnitStates); // tail call
     }
-    /** @rva 0x173EAC0 slot 26  public Decimal GetDamageVariationValue(Decimal damageValue, Decimal processingValue) { } */
+    /** @rva 0x173EEF0 slot 26  public Decimal GetDamageVariationValue(Decimal damageValue, Decimal processingValue) { } */
     GetDamageVariationValue(damageValue: Decimal, processingValue: Decimal): Decimal { return Decimal.Zero; }
-    /** @rva 0x173EB20 slot 27  public Decimal GetDamageVariationValue(Decimal damageValue, Decimal processingValue, IEnumerable<UnitStateBase> defenceUnitStates, SkillType skillType) { } */
+    /** @rva 0x173EF50 slot 27  public Decimal GetDamageVariationValue(Decimal damageValue, Decimal processingValue, IEnumerable<UnitStateBase> defenceUnitStates, SkillType skillType) { } */
     GetDamageVariationValue$4(damageValue: Decimal, processingValue: Decimal, defenceUnitStates: IEnumerable<UnitStateBase>, skillType: SkillType): Decimal {
         if (this.IsTargetAttack(skillType) && this.IsTargetUnit(defenceUnitStates)) { // IsTargetAttack inlined in the game
             return this.GetUpValue(damageValue); // vslot 28
@@ -90,7 +90,7 @@ export abstract class DriveUpBreakPointDamageUnitStateBase extends UnitStateBase
     }
     /** @rva -1 slot 28  protected abstract Decimal GetUpValue(Decimal damageValue); */
     abstract GetUpValue(damageValue: Decimal): Decimal;
-    /** @rva 0x173EC30 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x173F060 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
     GetUnitFilterFuncOrder(userUnit: BattleUnit, candidateUnits: IEnumerable<BattleUnit>): AISkillTargetSelector_UnitFilterFuncOrder {
         const list: List<(a0: IEnumerable<BattleUnit>) => IEnumerable<BattleUnit>> = [];
         return new AISkillTargetSelector_UnitFilterFuncOrder().ctor$ListFuncIEnumerableBattleUnitIEnumerableBattleUnit(list);

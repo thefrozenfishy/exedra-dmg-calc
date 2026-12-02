@@ -27,7 +27,7 @@ export class AdditionalEnemyReferee {
     /** 0x38 private List<int> endlessEnemyPositionIdList */
     endlessEnemyPositionIdList: List<int> = null!;
     get EndlessEnemyIndex(): int { return this.get_EndlessEnemyIndex(); }
-    /** @rva 0x13E5CD0  public void Initialize(int stageMstId, int wave, List<BattleUnit> enemyUnitList) { } */
+    /** @rva 0x13E6080  public void Initialize(int stageMstId, int wave, List<BattleUnit> enemyUnitList) { } */
     Initialize(stageMstId: int, wave: int, enemyUnitList: List<BattleUnit>): void {
         // <>c__DisplayClass5_0 { stageMstId, wave, models, enemyUnitList }
         this.minUnitId = minBy(enemyUnitList, u => u.Id); // <>c.b__5_0
@@ -70,7 +70,7 @@ export class AdditionalEnemyReferee {
             this.additionalEnemyUnitList.push(entry);
         }
     }
-    /** @rva 0x13E4910  public void CheckTargetEnemy(BattleUnit deathUnit) { } */
+    /** @rva 0x13E4CC0  public void CheckTargetEnemy(BattleUnit deathUnit) { } */
     CheckTargetEnemy(deathUnit: BattleUnit): void {
         if (deathUnit == null || deathUnit.isCharacter) return;
         for (const entry of this.additionalEnemyUnitList) {
@@ -84,7 +84,7 @@ export class AdditionalEnemyReferee {
             }
         }
     }
-    /** @rva 0x13E54B0  public List<BattleUnit> GetAdditionalBattleUnitList(in List<BattleUnit> enemyUnitList) { } */
+    /** @rva 0x13E5860  public List<BattleUnit> GetAdditionalBattleUnitList(in List<BattleUnit> enemyUnitList) { } */
     GetAdditionalBattleUnitList$ListBattleUnit(enemyUnitList: List<BattleUnit>): List<BattleUnit> {
         const positions = enemyUnitList.filter(unit => unit.HP > 0 || unit.CurrentHpGaugeCount > 1) // <>c.b__7_0
             .map(unit => unit.PositionId); // <>c.b__7_1
@@ -92,7 +92,7 @@ export class AdditionalEnemyReferee {
         if (!(list.length > 0)) return null!;
         return list;
     }
-    /** @rva 0x13E59A0  private List<BattleUnit> GetFulfillAdditionalBattleUnitList(in List<int> positionIdList) { } */
+    /** @rva 0x13E5D50  private List<BattleUnit> GetFulfillAdditionalBattleUnitList(in List<int> positionIdList) { } */
     GetFulfillAdditionalBattleUnitList(positionIdList: List<int>): List<BattleUnit> {
         const result: List<BattleUnit> = [];
         for (const entry of this.additionalEnemyUnitList) {
@@ -108,7 +108,7 @@ export class AdditionalEnemyReferee {
         }
         return result;
     }
-    /** @rva 0x13E5720  public List<BattleUnit> GetAdditionalBattleUnitList(List<QuestEnemyAppearanceMstModel> mstList) { } */
+    /** @rva 0x13E5AD0  public List<BattleUnit> GetAdditionalBattleUnitList(List<QuestEnemyAppearanceMstModel> mstList) { } */
     GetAdditionalBattleUnitList$ListQuestEnemyAppearanceMstModel(mstList: List<QuestEnemyAppearanceMstModel>): List<BattleUnit> {
         if (mstList == null) return null!;
         const result: List<BattleUnit> = [];
@@ -121,18 +121,18 @@ export class AdditionalEnemyReferee {
         }
         return result;
     }
-    /** @rva 0x13E4B80  private BattleUnit CreateAdditionalBattleUnit(int questEnemyAppearanceMstId, int positionId) { } */
+    /** @rva 0x13E4F30  private BattleUnit CreateAdditionalBattleUnit(int questEnemyAppearanceMstId, int positionId) { } */
     CreateAdditionalBattleUnit(questEnemyAppearanceMstId: int, positionId: int): BattleUnit {
         this.minUnitId = this.minUnitId - 1;
         return new BattleUnit().ctor$int_int_int(this.minUnitId, questEnemyAppearanceMstId, positionId);
     }
-    /** @rva 0x13E4AE0  public BattleUnit CreateAdditionalBattleUnitForSummon(int summonId, int positionId) { } */
+    /** @rva 0x13E4E90  public BattleUnit CreateAdditionalBattleUnitForSummon(int summonId, int positionId) { } */
     CreateAdditionalBattleUnitForSummon(summonId: int, positionId: int): BattleUnit {
         const id = this.summonQuestEnemyAppearanceMstIdDic.get(summonId) ?? 0; // TryGetValue
         if (id !== 0) return this.CreateAdditionalBattleUnit(id, positionId);
         return null!;
     }
-    /** @rva 0x13E4DE0  public List<BattleUnit> CreateEnemyUnitListFromEnemyInfo(EnemyInfo[] enemyInfos, bool isEndlessSpawn) { } */
+    /** @rva 0x13E5190  public List<BattleUnit> CreateEnemyUnitListFromEnemyInfo(EnemyInfo[] enemyInfos, bool isEndlessSpawn) { } */
     CreateEnemyUnitListFromEnemyInfo(enemyInfos: EnemyInfo[], isEndlessSpawn: boolean): List<BattleUnit> {
         const result: List<BattleUnit> = [];
         if (enemyInfos == null) return result;
@@ -148,19 +148,19 @@ export class AdditionalEnemyReferee {
     }
     /** @rva 0x767D60  public int get_EndlessEnemyIndex() { } */
     get_EndlessEnemyIndex(): int { return this.endlessEnemyIndex; /* asm: mov eax, dword ptr [rcx + 0x30]; ret */ }
-    /** @rva 0x13E62E0  public void RegisterEndlessEnemy(List<QuestEnemyAppearanceMstModel> appearMstList, int initialEndlessEnemyIndex = 0) { } */
+    /** @rva 0x13E6690  public void RegisterEndlessEnemy(List<QuestEnemyAppearanceMstModel> appearMstList, int initialEndlessEnemyIndex = 0) { } */
     RegisterEndlessEnemy(appearMstList: List<QuestEnemyAppearanceMstModel>, initialEndlessEnemyIndex?: int /* = 0 */): void {
         this.endlessEnemySourceList = appearMstList.map(m => m.QuestEnemyAppearanceMstId); // <>c.b__18_0
         this.endlessEnemyIndex = initialEndlessEnemyIndex ?? 0;
         this.endlessEnemyPositionIdList.length = 0;
     }
-    /** @rva 0x13E6460  public void UnregisterEndlessEnemy() { } */
+    /** @rva 0x13E6810  public void UnregisterEndlessEnemy() { } */
     UnregisterEndlessEnemy(): void {
         this.endlessEnemySourceList.length = 0;
         this.endlessEnemyIndex = 0;
         this.endlessEnemyPositionIdList.length = 0;
     }
-    /** @rva 0x13E4C00  public List<BattleUnit> CreateEndlessEnemyUnitListForBattleStart() { } */
+    /** @rva 0x13E4FB0  public List<BattleUnit> CreateEndlessEnemyUnitListForBattleStart() { } */
     CreateEndlessEnemyUnitListForBattleStart(): List<BattleUnit> {
         let positionId = 1;
         const result: List<BattleUnit> = [];
@@ -176,7 +176,7 @@ export class AdditionalEnemyReferee {
         }
         return result;
     }
-    /** @rva 0x13E4FB0  public List<BattleUnit> CreateSuppliedEndlessEnemyUnitList(List<BattleUnit> enemyUnitList) { } */
+    /** @rva 0x13E5360  public List<BattleUnit> CreateSuppliedEndlessEnemyUnitList(List<BattleUnit> enemyUnitList) { } */
     CreateSuppliedEndlessEnemyUnitList(enemyUnitList: List<BattleUnit>): List<BattleUnit> {
         if (!(this.endlessEnemySourceList.length > 0) || !(this.endlessEnemyPositionIdList.length > 0)) return null!;
         const alive = enemyUnitList.filter(unit => unit.HP > 0 || unit.CurrentHpGaugeCount > 1); // <>c.b__21_0
@@ -190,7 +190,7 @@ export class AdditionalEnemyReferee {
         }
         return result;
     }
-    /** @rva 0x13E5BF0  private QuestEnemyAppearanceMstModel GetNextEndlessEnemyAppearModel() { } */
+    /** @rva 0x13E5FA0  private QuestEnemyAppearanceMstModel GetNextEndlessEnemyAppearModel() { } */
     GetNextEndlessEnemyAppearModel(): QuestEnemyAppearanceMstModel {
         if (this.endlessEnemySourceList.length <= this.endlessEnemyIndex) this.endlessEnemyIndex = 0;
         const id = this.endlessEnemySourceList[this.endlessEnemyIndex];
@@ -199,7 +199,7 @@ export class AdditionalEnemyReferee {
         this.endlessEnemyIndex = (this.endlessEnemyIndex + 1) % this.endlessEnemySourceList.length;
         return model;
     }
-    /** @rva 0x13E64C0  public void .ctor() { } */
+    /** @rva 0x13E6870  public void .ctor() { } */
     ctor(): this {
         this.additionalEnemyUnitList = [];
         this.summonQuestEnemyAppearanceMstIdDic = new Map();
@@ -254,14 +254,14 @@ export class AdditionalEnemyReferee_AdditionalEnemyUnit {
     set_IsDisable(value: boolean): void { this._IsDisable = value; /* auto-property */ }
     /** @rva 0x7395E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x13E6650  public void .ctor(QuestEnemyAppearanceMstModel questEnemyAppearanceMst, int positionId, AdditionalEnemyCondition additionalEnemyAppearanceCondition) { } */
+    /** @rva 0x13E6A00  public void .ctor(QuestEnemyAppearanceMstModel questEnemyAppearanceMst, int positionId, AdditionalEnemyCondition additionalEnemyAppearanceCondition) { } */
     ctor$QuestEnemyAppearanceMstModel_int_AdditionalEnemyCondition(questEnemyAppearanceMst: QuestEnemyAppearanceMstModel, positionId: int, additionalEnemyAppearanceCondition: AdditionalEnemyCondition): this {
         this._QuestEnemyAppearanceMstId = questEnemyAppearanceMst.get_QuestEnemyAppearanceMstId(); // null -> NullReferenceException
         this._PositionId = positionId;
         this._AppearanceCondition = additionalEnemyAppearanceCondition;
         return this;
     }
-    /** @rva 0x13E6600  public void .ctor(int questEnemyAppearanceMstId, int positionId, AdditionalEnemyCondition additionalEnemyAppearanceCondition) { } */
+    /** @rva 0x13E69B0  public void .ctor(int questEnemyAppearanceMstId, int positionId, AdditionalEnemyCondition additionalEnemyAppearanceCondition) { } */
     ctor$int_int_AdditionalEnemyCondition(questEnemyAppearanceMstId: int, positionId: int, additionalEnemyAppearanceCondition: AdditionalEnemyCondition): this {
         this._QuestEnemyAppearanceMstId = questEnemyAppearanceMstId;
         this._PositionId = positionId;

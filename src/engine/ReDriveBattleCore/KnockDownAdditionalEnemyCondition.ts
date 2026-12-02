@@ -19,7 +19,7 @@ export class KnockDownAdditionalEnemyCondition extends AdditionalEnemyCondition 
         this.targetEnemyAppearanceMstId = enemyAppearanceMstId;
         return this;
     }
-    /** @rva 0x13FAD70  public void CheckTargetEnemy(int enemyAppearanceMstId) { } */
+    /** @rva 0x13FB120  public void CheckTargetEnemy(int enemyAppearanceMstId) { } */
     CheckTargetEnemy(enemyAppearanceMstId: int): void {
         if (this.targetEnemyAppearanceMstId === enemyAppearanceMstId) {
             this.isFulfill = true;

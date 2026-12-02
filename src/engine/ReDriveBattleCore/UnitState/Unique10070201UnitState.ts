@@ -19,42 +19,42 @@ export class Unique10070201UnitState extends UnitStateBase {  // implements IBuf
     static readonly __interfaces: readonly string[] = ['IBuff'];
     /** @rva 0x74C1D0 slot 6  public override UnitStateBase.DirectionType get_Direction() { } */
     get_Direction(): UnitStateBase_DirectionType { return 0 as UnitStateBase_DirectionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x174E1F0 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x174E620 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_100702_act_invisible_001";
     }
-    /** @rva 0x174E250 slot 15  public override string get_VisualShaderName() { } */
+    /** @rva 0x174E680 slot 15  public override string get_VisualShaderName() { } */
     get_VisualShaderName(): string {
         return "Invisible";
     }
-    /** @rva 0x174E220 slot 7  public override string get_IconName() { } */
+    /** @rva 0x174E650 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "battle_icon_unique_005";
     }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x16240E0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1624500  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;
     }
-    /** @rva 0x174DD10 slot 23  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, RangeType effectRange, GameDirectorBase gameDirector) { } */
+    /** @rva 0x174E140 slot 23  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, RangeType effectRange, GameDirectorBase gameDirector) { } */
     GetAIFilteredTargets(userUnit: BattleUnit, targetUnitList: List<BattleUnit>, skillType: SkillType, effectRange: RangeType, gameDirector: GameDirectorBase): List<BattleUnit> {
         let list = targetUnitList.filter(x => !x.get_IsDead()); // <>c.b__10_0
         if (list.length > 0) list = list.filter(unit => this.$GetAIFilteredTargets$b__10_1(unit));
         return list;
     }
-    /** @rva 0x174DED0 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x174E300 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
     GetUnitFilterFuncOrder(userUnit: BattleUnit, candidateUnits: IEnumerable<BattleUnit>): AISkillTargetSelector_UnitFilterFuncOrder {
         const list: List<(a0: IEnumerable<BattleUnit>) => IEnumerable<BattleUnit>> = [];
         list.push(AISkillTargetSelector.UnitFilterByMainTarget);
         list.push(AISkillTargetSelector.UnitFilterWithMaxAtk);
         return new AISkillTargetSelector_UnitFilterFuncOrder().ctor$ListFuncIEnumerableBattleUnitIEnumerableBattleUnit(list);
     }
-    /** @rva 0x174E0A0  private bool <GetAIFilteredTargets>b__10_1(BattleUnit unit) { } */
+    /** @rva 0x174E4D0  private bool <GetAIFilteredTargets>b__10_1(BattleUnit unit) { } */
     $GetAIFilteredTargets$b__10_1(unit: BattleUnit): boolean {
         return !unit._Condition.GetSameStateList(this, false).some(state => state._EffectTurn === UnitStateBase.EffectTurnOfPermanent || state._RemainingTurn > 1); // <>c.b__10_2
     }

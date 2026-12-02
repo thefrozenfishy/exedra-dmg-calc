@@ -15,7 +15,7 @@ export class DebugFastEndBattleRequest extends RequestBase {
     get_EndType(): DebugFastEndBattleRequest_BattleEndType { return this._EndType; /* auto-property */ }
     /** @rva 0x742D00  public void set_EndType(DebugFastEndBattleRequest.BattleEndType value) { } */
     set_EndType(value: DebugFastEndBattleRequest_BattleEndType): void { this._EndType = value; /* auto-property */ }
-    /** @rva 0x173DFD0 slot 4  public override RequestType get_RequestType() { } */
+    /** @rva 0x173E400 slot 4  public override RequestType get_RequestType() { } */
     get_RequestType(): RequestType { return 1000 as RequestType; /* asm: mov eax, 0x3e8; ret */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }

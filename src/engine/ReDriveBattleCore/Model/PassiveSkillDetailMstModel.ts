@@ -27,7 +27,7 @@ export class PassiveSkillDetailMstModel extends MstModelBase<PassiveSkillDetailM
     get ActiveConditionSetIdCsv(): string { return this.get_ActiveConditionSetIdCsv(); }
     get Description(): string { return this.get_Description(); }
     get DescriptionType(): int { return this.get_DescriptionType(); }
-    /** @rva 0x17432D0  public void .ctor(PassiveSkillDetailMstRecord record) { } */
+    /** @rva 0x1743700  public void .ctor(PassiveSkillDetailMstRecord record) { } */
     ctor$PassiveSkillDetailMstRecord(record: PassiveSkillDetailMstRecord): this {
         super.ctor$TRecord(record);
         return this;
@@ -38,13 +38,13 @@ export class PassiveSkillDetailMstModel extends MstModelBase<PassiveSkillDetailM
     get_PassiveSkillMstId(): int { return this.record.passiveSkillMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x9017a5; mov eax, dword ptr [rax + 0x14]; add rsp, 0x28; ret */ }
     /** @rva 0x867540  public string get_AbilityEffectType() { } */
     get_AbilityEffectType(): string { return this.record.abilityEffectType; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x85e556; mov rax, qword ptr [rax + 0x18]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09160  public int get_Value1() { } */
+    /** @rva 0xA09090  public int get_Value1() { } */
     get_Value1(): int { return this.record.value1; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0d855; mov eax, dword ptr [rax + 0x20]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09680  public int get_Value2() { } */
+    /** @rva 0xA095B0  public int get_Value2() { } */
     get_Value2(): int { return this.record.value2; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7e5; mov eax, dword ptr [rax + 0x24]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09640  public int get_Value3() { } */
+    /** @rva 0xA09570  public int get_Value3() { } */
     get_Value3(): int { return this.record.value3; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7a5; mov eax, dword ptr [rax + 0x28]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09660  public int get_Element() { } */
+    /** @rva 0xA09590  public int get_Element() { } */
     get_Element(): int { return this.record.element; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7c5; mov eax, dword ptr [rax + 0x2c]; add rsp, 0x28; ret */ }
     /** @rva 0x90C190  public int get_Role() { } */
     get_Role(): int { return this.record.role; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16cbee5; mov eax, dword ptr [rax + 0x38]; add rsp, 0x28; ret */ }
@@ -56,21 +56,21 @@ export class PassiveSkillDetailMstModel extends MstModelBase<PassiveSkillDetailM
     get_Range(): int { return this.record.range; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d3205; mov eax, dword ptr [rax + 0x3c]; add rsp, 0x28; ret */ }
     /** @rva 0x90C0D0  public int get_Probability() { } */
     get_Probability(): int { return this.record.probability; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x901975; mov eax, dword ptr [rax + 0x40]; add rsp, 0x28; ret */ }
-    /** @rva 0xA093C0  public bool get_IsFixedProbability() { } */
+    /** @rva 0xA092F0  public bool get_IsFixedProbability() { } */
     get_IsFixedProbability(): boolean { return this.record.isFixedProbability; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x9017d6; movzx eax, byte ptr [rax + 0x44]; add rsp, 0x28; ret */ }
-    /** @rva 0x1743360  public List<ProcessTiming> get_StartTimings() { } */
+    /** @rva 0x1743790  public List<ProcessTiming> get_StartTimings() { } */
     get_StartTimings(): List<ProcessTiming> {
         if (isNullOrEmpty(this.record.startTimingIdCsv)) return [];
         return this.record.startTimingIdCsv.split(",")
             .filter(x => !isNullOrEmpty(x))            // <get_StartTimings>b__28_0
             .map(y => intParse(y.trim()) as ProcessTiming); // <get_StartTimings>b__28_1: int.Parse(y.Trim())
     }
-    /** @rva 0x1743340  public string get_StartConditionSetIdCsv() { } */
+    /** @rva 0x1743770  public string get_StartConditionSetIdCsv() { } */
     get_StartConditionSetIdCsv(): string { return this.record.startConditionSetIdCsv; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d3226; mov rax, qword ptr [rax + 0x60]; add rsp, 0x28; ret */ }
-    /** @rva 0x1743320  public string get_ActiveConditionSetIdCsv() { } */
+    /** @rva 0x1743750  public string get_ActiveConditionSetIdCsv() { } */
     get_ActiveConditionSetIdCsv(): string { return this.record.activeConditionSetIdCsv; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d31e6; mov rax, qword ptr [rax + 0x68]; add rsp, 0x28; ret */ }
     /** @rva 0x802C00  public string get_Description() { } */
     get_Description(): string { return this.record.description; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x7f9c16; mov rax, qword ptr [rax + 0x48]; add rsp, 0x28; ret */ }
-    /** @rva 0x173BFB0  public int get_DescriptionType() { } */
+    /** @rva 0x173C3E0  public int get_DescriptionType() { } */
     get_DescriptionType(): int { return this.record.descriptionType; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16cbea5; mov eax, dword ptr [rax + 0x50]; add rsp, 0x28; ret */ }
 }

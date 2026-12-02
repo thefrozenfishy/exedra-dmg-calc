@@ -32,36 +32,36 @@ export class DwnGivDmgAccumRatioUnitState extends DownGiveDamageUnitStateBase { 
     get_Calculation(): DamageVariationUnitStateBase_CalculationType { return 0 as DamageVariationUnitStateBase_CalculationType; /* asm: xor eax, eax; ret */ }
     /** @rva 0x762B30 slot 28  public override AdditionType get_Addition() { } */
     get_Addition(): AdditionType { return 1 as AdditionType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x162BB40  public float get_DownRatio() { } */
+    /** @rva 0x162BF60  public float get_DownRatio() { } */
     get_DownRatio(): float {
         return f32(this._UpdateableEffectValue / 10);
     }
-    /** @rva 0xA0A030 slot 32  public int get_AccumCountMax() { } */
+    /** @rva 0xA09F60 slot 32  public int get_AccumCountMax() { } */
     get_AccumCountMax(): int { return this._AccumCountMax; /* auto-property */ }
-    /** @rva 0xA0A060 slot 33  public void set_AccumCountMax(int value) { } */
+    /** @rva 0xA09F90 slot 33  public void set_AccumCountMax(int value) { } */
     set_AccumCountMax(value: int): void { this._AccumCountMax = value; /* auto-property */ }
-    /** @rva 0xA0A020 slot 34  public int get_AccumCount() { } */
+    /** @rva 0xA09F50 slot 34  public int get_AccumCount() { } */
     get_AccumCount(): int { return this._AccumCount; /* auto-property */ }
-    /** @rva 0xA0A050 slot 35  public void set_AccumCount(int value) { } */
+    /** @rva 0xA09F80 slot 35  public void set_AccumCount(int value) { } */
     set_AccumCount(value: int): void { this._AccumCount = value; /* auto-property */ }
-    /** @rva 0x162BD50  protected void .ctor() { } */
+    /** @rva 0x162C170  protected void .ctor() { } */
     ctor(): this {
         this._AccumCount = 1;
         super.ctor();
         return this;
     }
-    /** @rva 0x162BD00  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x162C120  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         this._AccumCount = 1;
         super.ctor$AbilityEffectInfo(info);
         this._AccumCountMax = info._EffectValue2;
         return this;
     }
-    /** @rva 0x162D200 slot 29  public override Decimal GetDamageVariationValue(BattleUnit attackUnit, BattleUnit defenseUnit, Decimal damageValue, Decimal processingValue) { } */
+    /** @rva 0x162D620 slot 29  public override Decimal GetDamageVariationValue(BattleUnit attackUnit, BattleUnit defenseUnit, Decimal damageValue, Decimal processingValue) { } */
     GetDamageVariationValue(attackUnit: BattleUnit, defenseUnit: BattleUnit, damageValue: Decimal, processingValue: Decimal): Decimal {
         return processingValue.mul(Decimal.fromFloat(f32(this._UpdateableEffectValue / 10)).mul(Decimal.fromInt(this._AccumCount)).div(Decimal.fromInt(100))).neg();
     }
-    /** @rva 0x162D1B0 slot 39  public bool Blend(UnitStateBase injectUnitState) { } */
+    /** @rva 0x162D5D0 slot 39  public bool Blend(UnitStateBase injectUnitState) { } */
     Blend(injectUnitState: UnitStateBase): boolean {
         return IAccum$Accumulate(this as unknown as IAccum, injectUnitState); // ((IAccum)this).Accumulate (default interface method, IAccum slot 6)
     }

@@ -24,7 +24,7 @@ export class DebugStatusEditRequest extends RequestBase {
     Speed: int = 0;
     /** 0x2C public int Def */
     Def: int = 0;
-    /** @rva 0x173DFF0 slot 4  public override RequestType get_RequestType() { } */
+    /** @rva 0x173E420 slot 4  public override RequestType get_RequestType() { } */
     get_RequestType(): RequestType { return 1001 as RequestType; /* asm: mov eax, 0x3e9; ret */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }

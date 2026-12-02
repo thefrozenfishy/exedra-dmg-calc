@@ -31,7 +31,7 @@ export class CommandBeginTurn extends CommandBase {
     set CurrentWave(v: int) { this.set_CurrentWave(v); }
     get DeltaActionTime(): float { return this.get_DeltaActionTime(); }
     set DeltaActionTime(v: float) { this.set_DeltaActionTime(v); }
-    /** @rva 0xDC7000 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xDC7350 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 4 as CommandType; /* asm: mov eax, 4; ret */ }
     /** @rva 0x73CE90  public TurnActOrderUnitInfo get_TurnActOrderUnitInfo() { } */
     get_TurnActOrderUnitInfo(): TurnActOrderUnitInfo { return this._TurnActOrderUnitInfo; /* auto-property */ }
@@ -49,16 +49,16 @@ export class CommandBeginTurn extends CommandBase {
     get_CurrentWave(): int { return this._CurrentWave; /* auto-property */ }
     /** @rva 0x8AB260  public void set_CurrentWave(int value) { } */
     set_CurrentWave(value: int): void { this._CurrentWave = value; /* auto-property */ }
-    /** @rva 0x9A7190  public float get_DeltaActionTime() { } */
+    /** @rva 0x9A70B0  public float get_DeltaActionTime() { } */
     get_DeltaActionTime(): float { return this._DeltaActionTime; /* auto-property */ }
-    /** @rva 0x9A7200  public void set_DeltaActionTime(float value) { } */
+    /** @rva 0x9A7120  public void set_DeltaActionTime(float value) { } */
     set_DeltaActionTime(value: float): void { this._DeltaActionTime = value; /* auto-property */ }
-    /** @rva 0x1855DE0  public void .ctor() { } */
+    /** @rva 0x1856220  public void .ctor() { } */
     ctor(): this {
         this._ActiveSkillInfoList = [];
         return this;
     }
-    /** @rva 0x1855C30  public void .ctor(BattleUnit currentTurnUnit, TurnActOrderUnitInfo turnActOrderUnitInfo, int currentRound, int currentWave, float deltaActionTime) { } */
+    /** @rva 0x1856070  public void .ctor(BattleUnit currentTurnUnit, TurnActOrderUnitInfo turnActOrderUnitInfo, int currentRound, int currentWave, float deltaActionTime) { } */
     ctor$BattleUnit_TurnActOrderUnitInfo_int_int_float(currentTurnUnit: BattleUnit, turnActOrderUnitInfo: TurnActOrderUnitInfo, currentRound: int, currentWave: int, deltaActionTime: float): this {
         this._ActiveSkillInfoList = [];
         this._TurnActOrderUnitInfo = turnActOrderUnitInfo;
@@ -89,7 +89,7 @@ export class CommandBeginTurn_ActiveSkillInfo {
     set_ActiveSkillId(value: int): void { this._ActiveSkillId = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x184E430  public void .ctor(ActiveSkillBase activeSkill, BattleUnit unit) { } */
+    /** @rva 0x184E870  public void .ctor(ActiveSkillBase activeSkill, BattleUnit unit) { } */
     ctor$ActiveSkillBase_BattleUnit(activeSkill: ActiveSkillBase, unit: BattleUnit): this {
         if (activeSkill != null) this._ActiveSkillId = activeSkill.Id;
         return this;

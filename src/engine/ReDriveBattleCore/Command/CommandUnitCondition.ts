@@ -61,7 +61,7 @@ export class CommandUnitCondition extends CommandBase {
     set ElementResistRateDic(v: Dictionary<ElementType, float>) { this.set_ElementResistRateDic(v); }
     get AbnormalEffectParryRateDic(): Dictionary<AbnormalType, float> { return this.get_AbnormalEffectParryRateDic(); }
     set AbnormalEffectParryRateDic(v: Dictionary<AbnormalType, float>) { this.set_AbnormalEffectParryRateDic(v); }
-    /** @rva 0x121BBD0 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0x121BF50 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 10 as CommandType; /* asm: mov eax, 0xa; ret */ }
     /** @rva 0x76C820  public int get_BattleUnitId() { } */
     get_BattleUnitId(): int { return this._BattleUnitId; /* auto-property */ }
@@ -109,7 +109,7 @@ export class CommandUnitCondition extends CommandBase {
     set_AbnormalEffectParryRateDic(value: Dictionary<AbnormalType, float>): void { this._AbnormalEffectParryRateDic = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x18590B0  public void .ctor(BattleUnit battleUnit) { } */
+    /** @rva 0x18594F0  public void .ctor(BattleUnit battleUnit) { } */
     ctor$BattleUnit(battleUnit: BattleUnit): this {
         this._BattleUnitId = battleUnit.Id;
         this._InitAtk = battleUnit.ATK;

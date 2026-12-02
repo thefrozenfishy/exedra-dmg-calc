@@ -7,7 +7,7 @@ import type { RequestType } from "./RequestType";
 
 // ---- ReDriveBattleCore.Request.EndWaveRequest  (TypeDefIndex 834, public class) ----
 export class EndWaveRequest extends RequestBase {
-    /** @rva 0xDC4700 slot 4  public override RequestType get_RequestType() { } */
+    /** @rva 0xDC4A50 slot 4  public override RequestType get_RequestType() { } */
     get_RequestType(): RequestType { return 3 as RequestType; /* asm: mov eax, 3; ret */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }

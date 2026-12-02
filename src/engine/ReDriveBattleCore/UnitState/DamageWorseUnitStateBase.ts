@@ -13,21 +13,21 @@ export abstract class DamageWorseUnitStateBase extends DamageVariationUnitStateB
     static readonly __interfaces: readonly string[] = ['IDebuff'];
     /** @rva 0x762B30 slot 6  public override UnitStateBase.DirectionType get_Direction() { } */
     get_Direction(): UnitStateBase_DirectionType { return 1 as UnitStateBase_DirectionType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x1628760 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1628B80 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_debuff_appear_001";
     }
-    /** @rva 0x16240D0  protected void .ctor() { } */
+    /** @rva 0x16244F0  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1625880  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1625CA0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;
     }
-    /** @rva 0x16286D0 slot 21  public override bool CanAddTo(BattleUnit targetUnit) { } */
+    /** @rva 0x1628AF0 slot 21  public override bool CanAddTo(BattleUnit targetUnit) { } */
     CanAddTo(targetUnit: BattleUnit): boolean {
         // DamageBetterUnitStateBase.CanAddTo (0x15B8090)
         if (!targetUnit.IsMatch$TargetRoleType(this._TargetRole)) return false;

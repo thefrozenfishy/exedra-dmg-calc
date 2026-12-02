@@ -147,7 +147,7 @@ export abstract class UnitStateBase {
     get_IsFixedProbability(): boolean { return this._IsFixedProbability; /* auto-property */ }
     /** @rva 0x7418F0  public void set_IsFixedProbability(bool value) { } */
     set_IsFixedProbability(value: boolean): void { this._IsFixedProbability = value; /* auto-property */ }
-    /** @rva 0x1750CF0  public bool get_IsPermanent() { } */
+    /** @rva 0x1751120  public bool get_IsPermanent() { } */
     get_IsPermanent(): boolean {
         return this._EffectTurn === UnitStateBase.EffectTurnOfPermanent; // no .cctor in 3.19.0: the static stays 0
     }
@@ -173,11 +173,11 @@ export abstract class UnitStateBase {
     get_ShowStateDetailAttachedByPassiveSkill(): boolean { return false; /* asm: xor al, al; ret */ }
     /** @rva 0x73F0C0 slot 12  public virtual bool get_IsDontShowAddStateFlip() { } */
     get_IsDontShowAddStateFlip(): boolean { return false; /* asm: xor al, al; ret */ }
-    /** @rva 0x1750CC0 slot 13  public virtual string get_GiveVisualEffectName() { } */
+    /** @rva 0x17510F0 slot 13  public virtual string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string { return ""; }
-    /** @rva 0x1750C90 slot 14  public virtual string get_AlwaysVisualEffectName() { } */
+    /** @rva 0x17510C0 slot 14  public virtual string get_AlwaysVisualEffectName() { } */
     get_AlwaysVisualEffectName(): string { return ""; }
-    /** @rva 0x1750D40 slot 15  public virtual string get_VisualShaderName() { } */
+    /** @rva 0x1751170 slot 15  public virtual string get_VisualShaderName() { } */
     get_VisualShaderName(): string { return ""; }
     /** @rva 0x8AB210  public EffectOriginType get_EffectOrigin() { } */
     get_EffectOrigin(): EffectOriginType { return this._EffectOrigin; /* auto-property */ }
@@ -191,7 +191,7 @@ export abstract class UnitStateBase {
     get_ActiveConditionSetIdCsv(): string { return this._ActiveConditionSetIdCsv; /* auto-property */ }
     /** @rva 0x740A50  public void set_ActiveConditionSetIdCsv(string value) { } */
     set_ActiveConditionSetIdCsv(value: string): void { this._ActiveConditionSetIdCsv = value; /* auto-property */ }
-    /** @rva 0x1750C10  public List<BattleConditionUtils.ConditionSet> get_ActiveConditionSetList() { } */
+    /** @rva 0x1751040  public List<BattleConditionUtils.ConditionSet> get_ActiveConditionSetList() { } */
     get_ActiveConditionSetList(): List<BattleConditionUtils_ConditionSet> {
         if (this.activeConditionSetList == null) {
             this.activeConditionSetList = BattleConditionUtils.GetConditionSetListByIdCsv(this._ActiveConditionSetIdCsv);
@@ -204,12 +204,12 @@ export abstract class UnitStateBase {
     set_ShouldBeRemovedNow(value: boolean): void { this._ShouldBeRemovedNow = value; /* auto-property */ }
     /** @rva 0x8167D0 slot 16  public virtual bool get_AllowDuplicate() { } */
     get_AllowDuplicate(): boolean { return this._AllowDuplicate; /* auto-property */ }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x1750B10  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1750F40  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         this._IconName = "";
         if (info == null) return this;
@@ -227,12 +227,12 @@ export abstract class UnitStateBase {
         if (this._EffectTurn !== UnitStateBase.EffectTurnOfPermanent) this._RemainingTurn = this._EffectTurn;
         return this;
     }
-    /** @rva 0x1750520  public UnitStateBase Clone() { } */
+    /** @rva 0x1750950  public UnitStateBase Clone() { } */
     Clone(): UnitStateBase {
         // Object.MemberwiseClone: shallow copy keeping the runtime class
         return Object.assign(Object.create(Object.getPrototypeOf(this)), this) as UnitStateBase;
     }
-    /** @rva 0x1750A90 slot 17  public virtual void SetTriggeringInfo(EffectOriginType effectOrigin, BattleUnit userUnit, bool isOwnSkill = False, bool isConditionActivation = False, BattleType battleType = 1) { } */
+    /** @rva 0x1750EC0 slot 17  public virtual void SetTriggeringInfo(EffectOriginType effectOrigin, BattleUnit userUnit, bool isOwnSkill = False, bool isConditionActivation = False, BattleType battleType = 1) { } */
     SetTriggeringInfo(effectOrigin: EffectOriginType, userUnit: BattleUnit, isOwnSkill: boolean = false, isConditionActivation: boolean = false, _battleType: BattleType = 1 as BattleType): void {
         this._EffectOrigin = effectOrigin;
         this._UserUnitId = userUnit == null ? 0 : userUnit.Id;
@@ -240,7 +240,7 @@ export abstract class UnitStateBase {
         // a timed state the holder gave itself skips the countdown of the turn it was applied in
         if (isOwnSkill && this._EffectTurn !== UnitStateBase.EffectTurnOfPermanent) this.IsExemptPassingTurnOnce = true;
     }
-    /** @rva 0x1750A70  public void PassingTurn(int turnNum) { } */
+    /** @rva 0x1750EA0  public void PassingTurn(int turnNum) { } */
     PassingTurn(turnNum: int): void {
         if (this.IsExemptPassingTurnOnce) {
             this.IsExemptPassingTurnOnce = false;
@@ -249,19 +249,19 @@ export abstract class UnitStateBase {
         if (this._RemainingTurn < turnNum) this._RemainingTurn = 0;
         else this._RemainingTurn = this._RemainingTurn - turnNum;
     }
-    /** @rva 0x1750460  public void AddEffectTurn(int turnNum) { } */
+    /** @rva 0x1750890  public void AddEffectTurn(int turnNum) { } */
     AddEffectTurn(turnNum: int): void {
         if (this._EffectTurn === UnitStateBase.EffectTurnOfPermanent) return;
         this._EffectTurn = this._EffectTurn + turnNum;
         this._RemainingTurn = this._EffectTurn;
     }
-    /** @rva 0x17504C0  public void AddRemainingTurn(int turnNum) { } */
+    /** @rva 0x17508F0  public void AddRemainingTurn(int turnNum) { } */
     AddRemainingTurn(turnNum: int): void {
         if (this._EffectTurn === UnitStateBase.EffectTurnOfPermanent) return;
         this._RemainingTurn = this._RemainingTurn + turnNum;
         if (this._EffectTurn < this._RemainingTurn) this._EffectTurn = this._RemainingTurn;
     }
-    /** @rva 0x17505A0  public void DecreaseRemainingTurn(int turnNum) { } */
+    /** @rva 0x17509D0  public void DecreaseRemainingTurn(int turnNum) { } */
     DecreaseRemainingTurn(turnNum: int): void {
         if (this._EffectTurn === UnitStateBase.EffectTurnOfPermanent) return;
         this._RemainingTurn = Math.max(0, this._RemainingTurn - turnNum);
@@ -276,18 +276,18 @@ export abstract class UnitStateBase {
     CanAddTo(targetUnit: BattleUnit): boolean { return true; /* asm: mov al, 1; ret */ }
     /** @rva 0x778830 slot 22  public virtual bool IsPriorityOver(UnitStateBase compareState) { } */
     IsPriorityOver(compareState: UnitStateBase): boolean { return true; /* asm: mov al, 1; ret */ }
-    /** @rva 0x17509A0  public bool IsActive(BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle) { } */
+    /** @rva 0x1750DD0  public bool IsActive(BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle) { } */
     IsActive$ConditionCheckDataBundle(conditionCheckDataBundle: BattleConditionUtils_ConditionCheckDataBundle): boolean {
         // BattleConditionUtils.IsMatchConditionSets(list, bundle, SkillActive) 0x17e33b0, inlined in the game
         return BattleConditionUtils.IsMatchConditionSets$ListBattleConditionUtilsConditionSet_ConditionCheckDataBundle_ConditionUseType(
             this.ActiveConditionSetList, conditionCheckDataBundle, ConditionUseType.SkillActive);
     }
-    /** @rva 0x17508C0  public bool IsActive(BattleUnit unit) { } */
+    /** @rva 0x1750CF0  public bool IsActive(BattleUnit unit) { } */
     IsActive$BattleUnit(unit: BattleUnit): boolean {
         // the holder's activeConditionCheckDataBundle (+0x90); the rest is IsActive(bundle) inlined
         return this.IsActive$ConditionCheckDataBundle(unit.activeConditionCheckDataBundle);
     }
-    /** @rva 0x1750770  public float GetProcessedProbability(BattleUnit targetUnit, BattleUnit userUnit) { } */
+    /** @rva 0x1750BA0  public float GetProcessedProbability(BattleUnit targetUnit, BattleUnit userUnit) { } */
     GetProcessedProbability(targetUnit: BattleUnit, userUnit: BattleUnit): float {
         if (this._IsFixedProbability) return this._Probability;
         const hitRate = userUnit != null ? userUnit.GetTotalEffectHitRate(this) : 1;
@@ -299,7 +299,7 @@ export abstract class UnitStateBase {
         if (0 > v) return 0;
         return v > 100 ? 100 : v;
     }
-    /** @rva 0x1750640 slot 23  public virtual List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, RangeType effectRange, GameDirectorBase gameDirector) { } */
+    /** @rva 0x1750A70 slot 23  public virtual List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, RangeType effectRange, GameDirectorBase gameDirector) { } */
     GetAIFilteredTargets(_userUnit: BattleUnit, targetUnitList: List<BattleUnit>, _skillType: SkillType, _effectRange: RangeType, _gameDirector: GameDirectorBase): List<BattleUnit> {
         return targetUnitList.filter(x => !x.IsDead); // <GetAIFilteredTargets>b__112_0 0x14a9560
     }

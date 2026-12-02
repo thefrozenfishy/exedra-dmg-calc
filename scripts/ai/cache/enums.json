@@ -1063,6 +1063,7 @@
 "492": "CharacterHeartObjectRewardChanges",
 "493": "ConvertSelectionAbilitySwapSystem",
 "495": "ConvertItemPeriodForMaintenance",
+"496": "ConvertGachaPtItemPeriod",
 "500": "UserExpStoredMessageByLevel100",
 "501": "UserExpStoredMessageByLevel120",
 "502": "UserExpStoredMessageByLevel140",

@@ -106,7 +106,7 @@ export class BattleUnitInfo {
     set_BreakedDamageReceiveRate(value: int): void { this._BreakedDamageReceiveRate = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1852D70  public void .ctor(BattleUnit unit) { } */
+    /** @rva 0x18531B0  public void .ctor(BattleUnit unit) { } */
     ctor$BattleUnit(unit: BattleUnit): this {
         this._BattleUnitId = unit.Id;
         this._Position = unit.PositionId;
@@ -147,9 +147,9 @@ export class BattleUnitInfo {
         this._ShowCountPointAll = this.CheckShowCountPointAll(unit);
         return this;
     }
-    /** @rva 0x18532E0  public bool get_IsCharacter() { } */
+    /** @rva 0x1853720  public bool get_IsCharacter() { } */
     get_IsCharacter(): boolean { return this._QuestEnemyAppearanceMstId === 0; /* asm: cmp dword ptr [rcx + 0x20], 0; sete al */ }
-    /** @rva 0x1852780  private bool CheckShowCountPointAll(BattleUnit unit) { } */
+    /** @rva 0x1852BC0  private bool CheckShowCountPointAll(BattleUnit unit) { } */
     CheckShowCountPointAll(unit: BattleUnit): boolean {
         let result = false;
         const passiveTypes: List<string> = [];

@@ -24,21 +24,21 @@ export class DmgRatioAbilityEffect extends DamageAbilityEffectBase {
     damagePowerMaxHpRatio: float = 0;
     /** @rva 0x74C1D0 slot 9  protected override DamageBaseType get_DamageBaseType() { } */
     get_DamageBaseType(): DamageBaseType { return 0 as DamageBaseType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0xE0BFA0 slot 13  public override DamageCategory get_DamageCategory() { } */
+    /** @rva 0xE0C2F0 slot 13  public override DamageCategory get_DamageCategory() { } */
     get_DamageCategory(): DamageCategory { return 6 as DamageCategory; /* asm: mov eax, 6; ret */ }
-    /** @rva 0x196EEA0  protected void .ctor() { } */
+    /** @rva 0x196F9D0  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x196FE40  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1970970  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this.damagePowerCurrentHpRatio = f32(f32(info._EffectValue1) / 1000);
         this.damagePowerMaxHpRatio = f32(f32(info._EffectValue2) / 1000);
         return this;
     }
-    /** @rva 0x196F9C0 slot 5  public override AffectedUnitNoticeBundle Triggering(EffectOriginType origin, BattleUnit userUnit, Dictionary<int, BattleUnit> targetUnitDic, GameDirectorBase gameDirector) { } */
+    /** @rva 0x19704F0 slot 5  public override AffectedUnitNoticeBundle Triggering(EffectOriginType origin, BattleUnit userUnit, Dictionary<int, BattleUnit> targetUnitDic, GameDirectorBase gameDirector) { } */
     Triggering(origin: EffectOriginType, userUnit: BattleUnit, targetUnitDic: Dictionary<int, BattleUnit>, gameDirector: GameDirectorBase): AffectedUnitNoticeBundle {
         const bundle = new AffectedUnitNoticeBundle().ctor();
         for (const targetUnitId of this._TargetUnitIdList) {

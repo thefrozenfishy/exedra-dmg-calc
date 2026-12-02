@@ -16,7 +16,7 @@ export class SoloRaidSeasonBuffMstModel extends MstModelBase<SoloRaidSeasonBuffM
     get MaxBuffPointOnEnhanced(): int { return this.get_MaxBuffPointOnEnhanced(); }
     get BuffPointChargePassiveSkillMstId(): int { return this.get_BuffPointChargePassiveSkillMstId(); }
     get EnhancedSkillTurnGaugeValue(): int { return this.get_EnhancedSkillTurnGaugeValue(); }
-    /** @rva 0x17484F0  public void .ctor(SoloRaidSeasonBuffMstRecord record) { } */
+    /** @rva 0x1748920  public void .ctor(SoloRaidSeasonBuffMstRecord record) { } */
     ctor$SoloRaidSeasonBuffMstRecord(record: SoloRaidSeasonBuffMstRecord): this {
         super.ctor$TRecord(record);
         return this;
@@ -29,12 +29,12 @@ export class SoloRaidSeasonBuffMstModel extends MstModelBase<SoloRaidSeasonBuffM
     get_PassiveSkillMstId(): int { return this.record.passiveSkillMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x902c85; mov eax, dword ptr [rax + 0x18]; add rsp, 0x28; ret */ }
     /** @rva 0x90B1C0  public int get_EnhancedPassiveSkillMstId() { } */
     get_EnhancedPassiveSkillMstId(): int { return this.record.enhancedPassiveSkillMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x902c65; mov eax, dword ptr [rax + 0x1c]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09160  public int get_MaxBuffPoint() { } */
+    /** @rva 0xA09090  public int get_MaxBuffPoint() { } */
     get_MaxBuffPoint(): int { return this.record.maxBuffPoint; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0d855; mov eax, dword ptr [rax + 0x20]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09680  public int get_MaxBuffPointOnEnhanced() { } */
+    /** @rva 0xA095B0  public int get_MaxBuffPointOnEnhanced() { } */
     get_MaxBuffPointOnEnhanced(): int { return this.record.maxBuffPointOnEnhanced; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7e5; mov eax, dword ptr [rax + 0x24]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09640  public int get_BuffPointChargePassiveSkillMstId() { } */
+    /** @rva 0xA09570  public int get_BuffPointChargePassiveSkillMstId() { } */
     get_BuffPointChargePassiveSkillMstId(): int { return this.record.buffPointChargePassiveSkillMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7a5; mov eax, dword ptr [rax + 0x28]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09660  public int get_EnhancedSkillTurnGaugeValue() { } */
+    /** @rva 0xA09590  public int get_EnhancedSkillTurnGaugeValue() { } */
     get_EnhancedSkillTurnGaugeValue(): int { return this.record.enhancedSkillTurnGaugeValue; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7c5; mov eax, dword ptr [rax + 0x2c]; add rsp, 0x28; ret */ }
 }

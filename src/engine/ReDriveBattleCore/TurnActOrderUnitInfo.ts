@@ -64,9 +64,9 @@ export class TurnActOrderUnitInfo {
     get_GaugeValueToNextRound(): float { return this._GaugeValueToNextRound; /* auto-property */ }
     /** @rva 0xA463B0  public void set_GaugeValueToNextRound(float value) { } */
     set_GaugeValueToNextRound(value: float): void { this._GaugeValueToNextRound = value; /* auto-property */ }
-    /** @rva 0x9A7190  public float get_ActiveCurrentSeasonBuffTurnGaugeValue() { } */
+    /** @rva 0x9A70B0  public float get_ActiveCurrentSeasonBuffTurnGaugeValue() { } */
     get_ActiveCurrentSeasonBuffTurnGaugeValue(): float { return this._ActiveCurrentSeasonBuffTurnGaugeValue; /* auto-property */ }
-    /** @rva 0x9A7200  public void set_ActiveCurrentSeasonBuffTurnGaugeValue(float value) { } */
+    /** @rva 0x9A7120  public void set_ActiveCurrentSeasonBuffTurnGaugeValue(float value) { } */
     set_ActiveCurrentSeasonBuffTurnGaugeValue(value: float): void { this._ActiveCurrentSeasonBuffTurnGaugeValue = value; /* auto-property */ }
     /** @rva 0x90A8B0  public bool get_IsIgnoreInfoOrder() { } */
     get_IsIgnoreInfoOrder(): boolean { return this._IsIgnoreInfoOrder; /* auto-property */ }

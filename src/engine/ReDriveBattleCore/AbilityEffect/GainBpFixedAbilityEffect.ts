@@ -10,12 +10,12 @@ import { AbilityEffectBase_TargetSideType } from "./AbilityEffectBase";
 
 // ---- ReDriveBattleCore.AbilityEffect.GainBpFixedAbilityEffect  (TypeDefIndex 1145, public class) ----
 export class GainBpFixedAbilityEffect extends GainBpAbilityEffectBase {
-    /** @rva 0x1969C40  protected void .ctor() { } */
+    /** @rva 0x196A770  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1970780  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x19712B0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._TargetSide = 0 as AbilityEffectBase_TargetSideType;

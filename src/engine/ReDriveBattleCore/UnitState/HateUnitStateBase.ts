@@ -14,16 +14,16 @@ export abstract class HateUnitStateBase extends UnitStateBase {  // implements I
     static readonly __interfaces: readonly string[] = ['IHateVariation', 'IBuff'];
     /** @rva 0x74C1D0 slot 6  public override UnitStateBase.DirectionType get_Direction() { } */
     get_Direction(): UnitStateBase_DirectionType { return 0 as UnitStateBase_DirectionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x17418F0 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1741D20 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_buff_appear_001";
     }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x16240E0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1624500  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;

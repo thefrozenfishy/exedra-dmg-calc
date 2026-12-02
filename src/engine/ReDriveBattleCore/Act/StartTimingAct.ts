@@ -16,7 +16,7 @@ export class StartTimingAct extends SkillDecisionActBase {
     get_Priority(): int { return this._Priority$StartTimingAct; /* auto-property */ }
     /** @rva 0x8AB2B0 slot 5  public override void set_Priority(int value) { } */
     set_Priority(value: int): void { this._Priority$StartTimingAct = value; /* auto-property */ }
-    /** @rva 0x19776D0  public void .ctor() { } */
+    /** @rva 0x1978200  public void .ctor() { } */
     ctor(): this {
         this._Priority$StartTimingAct = ActBase_Define.StartTimingActPriority;
         return super.ctor();

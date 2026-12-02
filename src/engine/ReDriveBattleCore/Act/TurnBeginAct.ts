@@ -15,7 +15,7 @@ export class TurnBeginAct extends ActBase {
     set_Priority(value: int): void { this._Priority$TurnBeginAct = value; /* auto-property */ }
     /** @rva 0x73F0C0 slot 6  public override bool get_ShouldShow() { } */
     get_ShouldShow(): boolean { return false; /* asm: xor al, al; ret */ }
-    /** @rva 0x19789F0  public void .ctor() { } */
+    /** @rva 0x1979520  public void .ctor() { } */
     ctor(): this {
         this._Priority$TurnBeginAct = ActBase_Define.TurnBeginPriority;
         return super.ctor();

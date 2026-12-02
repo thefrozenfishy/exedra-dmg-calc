@@ -54,19 +54,19 @@ export class CountdownReferee {
     get_CanActiveSkillDetailMstId(): int { return this.canActiveSkillDetailMstId; /* asm: mov eax, dword ptr [rcx + 0x28]; ret */ }
     /** @rva 0x867530  public int get_CanActiveEnemyUnitId() { } */
     get_CanActiveEnemyUnitId(): int { return this.canActiveEnemyUnitId; /* asm: mov eax, dword ptr [rcx + 0x2c]; ret */ }
-    /** @rva 0x1506420  public bool get_HasActiveCountdownSkill() { } */
+    /** @rva 0x15067E0  public bool get_HasActiveCountdownSkill() { } */
     get_HasActiveCountdownSkill(): boolean {
         if (this.canActiveSkillMstId === 0) return false;
         return this.canActiveSkillDetailMstId !== 0;
     }
-    /** @rva 0x1506440  public bool get_IsCountdownActive() { } */
+    /** @rva 0x1506800  public bool get_IsCountdownActive() { } */
     get_IsCountdownActive(): boolean { return this.countdown > 0; }
-    /** @rva 0x1505D00  public void Initialize(Dictionary<int, BattleUnit> battleUnitDic) { } */
+    /** @rva 0x15060C0  public void Initialize(Dictionary<int, BattleUnit> battleUnitDic) { } */
     Initialize(battleUnitDic: Dictionary<int, BattleUnit>): void {
         this.ResetParameter(); // inlined in the game
         this.LoadCanActiveCountdownSkill(battleUnitDic);
     }
-    /** @rva 0x1505B60  public void InitializeForRestart(Dictionary<int, BattleUnit> battleUnitDic, int currentCount, int currentDamage, int turnOrderPriority) { } */
+    /** @rva 0x1505F20  public void InitializeForRestart(Dictionary<int, BattleUnit> battleUnitDic, int currentCount, int currentDamage, int turnOrderPriority) { } */
     InitializeForRestart(battleUnitDic: Dictionary<int, BattleUnit>, currentCount: int, currentDamage: int, turnOrderPriority: int): void {
         this.ResetParameter(); // inlined in the game
         this.LoadCanActiveCountdownSkill(battleUnitDic);
@@ -75,7 +75,7 @@ export class CountdownReferee {
             this.SetCountdownForRestart(currentCount, detail.get_Turn() - 1, currentDamage, detail.get_Value1(), this.canActiveEnemyUnitId, battleUnitDic, turnOrderPriority);
         }
     }
-    /** @rva 0x15060B0  private void ResetParameter() { } */
+    /** @rva 0x1506470  private void ResetParameter() { } */
     ResetParameter(): void {
         // qword stores at 0x10/0x18/0x20/0x28: every int field 0x10..0x2c is cleared
         this.maxCountdown = 0;
@@ -87,7 +87,7 @@ export class CountdownReferee {
         this.canActiveSkillDetailMstId = 0;
         this.canActiveEnemyUnitId = 0;
     }
-    /** @rva 0x1505D20  private void LoadCanActiveCountdownSkill(Dictionary<int, BattleUnit> battleUnitDic) { } */
+    /** @rva 0x15060E0  private void LoadCanActiveCountdownSkill(Dictionary<int, BattleUnit> battleUnitDic) { } */
     LoadCanActiveCountdownSkill(battleUnitDic: Dictionary<int, BattleUnit>): void {
         const enemies = [...battleUnitDic.values()].filter(data => data._Team === 1); // <>c.b__31_0
         for (const unit of enemies) {
@@ -104,18 +104,18 @@ export class CountdownReferee {
             }
         }
     }
-    /** @rva 0x1505B40  public void DecreaseCountdown() { } */
+    /** @rva 0x1505F00  public void DecreaseCountdown() { } */
     DecreaseCountdown(): void {
         let v = this.countdown - 1;
         if (v < 0) v = 0;
         this.countdown = v;
     }
-    /** @rva 0x1505B20  public void AddCancelTotalDamage(int damage) { } */
+    /** @rva 0x1505EE0  public void AddCancelTotalDamage(int damage) { } */
     AddCancelTotalDamage(damage: int): void {
         this.cancelTotalDamage = damage + this.cancelTotalDamage;
         if (this.cancelMaxTotalDamage < this.cancelTotalDamage) this.cancelTotalDamage = this.cancelMaxTotalDamage;
     }
-    /** @rva 0x15063E0  public void StartCountdown(int maxCountdown, int maxCancelTotalDamage, int battleUnitId) { } */
+    /** @rva 0x15067A0  public void StartCountdown(int maxCountdown, int maxCancelTotalDamage, int battleUnitId) { } */
     StartCountdown(maxCountdown: int, maxCancelTotalDamage: int, battleUnitId: int): void {
         this.maxCountdown = maxCountdown;
         this.countdown = maxCountdown;
@@ -123,7 +123,7 @@ export class CountdownReferee {
         this.cancelTotalDamage = 0;
         this.battleUnitId = battleUnitId;
     }
-    /** @rva 0x15060D0  public void SetCountdownForRestart(int countdown, int maxCountdown, int cancelTotalDamage, int cancelMaxTotalDamage, int battleUnitId, Dictionary<int, BattleUnit> battleUnitDic, int turnOrderPriority) { } */
+    /** @rva 0x1506490  public void SetCountdownForRestart(int countdown, int maxCountdown, int cancelTotalDamage, int cancelMaxTotalDamage, int battleUnitId, Dictionary<int, BattleUnit> battleUnitDic, int turnOrderPriority) { } */
     SetCountdownForRestart(countdown: int, maxCountdown: int, cancelTotalDamage: int, cancelMaxTotalDamage: int, battleUnitId: int, battleUnitDic: Dictionary<int, BattleUnit>, turnOrderPriority: int): void {
         const unit = [...battleUnitDic.values()].find(u => this.$SetCountdownForRestart$b__35_0(u)) ?? null;
         for (const skill of unit!.get_ActiveSkills()) {
@@ -141,7 +141,7 @@ export class CountdownReferee {
         this.battleUnitId = battleUnitId;
         this.cancelTotalDamage = cancelTotalDamage;
     }
-    /** @rva 0x1505B50  public void EndCountdown() { } */
+    /** @rva 0x1505F10  public void EndCountdown() { } */
     EndCountdown(): void {
         // qword stores at 0x10/0x18 and a dword at 0x20
         this.maxCountdown = 0;
@@ -152,6 +152,6 @@ export class CountdownReferee {
     }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1506400  private bool <SetCountdownForRestart>b__35_0(BattleUnit unit) { } */
+    /** @rva 0x15067C0  private bool <SetCountdownForRestart>b__35_0(BattleUnit unit) { } */
     $SetCountdownForRestart$b__35_0(unit: BattleUnit): boolean { return unit._Id === this.canActiveEnemyUnitId; }
 }

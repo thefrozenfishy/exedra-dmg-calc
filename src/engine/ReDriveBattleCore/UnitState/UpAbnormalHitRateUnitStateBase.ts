@@ -24,20 +24,20 @@ export abstract class UpAbnormalHitRateUnitStateBase extends ParameterVariationU
     get_Direction(): UnitStateBase_DirectionType { return 0 as UnitStateBase_DirectionType; /* asm: xor eax, eax; ret */ }
     /** @rva 0x74C1D0 slot 27  public override AdditionType get_Addition() { } */
     get_Addition(): AdditionType { return 0 as AdditionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x1751080 slot 7  public override string get_IconName() { } */
+    /** @rva 0x17514B0 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "battle_icon_up_hit_rate";
     }
-    /** @rva 0x1751050 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1751480 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_buff_appear_001";
     }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x162B810  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x162BC30  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpdateableEffectValue = f32(info._EffectValue1);
@@ -45,14 +45,14 @@ export abstract class UpAbnormalHitRateUnitStateBase extends ParameterVariationU
     }
     /** @rva -1 slot 30  public abstract float GetAbnormalHitRateVariationValue(BattleUnit unit, float processingValue); */
     abstract GetAbnormalHitRateVariationValue(unit: BattleUnit, processingValue: float): float;
-    /** @rva 0x1750D70 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x17511A0 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
     GetUnitFilterFuncOrder(userUnit: BattleUnit, candidateUnits: IEnumerable<BattleUnit>): AISkillTargetSelector_UnitFilterFuncOrder {
         const list: List<(a0: IEnumerable<BattleUnit>) => IEnumerable<BattleUnit>> = [];
         list.push(AISkillTargetSelector.UnitFilterByMainTarget);
         list.push(UpAbnormalHitRateUnitStateBase.$GetUnitFilterFuncOrder$g__UnitFilterWithSkillOfAbnormalUnitState_11_0);
         return new AISkillTargetSelector_UnitFilterFuncOrder().ctor$ListFuncIEnumerableBattleUnitIEnumerableBattleUnit(list);
     }
-    /** @rva 0x1750F40  internal static IEnumerable<BattleUnit> <GetUnitFilterFuncOrder>g__UnitFilterWithSkillOfAbnormalUnitState|11_0(IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x1751370  internal static IEnumerable<BattleUnit> <GetUnitFilterFuncOrder>g__UnitFilterWithSkillOfAbnormalUnitState|11_0(IEnumerable<BattleUnit> candidateUnits) { } */
     static $GetUnitFilterFuncOrder$g__UnitFilterWithSkillOfAbnormalUnitState_11_0(candidateUnits: IEnumerable<BattleUnit>): IEnumerable<BattleUnit> {
         return candidateUnits.filter(unit => unit._SkillSet.GetList() // <>c.b__11_1
             .some(skill => skill.GetAbilityEffectList() // b__11_2

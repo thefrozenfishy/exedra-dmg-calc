@@ -9,6 +9,6 @@ import type { int } from "../../runtime";
 
 // ---- ReDriveBattleCore.Reader.BreakMstReader  (TypeDefIndex 870, public class) ----
 export class BreakMstReader extends BattleMstReaderBase<BreakMstModel, BreakMstRecord, int> {
-    /** @rva 0x173D5E0  public void .ctor() { } */
+    /** @rva 0x173DA10  public void .ctor() { } */
     ctor(): this { super.ctor(); return this; }
 }

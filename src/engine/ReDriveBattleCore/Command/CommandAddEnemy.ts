@@ -20,7 +20,7 @@ export class CommandAddEnemy extends CommandBase {
     set QuestEnemyAppearanceMstId(v: int) { this.set_QuestEnemyAppearanceMstId(v); }
     get PositionId(): int { return this.get_PositionId(); }
     set PositionId(v: int) { this.set_PositionId(v); }
-    /** @rva 0xE0BFA0 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xE0C2F0 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 6 as CommandType; /* asm: mov eax, 6; ret */ }
     /** @rva 0x76C820  public int get_BattleUnitId() { } */
     get_BattleUnitId(): int { return this._BattleUnitId; /* auto-property */ }
@@ -36,7 +36,7 @@ export class CommandAddEnemy extends CommandBase {
     set_PositionId(value: int): void { this._PositionId = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1855B80  public void .ctor(in int battleUnitId, in int questEnemyAppearanceMstId, in int positionId) { } */
+    /** @rva 0x1855FC0  public void .ctor(in int battleUnitId, in int questEnemyAppearanceMstId, in int positionId) { } */
     ctor$int_int_int(battleUnitId: int, questEnemyAppearanceMstId: int, positionId: int): this {
         this._BattleUnitId = battleUnitId;
         this._QuestEnemyAppearanceMstId = questEnemyAppearanceMstId;

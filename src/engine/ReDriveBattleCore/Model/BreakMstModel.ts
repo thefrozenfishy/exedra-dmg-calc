@@ -15,7 +15,7 @@ export class BreakMstModel extends MstModelBase<BreakMstRecord> {
     get InitialBreakedDamageReceiveRate(): int { return this.get_InitialBreakedDamageReceiveRate(); }
     get MaxBreakedDamageReceiveRate(): int { return this.get_MaxBreakedDamageReceiveRate(); }
     get BreakedDamageReceiveRateIncreaseRate(): int { return this.get_BreakedDamageReceiveRateIncreaseRate(); }
-    /** @rva 0x173D590  public void .ctor(BreakMstRecord record) { } */
+    /** @rva 0x173D9C0  public void .ctor(BreakMstRecord record) { } */
     ctor$BreakMstRecord(record: BreakMstRecord): this {
         super.ctor$TRecord(record);
         return this;
@@ -28,10 +28,10 @@ export class BreakMstModel extends MstModelBase<BreakMstRecord> {
     get_BreakPointRecoveryPerTurn(): int { return this.record.breakPointRecoveryPerTurn; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x902c85; mov eax, dword ptr [rax + 0x18]; add rsp, 0x28; ret */ }
     /** @rva 0x90B1C0  public int get_BreakTurnGaugeSlowRatio() { } */
     get_BreakTurnGaugeSlowRatio(): int { return this.record.breakTurnGaugeSlowRatio; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x902c65; mov eax, dword ptr [rax + 0x1c]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09160  public int get_InitialBreakedDamageReceiveRate() { } */
+    /** @rva 0xA09090  public int get_InitialBreakedDamageReceiveRate() { } */
     get_InitialBreakedDamageReceiveRate(): int { return this.record.initialBreakedDamageReceiveRate; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0d855; mov eax, dword ptr [rax + 0x20]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09680  public int get_MaxBreakedDamageReceiveRate() { } */
+    /** @rva 0xA095B0  public int get_MaxBreakedDamageReceiveRate() { } */
     get_MaxBreakedDamageReceiveRate(): int { return this.record.maxBreakedDamageReceiveRate; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7e5; mov eax, dword ptr [rax + 0x24]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09640  public int get_BreakedDamageReceiveRateIncreaseRate() { } */
+    /** @rva 0xA09570  public int get_BreakedDamageReceiveRateIncreaseRate() { } */
     get_BreakedDamageReceiveRateIncreaseRate(): int { return this.record.breakedDamageReceiveRateIncreaseRate; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7a5; mov eax, dword ptr [rax + 0x28]; add rsp, 0x28; ret */ }
 }

@@ -29,7 +29,7 @@ import { boolParse } from "../../runtime";
 export class BattleConditionUtils {
     /** 0x0 private static readonly string IdCsvDelimiter */
     static IdCsvDelimiter: string = null!;
-    /** @rva 0x184E470  public static List<BattleConditionUtils.ConditionSet> GetConditionSetListByIdCsv(string conditionSetMstIdCsv) { } */
+    /** @rva 0x184E8B0  public static List<BattleConditionUtils.ConditionSet> GetConditionSetListByIdCsv(string conditionSetMstIdCsv) { } */
     static GetConditionSetListByIdCsv(conditionSetMstIdCsv: string): List<BattleConditionUtils_ConditionSet> {
         if (isNullOrEmpty(conditionSetMstIdCsv)) return [];
         return conditionSetMstIdCsv.split(BattleConditionUtils.IdCsvDelimiter)
@@ -38,13 +38,13 @@ export class BattleConditionUtils {
             .filter(x => x > 0) // <>c.b__1_2
             .map(id => new BattleConditionUtils_ConditionSet().ctor$int(id)); // <>c.b__1_3
     }
-    /** @rva 0x184E900  public static bool IsMatchConditionSets(string conditionSetMstIdCsv, BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle, ConditionUseType conditionUseType) { } */
+    /** @rva 0x184ED40  public static bool IsMatchConditionSets(string conditionSetMstIdCsv, BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle, ConditionUseType conditionUseType) { } */
     static IsMatchConditionSets$string_ConditionCheckDataBundle_ConditionUseType(conditionSetMstIdCsv: string, conditionCheckDataBundle: BattleConditionUtils_ConditionCheckDataBundle, conditionUseType: ConditionUseType): boolean {
         if (isNullOrEmpty(conditionSetMstIdCsv)) return true;
         return BattleConditionUtils.IsMatchConditionSets$ListBattleConditionUtilsConditionSet_ConditionCheckDataBundle_ConditionUseType(
             BattleConditionUtils.GetConditionSetListByIdCsv(conditionSetMstIdCsv), conditionCheckDataBundle, conditionUseType);
     }
-    /** @rva 0x184EC00  public static bool IsMatchConditionSets(List<BattleConditionUtils.ConditionSet> conditionSetList, BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle, ConditionUseType conditionUseType) { } */
+    /** @rva 0x184F040  public static bool IsMatchConditionSets(List<BattleConditionUtils.ConditionSet> conditionSetList, BattleConditionUtils.ConditionCheckDataBundle conditionCheckDataBundle, ConditionUseType conditionUseType) { } */
     static IsMatchConditionSets$ListBattleConditionUtilsConditionSet_ConditionCheckDataBundle_ConditionUseType(conditionSetList: List<BattleConditionUtils_ConditionSet>, conditionCheckDataBundle: BattleConditionUtils_ConditionCheckDataBundle, conditionUseType: ConditionUseType): boolean {
         if (conditionSetList.length === 0) return true;
         const b = conditionCheckDataBundle;
@@ -76,7 +76,7 @@ export class BattleConditionUtils {
             conditionSetList, selfUnit, b._ActorUnit, b._MainTargetUnit, b._EachTargetUnit, friendUnits, opponentUnits, friendSP, opponentSP, act,
             b._ActorActiveSkill, b._ActorAbilityEffect, b._AffectedUnitNoticeBundle, b._AffectedUnits, friendAppliedSkillEffectTypes, opponentAppliedSkillEffectTypes, conditionUseType, gameDirector);
     }
-    /** @rva 0x184E9A0  public static bool IsMatchConditionSets(List<BattleConditionUtils.ConditionSet> conditionSetList, BattleUnit selfUnit, BattleUnit actorUnit, BattleUnit mainTargetUnit, BattleUnit eachTargetUnit, List<BattleUnit> friendUnits, List<BattleUnit> opponentUnits, int friendSP, int opponentSP, ActBase act, ActiveSkillBase actorActiveSkill, AbilityEffectBase actorAbilityEffect, AffectedUnitNoticeBundle affectedUnitNoticeBundle, List<BattleUnit> affectedUnits, HashSet<string> friendAppliedSkillEffectTypes, HashSet<string> opponentAppliedSkillEffectTypes, ConditionUseType conditionUseType, GameDirectorBase gameDirector) { } */
+    /** @rva 0x184EDE0  public static bool IsMatchConditionSets(List<BattleConditionUtils.ConditionSet> conditionSetList, BattleUnit selfUnit, BattleUnit actorUnit, BattleUnit mainTargetUnit, BattleUnit eachTargetUnit, List<BattleUnit> friendUnits, List<BattleUnit> opponentUnits, int friendSP, int opponentSP, ActBase act, ActiveSkillBase actorActiveSkill, AbilityEffectBase actorAbilityEffect, AffectedUnitNoticeBundle affectedUnitNoticeBundle, List<BattleUnit> affectedUnits, HashSet<string> friendAppliedSkillEffectTypes, HashSet<string> opponentAppliedSkillEffectTypes, ConditionUseType conditionUseType, GameDirectorBase gameDirector) { } */
     static IsMatchConditionSets$ListBattleConditionUtilsConditionSet_BattleUnit_BattleUnit_BattleUnit_BattleUnit_ListBattleUnit_ListBattleUnit_int_int_ActBase_ActiveSkillBase_AbilityEffectBase_AffectedUnitNoticeBundle_ListBattleUnit_HashSetstring_HashSetstring_ConditionUseType_GameDirectorBase(conditionSetList: List<BattleConditionUtils_ConditionSet>, selfUnit: BattleUnit, actorUnit: BattleUnit, mainTargetUnit: BattleUnit, eachTargetUnit: BattleUnit, friendUnits: List<BattleUnit>, opponentUnits: List<BattleUnit>, friendSP: int, opponentSP: int, act: ActBase, actorActiveSkill: ActiveSkillBase, actorAbilityEffect: AbilityEffectBase, affectedUnitNoticeBundle: AffectedUnitNoticeBundle, affectedUnits: List<BattleUnit>, friendAppliedSkillEffectTypes: HashSet<string>, opponentAppliedSkillEffectTypes: HashSet<string>, conditionUseType: ConditionUseType, gameDirector: GameDirectorBase): boolean {
         // <>c__DisplayClass4_0: 0x10 checkedConditionResults
         const checkedConditionResults: Dictionary<int, boolean> = new Map();
@@ -86,7 +86,7 @@ export class BattleConditionUtils {
     }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x184F050  private static void .cctor() { } */
+    /** @rva 0x184F490  private static void .cctor() { } */
     static cctor(): void {
         BattleConditionUtils.IdCsvDelimiter = ",";
     }
@@ -166,7 +166,7 @@ export class BattleConditionUtils_ConditionCheckDataBundle {
     get_AffectedUnits(): List<BattleUnit> { return this._AffectedUnits; /* auto-property */ }
     /** @rva 0x73FA20  public void set_AffectedUnits(List<BattleUnit> value) { } */
     set_AffectedUnits(value: List<BattleUnit>): void { this._AffectedUnits = value; /* auto-property */ }
-    /** @rva 0x1859980  public void RemoveTransientData() { } */
+    /** @rva 0x1859DC0  public void RemoveTransientData() { } */
     RemoveTransientData(): void {
         this._ActorUnit = null!;
     }
@@ -202,7 +202,7 @@ export class BattleConditionUtils_ConditionSet {
     set_ConditionList(value: List<BattleConditionUtils_Condition>): void { this._ConditionList = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1859CA0  public void .ctor(int conditionSetMstId) { } */
+    /** @rva 0x185A0E0  public void .ctor(int conditionSetMstId) { } */
     ctor$int(conditionSetMstId: int): this {
         const model = BattleMstReaderBase.get_Instance<BattleConditionSetMstModel, BattleConditionSetMstRecord, int>(BattleConditionSetMstModel)
             .GetModelByKey(conditionSetMstId); // IBattleMstReader slot 0
@@ -219,7 +219,7 @@ export class BattleConditionUtils_ConditionSet {
             .map(id => new BattleConditionUtils_Condition().ctor$int(id)); // <>c.b__13_3
         return this;
     }
-    /** @rva 0x1859A60  public bool IsMatchConditionSet(Dictionary<int, bool> checkedConditionResults, BattleUnit selfUnit, BattleUnit actorUnit, BattleUnit mainTargetUnit, BattleUnit eachTargetUnit, List<BattleUnit> friendUnits, List<BattleUnit> opponentUnits, int friendSP, int opponentSP, ActBase act, ActiveSkillBase actorActiveSkill, AbilityEffectBase actorAbilityEffect, AffectedUnitNoticeBundle affectedUnitNoticeBundle, List<BattleUnit> affectedUnits, HashSet<string> friendAppliedSkillEffectTypes, HashSet<string> opponentAppliedSkillEffectTypes, ConditionUseType conditionUseType, GameDirectorBase gameDirector) { } */
+    /** @rva 0x1859EA0  public bool IsMatchConditionSet(Dictionary<int, bool> checkedConditionResults, BattleUnit selfUnit, BattleUnit actorUnit, BattleUnit mainTargetUnit, BattleUnit eachTargetUnit, List<BattleUnit> friendUnits, List<BattleUnit> opponentUnits, int friendSP, int opponentSP, ActBase act, ActiveSkillBase actorActiveSkill, AbilityEffectBase actorAbilityEffect, AffectedUnitNoticeBundle affectedUnitNoticeBundle, List<BattleUnit> affectedUnits, HashSet<string> friendAppliedSkillEffectTypes, HashSet<string> opponentAppliedSkillEffectTypes, ConditionUseType conditionUseType, GameDirectorBase gameDirector) { } */
     IsMatchConditionSet(checkedConditionResults: Dictionary<int, boolean>, selfUnit: BattleUnit, actorUnit: BattleUnit, mainTargetUnit: BattleUnit, eachTargetUnit: BattleUnit, friendUnits: List<BattleUnit>, opponentUnits: List<BattleUnit>, friendSP: int, opponentSP: int, act: ActBase, actorActiveSkill: ActiveSkillBase, actorAbilityEffect: AbilityEffectBase, affectedUnitNoticeBundle: AffectedUnitNoticeBundle, affectedUnits: List<BattleUnit>, friendAppliedSkillEffectTypes: HashSet<string>, opponentAppliedSkillEffectTypes: HashSet<string>, conditionUseType: ConditionUseType, gameDirector: GameDirectorBase): boolean {
         // try { ... } catch { return false; }: the function has a C++ EH try block (FH4 tryBlockMap) and a catch
         // continuation at 0x17ec4e7 (xor al, al -> epilogue). A condition that throws (e.g. Linq over the null notice
@@ -297,7 +297,7 @@ export class BattleConditionUtils_Condition {
     get_CompareValue(): string { return this._CompareValue; /* auto-property */ }
     /** @rva 0x73FF30  public void set_CompareValue(string value) { } */
     set_CompareValue(value: string): void { this._CompareValue = value; /* auto-property */ }
-    /** @rva 0x185B2F0  public int get_CompareValueInt() { } */
+    /** @rva 0x185B730  public int get_CompareValueInt() { } */
     get_CompareValueInt(): int {
         // isValueParsed is shared by the int/float/bool getters (game quirk: the first one parsed wins)
         if (!this.isValueParsed) {
@@ -307,7 +307,7 @@ export class BattleConditionUtils_Condition {
         }
         return this.compareValueInt;
     }
-    /** @rva 0x185B2B0  public float get_CompareValueFloat() { } */
+    /** @rva 0x185B6F0  public float get_CompareValueFloat() { } */
     get_CompareValueFloat(): float {
         if (!this.isValueParsed) {
             this.compareValueFloat = singleParse(this._CompareValue);
@@ -316,7 +316,7 @@ export class BattleConditionUtils_Condition {
         }
         return this.compareValueFloat;
     }
-    /** @rva 0x185B240  public bool get_CompareValueBool() { } */
+    /** @rva 0x185B680  public bool get_CompareValueBool() { } */
     get_CompareValueBool(): boolean {
         if (!this.isValueParsed) {
             this.compareValueBool = boolParse(this._CompareValue);
@@ -327,7 +327,7 @@ export class BattleConditionUtils_Condition {
     }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x185B0E0  public void .ctor(int conditionMstId) { } */
+    /** @rva 0x185B520  public void .ctor(int conditionMstId) { } */
     ctor$int(conditionMstId: int): this {
         const model = BattleMstReaderBase.get_Instance<BattleConditionMstModel, BattleConditionMstRecord, int>(BattleConditionMstModel)
             .GetModelByKey(conditionMstId); // IBattleMstReader slot 0
@@ -341,7 +341,7 @@ export class BattleConditionUtils_Condition {
         }
         return this;
     }
-    /** @rva 0x185A210  public bool IsMatchCondition(Dictionary<int, bool> checkedConditionResults, BattleUnit selfUnit, BattleUnit actorUnit, BattleUnit mainTargetUnit, BattleUnit eachTargetUnit, List<BattleUnit> friendUnits, List<BattleUnit> opponentUnits, int friendSP, int opponentSP, ActBase act, ActiveSkillBase actorActiveSkill, AbilityEffectBase actorAbilityEffect, AffectedUnitNoticeBundle affectedUnitNoticeBundle, List<BattleUnit> affectedUnits, HashSet<string> friendAppliedSkillEffectTypes, HashSet<string> opponentAppliedSkillEffectTypes, ConditionUseType conditionUseType, GameDirectorBase gameDirector) { } */
+    /** @rva 0x185A650  public bool IsMatchCondition(Dictionary<int, bool> checkedConditionResults, BattleUnit selfUnit, BattleUnit actorUnit, BattleUnit mainTargetUnit, BattleUnit eachTargetUnit, List<BattleUnit> friendUnits, List<BattleUnit> opponentUnits, int friendSP, int opponentSP, ActBase act, ActiveSkillBase actorActiveSkill, AbilityEffectBase actorAbilityEffect, AffectedUnitNoticeBundle affectedUnitNoticeBundle, List<BattleUnit> affectedUnits, HashSet<string> friendAppliedSkillEffectTypes, HashSet<string> opponentAppliedSkillEffectTypes, ConditionUseType conditionUseType, GameDirectorBase gameDirector) { } */
     IsMatchCondition(checkedConditionResults: Dictionary<int, boolean>, selfUnit: BattleUnit, actorUnit: BattleUnit, mainTargetUnit: BattleUnit, eachTargetUnit: BattleUnit, friendUnits: List<BattleUnit>, opponentUnits: List<BattleUnit>, friendSP: int, opponentSP: int, act: ActBase, actorActiveSkill: ActiveSkillBase, actorAbilityEffect: AbilityEffectBase, affectedUnitNoticeBundle: AffectedUnitNoticeBundle, affectedUnits: List<BattleUnit>, friendAppliedSkillEffectTypes: HashSet<string>, opponentAppliedSkillEffectTypes: HashSet<string>, conditionUseType: ConditionUseType, gameDirector: GameDirectorBase): boolean {
         // <>c__DisplayClass36_0: 0x10 selfUnit, 0x18 actorUnit, 0x20 mainTargetUnit
         if (checkedConditionResults.has(this._MstId)) {

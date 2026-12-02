@@ -24,7 +24,7 @@ export class AdditionalDamageAbilityEffect extends DamageAbilityEffectBase {
     damageBase: Decimal = Decimal.Zero;
     /** @rva 0x762B30 slot 9  protected override DamageBaseType get_DamageBaseType() { } */
     get_DamageBaseType(): DamageBaseType { return 1 as DamageBaseType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x1097640 slot 13  public override DamageCategory get_DamageCategory() { } */
+    /** @rva 0x1097990 slot 13  public override DamageCategory get_DamageCategory() { } */
     get_DamageCategory(): DamageCategory { return 7 as DamageCategory; /* asm: mov eax, 7; ret */ }
     /** @rva 0x73F0C0 slot 10  protected override bool get_IsIncreaseBreakedDamageReceiveRate() { } */
     get_IsIncreaseBreakedDamageReceiveRate(): boolean { return false; /* asm: xor al, al; ret */ }
@@ -32,7 +32,7 @@ export class AdditionalDamageAbilityEffect extends DamageAbilityEffectBase {
     get_IsGiveBreakPointDamage(): boolean { return false; /* asm: xor al, al; ret */ }
     /** @rva 0x73F0C0 slot 12  protected override bool get_IsConsumeRemainCountOnAttackHit() { } */
     get_IsConsumeRemainCountOnAttackHit(): boolean { return false; /* asm: xor al, al; ret */ }
-    /** @rva 0x1968D90  public void .ctor() { } */
+    /** @rva 0x19698C0  public void .ctor() { } */
     ctor(): this {
         super.ctor();
         this._TargetSide = 1 as AbilityEffectBase_TargetSideType;
@@ -43,7 +43,7 @@ export class AdditionalDamageAbilityEffect extends DamageAbilityEffectBase {
         this.breakedDamageReceiveRatio = 0;
         return this;
     }
-    /** @rva 0x1968C30  public void SetActiveSkillInfo(ActiveSkillBase attackSkill, TargetElementType attackElement, Decimal damageBase) { } */
+    /** @rva 0x1969760  public void SetActiveSkillInfo(ActiveSkillBase attackSkill, TargetElementType attackElement, Decimal damageBase) { } */
     SetActiveSkillInfo$3(attackSkill: ActiveSkillBase, attackElement: TargetElementType, damageBase: Decimal): void {
         if (attackSkill == null) return;
         this.skillMstId = attackSkill._Id;
@@ -57,7 +57,7 @@ export class AdditionalDamageAbilityEffect extends DamageAbilityEffectBase {
         else skillType = 1;
         this.skillType = skillType as SkillType;
     }
-    /** @rva 0x1968AD0  public void SelectTargets(List<BattleUnit> targetUnitList) { } */
+    /** @rva 0x1969600  public void SelectTargets(List<BattleUnit> targetUnitList) { } */
     SelectTargets$ListBattleUnit(targetUnitList: List<BattleUnit>): void {
         this._TargetUnitIdList = targetUnitList.map(unit => unit._Id); // <>c.b__13_0
     }

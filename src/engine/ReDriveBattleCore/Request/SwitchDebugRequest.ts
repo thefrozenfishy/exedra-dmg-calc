@@ -13,7 +13,7 @@ export class SwitchDebugRequest extends RequestBase {
     _DebugOptions: any /* OptionBase */[] = null!;
     get IsActive(): boolean { return this.get_IsActive(); }
     get DebugOptions(): any /* OptionBase */[] { return this.get_DebugOptions(); }
-    /** @rva 0xE0BFA0 slot 4  public override RequestType get_RequestType() { } */
+    /** @rva 0xE0C2F0 slot 4  public override RequestType get_RequestType() { } */
     get_RequestType(): RequestType { return 6 as RequestType; /* asm: mov eax, 6; ret */ }
     /** @rva 0x739A80  public bool get_IsActive() { } */
     get_IsActive(): boolean { return this._IsActive; /* auto-property */ }

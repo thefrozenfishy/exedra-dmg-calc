@@ -21,15 +21,15 @@ export abstract class VortexUnitStateBase extends ReceiveSlipDamageUnitStateBase
     set RemainAttackCount(v: int) { this.set_RemainAttackCount(v); }
     get StateIconNumber(): int { return this.get_StateIconNumber(); }
     get IsShowZeroIfZero(): boolean { return this.get_IsShowZeroIfZero(); }
-    /** @rva 0x1641530 slot 7  public override string get_IconName() { } */
+    /** @rva 0x1641950 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "vortex";
     }
-    /** @rva 0x1641500 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1641920 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_statehit_002";
     }
-    /** @rva 0x1641560 slot 33  public override string get_SlipDamageVisualEffectName() { } */
+    /** @rva 0x1641980 slot 33  public override string get_SlipDamageVisualEffectName() { } */
     get_SlipDamageVisualEffectName(): string {
         return "eff_cmn_act_state_whirlpool_001";
     }
@@ -47,19 +47,19 @@ export abstract class VortexUnitStateBase extends ReceiveSlipDamageUnitStateBase
     get_StateIconNumber(): int { return this._RemainAttackCount; /* asm: mov eax, dword ptr [rcx + 0xa0]; ret */ }
     /** @rva 0x73F0C0 slot 39  public bool get_IsShowZeroIfZero() { } */
     get_IsShowZeroIfZero(): boolean { return false; /* asm: xor al, al; ret */ }
-    /** @rva 0x1626630  protected void .ctor() { } */
+    /** @rva 0x1626A50  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1641340  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1641760  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpdateableEffectValue = f32(info._EffectValue1);
         this._RemainAttackCount = info._EffectValue2;
         return this;
     }
-    /** @rva 0x1641410 slot 36  public override float GetSlipDamageValue(BattleUnit attackUnit, BattleUnit defenseUnit, BattleType battleType, bool isImmediately) { } */
+    /** @rva 0x1641830 slot 36  public override float GetSlipDamageValue(BattleUnit attackUnit, BattleUnit defenseUnit, BattleType battleType, bool isImmediately) { } */
     GetSlipDamageValue(attackUnit: BattleUnit, defenseUnit: BattleUnit, battleType: BattleType, isImmediately: boolean): float {
         const damageBase = this._DamageBase;
         this._ShouldBeRemovedNow = true;

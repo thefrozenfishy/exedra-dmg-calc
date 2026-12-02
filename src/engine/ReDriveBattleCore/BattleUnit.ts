@@ -247,7 +247,7 @@ export class BattleUnit {
     get_BP(): int { return this._BP; /* auto-property */ }
     /** @rva 0x8AB2A0  public void set_BP(int value) { } */
     set_BP(value: int): void { this._BP = value; /* auto-property */ }
-    /** @rva 0x13FA230  public int get_InitialHP() { } */
+    /** @rva 0x13FA5E0  public int get_InitialHP() { } */
     get_InitialHP(): int { return this.BattleParameter.HP; }
     /** @rva 0x767DA0  public int get_MaxEP() { } */
     get_MaxEP(): int { return this._MaxEP; /* auto-property */ }
@@ -257,31 +257,31 @@ export class BattleUnit {
     get_MaxBP(): int { return this._MaxBP; /* auto-property */ }
     /** @rva 0x90A840  public void set_MaxBP(int value) { } */
     set_MaxBP(value: int): void { this._MaxBP = value; /* auto-property */ }
-    /** @rva 0x13FA110  public int get_ATK() { } */
+    /** @rva 0x13FA4C0  public int get_ATK() { } */
     get_ATK(): int { return this.BattleParameter.ATK; }
-    /** @rva 0x13FA210  public int get_DEF() { } */
+    /** @rva 0x13FA5C0  public int get_DEF() { } */
     get_DEF(): int { return this.BattleParameter.DEF; }
-    /** @rva 0x13FA1F0  public int get_CTR() { } */
+    /** @rva 0x13FA5A0  public int get_CTR() { } */
     get_CTR(): int { return this.BattleParameter.CTR; }
-    /** @rva 0x13FA1D0  public int get_CTD() { } */
+    /** @rva 0x13FA580  public int get_CTD() { } */
     get_CTD(): int { return this.BattleParameter.CTD; }
-    /** @rva 0x13FA2F0  public int get_Speed() { } */
+    /** @rva 0x13FA6A0  public int get_Speed() { } */
     get_Speed(): int { return this.BattleParameter.Speed; }
-    /** @rva 0x13FA270  public bool get_IsDead() { } */
+    /** @rva 0x13FA620  public bool get_IsDead() { } */
     get_IsDead(): boolean {
         if (0 < this.HP) return false;
         return this.CurrentHpGaugeCount < 2;
     }
-    /** @rva 0x13FA290  public bool get_IsDying() { } */
+    /** @rva 0x13FA640  public bool get_IsDying() { } */
     get_IsDying(): boolean {
         if (this.HP !== 1) return false;
         return this.CurrentHpGaugeCount < 2;
     }
-    /** @rva 0x13FA060  public void add_onAliveStateChanged(Action<BattleUnit> value) { } */
+    /** @rva 0x13FA410  public void add_onAliveStateChanged(Action<BattleUnit> value) { } */
     add_onAliveStateChanged(value: (a0: BattleUnit) => void): void {
         this.onAliveStateChanged = Delegate.Combine(this.onAliveStateChanged, value)!;
     }
-    /** @rva 0x13FA310  public void remove_onAliveStateChanged(Action<BattleUnit> value) { } */
+    /** @rva 0x13FA6C0  public void remove_onAliveStateChanged(Action<BattleUnit> value) { } */
     remove_onAliveStateChanged(value: (a0: BattleUnit) => void): void {
         this.onAliveStateChanged = Delegate.Remove(this.onAliveStateChanged, value)!;
     }
@@ -289,15 +289,15 @@ export class BattleUnit {
     get_SkillSet(): BattleUnitSkillSet { return this._SkillSet; /* auto-property */ }
     /** @rva 0x73FA00  public void set_SkillSet(BattleUnitSkillSet value) { } */
     set_SkillSet(value: BattleUnitSkillSet): void { this._SkillSet = value; /* auto-property */ }
-    /** @rva 0x13FA130  public ActiveSkill[] get_ActiveSkills() { } */
+    /** @rva 0x13FA4E0  public ActiveSkill[] get_ActiveSkills() { } */
     get_ActiveSkills(): ActiveSkill[] {
         return this.SkillSet?.ActiveSkills ?? []; // `?? new ActiveSkill[0]`
     }
-    /** @rva 0x13FA2E0  public SpecialAttack get_SpecialAttack() { } */
+    /** @rva 0x13FA690  public SpecialAttack get_SpecialAttack() { } */
     get_SpecialAttack(): SpecialAttack { return this.SkillSet?.SpecialAttack ?? null!; }
-    /** @rva 0x13FA2D0  public NormalAttack get_NormalAttack() { } */
+    /** @rva 0x13FA680  public NormalAttack get_NormalAttack() { } */
     get_NormalAttack(): NormalAttack { return this.SkillSet?.NormalAttack ?? null!; }
-    /** @rva 0x13FA180  public AdditionalSkill[] get_AdditionalSkills() { } */
+    /** @rva 0x13FA530  public AdditionalSkill[] get_AdditionalSkills() { } */
     get_AdditionalSkills(): AdditionalSkill[] { return this.SkillSet?.AdditionalSkills ?? []; /* ?? Array.Empty<AdditionalSkill>() */ }
     /** @rva 0x73F910  public PassiveSkill[] get_PassiveSkills() { } */
     get_PassiveSkills(): PassiveSkill[] { return this._PassiveSkills; /* auto-property */ }
@@ -327,25 +327,25 @@ export class BattleUnit {
     get_BreakedDamageReceiveRate(): int { return this._BreakedDamageReceiveRate; /* auto-property */ }
     /** @rva 0x90AD50  public void set_BreakedDamageReceiveRate(int value) { } */
     set_BreakedDamageReceiveRate(value: int): void { this._BreakedDamageReceiveRate = value; /* auto-property */ }
-    /** @rva 0xCB8FB0  private void set_MaxOverBreakBonusValue(float value) { } */
+    /** @rva 0xCB9300  private void set_MaxOverBreakBonusValue(float value) { } */
     set_MaxOverBreakBonusValue(value: float): void { this._MaxOverBreakBonusValue = value; /* auto-property */ }
-    /** @rva 0xCB8FA0  public float get_MaxOverBreakBonusValue() { } */
+    /** @rva 0xCB92F0  public float get_MaxOverBreakBonusValue() { } */
     get_MaxOverBreakBonusValue(): float { return this._MaxOverBreakBonusValue; /* auto-property */ }
     /** @rva 0x816800  private void set_OverBreakBonusValue(float value) { } */
     set_OverBreakBonusValue(value: float): void { this._OverBreakBonusValue = value; /* auto-property */ }
     /** @rva 0x8167E0  public float get_OverBreakBonusValue() { } */
     get_OverBreakBonusValue(): float { return this._OverBreakBonusValue; /* auto-property */ }
-    /** @rva 0x13FA260  public bool get_IsCharacter() { } */
+    /** @rva 0x13FA610  public bool get_IsCharacter() { } */
     get_IsCharacter(): boolean { return this.isCharacter; /* asm: movzx eax, byte ptr [rcx + 0x84]; ret */ }
-    /** @rva 0x13FA250  public bool get_IsCharacterFigure() { } */
+    /** @rva 0x13FA600  public bool get_IsCharacterFigure() { } */
     get_IsCharacterFigure(): boolean { return this.isCharacterFigure; /* asm: movzx eax, byte ptr [rcx + 0x85]; ret */ }
-    /** @rva 0x13FA2C0  public bool get_IsNoVisualDeath() { } */
+    /** @rva 0x13FA670  public bool get_IsNoVisualDeath() { } */
     get_IsNoVisualDeath(): boolean { return this.isNoVisualDeath; /* asm: movzx eax, byte ptr [rcx + 0x86]; ret */ }
-    /** @rva 0x13FA2B0  public bool get_IsEnemy() { } */
+    /** @rva 0x13FA660  public bool get_IsEnemy() { } */
     get_IsEnemy(): boolean { return !this.isCharacter; }
-    /** @rva 0xA0A030  public int get_TurnNum() { } */
+    /** @rva 0xA09F60  public int get_TurnNum() { } */
     get_TurnNum(): int { return this._TurnNum; /* auto-property */ }
-    /** @rva 0xA0A060  public void set_TurnNum(int value) { } */
+    /** @rva 0xA09F90  public void set_TurnNum(int value) { } */
     set_TurnNum(value: int): void { this._TurnNum = value; /* auto-property */ }
     /** @rva 0x740DA0  public BattleConditionUtils.ConditionCheckDataBundle get_ActiveConditionCheckDataBundle() { } */
     get_ActiveConditionCheckDataBundle(): BattleConditionUtils_ConditionCheckDataBundle { return this.activeConditionCheckDataBundle; /* asm: mov rax, qword ptr [rcx + 0x90]; ret */ }
@@ -355,13 +355,13 @@ export class BattleUnit {
     set_EnemyConditionAndActionController(value: EnemyConditionAndActionController): void { this._EnemyConditionAndActionController = value; /* auto-property */ }
     /** @rva 0x86D850  public int get_InitialHpGaugeCount() { } */
     get_InitialHpGaugeCount(): int { return this._InitialHpGaugeCount; /* auto-property */ }
-    /** @rva 0xA0A080  public void set_InitialHpGaugeCount(int value) { } */
+    /** @rva 0xA09FB0  public void set_InitialHpGaugeCount(int value) { } */
     set_InitialHpGaugeCount(value: int): void { this._InitialHpGaugeCount = value; /* auto-property */ }
-    /** @rva 0xA0A040  public int get_CurrentHpGaugeCount() { } */
+    /** @rva 0xA09F70  public int get_CurrentHpGaugeCount() { } */
     get_CurrentHpGaugeCount(): int { return this._CurrentHpGaugeCount; /* auto-property */ }
-    /** @rva 0xA0A070  public void set_CurrentHpGaugeCount(int value) { } */
+    /** @rva 0xA09FA0  public void set_CurrentHpGaugeCount(int value) { } */
     set_CurrentHpGaugeCount(value: int): void { this._CurrentHpGaugeCount = value; /* auto-property */ }
-    /** @rva 0x13F8DC0  public void .ctor() { } */
+    /** @rva 0x13F9170  public void .ctor() { } */
     ctor(): this {
         // field initializers
         this._Condition = new UnitCondition().ctor();
@@ -371,7 +371,7 @@ export class BattleUnit {
         this._TurnNum = 1;
         return this;
     }
-    /** @rva 0x13F9980  public void .ctor(int id, int mstId, BattleUnit.TeamType team, CharacterParameter parameter, int positionId, int[] activeSkillMstIds, int specialAttackMstId, int normalAttackMstId, PassiveSkillInfo[] passiveSkillInfos) { } */
+    /** @rva 0x13F9D30  public void .ctor(int id, int mstId, BattleUnit.TeamType team, CharacterParameter parameter, int positionId, int[] activeSkillMstIds, int specialAttackMstId, int normalAttackMstId, PassiveSkillInfo[] passiveSkillInfos) { } */
     ctor$int_int_TeamType_CharacterParameter_int_int_int_int_PassiveSkillInfo(id: int, mstId: int, team: BattleUnit_TeamType, parameter: CharacterParameter, positionId: int, activeSkillMstIds: int[], specialAttackMstId: int, normalAttackMstId: int, passiveSkillInfos: PassiveSkillInfo[]): this {
         this.ctor(); // field initializers
         this._Id = id;
@@ -415,7 +415,7 @@ export class BattleUnit {
         this.isCharacterFigure = true; // asm writes the word 0x101 over isCharacter + isCharacterFigure
         return this;
     }
-    /** @rva 0x13F89B0  public void .ctor(int id, int mstId, BattleUnit.TeamType team, BattleParameter parameter, BattleUnitSkillSet skillSet, PassiveSkill[] passiveSkills, int positionId) { } */
+    /** @rva 0x13F8D60  public void .ctor(int id, int mstId, BattleUnit.TeamType team, BattleParameter parameter, BattleUnitSkillSet skillSet, PassiveSkill[] passiveSkills, int positionId) { } */
     ctor$int_int_TeamType_BattleParameter_BattleUnitSkillSet_PassiveSkill_int(id: int, mstId: int, team: BattleUnit_TeamType, parameter: BattleParameter, skillSet: BattleUnitSkillSet, passiveSkills: PassiveSkill[], positionId: int): this {
         this.ctor(); // field initializers
         this._BattleParameter = parameter;
@@ -442,7 +442,7 @@ export class BattleUnit {
         this.isCharacterFigure = true; // word 0x101
         return this;
     }
-    /** @rva 0x13F8ED0  public void .ctor(int id, int questEnemyAppearanceMstId, int position) { } */
+    /** @rva 0x13F9280  public void .ctor(int id, int questEnemyAppearanceMstId, int position) { } */
     ctor$int_int_int(id: int, questEnemyAppearanceMstId: int, position: int): this {
         this.ctor(); // field initializers
         const mst = BattleMstReaderBase.get_Instance<QuestEnemyAppearanceMstModel, QuestEnemyAppearanceMstRecord, int>(QuestEnemyAppearanceMstModel).GetModelByKey(questEnemyAppearanceMstId); // DisplayClass135_0.mst
@@ -498,7 +498,7 @@ export class BattleUnit {
         }
         return this;
     }
-    /** @rva 0x13F36E0  public static PassiveSkill[] GetPassiveSkills(BattleUnit unit, PassiveSkillInfo[] passiveSkillInfos) { } */
+    /** @rva 0x13F3A90  public static PassiveSkill[] GetPassiveSkills(BattleUnit unit, PassiveSkillInfo[] passiveSkillInfos) { } */
     static GetPassiveSkills(unit: BattleUnit, passiveSkillInfos: PassiveSkillInfo[]): PassiveSkill[] {
         if (passiveSkillInfos == null) return []; // Array.Empty<PassiveSkill>()
         return passiveSkillInfos.map(info => { // DisplayClass136_0.<GetPassiveSkills>b__0
@@ -512,7 +512,7 @@ export class BattleUnit {
             return new PassiveSkill().ctor$PassiveSkillMstModel_ListPassiveSkillDetailMstModel_AbilitySourceType(mst, details, source); // inlined
         }).filter((ps): ps is PassiveSkill => ps != null); // <GetPassiveSkills>b__136_1
     }
-    /** @rva 0x13F2A40  private static AdditionalSkill[] GetAdditionalSkills(PassiveSkill[] passiveSkills, ActiveSkillBase[] activeSkills, SpecialAttack specialAttack, NormalAttack normalAttack) { } */
+    /** @rva 0x13F2DF0  private static AdditionalSkill[] GetAdditionalSkills(PassiveSkill[] passiveSkills, ActiveSkillBase[] activeSkills, SpecialAttack specialAttack, NormalAttack normalAttack) { } */
     static GetAdditionalSkills(passiveSkills: PassiveSkill[], activeSkills: ActiveSkillBase[], specialAttack: SpecialAttack, normalAttack: NormalAttack): AdditionalSkill[] {
         const list: AdditionalSkill[] = [];
         for (const effect of passiveSkills.flatMap(ps => ps.launcher.AbilityEffectList)) { // SelectMany(<GetAdditionalSkills>b__137_1)
@@ -527,7 +527,7 @@ export class BattleUnit {
         // all.Where(<GetAdditionalSkills>b__137_0: skill != null) is built and never enumerated in 3.19.0 (no effect).
         return [...list];
     }
-    /** @rva 0x13F6E40  private static ActiveSkillBase[] GetSwitchableSkills(PassiveSkill[] passiveSkills, int activeSkillLevel, int normalAttackLevel) { } */
+    /** @rva 0x13F71F0  private static ActiveSkillBase[] GetSwitchableSkills(PassiveSkill[] passiveSkills, int activeSkillLevel, int normalAttackLevel) { } */
     static GetSwitchableSkills(passiveSkills: PassiveSkill[], activeSkillLevel: int, normalAttackLevel: int): ActiveSkillBase[] {
         const list: ActiveSkillBase[] = [];
         for (const effect of passiveSkills.flatMap(ps => ps.launcher.AbilityEffectList)) { // SelectMany(<GetSwitchableSkills>b__138_0)
@@ -543,7 +543,7 @@ export class BattleUnit {
         }
         return [...list];
     }
-    /** @rva 0x13F6A30  private static ActiveSkillBase[] GetStepUpSkills(PassiveSkill[] passiveSkills, int activeSkillLevel) { } */
+    /** @rva 0x13F6DE0  private static ActiveSkillBase[] GetStepUpSkills(PassiveSkill[] passiveSkills, int activeSkillLevel) { } */
     static GetStepUpSkills(passiveSkills: PassiveSkill[], activeSkillLevel: int): ActiveSkillBase[] {
         const c = { seen: new Set<int>(), list: [] as ActiveSkillBase[] }; // <>c__DisplayClass139_0
         for (const effect of passiveSkills.flatMap(ps => ps.launcher.AbilityEffectList)) { // SelectMany(<>c.b__139_1)
@@ -554,58 +554,58 @@ export class BattleUnit {
         }
         return [...c.list];
     }
-    /** @rva 0x13F7F00  public void SetActiveConditionCheckDataBundle(GameDirectorBase gameDirector) { } */
+    /** @rva 0x13F82B0  public void SetActiveConditionCheckDataBundle(GameDirectorBase gameDirector) { } */
     SetActiveConditionCheckDataBundle(gameDirector: GameDirectorBase): void {
         const bundle = new BattleConditionUtils_ConditionCheckDataBundle().ctor();
         bundle._GameDirector = gameDirector;
         bundle._SelfUnit = this;
         this.activeConditionCheckDataBundle = bundle;
     }
-    /** @rva 0x13F7CB0  public bool IsSpecialAttackPointMax() { } */
+    /** @rva 0x13F8060  public bool IsSpecialAttackPointMax() { } */
     IsSpecialAttackPointMax(): boolean {
         if (0 < this.MaxBP) return this.MaxBP <= this.BP;
         if (this.MaxEP < 1) return false;
         return this.MaxEP <= this.EP;
     }
-    /** @rva 0x13F7C20  public bool IsMatch(TargetElementType targetElement) { } */
+    /** @rva 0x13F7FD0  public bool IsMatch(TargetElementType targetElement) { } */
     IsMatch$TargetElementType(targetElement: TargetElementType): boolean {
         if (targetElement === 0) return true;
         const p = this.BattleParameter;
         if (p instanceof CharacterParameter) return p.Element === targetElement;
         return false;
     }
-    /** @rva 0x13F7B90  public bool IsMatch(TargetRoleType targetRole) { } */
+    /** @rva 0x13F7F40  public bool IsMatch(TargetRoleType targetRole) { } */
     IsMatch$TargetRoleType(targetRole: TargetRoleType): boolean {
         if (targetRole === 0) return true;
         const p = this.BattleParameter;
         if (p instanceof CharacterParameter) return p.Role === targetRole;
         return false;
     }
-    /** @rva 0x13F1FD0  public void AddHP(int hp) { } */
+    /** @rva 0x13F2380  public void AddHP(int hp) { } */
     AddHP(hp: int): void {
         const wasDead = this.HP < 1 ? this.CurrentHpGaugeCount < 2 : false; // IsDead (inlined)
         this._HP = clamp(hp + this.HP, 0, this.MaxHP);
         const isDead = this.HP < 1 ? this.CurrentHpGaugeCount < 2 : false;
         if (wasDead !== isDead) this.onAliveStateChanged?.(this);
     }
-    /** @rva 0x13F8080  public void SetHP(int hp) { } */
+    /** @rva 0x13F8430  public void SetHP(int hp) { } */
     SetHP(hp: int): void {
         const wasDead = this.HP < 1 ? this.CurrentHpGaugeCount < 2 : false;
         this._HP = clamp(hp, 0, this.MaxHP);
         const isDead = this.HP < 1 ? this.CurrentHpGaugeCount < 2 : false;
         if (wasDead !== isDead) this.onAliveStateChanged?.(this);
     }
-    /** @rva 0x13F1F50  public void AddEP(int ep) { } */
+    /** @rva 0x13F2300  public void AddEP(int ep) { } */
     AddEP(ep: int): void { this._EP = clamp(this.EP + ep, 0, this.MaxEP); }
-    /** @rva 0x13F8010  public void SetEP(int ep) { } */
+    /** @rva 0x13F83C0  public void SetEP(int ep) { } */
     SetEP(ep: int): void { this._EP = clamp(ep, 0, this.MaxEP); }
-    /** @rva 0x13F1E20  public void AddBP(int bp) { } */
+    /** @rva 0x13F21D0  public void AddBP(int bp) { } */
     AddBP(bp: int): void { this._BP = clamp(this.BP + bp, 0, this.MaxBP); }
-    /** @rva 0x13F7FA0  public void SetBP(int bp) { } */
+    /** @rva 0x13F8350  public void SetBP(int bp) { } */
     SetBP(bp: int): void { this._BP = clamp(bp, 0, this.MaxBP); }
-    /** @rva 0x13F2430  public float CalculationHpRate() { } */
+    /** @rva 0x13F27E0  public float CalculationHpRate() { } */
     CalculationHpRate(): float { return f32(f32(this.HP * 100) / this.MaxHP); /* asm: (float)HP * 100f / (float)MaxHP */ }
-    /** @rva 0x13F2130  public int Attack(BattleUnit target, int damage, GameDirectorBase gameDirector) { } */
+    /** @rva 0x13F24E0  public int Attack(BattleUnit target, int damage, GameDirectorBase gameDirector) { } */
     Attack(target: BattleUnit, damage: int, gameDirector: GameDirectorBase): int {
         if (!target.isCharacter) {
             if (gameDirector instanceof SoloRaidGameDirector) {
@@ -624,7 +624,7 @@ export class BattleUnit {
         target.AddHP(-damage);
         return hp - target.HP;
     }
-    /** @rva 0x13F8240  private void UpdateCountdownCancelTotalDamage(BattleUnit target, int damage, GameDirectorBase gameDirector) { } */
+    /** @rva 0x13F85F0  private void UpdateCountdownCancelTotalDamage(BattleUnit target, int damage, GameDirectorBase gameDirector) { } */
     UpdateCountdownCancelTotalDamage(target: BattleUnit, damage: int, gameDirector: GameDirectorBase): void {
         if (target.isCharacter || gameDirector == null) return;
         if (!(gameDirector instanceof SoloRaidGameDirector)) return;
@@ -633,12 +633,12 @@ export class BattleUnit {
         else cancel = target.Condition.StateList.some(state => state instanceof CountdownStartUnitState); // <UpdateCountdownCancelTotalDamage>b__151_0
         if (cancel) gameDirector.AddCancelTotalDamage(damage); // tail call 0x14a6ce0 (Ghidra inlined it)
     }
-    /** @rva 0x13F2400  public int AttacksToNearDeath(BattleUnit target, int damage, GameDirectorBase gameDirector) { } */
+    /** @rva 0x13F27B0  public int AttacksToNearDeath(BattleUnit target, int damage, GameDirectorBase gameDirector) { } */
     AttacksToNearDeath(target: BattleUnit, damage: int, gameDirector: GameDirectorBase): int {
         if (target.HP <= damage) damage = target.HP - 1;
         return this.Attack(target, damage, gameDirector);
     }
-    /** @rva 0x13F8440  private void UpdateParameter() { } */
+    /** @rva 0x13F87F0  private void UpdateParameter() { } */
     UpdateParameter(): void {
         let maxHp: Decimal = Decimal.fromInt(this.BattleParameter.HP);
         for (const state of this.Condition.StateList) {
@@ -662,37 +662,37 @@ export class BattleUnit {
             this.AddHP(recover);
         }
     }
-    /** @rva 0x13F7EC0  public void Refresh() { } */
+    /** @rva 0x13F8270  public void Refresh() { } */
     Refresh(): void {
         this.Condition.Refresh(this);
         this.UpdateParameter(); // inlined
     }
-    /** @rva 0x13F7B20  public bool IsMainTargetEnemy() { } */
+    /** @rva 0x13F7ED0  public bool IsMainTargetEnemy() { } */
     IsMainTargetEnemy(): boolean {
         const p = this.BattleParameter;
         if (p instanceof QuestEnemyAppearanceParameter) return p.IsMainTargetEnemy;
         return false;
     }
-    /** @rva 0x13F7E70  public void PassingTurn(int turnNum) { } */
+    /** @rva 0x13F8220  public void PassingTurn(int turnNum) { } */
     PassingTurn(turnNum: int): void {
         this.Condition.PassingTurn(turnNum, this);
         this.Condition.Refresh(this);
         this.UpdateParameter();
         this._TurnNum = this.TurnNum + 1;
     }
-    /** @rva 0x13F8980  public float UpdateTurnGaugeBySpeed() { } */
+    /** @rva 0x13F8D30  public float UpdateTurnGaugeBySpeed() { } */
     UpdateTurnGaugeBySpeed(): float {
         return this.TurnGauge.SetSpeedAndUpdateGaugeValue(this.GetProcessedSpeed()); // tail call 0x15cf110 (Ghidra inlined it)
     }
-    /** @rva 0x13F2460  public float GetAbnormalParryRate(UnitStateBase state) { } */
+    /** @rva 0x13F2810  public float GetAbnormalParryRate(UnitStateBase state) { } */
     GetAbnormalParryRate$UnitStateBase(state: UnitStateBase): float {
         return clamp(f32(this.GetAbnormalParryRatio$UnitStateBase(state) / 100), 0, 1); // Ratio inlined
     }
-    /** @rva 0x13F2600  public float GetAbnormalParryRate(Type stateType) { } */
+    /** @rva 0x13F29B0  public float GetAbnormalParryRate(Type stateType) { } */
     GetAbnormalParryRate$Type(stateType: Type): float {
         return clamp(f32(this.GetAbnormalParryRatio$Type(stateType) / 100), 0, 1);
     }
-    /** @rva 0x13F27A0  private float GetAbnormalParryRatio(UnitStateBase state) { } */
+    /** @rva 0x13F2B50  private float GetAbnormalParryRatio(UnitStateBase state) { } */
     GetAbnormalParryRatio$UnitStateBase(state: UnitStateBase): float {
         let ratio = 0;
         const p = this.BattleParameter;
@@ -702,7 +702,7 @@ export class BattleUnit {
         }
         return ratio;
     }
-    /** @rva 0x13F28F0  private float GetAbnormalParryRatio(Type stateType) { } */
+    /** @rva 0x13F2CA0  private float GetAbnormalParryRatio(Type stateType) { } */
     GetAbnormalParryRatio$Type(stateType: Type): float {
         let ratio = 0;
         const p = this.BattleParameter;
@@ -714,7 +714,7 @@ export class BattleUnit {
     }
     /** @rva 0x90AD50  public void SetBreakedDamageReceiveRate(int rate) { } */
     SetBreakedDamageReceiveRate(rate: int): void { this._BreakedDamageReceiveRate = rate; /* asm: mov dword ptr [rcx + 0x80], edx; ret */ }
-    /** @rva 0x13F1EA0  public ValueTuple<bool, int> AddBreakedDamageReceiveRate(int rate) { } */
+    /** @rva 0x13F2250  public ValueTuple<bool, int> AddBreakedDamageReceiveRate(int rate) { } */
     AddBreakedDamageReceiveRate(rate: int): [boolean, int] {
         const before = this.BreakedDamageReceiveRate;
         rate = rate + before;
@@ -723,12 +723,12 @@ export class BattleUnit {
         if (max <= rate) this._BreakedDamageReceiveRate = max;
         return [max <= rate && before < max, this.BreakedDamageReceiveRate - before];
     }
-    /** @rva 0x13F6950  public List<IRequiredStateForDecide> GetStateListForDecide() { } */
+    /** @rva 0x13F6D00  public List<IRequiredStateForDecide> GetStateListForDecide() { } */
     GetStateListForDecide(): List<IRequiredStateForDecide> {
         return this.Condition.StateList.filter(state => this.$GetStateListForDecide$b__173_0(state))
             .filter(s => isImpl(s, "IRequiredStateForDecide")) as unknown as IRequiredStateForDecide[]; // OfType
     }
-    /** @rva 0x13F35E0  public float GetInitialDamageBaseParamValue(DamageBaseType damageBaseType) { } */
+    /** @rva 0x13F3990  public float GetInitialDamageBaseParamValue(DamageBaseType damageBaseType) { } */
     GetInitialDamageBaseParamValue(damageBaseType: DamageBaseType): float {
         switch (damageBaseType) {
             case 1: return this.BattleParameter.ATK;
@@ -756,19 +756,19 @@ export class BattleUnit {
         }
         return false;
     }
-    /** @rva 0x13F7AA0  public int GetUniqueZoneUnitStatePatternId() { } */
+    /** @rva 0x13F7E50  public int GetUniqueZoneUnitStatePatternId() { } */
     GetUniqueZoneUnitStatePatternId(): int {
         const s = this.Condition.StateList.find(x => x instanceof UniqueZoneUnitState) as UniqueZoneUnitState | undefined;
         return s != null ? s.UniqueStatePatternMstId : 0; // field 0x90
     }
     /** @rva 0x7C56C0  public int get_QuestEnemyAppearanceMstId() { } */
     get_QuestEnemyAppearanceMstId(): int { return this.serializedEnemyParameterMstId; /* asm: mov eax, dword ptr [rcx + 0xb0]; ret */ }
-    /** @rva 0x13F7E40  public void OnSerializing(StreamingContext _) { } */
+    /** @rva 0x13F81F0  public void OnSerializing(StreamingContext _) { } */
     OnSerializing(_: any): void {
         if (this.serializedEnemyParameterMstId !== 0) return;
         this.serializeBattleParameter = this.BattleParameter;
     }
-    /** @rva 0x13F7CE0  public void OnDeserialized(StreamingContext _) { } */
+    /** @rva 0x13F8090  public void OnDeserialized(StreamingContext _) { } */
     OnDeserialized(_: any): void {
         if (this.serializedEnemyParameterMstId === 0) {
             this._BattleParameter = this.serializeBattleParameter;
@@ -779,25 +779,25 @@ export class BattleUnit {
         this._BattleParameter = new QuestEnemyAppearanceParameter().ctor$QuestEnemyAppearanceMstModel_BreakMstModel(mst, breakMst);
         // (the call list also has GetPassiveSkills; Ghidra's body ends before it: re-check when deserialization is used)
     }
-    /** @rva 0x13F2450  public void ClearOverBreak() { } */
+    /** @rva 0x13F2800  public void ClearOverBreak() { } */
     ClearOverBreak(): void {
         this._OverBreakBonusValue = 0; // one 8-byte store over 0x84/0x88
         this._MaxOverBreakBonusValue = 0;
     }
-    /** @rva 0xCB8FB0  public void AddMaxOverBreakBonus(float maxValue) { } */
+    /** @rva 0xCB9300  public void AddMaxOverBreakBonus(float maxValue) { } */
     AddMaxOverBreakBonus(maxValue: float): void { this._MaxOverBreakBonusValue = maxValue; /* folded with set_MaxOverBreakBonusValue: a plain store */ }
-    /** @rva 0x13F20A0  public void AddOverBreakBonus(float value) { } */
+    /** @rva 0x13F2450  public void AddOverBreakBonus(float value) { } */
     AddOverBreakBonus(value: float): void {
         this._OverBreakBonusValue = Math.min(f32(this._OverBreakBonusValue + value), this._MaxOverBreakBonusValue); // Math.Min(float, float)
     }
-    /** @rva 0x13F7270  public float GetTotalEffectHitRate(UnitStateBase targetState) { } */
+    /** @rva 0x13F7620  public float GetTotalEffectHitRate(UnitStateBase targetState) { } */
     GetTotalEffectHitRate(targetState: UnitStateBase): float {
         let rate = 0;
         if (targetState.Direction === 1) rate = f32(this.GetProcessedEffectHitRate() + 0);
         if (targetState instanceof AbnormalUnitStateBase) rate = f32(rate + f32(this.GetAllAbnormalHitRate() / 100));
         return Math.max(f32(rate + 1), 0); // Math.Max(rate + 1f, 0f)
     }
-    /** @rva 0x13F2FE0  public float GetAllAbnormalHitRate() { } */
+    /** @rva 0x13F3390  public float GetAllAbnormalHitRate() { } */
     GetAllAbnormalHitRate(): float {
         let rate = 0;
         for (const state of this.Condition.StateList) {
@@ -814,14 +814,14 @@ export class BattleUnit {
         }
         return rate;
     }
-    /** @rva 0x13F73B0  public float GetTotalEffectParryRate(UnitStateBase targetState) { } */
+    /** @rva 0x13F7760  public float GetTotalEffectParryRate(UnitStateBase targetState) { } */
     GetTotalEffectParryRate(targetState: UnitStateBase): float {
         let rate = 0;
         if (targetState.Direction === 1) rate = f32(this.GetProcessedEffectParryRate() + 0);
         rate = f32(1 - rate);
         return rate < 0 ? 0 : 1 < rate ? 1 : rate;
     }
-    /** @rva 0x13F7470  public float GetTotalSecondaryEffectParryRate(UnitStateBase targetState) { } */
+    /** @rva 0x13F7820  public float GetTotalSecondaryEffectParryRate(UnitStateBase targetState) { } */
     GetTotalSecondaryEffectParryRate$UnitStateBase(targetState: UnitStateBase): float {
         let rate = 0;
         if (targetState instanceof StunUnitState) rate = f32(f32(this.Condition.RepeatStunParryRate / 100) + 0);
@@ -832,7 +832,7 @@ export class BattleUnit {
         rate = f32(1 - rate);
         return 0 <= rate ? (rate <= 1 ? rate : 1) : 0;
     }
-    /** @rva 0x13F7750  public float GetTotalSecondaryEffectParryRate(Type targetStateType) { } */
+    /** @rva 0x13F7B00  public float GetTotalSecondaryEffectParryRate(Type targetStateType) { } */
     GetTotalSecondaryEffectParryRate$Type(targetStateType: Type): float {
         let rate = 0;
         // typeof(IDebuff).IsAssignableFrom(targetStateType) is evaluated and discarded in 3.19.0 (no effect)
@@ -844,7 +844,7 @@ export class BattleUnit {
         rate = f32(1 - rate);
         return 0 <= rate ? (rate <= 1 ? rate : 1) : 0;
     }
-    /** @rva 0x13F32E0  public float GetAllAbnormalParryRate() { } */
+    /** @rva 0x13F3690  public float GetAllAbnormalParryRate() { } */
     GetAllAbnormalParryRate(): float {
         let rate = 0;
         for (const state of this.Condition.StateList) {
@@ -861,9 +861,9 @@ export class BattleUnit {
         }
         return rate;
     }
-    /** @rva 0x13F3D70  public float GetProcessedAtk() { } */
+    /** @rva 0x13F4120  public float GetProcessedAtk() { } */
     GetProcessedAtk(): float { return this.GetProcessedAtkDecimal().toFloat(); }
-    /** @rva 0x13F38F0  public Decimal GetProcessedAtkDecimal() { } */
+    /** @rva 0x13F3CA0  public Decimal GetProcessedAtkDecimal() { } */
     GetProcessedAtkDecimal(): Decimal {
         let value: Decimal = Decimal.fromInt(this.BattleParameter.ATK);
         for (const state of this.Condition.StateList) {
@@ -880,9 +880,9 @@ export class BattleUnit {
         }
         return value.lt(Decimal.Zero) ? Decimal.Zero : value;
     }
-    /** @rva 0x13F4D00  public float GetProcessedDef() { } */
+    /** @rva 0x13F50B0  public float GetProcessedDef() { } */
     GetProcessedDef(): float { return this.GetProcessedDefDecimal().toFloat(); }
-    /** @rva 0x13F4880  public Decimal GetProcessedDefDecimal() { } */
+    /** @rva 0x13F4C30  public Decimal GetProcessedDefDecimal() { } */
     GetProcessedDefDecimal(): Decimal {
         let value: Decimal = Decimal.fromInt(this.BattleParameter.DEF);
         for (const state of this.Condition.StateList) {
@@ -899,7 +899,7 @@ export class BattleUnit {
         }
         return value.lt(Decimal.Zero) ? Decimal.Zero : value;
     }
-    /** @rva 0x13F64C0  public float GetProcessedSpeed() { } */
+    /** @rva 0x13F6870  public float GetProcessedSpeed() { } */
     GetProcessedSpeed(): float {
         let value: Decimal = Decimal.fromInt(this.BattleParameter.Speed);
         for (const state of this.Condition.StateList) {
@@ -917,7 +917,7 @@ export class BattleUnit {
         if (value.lt(Decimal.Zero)) value = Decimal.Zero;
         return value.toFloat();
     }
-    /** @rva 0x13F4430  public float GetProcessedCtr() { } */
+    /** @rva 0x13F47E0  public float GetProcessedCtr() { } */
     GetProcessedCtr(): float {
         let rate = f32(this.BattleParameter.CTR / 10);
         for (const state of this.Condition.StateList) {
@@ -934,7 +934,7 @@ export class BattleUnit {
         }
         return 0 > rate ? 0 : rate;
     }
-    /** @rva 0x13F61A0  public float GetProcessedRcvCtr(BattleUnit attackUnit) { } */
+    /** @rva 0x13F6550  public float GetProcessedRcvCtr(BattleUnit attackUnit) { } */
     GetProcessedRcvCtr(attackUnit: BattleUnit): float {
         let rate = 0;
         for (const state of this.Condition.StateList) {
@@ -951,7 +951,7 @@ export class BattleUnit {
         }
         return 0 > rate ? 0 : rate;
     }
-    /** @rva 0x13F5FC0  public float GetProcessedRcvCtd(BattleUnit attackUnit) { } */
+    /** @rva 0x13F6370  public float GetProcessedRcvCtd(BattleUnit attackUnit) { } */
     GetProcessedRcvCtd(attackUnit: BattleUnit): float {
         let rate = 0;
         for (const state of this.Condition.StateList) {
@@ -968,7 +968,7 @@ export class BattleUnit {
         }
         return 0 > rate ? 0 : rate;
     }
-    /** @rva 0x13F4110  public float GetProcessedCtd() { } */
+    /** @rva 0x13F44C0  public float GetProcessedCtd() { } */
     GetProcessedCtd(): float {
         let rate = f32(this.BattleParameter.CTD / 10);
         for (const state of this.Condition.StateList) {
@@ -985,7 +985,7 @@ export class BattleUnit {
         }
         return 0 > rate ? 0 : rate;
     }
-    /** @rva 0x13F4D70  public float GetProcessedEffectHitRate() { } */
+    /** @rva 0x13F5120  public float GetProcessedEffectHitRate() { } */
     GetProcessedEffectHitRate(): float {
         let rate = f32(this.BattleParameter.EffectHitRate / 10);
         for (const state of this.Condition.StateList) {
@@ -1002,7 +1002,7 @@ export class BattleUnit {
         }
         return clamp(f32(rate / 100), 0, 1);
     }
-    /** @rva 0x13F50C0  public float GetProcessedEffectParryRate() { } */
+    /** @rva 0x13F5470  public float GetProcessedEffectParryRate() { } */
     GetProcessedEffectParryRate(): float {
         let rate = f32(this.BattleParameter.EffectParryRate / 10);
         for (const state of this.Condition.StateList) {
@@ -1019,7 +1019,7 @@ export class BattleUnit {
         }
         return clamp(f32(rate / 100), 0, 1);
     }
-    /** @rva 0x13F5CC0  public float GetProcessedHealRatio() { } */
+    /** @rva 0x13F6070  public float GetProcessedHealRatio() { } */
     GetProcessedHealRatio(): float {
         let rate = f32(this.BattleParameter.HealRate / 10);
         for (const state of this.Condition.StateList) {
@@ -1036,7 +1036,7 @@ export class BattleUnit {
         }
         return rate;
     }
-    /** @rva 0x13F5410  public Decimal GetProcessedElementDamageRate(TargetElementType attackElement) { } */
+    /** @rva 0x13F57C0  public Decimal GetProcessedElementDamageRate(TargetElementType attackElement) { } */
     GetProcessedElementDamageRate(attackElement: TargetElementType): Decimal {
         let value: Decimal = Decimal.fromParts(0, 0, 0, false, 1); // 0.0
         const rate = this.BattleParameter.ElementDamageRates.find(r => r.Element === attackElement) ?? null; // DisplayClass193_0 b__0
@@ -1047,7 +1047,7 @@ export class BattleUnit {
         }
         return value;
     }
-    /** @rva 0x13F5790  public Decimal GetProcessedElementResistRate(TargetElementType attackElement) { } */
+    /** @rva 0x13F5B40  public Decimal GetProcessedElementResistRate(TargetElementType attackElement) { } */
     GetProcessedElementResistRate(attackElement: TargetElementType): Decimal {
         let value: Decimal = Decimal.fromParts(0, 0, 0, false, 1); // 0.0
         const rate = this.BattleParameter.ElementResistRates.find(r => r.Element === attackElement) ?? null; // DisplayClass194_0 b__0
@@ -1058,7 +1058,7 @@ export class BattleUnit {
         }
         return Decimal.clamp(value, Decimal.fromInt(-999), Decimal.fromInt(999)); // Math.Clamp(value, -999m, 999m)
     }
-    /** @rva 0x13F3DE0  public float GetProcessedBreakedDamageReceiveRatio() { } */
+    /** @rva 0x13F4190  public float GetProcessedBreakedDamageReceiveRatio() { } */
     GetProcessedBreakedDamageReceiveRatio(): float {
         let rate = 100;
         for (const state of this.Condition.StateList) {
@@ -1075,7 +1075,7 @@ export class BattleUnit {
         }
         return f32(rate - 100);
     }
-    /** @rva 0x13F4750  public Decimal GetProcessedDamageBaseParamValueDecimal(DamageBaseType damageBaseType) { } */
+    /** @rva 0x13F4B00  public Decimal GetProcessedDamageBaseParamValueDecimal(DamageBaseType damageBaseType) { } */
     GetProcessedDamageBaseParamValueDecimal(damageBaseType: DamageBaseType): Decimal {
         switch (damageBaseType as number) {
             case 1: return this.GetProcessedAtkDecimal();
@@ -1084,7 +1084,7 @@ export class BattleUnit {
             default: throw new Error(`不正な DamageBaseType です：${enumToString(DamageBaseType$, damageBaseType)}`);
         }
     }
-    /** @rva 0x13F81B0  internal static void <GetStepUpSkills>g__TryAppend|147_0(int skillMstId, ref BattleUnit.<>c__DisplayClass147_0 ) { } */
+    /** @rva 0x13F8560  internal static void <GetStepUpSkills>g__TryAppend|147_0(int skillMstId, ref BattleUnit.<>c__DisplayClass147_0 ) { } */
     static $GetStepUpSkills$g__TryAppend_147_0(skillMstId: int, BattleUnit$c__DisplayClass147_0: any /* ref { seen: HashSet<int>, list: List<ActiveSkillBase> } */): void {
         if (!(0 < skillMstId)) return;
         const c = BattleUnit$c__DisplayClass147_0;
@@ -1093,7 +1093,7 @@ export class BattleUnit {
         const skill = ActiveSkillBaseUtility.GetActiveSkill(skillMstId);
         if (skill != null) c.list.push(skill);
     }
-    /** @rva 0x13F8140  private bool <GetStateListForDecide>b__173_0(UnitStateBase state) { } */
+    /** @rva 0x13F84F0  private bool <GetStateListForDecide>b__173_0(UnitStateBase state) { } */
     $GetStateListForDecide$b__173_0(state: UnitStateBase): boolean {
         if (!isImpl(state, "IRequiredStateForDecide")) return false;
         return state.IsActive$BattleUnit(this);

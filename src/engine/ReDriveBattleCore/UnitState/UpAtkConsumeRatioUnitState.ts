@@ -11,22 +11,22 @@ import { UpAttackConsumeUnitStateBase } from "./UpAttackConsumeUnitStateBase";
 // ---- ReDriveBattleCore.UnitState.UpAtkConsumeRatioUnitState  (TypeDefIndex 751, public class) ----
 export class UpAtkConsumeRatioUnitState extends UpAttackConsumeUnitStateBase {
     get UpRatio(): float { return this.get_UpRatio(); }
-    /** @rva 0x162BB40  public float get_UpRatio() { } */
+    /** @rva 0x162BF60  public float get_UpRatio() { } */
     get_UpRatio(): float {
         return f32(this._UpdateableEffectValue / 10);
     }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x162B810  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x162BC30  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpdateableEffectValue = f32(info._EffectValue1);
         return this;
     }
-    /** @rva 0x17515B0 slot 36  protected override Decimal GetAtkVariationValueIfRemainCount(BattleUnit unit, Decimal processingValue) { } */
+    /** @rva 0x17519E0 slot 36  protected override Decimal GetAtkVariationValueIfRemainCount(BattleUnit unit, Decimal processingValue) { } */
     GetAtkVariationValueIfRemainCount(unit: BattleUnit, processingValue: Decimal): Decimal {
         return Decimal.fromInt(unit.get_ATK()).mul(Decimal.fromFloat(f32(this._UpdateableEffectValue / 10)).div(Decimal.fromInt(100)));
     }

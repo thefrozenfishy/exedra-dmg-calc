@@ -12,7 +12,7 @@ export class UniqueStateLevelMstModel extends MstModelBase<UniqueStateLevelMstRe
     get GroupId(): int { return this.get_GroupId(); }
     get Level(): int { return this.get_Level(); }
     get ConditionCount(): int { return this.get_ConditionCount(); }
-    /** @rva 0x174F8D0  public void .ctor(UniqueStateLevelMstRecord record) { } */
+    /** @rva 0x174FD00  public void .ctor(UniqueStateLevelMstRecord record) { } */
     ctor$UniqueStateLevelMstRecord(record: UniqueStateLevelMstRecord): this {
         super.ctor$TRecord(record);
         return this;

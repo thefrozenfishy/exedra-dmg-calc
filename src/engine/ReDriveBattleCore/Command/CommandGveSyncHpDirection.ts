@@ -15,7 +15,7 @@ export class CommandGveSyncHpDirection extends CommandBase {
     _ChainDataArray: GveChainData[] = null!;
     get HistoryDataArray(): GveHistoryData[] { return this.get_HistoryDataArray(); }
     get ChainDataArray(): GveChainData[] { return this.get_ChainDataArray(); }
-    /** @rva 0xDC7320 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xDC7670 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 15 as CommandType; /* asm: mov eax, 0xf; ret */ }
     /** @rva 0x73CE90  public GveHistoryData[] get_HistoryDataArray() { } */
     get_HistoryDataArray(): GveHistoryData[] { return this._HistoryDataArray; /* auto-property */ }

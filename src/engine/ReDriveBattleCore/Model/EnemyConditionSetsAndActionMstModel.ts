@@ -16,7 +16,7 @@ export class EnemyConditionSetsAndActionMstModel extends MstModelBase<EnemyCondi
     get IsSkillBundle(): boolean { return this.get_IsSkillBundle(); }
     get IsSkillReusable(): boolean { return this.get_IsSkillReusable(); }
     get Priority(): int { return this.get_Priority(); }
-    /** @rva 0x1741640  public void .ctor(EnemyConditionSetsAndActionMstRecord record) { } */
+    /** @rva 0x1741A70  public void .ctor(EnemyConditionSetsAndActionMstRecord record) { } */
     ctor$EnemyConditionSetsAndActionMstRecord(record: EnemyConditionSetsAndActionMstRecord): this {
         super.ctor$TRecord(record);
         return this;
@@ -31,9 +31,9 @@ export class EnemyConditionSetsAndActionMstModel extends MstModelBase<EnemyCondi
     get_ConditionSetMstIdCsv(): string { return this.record.conditionSetMstIdCsv; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x9017f6; mov rax, qword ptr [rax + 0x20]; add rsp, 0x28; ret */ }
     /** @rva 0x90C200  public string get_SkillMstIdCsv() { } */
     get_SkillMstIdCsv(): string { return this.record.skillMstIdCsv; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x116ec46; mov rax, qword ptr [rax + 0x28]; add rsp, 0x28; ret */ }
-    /** @rva 0xD29CE0  public bool get_IsSkillBundle() { } */
+    /** @rva 0xD2A030  public bool get_IsSkillBundle() { } */
     get_IsSkillBundle(): boolean { return this.record.isSkillBundle; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xcc05f6; movzx eax, byte ptr [rax + 0x30]; add rsp, 0x28; ret */ }
-    /** @rva 0x1741690  public bool get_IsSkillReusable() { } */
+    /** @rva 0x1741AC0  public bool get_IsSkillReusable() { } */
     get_IsSkillReusable(): boolean { return this.record.isSkillReusable; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x16d0a46; movzx eax, byte ptr [rax + 0x31]; add rsp, 0x28; ret */ }
     /** @rva 0x90C170  public int get_Priority() { } */
     get_Priority(): int { return this.record.priority; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e825; mov eax, dword ptr [rax + 0x34]; add rsp, 0x28; ret */ }

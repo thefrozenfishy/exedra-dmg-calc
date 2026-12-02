@@ -22,32 +22,32 @@ export abstract class DownElementDamageRateUnitStateBase extends ParameterVariat
     get_Direction(): UnitStateBase_DirectionType { return 1 as UnitStateBase_DirectionType; /* asm: mov eax, 1; ret */ }
     /** @rva 0x762B30 slot 27  public override AdditionType get_Addition() { } */
     get_Addition(): AdditionType { return 1 as AdditionType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x162A8B0 slot 7  public override string get_IconName() { } */
+    /** @rva 0x162ACD0 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "battle_icon_dwn_giv_dmg";
     }
-    /** @rva 0x162A880 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x162ACA0 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_debuff_appear_001";
     }
-    /** @rva 0x16240D0  protected void .ctor() { } */
+    /** @rva 0x16244F0  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1625880  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1625CA0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;
     }
-    /** @rva 0x162A400 slot 21  public override bool CanAddTo(BattleUnit targetUnit) { } */
+    /** @rva 0x162A820 slot 21  public override bool CanAddTo(BattleUnit targetUnit) { } */
     CanAddTo(targetUnit: BattleUnit): boolean {
         // DownElementDamageRateUnitStateBase.CanAddTo (0x15B9E40)
         return targetUnit.IsMatch$TargetRoleType(this._TargetRole);
     }
     /** @rva -1 slot 30  public abstract Decimal GetElementDamageRateVariationValue(BattleUnit unit, TargetElementType attackElement); */
     abstract GetElementDamageRateVariationValue(unit: BattleUnit, attackElement: TargetElementType): Decimal;
-    /** @rva 0x162A430 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x162A850 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
     GetUnitFilterFuncOrder(userUnit: BattleUnit, candidateUnits: IEnumerable<BattleUnit>): AISkillTargetSelector_UnitFilterFuncOrder {
         const list: List<(a0: IEnumerable<BattleUnit>) => IEnumerable<BattleUnit>> = [];
         list.push(AISkillTargetSelector.UnitFilterByMainTarget);
@@ -57,11 +57,11 @@ export abstract class DownElementDamageRateUnitStateBase extends ParameterVariat
         list.push(AISkillTargetSelector.UnitFilterWithMaxAtk);
         return new AISkillTargetSelector_UnitFilterFuncOrder().ctor$ListFuncIEnumerableBattleUnitIEnumerableBattleUnit(list);
     }
-    /** @rva 0x162A7F0  private IEnumerable<BattleUnit> <GetUnitFilterFuncOrder>g__UnitFilterMatchElement|12_0(IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x162AC10  private IEnumerable<BattleUnit> <GetUnitFilterFuncOrder>g__UnitFilterMatchElement|12_0(IEnumerable<BattleUnit> candidateUnits) { } */
     $GetUnitFilterFuncOrder$g__UnitFilterMatchElement_12_0(candidateUnits: IEnumerable<BattleUnit>): IEnumerable<BattleUnit> {
         return candidateUnits.filter(unit => this.$GetUnitFilterFuncOrder$b__12_1(unit));
     }
-    /** @rva 0x162A7C0  private bool <GetUnitFilterFuncOrder>b__12_1(BattleUnit unit) { } */
+    /** @rva 0x162ABE0  private bool <GetUnitFilterFuncOrder>b__12_1(BattleUnit unit) { } */
     $GetUnitFilterFuncOrder$b__12_1(unit: BattleUnit): boolean {
         return unit.IsMatch$TargetElementType(this._TargetElement); // BattleUnit.IsMatch inlined in the game
     }

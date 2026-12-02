@@ -38,7 +38,7 @@ export abstract class ActBase {
     get_ShouldShow(): boolean { return true; /* asm: mov al, 1; ret */ }
     /** @rva 0x81AD40  public void SetIsExecuted() { } */
     SetIsExecuted(): void { this._IsExecuted = true; /* asm: mov byte ptr [rcx + 0x28], 1; ret */ }
-    /** @rva 0x1963BE0  protected void .ctor() { } */
+    /** @rva 0x1964710  protected void .ctor() { } */
     ctor(): this {
         this._Priority = ActBase_Define.DefaultPriority;
         return this;
@@ -63,7 +63,7 @@ export class ActBase_Define {
     static StartTimingActPriority: int = 0;
     /** 0x1C public static readonly int CountdownAdditionalSkillActPriority */
     static CountdownAdditionalSkillActPriority: int = 0;
-    /** @rva 0x196EDC0  private static void .cctor() { } */
+    /** @rva 0x196F8F0  private static void .cctor() { } */
     static cctor(): void {
         ActBase_Define.DefaultPriority = 0;
         ActBase_Define.TurnBeginPriority = 100;

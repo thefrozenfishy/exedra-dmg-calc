@@ -16,7 +16,7 @@ export class UpHateUnitState extends HateUnitStateBase {
     _UpWeight: int = 0;
     get UpWeight(): int { return this.get_UpWeight(); }
     set UpWeight(v: int) { this.set_UpWeight(v); }
-    /** @rva 0x1756940 slot 7  public override string get_IconName() { } */
+    /** @rva 0x1756D70 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "battle_icon_up_hate";
     }
@@ -24,12 +24,12 @@ export class UpHateUnitState extends HateUnitStateBase {
     get_UpWeight(): int { return this._UpWeight; /* auto-property */ }
     /** @rva 0x90A830  public void set_UpWeight(int value) { } */
     set_UpWeight(value: int): void { this._UpWeight = value; /* auto-property */ }
-    /** @rva 0x173DB20  protected void .ctor() { } */
+    /** @rva 0x173DF50  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x1624630  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1624A50  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpWeight = info._EffectValue1;
@@ -37,7 +37,7 @@ export class UpHateUnitState extends HateUnitStateBase {
     }
     /** @rva 0x90A7B0 slot 26  public override int GetHateVariationWeight() { } */
     GetHateVariationWeight(): int { return this._UpWeight; /* asm: mov eax, dword ptr [rcx + 0x88]; ret */ }
-    /** @rva 0x17566E0 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x1756B10 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
     GetUnitFilterFuncOrder(userUnit: BattleUnit, candidateUnits: IEnumerable<BattleUnit>): AISkillTargetSelector_UnitFilterFuncOrder {
         const list: List<(a0: IEnumerable<BattleUnit>) => IEnumerable<BattleUnit>> = [];
         list.push(AISkillTargetSelector.UnitFilterByMainTarget);

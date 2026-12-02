@@ -10,14 +10,14 @@ import { f32 } from "../../runtime";
 
 // ---- ReDriveBattleCore.UnitState.BurnAtkUnitState  (TypeDefIndex 503, public class) ----
 export class BurnAtkUnitState extends BurnUnitStateBase {
-    /** @rva 0x1626860 slot 32  protected override Nullable<ReceiveSlipDamageUnitStateBase.ParameterType> get_DamageType() { } */
+    /** @rva 0x1626C80 slot 32  protected override Nullable<ReceiveSlipDamageUnitStateBase.ParameterType> get_DamageType() { } */
     get_DamageType(): Nullable<ReceiveSlipDamageUnitStateBase_ParameterType> { return 0 as ReceiveSlipDamageUnitStateBase_ParameterType; /* new Nullable<ParameterType>(Atk) */ }
-    /** @rva 0x1626630  protected void .ctor() { } */
+    /** @rva 0x1626A50  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x16265B0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x16269D0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpdateableEffectValue = f32(info._EffectValue1);

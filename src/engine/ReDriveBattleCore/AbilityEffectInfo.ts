@@ -175,9 +175,9 @@ export class AbilityEffectInfo {
     get_SkillButtonIcon(): string { return this._SkillButtonIcon; /* auto-property */ }
     /** @rva 0x740A60  public void set_SkillButtonIcon(string value) { } */
     set_SkillButtonIcon(value: string): void { this._SkillButtonIcon = value; /* auto-property */ }
-    /** @rva 0xB955B0  public void .ctor() { } */
+    /** @rva 0xB955C0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; mov dword ptr [rcx + 0x10], 1; jmp 0x730170 */ }
-    /** @rva 0x13E1550  public void .ctor(int mstId, string effectType, TargetElementType targetElement, TargetRoleType targetRole, int effectTurn, RangeType effectRange, int probability, int effectValue1, int effectValue2 = 0, int effectValue3 = 0, int effectValue4 = 0, int effectValue5 = 0, int remainCount = 0, bool isFixedProbability = False, List<ProcessTiming> startTimings, string startConditionSetIdCsv, string activeConditionSetIdCsv, AbilitySourceType abilitySource = 1, int skillUniqueId = 0) { } */
+    /** @rva 0x13E1900  public void .ctor(int mstId, string effectType, TargetElementType targetElement, TargetRoleType targetRole, int effectTurn, RangeType effectRange, int probability, int effectValue1, int effectValue2 = 0, int effectValue3 = 0, int effectValue4 = 0, int effectValue5 = 0, int remainCount = 0, bool isFixedProbability = False, List<ProcessTiming> startTimings, string startConditionSetIdCsv, string activeConditionSetIdCsv, AbilitySourceType abilitySource = 1, int skillUniqueId = 0) { } */
     ctor$int_string_TargetElementType_TargetRoleType_int_RangeType_int_int_int_int_int_int_int_bool_ListProcessTiming_string_string_AbilitySourceType_int(mstId: int, effectType: string, targetElement: TargetElementType, targetRole: TargetRoleType, effectTurn: int, effectRange: RangeType, probability: int, effectValue1: int, effectValue2: int = 0, effectValue3: int = 0, effectValue4: int = 0, effectValue5: int = 0, remainCount: int = 0, isFixedProbability: boolean = false, startTimings: List<ProcessTiming> = null!, startConditionSetIdCsv: string = null!, activeConditionSetIdCsv: string = null!, abilitySource: AbilitySourceType = 1 as AbilitySourceType, skillUniqueId: int = 0): this {
         this._AbilitySource = 1 as AbilitySourceType; // field initializer
         this._AbilitySource = abilitySource;
@@ -201,7 +201,7 @@ export class AbilityEffectInfo {
         this._ActiveConditionSetIdCsv = activeConditionSetIdCsv;
         return this;
     }
-    /** @rva 0x13E1250  public static AbilityEffectInfo CreateFromMst(SkillDetailMstModel skillDetailMst, int skillUniqueId = 0) { } */
+    /** @rva 0x13E1600  public static AbilityEffectInfo CreateFromMst(SkillDetailMstModel skillDetailMst, int skillUniqueId = 0) { } */
     static CreateFromMst$SkillDetailMstModel_int(skillDetailMst: SkillDetailMstModel, skillUniqueId: int = 0): AbilityEffectInfo {
         const r = skillDetailMst.record;
         return new AbilityEffectInfo().ctor$int_string_TargetElementType_TargetRoleType_int_RangeType_int_int_int_int_int_int_int_bool_ListProcessTiming_string_string_AbilitySourceType_int(
@@ -217,7 +217,7 @@ export class AbilityEffectInfo {
         return orderBy(skillDetailMstList as unknown as SkillDetailMstModel[], mst => mst.SkillDetailMstId)
             .map(mst => AbilityEffectInfo.CreateFromMst$SkillDetailMstModel_int(mst, skillUniqueId));
     }
-    /** @rva 0x13E0FB0  public static AbilityEffectInfo CreateFromMst(PassiveSkillDetailMstModel mst, AbilitySourceType abilitySource = 1, string skillButtonIcon) { } */
+    /** @rva 0x13E1360  public static AbilityEffectInfo CreateFromMst(PassiveSkillDetailMstModel mst, AbilitySourceType abilitySource = 1, string skillButtonIcon) { } */
     static CreateFromMst$PassiveSkillDetailMstModel_AbilitySourceType_string(mst: PassiveSkillDetailMstModel, abilitySource: AbilitySourceType = 1 as AbilitySourceType, skillButtonIcon: string = null!): AbilityEffectInfo {
         // .ctor inlined (effectValue4/5 and skillUniqueId left 0)
         const r = mst.record;
@@ -230,7 +230,7 @@ export class AbilityEffectInfo {
         info._SkillButtonIcon = skillButtonIcon;
         return info;
     }
-    /** @rva 0x13E0DD0  public static List<AbilityEffectInfo> CreateFromMst(List<PassiveSkillDetailMstModel> mstList, AbilitySourceType abilitySource = 1, string skillButtonIcon) { } */
+    /** @rva 0x13E1180  public static List<AbilityEffectInfo> CreateFromMst(List<PassiveSkillDetailMstModel> mstList, AbilitySourceType abilitySource = 1, string skillButtonIcon) { } */
     static CreateFromMst$ListPassiveSkillDetailMstModel_AbilitySourceType_string(mstList: List<PassiveSkillDetailMstModel>, abilitySource: AbilitySourceType = 1 as AbilitySourceType, skillButtonIcon: string = null!): List<AbilityEffectInfo> {
         return orderBy(mstList, mst => mst.PassiveSkillDetailMstId) // <CreateFromMst>b__85_0
             .map(mst => AbilityEffectInfo.CreateFromMst$PassiveSkillDetailMstModel_AbilitySourceType_string(mst, abilitySource, skillButtonIcon)); // DisplayClass85_0 b__1

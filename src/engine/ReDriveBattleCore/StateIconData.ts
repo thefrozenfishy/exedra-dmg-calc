@@ -21,7 +21,7 @@ export class StateIconData {
     IsShowStateCountZeroIfZero: boolean = false;
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x162EB90  public void .ctor(UnitStateBase state, int stateCount, bool isShowStateCountZeroIfZero) { } */
+    /** @rva 0x162EFB0  public void .ctor(UnitStateBase state, int stateCount, bool isShowStateCountZeroIfZero) { } */
     ctor$UnitStateBase_int_bool(state: UnitStateBase, stateCount: int, isShowStateCountZeroIfZero: boolean): this {
         if (state == null) return this;
         this.IconName = state.get_IconName();

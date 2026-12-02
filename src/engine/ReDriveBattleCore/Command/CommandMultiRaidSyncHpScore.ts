@@ -42,17 +42,17 @@ export class CommandMultiRaidSyncHpScore extends CommandBase {
     get_IsInitialize(): boolean { return this._IsInitialize; /* auto-property */ }
     /** @rva 0x7434F0  public void set_IsInitialize(bool value) { } */
     set_IsInitialize(value: boolean): void { this._IsInitialize = value; /* auto-property */ }
-    /** @rva 0x9A71C0  public bool get_IsLastSyncAfterBattleEnd() { } */
+    /** @rva 0x9A70E0  public bool get_IsLastSyncAfterBattleEnd() { } */
     get_IsLastSyncAfterBattleEnd(): boolean { return this._IsLastSyncAfterBattleEnd; /* auto-property */ }
-    /** @rva 0x9A7230  public void set_IsLastSyncAfterBattleEnd(bool value) { } */
+    /** @rva 0x9A7150  public void set_IsLastSyncAfterBattleEnd(bool value) { } */
     set_IsLastSyncAfterBattleEnd(value: boolean): void { this._IsLastSyncAfterBattleEnd = value; /* auto-property */ }
-    /** @rva 0x12CF4E0  public bool get_IsRequestedByPlayer() { } */
+    /** @rva 0x12CF860  public bool get_IsRequestedByPlayer() { } */
     get_IsRequestedByPlayer(): boolean { return this._IsRequestedByPlayer; /* auto-property */ }
-    /** @rva 0x12CF4F0  public void set_IsRequestedByPlayer(bool value) { } */
+    /** @rva 0x12CF870  public void set_IsRequestedByPlayer(bool value) { } */
     set_IsRequestedByPlayer(value: boolean): void { this._IsRequestedByPlayer = value; /* auto-property */ }
     /** @rva 0x7395E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1856CF0  public void .ctor(int hp, CommandMultiRaidSyncHpScore.ParticipantInfo[] participantInfos, bool isInitialize, bool isLastSync, bool isRequestedByPlayer) { } */
+    /** @rva 0x1857130  public void .ctor(int hp, CommandMultiRaidSyncHpScore.ParticipantInfo[] participantInfos, bool isInitialize, bool isLastSync, bool isRequestedByPlayer) { } */
     ctor$int_ParticipantInfo_bool_bool_bool(hp: int, participantInfos: CommandMultiRaidSyncHpScore_ParticipantInfo[], isInitialize: boolean, isLastSync: boolean, isRequestedByPlayer: boolean): this {
         this._Hp = hp;
         this._ParticipantInfos = participantInfos ?? [];

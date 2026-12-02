@@ -191,11 +191,11 @@ export class AffectedUnitNotice {
     set_IsRevived(value: boolean): void { this._IsRevived = value; /* auto-property */ }
     /** @rva 0x8FCEE0  public bool get_IsSummoned() { } */
     get_IsSummoned(): boolean { return this._IsSummoned; /* auto-property */ }
-    /** @rva 0xF90930  public void set_IsSummoned(bool value) { } */
+    /** @rva 0xF90C80  public void set_IsSummoned(bool value) { } */
     set_IsSummoned(value: boolean): void { this._IsSummoned = value; /* auto-property */ }
     /** @rva 0x8FCEC0  public bool get_IsResetBreakPoint() { } */
     get_IsResetBreakPoint(): boolean { return this._IsResetBreakPoint; /* auto-property */ }
-    /** @rva 0x13E8CC0  public void set_IsResetBreakPoint(bool value) { } */
+    /** @rva 0x13E9070  public void set_IsResetBreakPoint(bool value) { } */
     set_IsResetBreakPoint(value: boolean): void { this._IsResetBreakPoint = value; /* auto-property */ }
     /** @rva 0x90AC50  public void set_BreakPointDecreaseType(BreakPointDecreaseType value) { } */
     set_BreakPointDecreaseType(value: BreakPointDecreaseType): void { this._BreakPointDecreaseType = value; /* auto-property */ }
@@ -227,15 +227,15 @@ export class AffectedUnitNotice {
     set_IsBarrierAttacked(value: boolean): void { this._IsBarrierAttacked = value; /* auto-property */ }
     /** @rva 0x8E6970  public bool get_IsBarrierDestroyed() { } */
     get_IsBarrierDestroyed(): boolean { return this._IsBarrierDestroyed; /* auto-property */ }
-    /** @rva 0x13E8C90  public void set_IsBarrierDestroyed(bool value) { } */
+    /** @rva 0x13E9040  public void set_IsBarrierDestroyed(bool value) { } */
     set_IsBarrierDestroyed(value: boolean): void { this._IsBarrierDestroyed = value; /* auto-property */ }
     /** @rva 0x8E6960  public bool get_IsReceivedReflection() { } */
     get_IsReceivedReflection(): boolean { return this._IsReceivedReflection; /* auto-property */ }
     /** @rva 0x8E97C0  public void set_IsReceivedReflection(bool value) { } */
     set_IsReceivedReflection(value: boolean): void { this._IsReceivedReflection = value; /* auto-property */ }
-    /** @rva 0x13E8710  public bool get_IsCounterAttack() { } */
+    /** @rva 0x13E8AC0  public bool get_IsCounterAttack() { } */
     get_IsCounterAttack(): boolean { return this._IsCounterAttack; /* auto-property */ }
-    /** @rva 0x13E8CA0  public void set_IsCounterAttack(bool value) { } */
+    /** @rva 0x13E9050  public void set_IsCounterAttack(bool value) { } */
     set_IsCounterAttack(value: boolean): void { this._IsCounterAttack = value; /* auto-property */ }
     /** @rva 0x740C40  public int get_BreakedDamageReceiveRateUpValue() { } */
     get_BreakedDamageReceiveRateUpValue(): int { return this._BreakedDamageReceiveRateUpValue; /* auto-property */ }
@@ -245,17 +245,17 @@ export class AffectedUnitNotice {
     get_IsBreakedDamageReceiveRateBecomeMax(): boolean { return this._IsBreakedDamageReceiveRateBecomeMax; /* auto-property */ }
     /** @rva 0x8E97E0  public void set_IsBreakedDamageReceiveRateBecomeMax(bool value) { } */
     set_IsBreakedDamageReceiveRateBecomeMax(value: boolean): void { this._IsBreakedDamageReceiveRateBecomeMax = value; /* auto-property */ }
-    /** @rva 0x13E8CB0  public void set_IsOverBreakMaxWhenHit(bool value) { } */
+    /** @rva 0x13E9060  public void set_IsOverBreakMaxWhenHit(bool value) { } */
     set_IsOverBreakMaxWhenHit(value: boolean): void { this._IsOverBreakMaxWhenHit = value; /* auto-property */ }
-    /** @rva 0x13E8720  public bool get_IsOverBreakMaxWhenHit() { } */
+    /** @rva 0x13E8AD0  public bool get_IsOverBreakMaxWhenHit() { } */
     get_IsOverBreakMaxWhenHit(): boolean { return this._IsOverBreakMaxWhenHit; /* auto-property */ }
-    /** @rva 0xC39250  public void set_IsOverBreakEnterWhenHit(bool value) { } */
+    /** @rva 0xC394E0  public void set_IsOverBreakEnterWhenHit(bool value) { } */
     set_IsOverBreakEnterWhenHit(value: boolean): void { this._IsOverBreakEnterWhenHit = value; /* auto-property */ }
-    /** @rva 0xC39200  public bool get_IsOverBreakEnterWhenHit() { } */
+    /** @rva 0xC39490  public bool get_IsOverBreakEnterWhenHit() { } */
     get_IsOverBreakEnterWhenHit(): boolean { return this._IsOverBreakEnterWhenHit; /* auto-property */ }
-    /** @rva 0x13E8880  public bool get_IsWeakElementAttacked() { } */
+    /** @rva 0x13E8C30  public bool get_IsWeakElementAttacked() { } */
     get_IsWeakElementAttacked(): boolean { return this._IsWeakElementAttacked; /* auto-property */ }
-    /** @rva 0x13E8CD0  public void set_IsWeakElementAttacked(bool value) { } */
+    /** @rva 0x13E9080  public void set_IsWeakElementAttacked(bool value) { } */
     set_IsWeakElementAttacked(value: boolean): void { this._IsWeakElementAttacked = value; /* auto-property */ }
     /** @rva 0x740A10  public List<string> get_DamageVisualEffectList() { } */
     get_DamageVisualEffectList(): List<string> { return this._DamageVisualEffectList; /* auto-property */ }
@@ -273,13 +273,13 @@ export class AffectedUnitNotice {
     get_ReceivedSlipDamageEffectTypeList(): List<string> { return this._ReceivedSlipDamageEffectTypeList; /* auto-property */ }
     /** @rva 0x740E10  public void set_ReceivedSlipDamageEffectTypeList(List<string> value) { } */
     set_ReceivedSlipDamageEffectTypeList(value: List<string>): void { this._ReceivedSlipDamageEffectTypeList = value; /* auto-property */ }
-    /** @rva 0x13E8730  public bool get_IsReceivedDamage() { } */
+    /** @rva 0x13E8AE0  public bool get_IsReceivedDamage() { } */
     get_IsReceivedDamage(): boolean {
         const damage = this.Damages.reduce((a, d) => a + d._DamageValue, 0); // <>c.b__128_0
         if (this._BreakDamage != null) return 0 < damage + this._BreakDamage._DamageValue;
         return 0 < damage;
     }
-    /** @rva 0x13E85B0  public void .ctor() { } */
+    /** @rva 0x13E8960  public void .ctor() { } */
     ctor(): this {
         this.Damages = [];
         this.BarrierDamages = [];
@@ -289,7 +289,7 @@ export class AffectedUnitNotice {
         this._ReceivedSlipDamageEffectTypeList = [];
         return this;
     }
-    /** @rva 0x13E8440  public void .ctor(int affectedUnitId) { } */
+    /** @rva 0x13E87F0  public void .ctor(int affectedUnitId) { } */
     ctor$int(affectedUnitId: int): this {
         this.Damages = [];
         this.BarrierDamages = [];
@@ -300,7 +300,7 @@ export class AffectedUnitNotice {
         this._AffectedUnitId = affectedUnitId;
         return this;
     }
-    /** @rva 0x13E7810  public static AffectedUnitNotice CreateByDamage(int affectedUnitId, int damageValue, DamageCategory damageCategory, bool isCritical, CorrelationDamageType correlationDamageType, List<string> visualEffectList, TargetElementType attackElement = 0, bool isBreakBonusApplied = False) { } */
+    /** @rva 0x13E7BC0  public static AffectedUnitNotice CreateByDamage(int affectedUnitId, int damageValue, DamageCategory damageCategory, bool isCritical, CorrelationDamageType correlationDamageType, List<string> visualEffectList, TargetElementType attackElement = 0, bool isBreakBonusApplied = False) { } */
     static CreateByDamage(affectedUnitId: int, damageValue: int, damageCategory: DamageCategory, isCritical: boolean, correlationDamageType: CorrelationDamageType, visualEffectList: List<string>, attackElement: TargetElementType = 0 as TargetElementType, isBreakBonusApplied: boolean = false): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         const damageInfo = new AffectedUnitNotice_DamageInfo();
@@ -317,7 +317,7 @@ export class AffectedUnitNotice {
         notice._DamageVisualEffectList = visualEffectList ?? [];
         return notice;
     }
-    /** @rva 0x13E73B0  public static AffectedUnitNotice CreateByBarrierDamage(int affectedUnitId, int damageValue, DamageCategory damageCategory, bool isCritical, CorrelationDamageType correlationDamageType, List<string> visualEffectList, TargetElementType attackElement = 0, bool isBreakBonusApplied = False) { } */
+    /** @rva 0x13E7760  public static AffectedUnitNotice CreateByBarrierDamage(int affectedUnitId, int damageValue, DamageCategory damageCategory, bool isCritical, CorrelationDamageType correlationDamageType, List<string> visualEffectList, TargetElementType attackElement = 0, bool isBreakBonusApplied = False) { } */
     static CreateByBarrierDamage(affectedUnitId: int, damageValue: int, damageCategory: DamageCategory, isCritical: boolean, correlationDamageType: CorrelationDamageType, visualEffectList: List<string>, attackElement: TargetElementType = 0 as TargetElementType, isBreakBonusApplied: boolean = false): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         const damageInfo = new AffectedUnitNotice_DamageInfo();
@@ -334,7 +334,7 @@ export class AffectedUnitNotice {
         notice._DamageVisualEffectList = visualEffectList ?? [];
         return notice;
     }
-    /** @rva 0x13E7BC0  public static AffectedUnitNotice CreateByRecovery(int affectedUnitId, int recoveryValue, bool isRevival = False) { } */
+    /** @rva 0x13E7F70  public static AffectedUnitNotice CreateByRecovery(int affectedUnitId, int recoveryValue, bool isRevival = False) { } */
     static CreateByRecovery(affectedUnitId: int, recoveryValue: int, isRevival?: boolean /* = False */): AffectedUnitNotice {
         isRevival = isRevival ?? false;
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
@@ -344,32 +344,32 @@ export class AffectedUnitNotice {
         notice._NonDamageVisualEffectList.push(isRevival ? "revival_temp" : "eff_cmn_act_recovery_appear_001");
         return notice;
     }
-    /** @rva 0x13E77A0  public static AffectedUnitNotice CreateByConsumeHp(int affectedUnitId, int consumeHpValue) { } */
+    /** @rva 0x13E7B50  public static AffectedUnitNotice CreateByConsumeHp(int affectedUnitId, int consumeHpValue) { } */
     static CreateByConsumeHp(affectedUnitId: int, consumeHpValue: int): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         notice._IsConsumeHp = true;
         notice._ConsumeHpValue = consumeHpValue;
         return notice;
     }
-    /** @rva 0x13E7F00  public static AffectedUnitNotice CreateByTurnGaugeVariation(int affectedUnitId, float turnGaugeVariation) { } */
+    /** @rva 0x13E82B0  public static AffectedUnitNotice CreateByTurnGaugeVariation(int affectedUnitId, float turnGaugeVariation) { } */
     static CreateByTurnGaugeVariation(affectedUnitId: int, turnGaugeVariation: float): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         notice._TurnGaugeVariation = turnGaugeVariation;
         return notice;
     }
-    /** @rva 0x13E7DE0  public static AffectedUnitNotice CreateByRemoveState(int affectedUnitId, AbilityEffectBase.TargetSideType targetSide) { } */
+    /** @rva 0x13E8190  public static AffectedUnitNotice CreateByRemoveState(int affectedUnitId, AbilityEffectBase.TargetSideType targetSide) { } */
     static CreateByRemoveState(affectedUnitId: int, targetSide: AbilityEffectBase_TargetSideType): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         notice._NonDamageVisualEffectList.push(targetSide === 0 ? "eff_cmn_act_recovery_appear_001" : "eff_cmn_act_debuff_appear_001");
         return notice;
     }
-    /** @rva 0x13E7AC0  public static AffectedUnitNotice CreateByOneState(int affectedUnitId, string visualEffect) { } */
+    /** @rva 0x13E7E70  public static AffectedUnitNotice CreateByOneState(int affectedUnitId, string visualEffect) { } */
     static CreateByOneState(affectedUnitId: int, visualEffect: string): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         notice._NonDamageVisualEffectList.push(visualEffect);
         return notice;
     }
-    /** @rva 0x13E7680  public static AffectedUnitNotice CreateByBarrier(int affectedUnitId, bool isCharacterFigure, int barrierValue) { } */
+    /** @rva 0x13E7A30  public static AffectedUnitNotice CreateByBarrier(int affectedUnitId, bool isCharacterFigure, int barrierValue) { } */
     static CreateByBarrier(affectedUnitId: int, isCharacterFigure: boolean, barrierValue: int): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         notice._IsBarrierAdded = true;
@@ -377,7 +377,7 @@ export class AffectedUnitNotice {
         notice._NonDamageVisualEffectList.push(isCharacterFigure ? "eff_cmn_act_barrier_appear_001" : "eff_cmn_act_barrier_appear_002");
         return notice;
     }
-    /** @rva 0x13E7560  public static AffectedUnitNotice CreateByBarrierHit(int affectedUnitId, bool isCharacterFigure, bool isBarrierDestroyed) { } */
+    /** @rva 0x13E7910  public static AffectedUnitNotice CreateByBarrierHit(int affectedUnitId, bool isCharacterFigure, bool isBarrierDestroyed) { } */
     static CreateByBarrierHit(affectedUnitId: int, isCharacterFigure: boolean, isBarrierDestroyed: boolean): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         notice._IsBarrierAttacked = true;
@@ -385,25 +385,25 @@ export class AffectedUnitNotice {
         notice._DamageVisualEffectList.push(isCharacterFigure ? "eff_cmn_act_barrier_active_001" : "eff_cmn_act_barrier_active_002");
         return notice;
     }
-    /** @rva 0x13E7CE0  public static AffectedUnitNotice CreateByReflection(int affectedUnitId) { } */
+    /** @rva 0x13E8090  public static AffectedUnitNotice CreateByReflection(int affectedUnitId) { } */
     static CreateByReflection(affectedUnitId: int): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         notice._DamageVisualEffectList.push("eff_cmn_act_reflection_active_001");
         return notice;
     }
-    /** @rva 0x13E79C0  public static AffectedUnitNotice CreateByDisabledDamageHit(int affectedUnitId) { } */
+    /** @rva 0x13E7D70  public static AffectedUnitNotice CreateByDisabledDamageHit(int affectedUnitId) { } */
     static CreateByDisabledDamageHit(affectedUnitId: int): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         notice._DamageVisualEffectList.push("eff_639002_smoke_001");
         return notice;
     }
-    /** @rva 0x13E72B0  public static AffectedUnitNotice CreateByAddStateInfo(int affectedUnitId, AffectedUnitNotice.AddStateInfo addStateInfo) { } */
+    /** @rva 0x13E7660  public static AffectedUnitNotice CreateByAddStateInfo(int affectedUnitId, AffectedUnitNotice.AddStateInfo addStateInfo) { } */
     static CreateByAddStateInfo(affectedUnitId: int, addStateInfo: AffectedUnitNotice_AddStateInfo): AffectedUnitNotice {
         const notice = new AffectedUnitNotice().ctor$int(affectedUnitId);
         notice._AddStateInfoList.push(addStateInfo);
         return notice;
     }
-    /** @rva 0x13E8890  public static AffectedUnitNotice op_Addition(AffectedUnitNotice notice1, AffectedUnitNotice notice2) { } */
+    /** @rva 0x13E8C40  public static AffectedUnitNotice op_Addition(AffectedUnitNotice notice1, AffectedUnitNotice notice2) { } */
     static op_Addition(notice1: AffectedUnitNotice, notice2: AffectedUnitNotice): AffectedUnitNotice {
         const n = new AffectedUnitNotice().ctor$int(notice1._AffectedUnitId);
         n.Damages = union(notice1.Damages, notice2.Damages);
@@ -441,42 +441,42 @@ export class AffectedUnitNotice {
         n._ReceivedSlipDamageEffectTypeList = union(notice1._ReceivedSlipDamageEffectTypeList, notice2._ReceivedSlipDamageEffectTypeList);
         return n;
     }
-    /** @rva 0x13E8010  public int GetTotalDamageValue(bool includeBreakDamage = True) { } */
+    /** @rva 0x13E83C0  public int GetTotalDamageValue(bool includeBreakDamage = True) { } */
     GetTotalDamageValue(includeBreakDamage?: boolean /* = True */): int {
         includeBreakDamage = includeBreakDamage ?? true;
         const damage = this.Damages.reduce((a, d) => a + d._DamageValue, 0) | 0; // Enumerable.Sum (<>c.b__128_0)
         if (includeBreakDamage && this._BreakDamage != null) return (damage + this._BreakDamage._DamageValue) | 0;
         return damage;
     }
-    /** @rva 0x13E8210  public void SetDamageSequence(int seq) { } */
+    /** @rva 0x13E85C0  public void SetDamageSequence(int seq) { } */
     SetDamageSequence(seq: int): void {
         // <>c__DisplayClass129_0: 0x10 seq
         this.Damages.forEach(x => { x._Sequence = seq; }); // b__0
         this.BarrierDamages.forEach(x => { x._Sequence = seq; }); // b__1
     }
-    /** @rva 0x13E7F70  public List<AffectedUnitNotice.DamageInfo> GetDisplayDamageInfoList() { } */
+    /** @rva 0x13E8320  public List<AffectedUnitNotice.DamageInfo> GetDisplayDamageInfoList() { } */
     GetDisplayDamageInfoList(): List<AffectedUnitNotice_DamageInfo> {
         const list: List<AffectedUnitNotice_DamageInfo> = [];
         list.push(...this.BarrierDamages);
         list.push(...this.Damages);
         return list;
     }
-    /** @rva 0x13E8160  public bool HasAnyDamageOfCategory(DamageCategory category) { } */
+    /** @rva 0x13E8510  public bool HasAnyDamageOfCategory(DamageCategory category) { } */
     HasAnyDamageOfCategory(category: DamageCategory): boolean {
         for (const d of this.Damages) if (d._Category === category) return true;
         if (this._BreakDamage != null && this._BreakDamage._Category === category) return true;
         for (const d of this.BarrierDamages) if (d._Category === category) return true;
         return false;
     }
-    /** @rva 0x13E83D0  public bool ShouldSerializeDamages() { } */
+    /** @rva 0x13E8780  public bool ShouldSerializeDamages() { } */
     ShouldSerializeDamages(): boolean { return this.Damages.length !== 0; }
-    /** @rva 0xC38060  public bool ShouldSerializeBarrierDamages() { } */
+    /** @rva 0xC382F0  public bool ShouldSerializeBarrierDamages() { } */
     ShouldSerializeBarrierDamages(): boolean { return this.BarrierDamages.length !== 0; }
-    /** @rva 0x13E8380  public bool ShouldSerializeDamageVisualEffectList() { } */
+    /** @rva 0x13E8730  public bool ShouldSerializeDamageVisualEffectList() { } */
     ShouldSerializeDamageVisualEffectList(): boolean { return 0 < this._DamageVisualEffectList.length; }
-    /** @rva 0x13E83F0  public bool ShouldSerializeNonDamageVisualEffectList() { } */
+    /** @rva 0x13E87A0  public bool ShouldSerializeNonDamageVisualEffectList() { } */
     ShouldSerializeNonDamageVisualEffectList(): boolean { return 0 < this._NonDamageVisualEffectList.length; }
-    /** @rva 0x13E8330  public bool ShouldSerializeAddStateInfoList() { } */
+    /** @rva 0x13E86E0  public bool ShouldSerializeAddStateInfoList() { } */
     ShouldSerializeAddStateInfoList(): boolean { return 0 < this._AddStateInfoList.length; }
 }
 
@@ -551,7 +551,7 @@ export class AffectedUnitNotice_DamageInfo {
     get_IsBarrierDamage(): boolean { return this._IsBarrierDamage; /* auto-property */ }
     /** @rva 0x8AB290  public void set_IsBarrierDamage(bool value) { } */
     set_IsBarrierDamage(value: boolean): void { this._IsBarrierDamage = value; /* auto-property */ }
-    /** @rva 0x13FAD50  public void set_IsReflectionDamage(bool value) { } */
+    /** @rva 0x13FB100  public void set_IsReflectionDamage(bool value) { } */
     set_IsReflectionDamage(value: boolean): void {
         this._Category = (value ? 5 : 0) as DamageCategory;
     }
@@ -559,7 +559,7 @@ export class AffectedUnitNotice_DamageInfo {
     get_Category(): DamageCategory { return this._Category; /* auto-property */ }
     /** @rva 0x8AB250  public void set_Category(DamageCategory value) { } */
     set_Category(value: DamageCategory): void { this._Category = value; /* auto-property */ }
-    /** @rva 0x13FACE0  public void .ctor(int damageValue, TargetElementType attackElement, DamageCategory category, bool isCritical = False, CorrelationDamageType correlationDamageType = 0, bool isBreakBonusApplied = False, bool isBarrierDamage = False) { } */
+    /** @rva 0x13FB090  public void .ctor(int damageValue, TargetElementType attackElement, DamageCategory category, bool isCritical = False, CorrelationDamageType correlationDamageType = 0, bool isBreakBonusApplied = False, bool isBarrierDamage = False) { } */
     ctor$int_TargetElementType_DamageCategory_bool_CorrelationDamageType_bool_bool(damageValue: int, attackElement: TargetElementType, category: DamageCategory, isCritical?: boolean /* = False */, correlationDamageType?: CorrelationDamageType /* = 0 */, isBreakBonusApplied?: boolean /* = False */, isBarrierDamage?: boolean /* = False */): this {
         this._IsCritical = (isCritical ?? false);
         this._CorrelationDamageType = (correlationDamageType ?? 0);

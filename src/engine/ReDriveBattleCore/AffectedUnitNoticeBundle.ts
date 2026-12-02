@@ -20,7 +20,7 @@ export class AffectedUnitNoticeBundle {
     get_GainSoloRaidBuffPointNoticeList(): List<GainSoloRaidBuffPointNotice> { return this._GainSoloRaidBuffPointNoticeList; /* auto-property */ }
     /** @rva 0x73FAB0  public void set_GainSoloRaidBuffPointNoticeList(List<GainSoloRaidBuffPointNotice> value) { } */
     set_GainSoloRaidBuffPointNoticeList(value: List<GainSoloRaidBuffPointNotice>): void { this._GainSoloRaidBuffPointNoticeList = value; /* auto-property */ }
-    /** @rva 0x13E67D0  public void Add(AffectedUnitNotice notice) { } */
+    /** @rva 0x13E6B80  public void Add(AffectedUnitNotice notice) { } */
     Add(notice: AffectedUnitNotice): void {
         if (notice == null) return;
         if (this.noticeDic.has(notice._AffectedUnitId)) {
@@ -31,15 +31,15 @@ export class AffectedUnitNoticeBundle {
         }
         this.noticeDic.set(notice._AffectedUnitId, notice);
     }
-    /** @rva 0x13E6A10  public List<AffectedUnitNotice> GetNoticeList() { } */
+    /** @rva 0x13E6DC0  public List<AffectedUnitNotice> GetNoticeList() { } */
     GetNoticeList(): List<AffectedUnitNotice> {
         return [...this.noticeDic.values()];
     }
-    /** @rva 0x13E68C0  public IEnumerable<AffectedUnitNotice.DamageInfo> GetAllDisplayDamageInfo() { } */
+    /** @rva 0x13E6C70  public IEnumerable<AffectedUnitNotice.DamageInfo> GetAllDisplayDamageInfo() { } */
     GetAllDisplayDamageInfo(): IEnumerable<AffectedUnitNotice_DamageInfo> {
         return [...this.noticeDic.values()].flatMap(x => x.GetDisplayDamageInfoList()); // SelectMany(<>c.b__7_0)
     }
-    /** @rva 0x13E6B30  public static AffectedUnitNoticeBundle op_Addition(AffectedUnitNoticeBundle bundle1, AffectedUnitNoticeBundle bundle2) { } */
+    /** @rva 0x13E6EE0  public static AffectedUnitNoticeBundle op_Addition(AffectedUnitNoticeBundle bundle1, AffectedUnitNoticeBundle bundle2) { } */
     static op_Addition(bundle1: AffectedUnitNoticeBundle, bundle2: AffectedUnitNoticeBundle): AffectedUnitNoticeBundle {
         const maxSequence = Math.max(...bundle1.GetAllDisplayDamageInfo().map(x => x._Sequence) /* <>c.b__8_0 */, 0); // .Append(0).Max()
         const minSequence = Math.min(...bundle2.GetAllDisplayDamageInfo().map(x => x._Sequence) /* <>c.b__8_1 */, 0); // .Append(0).Min()
@@ -57,7 +57,7 @@ export class AffectedUnitNoticeBundle {
         bundle._GainSoloRaidBuffPointNoticeList.push(...bundle2._GainSoloRaidBuffPointNoticeList);
         return bundle;
     }
-    /** @rva 0x13E6A70  public void .ctor() { } */
+    /** @rva 0x13E6E20  public void .ctor() { } */
     ctor(): this {
         this.noticeDic = new Map();
         this._GainSoloRaidBuffPointNoticeList = [];

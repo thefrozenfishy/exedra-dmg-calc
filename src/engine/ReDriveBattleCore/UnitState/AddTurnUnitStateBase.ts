@@ -20,11 +20,11 @@ export abstract class AddTurnUnitStateBase extends UnitStateBase {  // implement
     get IBattleStartTriggerPriority$Priority(): int { return this.get_IBattleStartTriggerPriority$Priority(); }
     /** @rva 0x74C1D0 slot 6  public override UnitStateBase.DirectionType get_Direction() { } */
     get_Direction(): UnitStateBase_DirectionType { return 0 as UnitStateBase_DirectionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x1624CA0 slot 7  public override string get_IconName() { } */
+    /** @rva 0x16250C0 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "battle_icon_up_time";
     }
-    /** @rva 0x1624C70 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1625090 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_buff_appear_001";
     }
@@ -32,12 +32,12 @@ export abstract class AddTurnUnitStateBase extends UnitStateBase {  // implement
     get_AddTurnNum(): int { return this._AddTurnNum; /* auto-property */ }
     /** @rva 0x90A830  public void set_AddTurnNum(int value) { } */
     set_AddTurnNum(value: int): void { this._AddTurnNum = value; /* auto-property */ }
-    /** @rva 0x16240D0  protected void .ctor() { } */
+    /** @rva 0x16244F0  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1624630  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1624A50  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._AddTurnNum = info._EffectValue1;
@@ -45,7 +45,7 @@ export abstract class AddTurnUnitStateBase extends UnitStateBase {  // implement
     }
     /** @rva -1 slot 26  public abstract void AddTurnTo(UnitStateBase targetUnitState); */
     abstract AddTurnTo(targetUnitState: UnitStateBase): void;
-    /** @rva 0x1624C20 slot 25  private int ReDriveBattleCore.IBattleStartTriggerPriority.get_Priority() { } */
+    /** @rva 0x1625040 slot 25  private int ReDriveBattleCore.IBattleStartTriggerPriority.get_Priority() { } */
     get_IBattleStartTriggerPriority$Priority(): int {
         return IBattleStartTriggerPriority_Define.AddTurnUnitStatePriority;
     }

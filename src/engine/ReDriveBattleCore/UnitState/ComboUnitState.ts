@@ -18,24 +18,24 @@ export class ComboUnitState extends UnitStateBase {
     get ActionNum(): int { return this.get_ActionNum(); }
     /** @rva 0x74C1D0 slot 6  public override UnitStateBase.DirectionType get_Direction() { } */
     get_Direction(): UnitStateBase_DirectionType { return 0 as UnitStateBase_DirectionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x1626BB0 slot 7  public override string get_IconName() { } */
+    /** @rva 0x1626FD0 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "battle_icon_combo";
     }
     /** @rva 0x90A7B0  public int get_ActionNum() { } */
     get_ActionNum(): int { return this.actionNum; /* asm: mov eax, dword ptr [rcx + 0x88]; ret */ }
-    /** @rva 0x16240D0  protected void .ctor() { } */
+    /** @rva 0x16244F0  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1624630  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1624A50  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this.actionNum = info._EffectValue1;
         return this;
     }
-    /** @rva 0x16269E0 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x1626E00 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
     GetUnitFilterFuncOrder(userUnit: BattleUnit, candidateUnits: IEnumerable<BattleUnit>): AISkillTargetSelector_UnitFilterFuncOrder {
         const list: List<(a0: IEnumerable<BattleUnit>) => IEnumerable<BattleUnit>> = [];
         list.push(AISkillTargetSelector.UnitFilterByMainTarget);

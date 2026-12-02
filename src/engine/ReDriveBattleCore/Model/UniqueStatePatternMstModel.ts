@@ -12,7 +12,7 @@ export class UniqueStatePatternMstModel extends MstModelBase<UniqueStatePatternM
     get Name(): string { return this.get_Name(); }
     get StateFlipName(): string { return this.get_StateFlipName(); }
     get IconName(): string { return this.get_IconName(); }
-    /** @rva 0x174F960  public void .ctor(UniqueStatePatternMstRecord record) { } */
+    /** @rva 0x174FD90  public void .ctor(UniqueStatePatternMstRecord record) { } */
     ctor$UniqueStatePatternMstRecord(record: UniqueStatePatternMstRecord): this {
         super.ctor$TRecord(record);
         return this;

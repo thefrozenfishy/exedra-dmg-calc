@@ -10,21 +10,21 @@ import { DownCtdUnitStateBase } from "./DownCtdUnitStateBase";
 // ---- ReDriveBattleCore.UnitState.DwnCtdFixedUnitState  (TypeDefIndex 588, public class) ----
 export class DwnCtdFixedUnitState extends DownCtdUnitStateBase {
     get DownFixed(): float { return this.get_DownFixed(); }
-    /** @rva 0x162BB40  public float get_DownFixed() { } */
+    /** @rva 0x162BF60  public float get_DownFixed() { } */
     get_DownFixed(): float {
         return f32(this._UpdateableEffectValue / 10);
     }
-    /** @rva 0x16240D0  protected void .ctor() { } */
+    /** @rva 0x16244F0  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1625880  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1625CA0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;
     }
-    /** @rva 0x162C2B0 slot 30  public override float GetCtdVariationValue(BattleUnit unit, float processingValue) { } */
+    /** @rva 0x162C6D0 slot 30  public override float GetCtdVariationValue(BattleUnit unit, float processingValue) { } */
     GetCtdVariationValue(unit: BattleUnit, processingValue: float): float {
         return f32(f32(f32(this._UpdateableEffectValue / 10) * -processingValue) / 100);
     }
