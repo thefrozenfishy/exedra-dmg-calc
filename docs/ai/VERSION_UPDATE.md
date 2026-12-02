@@ -229,6 +229,10 @@ Type-check: compare the SET of errors with a baseline taken before your change
 **Names: always the in-game ones** (user, 2026-10-29), in the newsletter, the Discord notes, chat messages and docs
 prose: SoloRaid* in the code = **Crisis**, MultiRaid* = **Link Raid**, Style* = **Kioku**. Class and method names stay
 as they are in the code, but the sentence around them uses the in-game name ("Crisis (SoloRaidGameDirector)").
+Items, currencies and features follow the same rule: take the player-facing name from the master data (e.g.
+`getItemMstList` `name`), never a translation of a code identifier. `GachaPt` items are **Fate Weave Points** (summons
+are **Fate Weave**), not "summon points" (3.25.1 notes, user 2026-12-02). When the data has no name for something yet,
+describe it in in-game terms that already exist and mark it "not active yet".
 
 The newsletter is for other players of the game, not for the user: gameplay only. Cover new mechanics and how they
 play (buttons, costs, limits, teambuilding hints), new kiokus and kits, events and stages, balance changes, raid / PvP
