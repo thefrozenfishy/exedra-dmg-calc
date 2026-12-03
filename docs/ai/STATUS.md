@@ -24,6 +24,27 @@ _Last updated: 2026-12-02 (2): game 3.25.1 (battle code identical, @rva tags mov
 - Wiki: wikicheck only the known DRIVE_UP_BREAK_POINT_DMG_FIXED false positive; no break-gauge errors in errorLogs.txt.
 - Newsletter + Discord notes: docs/versions/3.25.1/.
 
+## 2026-12-02: Kioku Grid bench crystalis (user's request)
+
+- The bench gave every geared unit 4 crystalis (EX + Towering Offense++ + element + Dominant Blow++); the game has 3
+  slots, EX counting as one. Now (LuxBench header, `BenchCrysSlot`):
+  - damage dealer chart: each character wears the best 3 of EX, Towering Offense++ (Bulwark++ for DEF damage), its
+    element's crystalis, Dominant Blow++, Mighty Hit++ (`dealerCrysSets`, 10 sets, the old default first so it wins
+    ties), picked by plain Average Damage over a Fast (500 AV) run (`LuxBenchCharts.dealerCrys` / `attackerUnit`), per
+    character, ascension and enemy count, and kept in the entry (`BenchCacheEntry.crys`, precalc `[max, avg, null,
+    crys]`). Longer runs and Max Burst reuse it: benchPrecalc passes the Fast entry's set to the child when it is
+    already done, the page passes it to the worker (`benchCrys`); without it the set is picked again the same way.
+    The bar tooltip names the set.
+  - the reference Lux (Attacker stats + average Attacker self buffs) picks her set the same way per enemy count
+    (`luxCrys`; 1 enemy: Towering Offense++, Radiance++, Dominant Blow++); the buff chart's dealer Lux wears it too.
+  - buff chart supports measured: EX, Towering Offense++ / Bulwark++, their element's (`SUPPORT_CRYS`).
+  - break chart: EX, Quickstep++, Mana Infusion++ (unchanged).
+  - every geared unit: sub crystalis `BENCH_SUB_CRYS` = 3x SPD +4, 3x crit rate +5%, 3x crit DMG +10% (SPD +12,
+    crit rate +15%, crit DMG +30%; user: nobody should want other subs).
+- Probe (A5, 1 enemy, Fast): Infinite Cheers / Limiti Esterni keep offense, element, Dominant Blow; Helpers on Parade
+  picks offense, Dominant Blow, EX. A Fast attacker entry costs ~10 extra 500 AV runs (the pick).
+- LUX_BENCH_VERSION 33 (whole precalc file redone). Fixtures 16/16, engine tsc 0, no new vue-tsc errors.
+
 ## 2026-12-01 (4): Best SA Team supports' supports read from the data (user's request)
 
 - The supports tried on Buffer / Debuffer members (EngineBestTeam, was the hand list RELEVANT_SUPPORT_SUPPORTS) now

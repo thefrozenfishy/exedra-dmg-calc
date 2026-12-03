@@ -427,6 +427,9 @@
   elements" in maxBy: take the stage list from getQuestEnemyAppearanceMstList, not from guessed id ranges.
 - `xq effect <TYPE>` says "NOT IMPLEMENTED in the engine" when its index is older than the port (OVER_BREAK_* after the
   3.24.0 port, 2026-11-15): run `xq build`, or check `src/engine` directly, before believing it.
+- Bench crystalis are 3 (EX is one of the game's 3 slots). Giving EX on top of 3 gear crystalis (before 2026-12-02)
+  over-geared everyone and made kits whose EX does nothing for damage look like the rest. A damage dealer's set is
+  picked by the Fast run and reused for every length: a pick per length would let the set change with the bar.
 - Bench gear must be the same for every role: a support passive that works on one role only (The Universe's Edge:
   Attackers) made every buff weigh more on non-Attacker dealers (Lilly Candy's fake Breaker bar). The damage gear
   gives the support's stats only (`supportStatsOnly`); the engine adapter adds a support's passive from `k.support`

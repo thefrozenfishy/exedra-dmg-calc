@@ -7,9 +7,9 @@
             <input ref="importFileInputRef" type="file" accept=".json,application/json" class="hidden-file-input"
                 @change="onImportFileChange" />
         </div>
-        <a href="https://github.com/thefrozenfishy/exedra-crys-reader" class="external-link" target="_blank"
+        <a href="https://github.com/thefrozenfishy/exedra-link-raid-automation/releases/latest" class="external-link" target="_blank"
             rel="noopener noreferrer">
-            Use this account reader to generate your import file automatically
+            Use the crys reader in the Link Raid Automation tool to generate your import file automatically
             <svg class="external-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -49,18 +49,29 @@ function triggerImportFile() {
     importFileInputRef.value?.click()
 }
 
+/** Crys reader versions below this are the old standalone tool (exedra-crys-reader, v1-v4x); it is
+ *  now part of the link raid tool, whose release numbers (200+) the readings carry from then on. */
+const FIRST_LINK_RAID_VERSION = 50
+
 async function checkGitVersionMatch(importedVersion: string) {
     try {
-        const res = await fetch("https://api.github.com/repos/thefrozenfishy/exedra-crys-reader/releases/latest")
+        const cleanImported = Number(importedVersion.replace(/^version-/, "").replace(/^v/, ""))
+        if (!Number.isFinite(cleanImported)) return
+        const res = await fetch("https://api.github.com/repos/thefrozenfishy/exedra-link-raid-automation/releases/latest")
         if (res.ok) {
             const data = await res.json()
             const gitVersion = (data.tag_name || "").replace(/^version-/, "").replace(/^v/, "")
-            const cleanImported = importedVersion.replace(/^version-/, "").replace(/^v/, "")
+            const url = `https://github.com/thefrozenfishy/exedra-link-raid-automation/releases/tag/version-${gitVersion}`
 
-            if (Number(gitVersion) > Number(cleanImported)) {
+            if (cleanImported < FIRST_LINK_RAID_VERSION) {
+                importVersionWarning.value = {
+                    message: `The crys reader is now part of the Link Raid Automation tool (v${gitVersion}); you are on the old crys reader ${importedVersion}`,
+                    url,
+                }
+            } else if (Number(gitVersion) > cleanImported) {
                 importVersionWarning.value = {
                     message: `New version available: v${gitVersion}, you are on ${importedVersion}`,
-                    url: `https://github.com/thefrozenfishy/exedra-crys-reader/releases/tag/version-${gitVersion}`
+                    url,
                 }
             } else {
                 importVersionWarning.value = null

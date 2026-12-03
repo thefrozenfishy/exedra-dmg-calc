@@ -22,7 +22,7 @@ import path from "path";
 import readline from "readline";
 import { spawn } from "child_process";
 import { fileURLToPath } from "url";
-import { benchKioku, LuxBenchCharts } from "../../src/models/LuxBench";
+import { BENCH_CRYS_PICK_AV, benchKioku, LuxBenchCharts, type BenchCrysSlot } from "../../src/models/LuxBench";
 import { kiokuData } from "../../src/utils/helpers";
 import { KiokuConstants, withMaxLevelsForPlayerLevel } from "../../src/types/KiokuTypes";
 import { LuxMagica } from "../../src/types/enums";
@@ -34,7 +34,8 @@ import {
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../public/bench-precalc.json")
 type Chart = "support" | "attacker" | "break"
-interface Item { chart: Chart, enemies: number, turns: number, name: string, ascension: number }
+// crys: the damage dealer chart's crystalis set when the Fast run of the same character already picked it (main adds it)
+interface Item { chart: Chart, enemies: number, turns: number, name: string, ascension: number, crys?: string }
 
 // A character at max levels for this ascension, as the page prepares it (KiokuGridPage maxLevelsForChart / benchUnits).
 const unitOf = (name: string, ascension: number): BenchUnit & { name: string } => withMaxLevelsForPlayerLevel(
@@ -77,10 +78,15 @@ async function child() {
         const unit = unitOf(it.name, it.ascension)
         let out: string
         try {
-            const x = benchKioku({ ...unit, crysIDs: [], subCrysIDs: [] } as any, undefined, it.chart === "break" ? "break" : true)
-            const entry = it.chart === "break" ? { brk: bench.attackerBreak(x, it.enemies) }
-                : it.chart === "support" ? { max: bench.supportMax(x, it.enemies), avg: bench.supportAvg(x, it.enemies) }
-                    : { max: bench.attackerMax(x, it.enemies), avg: bench.attackerAvg(x, it.enemies) }
+            const input = { ...unit, crysIDs: [], subCrysIDs: [] } as any
+            let entry
+            if (it.chart === "attacker") {
+                const { unit: x, crys } = bench.attackerUnit(input, it.enemies, it.crys?.split(",") as BenchCrysSlot[] | undefined)
+                entry = { max: bench.attackerMax(x, it.enemies), avg: bench.attackerAvg(x, it.enemies), crys: crys.join(",") }
+            } else {
+                const x = benchKioku(input, undefined, it.chart === "break" ? "break" : true)
+                entry = it.chart === "break" ? { brk: bench.attackerBreak(x, it.enemies) } : { max: bench.supportMax(x, it.enemies), avg: bench.supportAvg(x, it.enemies) }
+            }
             out = JSON.stringify({ setup: sk, key: benchCharKey(unit), entry: encodePrecalcEntry(entry) })
         } catch (err) {
             out = JSON.stringify({ error: `${it.name} A${it.ascension} (${it.chart}, ${it.enemies} enemies, ${it.turns} turns): ${err}` })
@@ -195,6 +201,13 @@ async function main() {
             if (next < items.length) {
                 current[i] = items[next++]
                 itemStart = Date.now()
+                // a damage dealer's longer runs wear the set its Fast run picked, when that run is done (else the child
+                // picks it again, the same way)
+                if (current[i]!.chart === "attacker" && current[i]!.turns * 100 !== BENCH_CRYS_PICK_AV) {
+                    const fast = file.s[setupKey(setupOf({ ...current[i]!, turns: BENCH_CRYS_PICK_AV / 100 }))]?.[benchCharKey(unitOf(current[i]!.name, current[i]!.ascension))]
+                    const crys = fast && decodePrecalcEntry(fast).crys
+                    if (crys) current[i] = { ...current[i]!, crys }
+                }
                 p.stdin.write(JSON.stringify(current[i]) + "\n")
             } else { current[i] = undefined; p.stdin.end() }
         }
