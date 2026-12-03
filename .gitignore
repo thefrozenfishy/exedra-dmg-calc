@@ -34,3 +34,7 @@ dist-ssr
 debugging/*.json
 debugging/stats/
 src/engine/dist/
+
+# Scratch files to delete later (probes, one-off scripts, logs); see CLAUDE.md
+temp/
+*.tsbuildinfo

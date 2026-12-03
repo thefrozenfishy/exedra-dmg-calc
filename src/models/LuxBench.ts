@@ -9,12 +9,18 @@
 //   - simulatedDealerDamage: a battle played for a fixed amount of action value (AV) with the bench's fixed play
 //     (BenchPolicy below), counting only the damage the dealer itself deals ("Average Damage"). The rest of the team's
 //     damage is ignored, so a support that also hits hard doesn't count, only what it changes about the dealer.
-// Gear (benchKioku `gear`): the dealer Lux, the reference Lux and every character measured wear the same build: Towering
-// Offense++ (Towering Bulwark++ for kits that deal DEF-based damage), the crystalis of their element, Dominant Blow++,
+// Gear (benchKioku `gear`): the dealer Lux, the reference Lux and every character measured wear 3 crystalis (the game's
+// slots, EX counting as one) with the same 9 sub crystalis (BENCH_SUB_CRYS: SPD +12, crit rate +15%, crit DMG +30%),
 // the portrait Farewell to a Future Unseen and The Universe's Edge (A5, max level) as support, of which only the stats
 // count (its passive only works on Attackers in game; the bench gives nobody it, so every role wears the same gear,
 // user's choice 2026-11-15: supportStatsOnly). The dealer / reference Lux also gets the average self buffs of the 5 star Attackers
 // (averageAttackerSelfBuffs). The filler Lux stay bare: their gear only acts on themselves.
+// Crystalis (user's choice 2026-12-02): a damage dealer (damage dealer chart, and the reference Lux it is compared to)
+// wears the best 3 of EX, Towering Offense++ (Towering Bulwark++ for DEF-based damage), its element's crystalis,
+// Dominant Blow++ and Mighty Hit++: the set with the highest plain Average Damage over a Fast (5 turn) run
+// (LuxBenchCharts.dealerCrys), used for every battle length and for Max Burst. The buff chart's dealer Lux wears the
+// reference Lux's set; the supports measured wear EX, Towering Offense++ / Bulwark++ and their element's (SUPPORT_CRYS:
+// only their own damage would change). The break chart: EX, Quickstep++, Mana Infusion++.
 // The dummies have SPD 1, so they never get a turn within the run: they don't attack, and (broken units only
 // recover at their own turn start) they stay broken once broken. In Average Damage they start unbroken with a 1-point
 // break gauge, so the first hit breaks them and "on enemy break" effects trigger once (EngineBench.benchBattle); Max
@@ -33,6 +39,8 @@ import { computeMaxDamageEngine } from "../battle/EngineMaxDamage";
 import { E } from "../battle/engineBundle";
 import { AILMENT_STATE, BENCH_BROKEN_RATE, BENCH_DEF, BenchRng, benchBattle, benchPassive, isSetupTargetRoll, benchSkills, benchStage, benchStyle, keepAilment, keepStates, middleEnemy, type BenchPassiveRow } from "../battle/EngineBench";
 import { collectTeamEffects } from "./MaxDamage";
+import { BENCH_CRYS_PICK_AV } from "../utils/luxBenchCache";
+export { BENCH_CRYS_PICK_AV }
 import { BENCH_FULL_HP_PERCENT, BENCH_HP_PERCENT, BENCH_MAX_BREAKS, exCrysIds, kitDetails, kitHasHpCondition, kitHasOverBreak, kitLimits, neutralIdentity } from "./KitLimits";
 
 export { BENCH_BROKEN_RATE, BENCH_DEF }
@@ -74,7 +82,27 @@ const ELEMENT_CRYS: Record<KiokuElement, number> = {
 // measured (the support only works on Breakers, as the game's support target rule has it: matchSupportToIdentity).
 export const BENCH_BREAK_PORTRAIT = "Proof of Friends Again"
 export const BENCH_BREAK_SUPPORT = "Cherry Blizzard"
-const QUICKSTEP = 3006, MANA_INFUSION = 3011 // SelectionAbility ids (++)
+const QUICKSTEP = 3006, MANA_INFUSION = 3011, MIGHTY_HIT = 3008 // SelectionAbility ids (++)
+// Sub crystalis of every geared bench unit, 3 per crystalis (user's choice 2026-12-02): SPD +4, crit rate +5%, crit DMG
+// +10% (the max rolls) three times each: SPD +12, crit rate +15%, crit DMG +30%.
+export const BENCH_SUB_CRYS = [4034, 4034, 4034, 4044, 4044, 4044, 4054, 4054, 4054]
+
+/** A crystalis slot of the bench gear, resolved per unit: "ex" its EX crystalis, "offense" / "bulwark" Towering
+ *  Offense++ / Bulwark++, "element" the crystalis of the element it deals damage in, "weakness" Dominant Blow++,
+ *  "crit" Mighty Hit++. */
+export type BenchCrysSlot = "ex" | "offense" | "bulwark" | "element" | "weakness" | "crit"
+const SUPPORT_CRYS = (name: string): BenchCrysSlot[] => ["ex", dealsDefDamage(name) ? "bulwark" : "offense", "element"]
+/** Every set of 3 a damage dealer may wear (the 5 candidates, 10 sets); the default set (stat, element, Dominant
+ *  Blow++, the bench gear before 2026-12-02) first, so it wins ties. */
+export function dealerCrysSets(name: string): BenchCrysSlot[][] {
+    const c: BenchCrysSlot[] = [dealsDefDamage(name) ? "bulwark" : "offense", "element", "weakness", "crit", "ex"]
+    const out: BenchCrysSlot[][] = []
+    for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) for (let k = j + 1; k < c.length; k++) out.push([c[i], c[j], c[k]])
+    return out
+}
+const crysIdsOf = (slots: BenchCrysSlot[], name: string, element: KiokuElement | undefined): number[] => slots.flatMap(s =>
+    s === "ex" ? exCrysIds(name) : s === "offense" ? [TOWERING_OFFENSE] : s === "bulwark" ? [TOWERING_BULWARK]
+        : s === "element" ? (element ? [ELEMENT_CRYS[element]] : []) : s === "weakness" ? [DOMINANT_BLOW] : [MIGHTY_HIT])
 // The support unit as BestTeamCalculator.fromKey reads it: A5, max levels, no gear of its own.
 const benchSupportKey = (name = BENCH_SUPPORT) => [name, undefined, undefined, KiokuConstants.maxAscension, KiokuConstants.maxKiokuLvl,
     KiokuConstants.maxMagicLvl, KiokuConstants.maxHeartphialLvl, KiokuConstants.maxSpecialLvl, [], []]
@@ -94,19 +122,15 @@ function dealsDefDamage(name: string): boolean {
     return def > other
 }
 
-/** The gear crystalis (SelectionAbility ids) of a unit dealing damage in `element`. */
-const gearCrys = (name: string, element: KiokuElement | undefined): number[] =>
-    [dealsDefDamage(name) ? TOWERING_BULWARK : TOWERING_OFFENSE, ...(element ? [ELEMENT_CRYS[element]] : []), DOMINANT_BLOW]
-
-/** A bench unit: the kit at the given levels with its EX crystalis, whatever `args` carries. With `gear`, also the bench
- *  gear (header): crystalis for its stat and element (the identity's element when one is given), portrait and support;
- *  `gear: "break"` the break chart's (BENCH_BREAK_PORTRAIT above). */
-export function benchKioku(args: Omit<KiokuArgs, "crysIDs" | "subCrysIDs"> & Partial<KiokuArgs>, as?: BenchIdentity, gear: boolean | "break" = false, roleStats = true): PvPKioku {
+/** A bench unit: the kit at the given levels with its EX crystalis, whatever `args` carries. With `gear`, the bench
+ *  gear instead (header): the crystalis `crys` (default SUPPORT_CRYS; "element" is the identity's element when one is
+ *  given), BENCH_SUB_CRYS, portrait and support; `gear: "break"` the break chart's (BENCH_BREAK_PORTRAIT above). */
+export function benchKioku(args: Omit<KiokuArgs, "crysIDs" | "subCrysIDs"> & Partial<KiokuArgs>, as?: BenchIdentity, gear: boolean | "break" = false, roleStats = true, crys?: BenchCrysSlot[]): PvPKioku {
     const bare = { ...args, portrait: undefined, supportKey: undefined, crysIDs: exCrysIds(args.name), subCrysIDs: [] } as KiokuArgs
     const element = (as && "element" in as ? as.element : kiokuData[args.name]?.element) as KiokuElement | undefined
     const geared = gear === "break"
-        ? { ...bare, portrait: BENCH_BREAK_PORTRAIT, supportKey: benchSupportKey(BENCH_BREAK_SUPPORT), crysIDs: [...bare.crysIDs, QUICKSTEP, MANA_INFUSION] } as KiokuArgs
-        : gear ? { ...bare, portrait: BENCH_PORTRAIT, supportKey: benchSupportKey(), crysIDs: [...bare.crysIDs, ...gearCrys(args.name, element)] } as KiokuArgs : bare
+        ? { ...bare, portrait: BENCH_BREAK_PORTRAIT, supportKey: benchSupportKey(BENCH_BREAK_SUPPORT), crysIDs: [...bare.crysIDs, QUICKSTEP, MANA_INFUSION], subCrysIDs: BENCH_SUB_CRYS } as KiokuArgs
+        : gear ? { ...bare, portrait: BENCH_PORTRAIT, supportKey: benchSupportKey(), crysIDs: crysIdsOf(crys ?? SUPPORT_CRYS(args.name), args.name, element), subCrysIDs: BENCH_SUB_CRYS } as KiokuArgs : bare
     const k = new PvPKioku(geared)
     if (gear === true) supportStatsOnly(k)
     // Lux given a role (any, Breaker included) also gets that role's stats: the average HP/ATK/DEF of its 5 stars (Lux
@@ -676,6 +700,8 @@ export class LuxBenchCharts {
     private readonly ultBase = new Map<string, { damage: number, critChance: number }>()
     private readonly simBase = new Map<string, number>()
     private readonly opts: BenchOptions
+    private picker?: LuxBenchCharts // the Fast-run bench that picks crystalis sets (pickBench)
+    private readonly luxSets = new Map<number, BenchCrysSlot[]>()
 
     // Lux as given (the page passes A5, max levels), at A0 for every bench unit: her A1 follow-up charges a Magic from
     // every ally's battle skill, so at A5 a character casting several battle skills a turn (Tenebrous Arcana's extra
@@ -691,8 +717,9 @@ export class LuxBenchCharts {
 
     // The dealer / reference Lux: bench gear plus the average Attacker self buffs (they depend on the enemy count).
     // The average Attacker self buffs depend on the run's ally HP (their own-HP conditions, averageAttackerSelfBuffs).
-    private gearedLux(as: BenchIdentity, enemies: number, hp?: number, roleStats = true): PvPKioku {
-        const k = benchKioku(this.luxArgs, as, true, roleStats)
+    // Crystalis: `crys`, else the reference Lux's set at this enemy count (luxCrys).
+    private gearedLux(as: BenchIdentity, enemies: number, hp?: number, roleStats = true, crys?: BenchCrysSlot[]): PvPKioku {
+        const k = benchKioku(this.luxArgs, as, true, roleStats, crys ?? this.luxCrys(enemies))
         giveSelfBuffs(k, averageAttackerSelfBuffs(enemies, this.attackerLevels, hp))
         return k
     }
@@ -716,6 +743,50 @@ export class LuxBenchCharts {
         let k = this.references.get(key)
         if (!k) this.references.set(key, k = this.gearedLux({ role }, enemies, hp))
         return k
+    }
+
+    // Crystalis sets are picked by a Fast (BENCH_CRYS_PICK_AV) run whatever this bench's length: this bench when it is
+    // Fast, else one made for it (same Lux, seeds and SP).
+    private pickBench(): LuxBenchCharts {
+        if (this.opts.av === BENCH_CRYS_PICK_AV) return this
+        return this.picker ??= new LuxBenchCharts(this.luxArgs, { ...this.opts, av: BENCH_CRYS_PICK_AV })
+    }
+
+    // The set whose unit (as the dealer, four fillers) deals the most plain Average Damage: no ailment (immune to the
+    // ones its kit gives, as the plain bar), the bench's default HP. Ties keep the earlier set.
+    private bestSet(sets: BenchCrysSlot[][], unit: (set: BenchCrysSlot[]) => PvPKioku, enemies: number): BenchCrysSlot[] {
+        let best = sets[0], bestValue = -Infinity
+        for (const set of sets) {
+            const x = unit(set)
+            const v = this.simTotal(this.team(x), enemies, undefined, benchImmunities(kitRestrictions(x).ailments, undefined))
+            if (v > bestValue) { best = set; bestValue = v }
+        }
+        return best
+    }
+
+    /** The reference Lux's crystalis (also the buff chart dealer's): the best set (dealerCrysSets) of the Attacker-stat
+     *  Lux with the average Attacker self buffs, per enemy count. */
+    luxCrys(enemies: number): BenchCrysSlot[] {
+        let set = this.luxSets.get(enemies)
+        if (!set) {
+            const p = this.pickBench()
+            set = p !== this ? p.luxCrys(enemies)
+                : this.bestSet(dealerCrysSets(LuxMagica), s => this.gearedLux({ role: KiokuRole.Attacker }, enemies, undefined, true, s), enemies)
+            this.luxSets.set(enemies, set)
+        }
+        return set
+    }
+
+    /** A damage dealer's crystalis: its best set (dealerCrysSets) by plain Average Damage over a Fast run. */
+    dealerCrys(input: KiokuInput, enemies: number): BenchCrysSlot[] {
+        return this.pickBench().bestSet(dealerCrysSets(input.name), s => benchKioku(input, undefined, true, true, s), enemies)
+    }
+
+    /** The damage dealer chart's unit: the bench gear with `crys` (a set picked before, e.g. by the Fast run of the same
+     *  character), else its best set (dealerCrys). */
+    attackerUnit(input: KiokuInput, enemies: number, crys?: BenchCrysSlot[]): { unit: PvPKioku, crys: BenchCrysSlot[] } {
+        const set = crys ?? this.dealerCrys(input, enemies)
+        return { unit: benchKioku(input, undefined, true, true, set), crys: set }
     }
 
     private team(dealer: PvPKioku, second?: PvPKioku): PvPKioku[] {

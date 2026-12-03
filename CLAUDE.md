@@ -33,3 +33,9 @@ Non-negotiables:
   (e.g. `npx tsx scripts/sim/benchPrecalc.ts --turns 5,15,100 --only "Name,Name" --force`). Probing single numbers
   with your own small scripts (LuxBenchCharts.supportMax / supportAvg) is fine; producing the shipped file is not.
 - Update `docs/ai/MECHANICS.md` / `STATUS.md` / `PITFALLS.md` with what you learned; `xq build` after engine changes.
+
+Scratch files: anything made only to learn or check something (probe scripts, one-off sims, tsc / log output, CSV
+dumps, edit helpers) goes in `temp/` at the repo root (gitignored), never in `scripts/`, `debugging/`, `results/`,
+`src/` or dot-folders. Name a subfolder per task (`temp/<topic>-<date>/`; imports from there are `../../src/...`).
+You can't delete files on the user's machine: tell them at the end of the task what you left in `temp/`. Only a
+script meant to be kept and rerun goes in `scripts/`, and is documented where it's used.

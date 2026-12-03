@@ -413,7 +413,7 @@ import { useFriendStore } from "../store/friendStore"
 import { archetypeRules, archetypesForKit } from "../models/KiokuArchetypes"
 import type { LuxBenchJob, LuxBenchMessage } from "../workers/luxBenchWorker"
 import type { BenchRow } from "../models/LuxBench"
-import { BENCH_INFINITE_SP, BENCH_SEEDS, benchCharKey, benchEntryComplete, clearBenchCache, loadBenchCache, loadBenchPrecalc, precalcEntry, saveBenchCache, type BenchCacheEntry, type BenchSetup } from "../utils/luxBenchCache"
+import { BENCH_CRYS_PICK_AV, BENCH_INFINITE_SP, BENCH_SEEDS, benchCharKey, benchEntryComplete, clearBenchCache, loadBenchCache, loadBenchPrecalc, precalcEntry, saveBenchCache, type BenchCacheEntry, type BenchSetup } from "../utils/luxBenchCache"
 
 const store = useCharacterStore()
 
@@ -760,7 +760,7 @@ const levelsOnlyDescription = computed(() => levelsMode.value === "max"
     : levelsMode.value === "multi"
         ? `Every character is simulated at max level at each selected ascension (${multiAscensions.value.map(a => `A${a}`).join(", ")}), one bar per ascension; ascensions with the same result share one bar (e.g. A0-2). The number on the icon is the ascension. ${LuxMagica} is always max level, A0.`
         : `All characters use your current ascension with max levels, unowned characters are left out. ${LuxMagica} is always max level, A0.`)
-const levelsDescription = computed(() => levelsOnlyDescription.value + ` Every character measured and the ${LuxMagica} damage dealer wear the same gear instead of your own: their EX crystalis, Towering Offense++ (Towering Bulwark++ for DEF-based damage), the crystalis of their element, Dominant Blow++, the portrait Farewell to a Future Unseen (crit rate +15%) and The Universe's Edge (A5, max level) as support, of which only the stats count: its passive works only on Attackers in game, so nobody gets it here and every role wears the same. The ${LuxMagica} damage dealer also gets the average self buffs of the 5 star Attackers (ATK, DMG, crit, SPD, MP recovery, ...; Ultimate- and Battle Skill-only ones only for those). The other ${LuxMagica} in the team have no gear.`)
+const levelsDescription = computed(() => levelsOnlyDescription.value + ` Every character measured and the ${LuxMagica} damage dealer wear the same gear instead of your own: 3 crystalis with the sub crystalis SPD +12, crit rate +15% and crit DMG +30%, the portrait Farewell to a Future Unseen (crit rate +15%) and The Universe's Edge (A5, max level) as support, of which only the stats count: its passive works only on Attackers in game, so nobody gets it here and every role wears the same. The ${LuxMagica} damage dealer also gets the average self buffs of the 5 star Attackers (ATK, DMG, crit, SPD, MP recovery, ...; Ultimate- and Battle Skill-only ones only for those). The other ${LuxMagica} in the team have no gear. Crystalis: in the damage dealer chart each character (and the ${LuxMagica} it is compared to) wears the 3 of EX, Towering Offense++ (Towering Bulwark++ for DEF-based damage), the crystalis of its element, Dominant Blow++ and Mighty Hit++ that give it the most Average Damage in a Fast battle (shown in each bar's tooltip), for every battle length; in the buff chart the ${LuxMagica} damage dealer wears that same ${LuxMagica} set and the characters measured their EX, Towering Offense++ (Bulwark++) and the crystalis of their element.`)
 
 type ChartTargetContext = {
     role?: KiokuRole
@@ -875,6 +875,7 @@ interface GainRow {
     plain?: Pick<GainRow, "maxGain" | "avgGain"> // extra bars: the character's plain bar (for the tooltip's difference)
     breakLabel?: string // buff chart, Over Break kits: the enemies' max break this bar is at, shown under the icon
     hpLabel?: string // kits with own-HP conditions: the allies' HP this bar is at, shown under the icon
+    crys?: string // damage dealer chart: the crystalis set it wore (BenchCell.crys)
 }
 
 interface CharGainResult {
@@ -912,6 +913,7 @@ interface GainLike {
     maxGain: number
     avgGain: number
     sp?: number
+    crys?: string
 }
 
 const buildCharGainResult = (
@@ -929,6 +931,7 @@ const buildCharGainResult = (
         avgGain: g.avgGain,
         critRate: g.result.critRate,
         sp: g.sp,
+        crys: g.crys,
     })
 
     const gainByContext = new Map<string, GainLike>()
@@ -1035,7 +1038,7 @@ const buildBarChart = (
     const span = max - min || 1
 
     const bars = sorted.map(row => {
-        const { ch, tags, gain: value, maxGain, avgGain, critRate, sp, ascension, breakLabel, hpLabel } = row
+        const { ch, tags, gain: value, maxGain, avgGain, critRate, sp, ascension, breakLabel, hpLabel, crys } = row
         const gain = Number.isFinite(value) ? value : top
         return {
         id: `${idPrefix}${ch.id}:${tags.map(t => `${t.kind}-${t.value}`).join("|") || "none"}${ascension !== undefined ? `:A${ascension}` : ""}`,
@@ -1064,7 +1067,8 @@ const buildBarChart = (
         label: format(value),
         title: [title({ avgGain, maxGain, critRate, sp }, titleLabel),
             breakLabel ? `Enemies broken at their max break of ${breakLabel}% damage taken.` : "",
-            hpLabel ? `Every ally at ${hpLabel}% HP.` : "", note?.(row)].filter(Boolean).join("\n\n"),
+            hpLabel ? `Every ally at ${hpLabel}% HP.` : "", crys ? `Crystalis: ${benchCrysNames(crys, ch.element as string)}` : "",
+            note?.(row)].filter(Boolean).join("\n\n"),
 
         style: gain < 0
             ? {
@@ -1115,6 +1119,7 @@ interface BenchCell {
     sp?: number // break chart: SP cost per 100 AV
     charId: number
     ascension: number // the character's ascension this was calculated at
+    crys?: string // damage dealer chart: the crystalis set it wore (BenchCacheEntry.crys)
 }
 
 interface BenchProgress {
@@ -1171,13 +1176,14 @@ const runBench = (kind: BenchChartKind, { fresh = false } = {}) => {
     }
 
     const identityKey = (r: BenchRow) => contextKey(makeContext(r.element, r.role, r.ailment, false, r.crit, r.maxBreak, r.hp))
-    const setMax = (id: number, rows: BenchRow[]) => results.set(id, rows.map(r => ({
+    const setMax = (id: number, rows: BenchRow[], crys?: string) => results.set(id, rows.map(r => ({
         context: makeContext(r.element, r.role, r.ailment, false, r.crit, r.maxBreak, r.hp),
         maxGain: r.gain,
         critRate: r.critRate,
         sp: r.sp,
         charId: unitOf.get(id)!.id,
         ascension: unitOf.get(id)!.ascension,
+        crys,
     })))
     const setAvg = (id: number, rows: BenchRow[]) => {
         const cells = results.get(id)
@@ -1207,7 +1213,7 @@ const runBench = (kind: BenchChartKind, { fresh = false } = {}) => {
         if (hit && complete(hit)) {
             if (hit.brk) setBreak(c.benchKey, hit.brk)
             else {
-                setMax(c.benchKey, hit.max!)
+                setMax(c.benchKey, hit.max!, hit.crys)
                 setAvg(c.benchKey, hit.avg!)
             }
             progress.maxDone++
@@ -1232,10 +1238,19 @@ const runBench = (kind: BenchChartKind, { fresh = false } = {}) => {
     }
 
     const plain = <T,>(value: T): T => JSON.parse(JSON.stringify(value))
+    // A damage dealer's longer runs wear the crystalis set its Fast run picked (this browser's or the shipped entry);
+    // without one the worker picks it the same way (LuxBenchCharts.dealerCrys).
+    const fastSetup: BenchSetup = { ...setup, av: BENCH_CRYS_PICK_AV }
+    const fastCache = kind === "attacker" && setup.av !== BENCH_CRYS_PICK_AV ? loadBenchCache(fastSetup) : undefined
+    const fastCrys = (c: BenchUnitChar) => {
+        if (!fastCache) return undefined
+        const key = keyOf.get(c.benchKey)!
+        return (fastCache[key] ?? precalcEntry(fastSetup, key))?.crys
+    }
     const job: LuxBenchJob = {
         chart: kind,
         lux: plain(setup.lux as Character),
-        chars: todo.map(c => plain(c)),
+        chars: todo.map(c => ({ ...plain(c), benchCrys: fastCrys(c) })),
         enemies: setup.enemies,
         seeds: setup.seeds,
         av: setup.av,
@@ -1265,13 +1280,13 @@ const runBench = (kind: BenchChartKind, { fresh = false } = {}) => {
     const onMessage = (e: MessageEvent<LuxBenchMessage>) => {
         const msg = e.data
         if (msg.type === "max") {
-            setMax(msg.id, msg.rows)
+            setMax(msg.id, msg.rows, msg.crys)
             pendingMax.set(msg.id, msg.rows)
             progress.maxDone++
         } else if (msg.type === "avg") {
             setAvg(msg.id, msg.rows)
             const max = pendingMax.get(msg.id)
-            if (max) kept[keyOf.get(msg.id)!] = { max, avg: msg.rows }
+            if (max) kept[keyOf.get(msg.id)!] = { max, avg: msg.rows, ...(msg.crys ? { crys: msg.crys } : {}) }
             save()
             progress.avgDone++
         } else if (msg.type === "break") {
@@ -1308,6 +1323,13 @@ onBeforeUnmount(() => {
     stopBench("attacker")
     stopBench("break")
 })
+
+// The damage dealer chart's crystalis set (LuxBench BenchCrysSlot list) by name.
+const ELEMENT_CRYS_NAME: Record<string, string> = { Flame: "Inferno++", Aqua: "Torrent++", Forest: "Verdure++", Light: "Radiance++", Dark: "Chaos++", Void: "Nullity++" }
+const benchCrysNames = (crys: string, element: string) => crys.split(",").map(s => ({
+    ex: "EX", offense: "Towering Offense++", bulwark: "Towering Bulwark++", element: ELEMENT_CRYS_NAME[element] ?? "element crystalis",
+    weakness: "Dominant Blow++", crit: "Mighty Hit++",
+} as Record<string, string>)[s] ?? s).join(", ")
 
 const benchBarTitle = (row: Pick<GainRow, "avgGain" | "maxGain" | "critRate">, label: string) => [
     `Max Burst ${label}: ${fmt(row.maxGain)}`,
@@ -1503,6 +1525,7 @@ const buildBenchChart = (kind: BenchChartKind) => {
             // break per SP; a rotation that costs no SP (or gains SP) is infinitely efficient
             avgGain: kind === "break" ? (c.sp! > 0 ? c.maxGain / c.sp! : Infinity) : c.avgGain ?? NaN,
             sp: c.sp,
+            crys: c.crys,
         }))
         const result = buildCharGainResult(ch, gains, metric)
         if (!result) continue
@@ -1600,7 +1623,7 @@ const benchCharts = computed(() => [
         fightType: true,
         desc: [
             `The break gauge each character removes as the damage dealer per 100 AV (one turn), over ${benchAv()} AV (${benchTurns.value} turns) of battle on the game's battle code with infinite SP (topped up to 5 before every turn): ultimates as soon as they are ready and Battle Skill every turn (Tenebrous Arcana: Basic Attack at 3 Magic), the other four units being ${LuxMagica} without gear. Not compared to ${LuxMagica}: the bar is the gauge itself, added up over every enemy the character hits; only its own hits count. A hit's break value is the skill's own when it has one, otherwise the game's table by skill (Basic Attack, Battle Skill, Ultimate), range and the attacker's role, where a Breaker's hit depletes about twice as much as any other role's. ${RATE_TEXT(100)}`,
-            `Every character wears its EX crystalis, Quickstep++ (SPD +8) and Mana Infusion++ (MP recovery +10%), the portrait Proof of Friends Again (SPD +20%) and Cherry Blizzard (A5, max level) as support, which only works on Breakers: SPD +20%, and +2 MP on dealing damage while the enemies carry 2 or more debuffs.`,
+            `Every character wears its EX crystalis, Quickstep++ (SPD +8) and Mana Infusion++ (MP recovery +10%) with the sub crystalis SPD +12, crit rate +15% and crit DMG +30%, the portrait Proof of Friends Again (SPD +20%) and Cherry Blizzard (A5, max level) as support, which only works on Breakers: SPD +20%, and +2 MP on dealing damage while the enemies carry 2 or more debuffs.`,
             `The number under each icon is the SP the character's own actions cost per 100 AV: its Battle Skills minus the SP it generates itself (+1 per Basic Attack, its own SP gain effects). SP gained on enemy break (e.g. Tenebrous Arcana's A2) counts too: each enemy is broken once (see below). ${benchBreakPerSp.value ? "Break per SP sorts the characters from least to most SP efficient; a rotation that costs no SP shows as \"no SP\" at the end." : "Switch \"Break per\" to SP to see the break per SP spent."}`,
             `${levelsOnlyDescription.value} ${benchEnemyText.value} with 3000 DEF, weak to every element (+20% break gauge depletion) and a break gauge that never runs out, with one exception: the damage dealer's first hit on each enemy breaks it, so on-break effects (Weakness, follow-ups, SPD, SP, ...) trigger once per enemy, as in the damage charts. The enemy recovers right away, the way a broken enemy recovers at its turn start, and is never broken again. Every hit counts the full break value the game computes for it, the breaking hit included, so the bars show what the character removes from a gauge that never runs out, plus what its on-break effects add. They never act. Single-target and proximity skills aim at the middle enemy. ${AILMENT_TEXT} ${HP_TEXT}`,
             VARIANT_TEXT("an ailment on the enemies (its icon), the 100% crit battles (the crit icon), or both"),
