@@ -367,9 +367,31 @@ export interface KiokuData {
 }
 
 export enum SupportIdealPortrait {
-    ADD_DMG = "Farewell to a Future Unseen",
+    // marker only: the portrait shown is picked from portraitsByAtk by suggestSupportPortraits
+    ADD_DMG = "ADD_DMG",
     DOT_APPLIER = "The Savior's Apostle",
     NONE = 0
+}
+
+/** Released 5 star portraits by ATK at max limit break, highest first (ties: newest first). Built from the portrait
+ *  data, so a new higher ATK portrait goes to the top by itself. */
+export const portraitsByAtk: string[] = Object.values(portraits)
+    .filter(p => p?.rarity === 5 && p.stats?.[portraitMaxLimitBreak]?.atk != null && new Date(p.releaseTime).getTime() <= Date.now())
+    .sort((a, b) => b.stats[portraitMaxLimitBreak].atk - a.stats[portraitMaxLimitBreak].atk
+        || new Date(b.releaseTime).getTime() - new Date(a.releaseTime).getTime())
+    .map(p => p.name)
+
+/** The portrait to show for each support: an Additional DMG support gets the highest ATK portrait not yet used in the
+ *  team (the attacker's and other supports' portraits in `taken`), so two of them get the 1st and 2nd highest, etc. */
+export function suggestSupportPortraits(ideal: (SupportIdealPortrait | string | undefined)[], taken: (string | undefined)[] = []): (string | undefined)[] {
+    const used = new Set(taken.filter(Boolean))
+    ideal.forEach(p => { if (p && p !== SupportIdealPortrait.ADD_DMG) used.add(p as string) })
+    return ideal.map(p => {
+        if (p !== SupportIdealPortrait.ADD_DMG) return p || undefined
+        const pick = portraitsByAtk.find(n => !used.has(n))
+        if (pick) used.add(pick)
+        return pick
+    })
 }
 
 export interface CrystalisData {
