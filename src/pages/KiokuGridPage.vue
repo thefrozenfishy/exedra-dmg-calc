@@ -754,13 +754,17 @@ const benchUnits = (): BenchUnitChar[] => chartCharacters().flatMap(c => levelsM
     }))
     : [{ ...prepareForChart(c), benchKey: c.id }])
 
+// What the bench charts call the reference / dealer unit. Under the hood it is an A0 Lux☆Magica with generic stats, gear
+// and self buffs (LuxBenchCharts), but users read "Lux" as Lux's own strength, so the charts never name her.
+const AVG_ATTACKER = "Average Attacker"
+
 // The levels part alone (the break chart has its own gear text).
 const levelsOnlyDescription = computed(() => levelsMode.value === "max"
-    ? `All characters are A5 and max level. ${LuxMagica} is A0 (no follow-ups).`
+    ? `All characters are A5 and max level.`
     : levelsMode.value === "multi"
-        ? `Every character is simulated at max level at each selected ascension (${multiAscensions.value.map(a => `A${a}`).join(", ")}), one bar per ascension; ascensions with the same result share one bar (e.g. A0-2). The number on the icon is the ascension. ${LuxMagica} is always max level, A0.`
-        : `All characters use your current ascension with max levels, unowned characters are left out. ${LuxMagica} is always max level, A0.`)
-const levelsDescription = computed(() => levelsOnlyDescription.value + ` Every character measured and the ${LuxMagica} damage dealer wear the same gear instead of your own: 3 crystalis with the sub crystalis SPD +12, crit rate +15% and crit DMG +30%, the portrait Farewell to a Future Unseen (crit rate +15%) and The Universe's Edge (A5, max level) as support, of which only the stats count: its passive works only on Attackers in game, so nobody gets it here and every role wears the same. The ${LuxMagica} damage dealer also gets the average self buffs of the 5 star Attackers (ATK, DMG, crit, SPD, MP recovery, ...; Ultimate- and Battle Skill-only ones only for those). The other ${LuxMagica} in the team have no gear. Crystalis: in the damage dealer chart each character (and the ${LuxMagica} it is compared to) wears the 3 of EX, Towering Offense++ (Towering Bulwark++ for DEF-based damage), the crystalis of its element, Dominant Blow++ and Mighty Hit++ that give it the most Average Damage in a Fast battle (shown in each bar's tooltip), for every battle length; in the buff chart the ${LuxMagica} damage dealer wears that same ${LuxMagica} set and the characters measured their EX, Towering Offense++ (Bulwark++) and the crystalis of their element.`)
+        ? `Every character is simulated at max level at each selected ascension (${multiAscensions.value.map(a => `A${a}`).join(", ")}), one bar per ascension; ascensions with the same result share one bar (e.g. A0-2). The number on the icon is the ascension. The ${AVG_ATTACKER} is always the same.`
+        : `All characters use your current ascension with max levels, unowned characters are left out. The ${AVG_ATTACKER} is always the same.`)
+const levelsDescription = computed(() => levelsOnlyDescription.value + ` Every character measured and the ${AVG_ATTACKER} wear the same gear instead of your own: 3 crystalis with the sub crystalis SPD +12, crit rate +15% and crit DMG +30%, the portrait Farewell to a Future Unseen (crit rate +15%) and The Universe's Edge (A5, max level) as support, of which only the stats count: its passive works only on Attackers in game, so nobody gets it here and every role wears the same. The ${AVG_ATTACKER} also gets the average self buffs of the 5 star Attackers (ATK, DMG, crit, SPD, MP recovery, ...; Ultimate- and Battle Skill-only ones only for those). The filler units in the team have no gear. Crystalis: in the damage dealer chart each character (and the ${AVG_ATTACKER} it is compared to) wears the 3 of EX, Towering Offense++ (Towering Bulwark++ for DEF-based damage), the crystalis of its element, Dominant Blow++ and Mighty Hit++ that give it the most Average Damage in a Fast battle (shown in each bar's tooltip), for every battle length; in the buff chart the ${AVG_ATTACKER} wears that same ${AVG_ATTACKER} set and the characters measured their EX, Towering Offense++ (Bulwark++) and the crystalis of their element.`)
 
 type ChartTargetContext = {
     role?: KiokuRole
@@ -1549,7 +1553,7 @@ const buildBenchChart = (kind: BenchChartKind) => {
             ? { idPrefix: `bench-${kind}:`, title: benchBreakTitle, format: fmtBreak, note: row => variantNote(kind, row) }
             : {
                 idPrefix: `bench-${kind}:`,
-                titleLabel: kind === "support" ? "dmg increase" : "dmg vs Lux",
+                titleLabel: kind === "support" ? "dmg increase" : "dmg vs Average Attacker",
                 title: benchBarTitle,
                 note: row => variantNote(kind, row),
             }),
@@ -1595,9 +1599,9 @@ const benchCharts = computed(() => [
         title: "Relative buff strength",
         fightType: true,
         desc: [
-            `How much each character increases the damage of a ${LuxMagica} damage dealer. The dealer is ${LuxMagica} as her own Light Breaker (another element or role when the character's kit is limited to Light or Breakers), with her own HP, ATK and DEF. She is also simulated as each element and role the character's kit is limited to (striped bars, see below), with the same stats, so a striped bar differs from the plain bar only by the effects it tests (how hard each role hits is the damage dealer chart's business). Bars of +1% or less are left out. ${levelsDescription.value}`,
+            `How much each character increases the damage of the ${AVG_ATTACKER} as the damage dealer. The ${AVG_ATTACKER} is a Light Breaker here (another element or role when the character's kit is limited to Light or Breakers), with the same HP, ATK and DEF in every element and role. It is also simulated as each element and role the character's kit is limited to (striped bars, see below), with the same stats, so a striped bar differs from the plain bar only by the effects it tests (how hard each role hits is the damage dealer chart's business). Bars of +1% or less are left out. ${levelsDescription.value}`,
             benchAverageDmg.value
-                ? `Average Damage: ${benchAv()} AV (${benchTurns.value} turns) of battle on the game's battle code with infinite SP (topped up to 5 before every turn): ultimates as soon as they are ready, Battle Skill every turn, ally-target skills on the damage dealer (a few kits have their own play, e.g. Tenebrous Arcana uses her Basic Attack at 3 Magic). The character is next to the damage dealer, with three ${LuxMagica} filling the team. ${CRIT_TEXT} Only the damage dealer's own damage counts (including additional damage it deals), never the rest of the team's. ${RATE_TEXT(benchAv())}`
+                ? `Average Damage: ${benchAv()} AV (${benchTurns.value} turns) of battle on the game's battle code with infinite SP (topped up to 5 before every turn): ultimates as soon as they are ready, Battle Skill every turn, ally-target skills on the damage dealer (a few kits have their own play, e.g. Tenebrous Arcana uses her Basic Attack at 3 Magic). The character is next to the damage dealer, with three filler units in the rest of the team. ${CRIT_TEXT} Only the damage dealer's own damage counts (including additional damage it deals), never the rest of the team's. ${RATE_TEXT(benchAv())}`
                 : `Max Burst: the damage dealer's Ultimate with every buff and debuff of the team at full stacks and every hit a crit.`,
             enemyDamageText(),
             VARIANT_TEXT(`an element or role the kit is limited to (or both: e.g. a Forest Attacker), an ailment on the enemies (its icon), or an ailment together with one of those`),
@@ -1605,7 +1609,7 @@ const benchCharts = computed(() => [
             HP_TEXT,
             `Over Break (e.g. Overdrive Impulse) adds a fixed bonus on top of the enemy's max break, so it is worth more against a low max break than a high one: such characters are also tested against enemies with a max break of 300%, 700% and 900% (broken at that cap from the start), and the number under the icon is the max break of that bar (the usual bars are at 500%). Their max break bars are left out where they don't differ from the same bar at 500% by at least 1.`,
             benchAverageDmg.value
-                ? `Be aware: additional damage and vortex scale on the ATK of the character giving them, not on the damage dealer's, and the damage dealer is ${LuxMagica} with her own stats, so they weigh more here than they would on an Attacker with higher ATK.`
+                ? `Be aware: additional damage and vortex scale on the ATK of the character giving them, not on the damage dealer's, and the ${AVG_ATTACKER} has a fairly low ATK here, so they weigh more than they would on an Attacker with higher ATK.`
                 : ``,
         ],
         chart: buildBenchChart("support"),
@@ -1622,7 +1626,7 @@ const benchCharts = computed(() => [
         title: benchBreakPerSp.value ? "Break gauge depletion per SP" : "Break gauge depletion per 100 AV",
         fightType: true,
         desc: [
-            `The break gauge each character removes as the damage dealer per 100 AV (one turn), over ${benchAv()} AV (${benchTurns.value} turns) of battle on the game's battle code with infinite SP (topped up to 5 before every turn): ultimates as soon as they are ready and Battle Skill every turn (Tenebrous Arcana: Basic Attack at 3 Magic), the other four units being ${LuxMagica} without gear. Not compared to ${LuxMagica}: the bar is the gauge itself, added up over every enemy the character hits; only its own hits count. A hit's break value is the skill's own when it has one, otherwise the game's table by skill (Basic Attack, Battle Skill, Ultimate), range and the attacker's role, where a Breaker's hit depletes about twice as much as any other role's. ${RATE_TEXT(100)}`,
+            `The break gauge each character removes as the damage dealer per 100 AV (one turn), over ${benchAv()} AV (${benchTurns.value} turns) of battle on the game's battle code with infinite SP (topped up to 5 before every turn): ultimates as soon as they are ready and Battle Skill every turn (Tenebrous Arcana: Basic Attack at 3 Magic), the other four units being filler units without gear. Not compared to the ${AVG_ATTACKER}: the bar is the gauge itself, added up over every enemy the character hits; only its own hits count. A hit's break value is the skill's own when it has one, otherwise the game's table by skill (Basic Attack, Battle Skill, Ultimate), range and the attacker's role, where a Breaker's hit depletes about twice as much as any other role's. ${RATE_TEXT(100)}`,
             `Every character wears its EX crystalis, Quickstep++ (SPD +8) and Mana Infusion++ (MP recovery +10%) with the sub crystalis SPD +12, crit rate +15% and crit DMG +30%, the portrait Proof of Friends Again (SPD +20%) and Cherry Blizzard (A5, max level) as support, which only works on Breakers: SPD +20%, and +2 MP on dealing damage while the enemies carry 2 or more debuffs.`,
             `The number under each icon is the SP the character's own actions cost per 100 AV: its Battle Skills minus the SP it generates itself (+1 per Basic Attack, its own SP gain effects). SP gained on enemy break (e.g. Tenebrous Arcana's A2) counts too: each enemy is broken once (see below). ${benchBreakPerSp.value ? "Break per SP sorts the characters from least to most SP efficient; a rotation that costs no SP shows as \"no SP\" at the end." : "Switch \"Break per\" to SP to see the break per SP spent."}`,
             `${levelsOnlyDescription.value} ${benchEnemyText.value} with 3000 DEF, weak to every element (+20% break gauge depletion) and a break gauge that never runs out, with one exception: the damage dealer's first hit on each enemy breaks it, so on-break effects (Weakness, follow-ups, SPD, SP, ...) trigger once per enemy, as in the damage charts. The enemy recovers right away, the way a broken enemy recovers at its turn start, and is never broken again. Every hit counts the full break value the game computes for it, the breaking hit included, so the bars show what the character removes from a gauge that never runs out, plus what its on-break effects add. They never act. Single-target and proximity skills aim at the middle enemy. ${AILMENT_TEXT} ${HP_TEXT}`,
@@ -1638,14 +1642,14 @@ const benchCharts = computed(() => [
         metricIndex: benchMetricIndex.value,
         battleLength: benchAverageDmg.value,
         sectionClass: "bench-attacker-chart-section",
-        filename: "attacker-strength-vs-lux-battle-engine.png",
-        title: `Damage dealer strength compared to ${LuxMagica}`,
+        filename: "attacker-strength-vs-average-attacker-battle-engine.png",
+        title: `Damage dealer strength compared to the ${AVG_ATTACKER}`,
         fightType: true,
         desc: [
-            `Damage each character deals as the damage dealer, compared to ${LuxMagica} in the same spot as an Attacker: ${LuxMagica} has the average HP, ATK and DEF of the 5 star Attackers, the same for every role.`,
-            `${LuxMagica} is the 0% line; 100% means double of her damage.`,
+            `Damage each character deals as the damage dealer, compared to the ${AVG_ATTACKER} in the same spot: a generic Attacker with the average HP, ATK and DEF of the 5 star Attackers, the same for every role.`,
+            `The ${AVG_ATTACKER} is the 0% line; 100% means double its damage.`,
             benchAverageDmg.value
-                ? `Average Damage: ${benchAv()} AV (${benchTurns.value} turns) of battle on the game's battle code with infinite SP (topped up to 5 before every turn): ultimates as soon as they are ready and Battle Skill every turn (a few kits have their own play, e.g. Tenebrous Arcana uses her Basic Attack at 3 Magic), the other four units being ${LuxMagica} without gear. ${CRIT_TEXT} Only the damage dealer's own damage counts. ${RATE_TEXT(benchAv())}`
+                ? `Average Damage: ${benchAv()} AV (${benchTurns.value} turns) of battle on the game's battle code with infinite SP (topped up to 5 before every turn): ultimates as soon as they are ready and Battle Skill every turn (a few kits have their own play, e.g. Tenebrous Arcana uses her Basic Attack at 3 Magic), the other four units being filler units without gear. ${CRIT_TEXT} Only the damage dealer's own damage counts. ${RATE_TEXT(benchAv())}`
                 : `Max Burst: the Ultimate with the damage dealer's own buffs and debuffs at full stacks and every hit a crit.`,
             levelsDescription.value,
             enemyDamageText(),
@@ -1653,7 +1657,7 @@ const benchCharts = computed(() => [
             AILMENT_TEXT,
             HP_TEXT,
             benchAverageDmg.value
-                ? `Be aware: DoT poppers (e.g. Marigold Dadaism) need a team of DoT appliers and scale on the whole team's DoTs, not just their own; with ${LuxMagica} as the rest of the team their damage is not well reflected here.`
+                ? `Be aware: DoT poppers (e.g. Marigold Dadaism) need a team of DoT appliers and scale on the whole team's DoTs, not just their own; with filler units as the rest of the team their damage is not well reflected here.`
                 : ``,
         ],
         chart: buildBenchChart("attacker"),
