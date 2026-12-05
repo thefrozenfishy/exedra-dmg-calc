@@ -1,7 +1,7 @@
 import { Heap } from "heap-js";
 import { FindBestTeamOptions } from "../types/BestTeamTypes";
 import { ScoreAttackTeam } from "./ScoreAttackTeam";
-import { portraitsBestOnly, Character, getBestCrystalises, KiokuConstants, getEX, SupportIdealPortrait, KiokuArgs, CrystalisData } from "../types/KiokuTypes";
+import { portraitsBestOnly, Character, getBestCrystalises, KiokuConstants, getEX, SupportIdealPortrait, suggestSupportPortraits, KiokuArgs, CrystalisData } from "../types/KiokuTypes";
 import { ScoreAttackKioku } from "./ScoreAttackKioku";
 import { Enemy } from "../types/EnemyTypes";
 import { KiokuElement, KiokuRole, SupportKey, Ailment } from "../types/enums";
@@ -508,6 +508,9 @@ export async function findBestTeam({
                                 );
                                 let [max_dmg, average_dmg, critRate] = team.calculate_max_dmg(enemies, 0)
                                 if (optimizeAverageDamage) [average_dmg, max_dmg] = [max_dmg, average_dmg]
+                                const shownPortraits = suggestSupportPortraits(
+                                    totalSupports.map((s, i) => kiokuWhoShouldHavePortrait.has(s.name) ? members[i].idealSupportPortrait : undefined),
+                                    [attackerPortrait])
 
                                 const entry = [
                                     max_dmg | 0,
@@ -520,7 +523,7 @@ export async function findBestTeam({
                                     ...totalSupports.flatMap((s, i) => [
                                         s.name,
                                         supportSupport[i]?.[0],
-                                        kiokuWhoShouldHavePortrait.has(s.name) ? members[i].idealSupportPortrait : undefined
+                                        shownPortraits[i]
                                     ]),
                                 ]
                                 if (perAttackerResults[attacker.name].size() < LIMIT)
