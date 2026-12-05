@@ -6,8 +6,8 @@
                 <span class="eb-chevron" :class="{ closed: collapsed }">▾</span>
                 <h3 class="eb-title">Enemy buffs</h3>
             </button>
-            <span class="eb-count">{{ s.changedBuffCount ? `${s.changedBuffCount} changed` : 'as in the game' }}</span>
-            <button v-if="s.changedBuffCount" type="button" class="link-btn" @click="s.resetBuffs()">Reset to the defaults</button>
+            <span class="eb-count">{{ changedCount ? `${changedCount} changed` : 'as in the game' }}</span>
+            <button v-if="changedCount" type="button" class="link-btn" @click="s.resetBuffs()">Reset to the defaults</button>
         </div>
         <template v-if="!collapsed">
         <p class="eb-hint">
@@ -24,39 +24,47 @@
                     <span class="eb-enemy" :title="g.name">{{ g.name }}</span>
                 </div>
                 <div class="eb-cards">
-                <div v-for="b in g.buffs" :key="b.key" class="eb-card" :class="{ off: !setting(g, b).on }"
-                    :title="`${b.type}\nClick to turn ${setting(g, b).on ? 'off' : 'on'}`"
-                    @click="s.setBuff(g.id, b.key, { on: !setting(g, b).on })">
+                <div v-for="c in g.cards" :key="c.key" class="eb-card" :class="{ off: !isOn(g, c) }"
+                    :title="`${c.type}\nClick to turn ${isOn(g, c) ? 'off' : 'on'}`"
+                    @click="setOn(g, c, !isOn(g, c))">
                     <div class="eb-effect">
-                        <span class="eb-name">{{ effectName(b.type) }}</span>
-                        <span v-if="valueText(b)" class="eb-value">{{ valueText(b) }}</span>
+                        <span class="eb-name">{{ effectName(c.type) }}</span>
+                        <span v-if="valueText(c)" class="eb-value">{{ valueText(c) }}</span>
                     </div>
                     <div class="eb-desc">
-                        <template v-if="b.accum">Per stack, up to {{ b.maxStacks }}. </template>
-                        <template v-if="b.turn > 0">{{ b.turn }} turn{{ b.turn > 1 ? 's' : '' }}. </template>
-                        {{ b.atEntry ? 'Has it from the start' : b.passive ? `Gains it at ${b.trigger}${b.triggerConditional ? ' when its conditions are met' : ''}` : 'Gains it when it uses the skill' }}<template v-if="b.conditional">, active only while its condition holds</template>.
+                        <template v-if="c.tiers.length > 1">{{ c.tiers.length }} stacks, each active only while its own condition holds (e.g. a token count). </template>
+                        <template v-else-if="c.lead.accum">Per stack, up to {{ c.lead.maxStacks }}. </template>
+                        <template v-if="c.lead.turn > 0">{{ c.lead.turn }} turn{{ c.lead.turn > 1 ? 's' : '' }}. </template>
+                        {{ c.lead.atEntry ? 'Has it from the start' : c.lead.passive ? `Gains it at ${c.lead.trigger}${c.lead.triggerConditional ? ' when its conditions are met' : ''}` : 'Gains it when it uses the skill' }}<template v-if="c.lead.conditional && c.tiers.length === 1">, active only while its condition holds</template>.
                     </div>
                     <div class="eb-meta">
-                        <span class="eb-tag" :title="b.sourceDesc">{{ b.passive ? 'Passive' : 'Skill' }}: {{ b.source }}</span>
-                        <span class="eb-tag" :class="b.removable ? 'removable' : 'fixed'"
-                            :title="b.removable ? 'Given by a skill: buff removal takes it off' : b.passive ? 'Given by a passive: buff removal can\'t take it off' : 'Not a buff that buff removal can take off'">
-                            {{ b.removable ? 'Removable' : 'Not removable' }}</span>
+                        <span class="eb-tag" :title="c.lead.sourceDesc">{{ c.lead.passive ? 'Passive' : 'Skill' }}: {{ c.lead.source }}</span>
+                        <span class="eb-tag" :class="c.lead.removable ? 'removable' : 'fixed'"
+                            :title="c.lead.removable ? 'Given by a skill: buff removal takes it off' : c.lead.passive ? 'Given by a passive: buff removal can\'t take it off' : 'Not a buff that buff removal can take off'">
+                            {{ c.lead.removable ? 'Removable' : 'Not removable' }}</span>
                     </div>
                     <div class="eb-foot">
-                        <label v-if="!b.atEntry && setting(g, b).on && b.accum" class="eb-stacks" @click.stop
-                            :title="`Stacks it already has when the fight starts (0-${b.maxStacks})`">
-                            Start stacks
-                            <input class="num" type="number" min="0" :max="b.maxStacks" :value="setting(g, b).stacks"
-                                @change="setStacks(g, b, ($event.target as HTMLInputElement).value)" />
-                            / {{ b.maxStacks }}
+                        <label v-if="!c.lead.atEntry && isOn(g, c) && c.tiers.length > 1" class="eb-stacks" @click.stop
+                            :title="`The stack it already has when the fight starts (0 = none, 1-${c.tiers.length})`">
+                            Start stack
+                            <input class="num" type="number" min="0" :max="c.tiers.length" :value="startTier(g, c)"
+                                @change="setStartTier(g, c, ($event.target as HTMLInputElement).value)" />
+                            / {{ c.tiers.length }}
                         </label>
-                        <label v-else-if="!b.atEntry && setting(g, b).on" class="eb-stacks" @click.stop
+                        <label v-else-if="!c.lead.atEntry && isOn(g, c) && c.lead.accum" class="eb-stacks" @click.stop
+                            :title="`Stacks it already has when the fight starts (0-${c.lead.maxStacks})`">
+                            Start stacks
+                            <input class="num" type="number" min="0" :max="c.lead.maxStacks" :value="setting(g, c.lead).stacks"
+                                @change="setStacks(g, c.lead, ($event.target as HTMLInputElement).value)" />
+                            / {{ c.lead.maxStacks }}
+                        </label>
+                        <label v-else-if="!c.lead.atEntry && isOn(g, c)" class="eb-stacks" @click.stop
                             title="It already has this buff when the fight starts">
-                            <input type="checkbox" :checked="setting(g, b).stacks > 0"
-                                @change="s.setBuff(g.id, b.key, { stacks: ($event.target as HTMLInputElement).checked ? 1 : 0 })" />
+                            <input type="checkbox" :checked="setting(g, c.lead).stacks > 0"
+                                @change="s.setBuff(g.id, c.lead.key, { stacks: ($event.target as HTMLInputElement).checked ? 1 : 0 })" />
                             Active at start
                         </label>
-                        <span class="eb-switch">{{ setting(g, b).on ? 'On' : 'Off' }}</span>
+                        <span class="eb-switch">{{ isOn(g, c) ? 'On' : 'Off' }}</span>
                     </div>
                 </div>
                 </div>
@@ -70,6 +78,9 @@
 // The enemies' own buffs (battle/EngineEnemyBuffs) on the PvE Simulator and the Highest Dmg Calc, under the enemy
 // cards: one column per enemy (in its position's column, like the enemy cards), one card per buff in the style of the
 // Buffs & Debuffs cards. Click = on / off; start stacks (composables/useStageEnemies enemyBuffs, shared by both pages).
+// Display only: the game gives some enemies one passive row per level of a condition (DMG taken down at 1, 2 ... 30
+// tokens: 30 separate states, each with its own active condition). Those rows (same passive / skill, same effect, not
+// accum) share one card shown as stacks; its on / off and start stack write the per-row settings the battle reads.
 import { computed, type UnwrapNestedRefs } from 'vue'
 import type { StageEnemies } from '../composables/useStageEnemies'
 import { enemyName } from '../models/PvE'
@@ -84,7 +95,7 @@ const collapsed = useSetting<boolean>('enemyBuffsCollapsed', false)
 // one column per distinct enemy on the field (the same appearance twice shares its settings), at its first position
 const groups = computed(() => {
     const seen = new Set<number>()
-    const out: { id: number, enemyMstId: number, name: string, position?: number, alive: boolean, buffs: EnemySelfBuff[] }[] = []
+    const out: { id: number, enemyMstId: number, name: string, position?: number, alive: boolean, cards: BuffCard[] }[] = []
     props.s.wave.forEach((a, i) => {
         const id = a.questEnemyAppearanceMstId
         if (seen.has(id)) return
@@ -93,13 +104,47 @@ const groups = computed(() => {
         if (!buffs.length) return
         out.push({
             id, enemyMstId: a.enemyMstId, name: enemyName(a), position: props.s.enemyInfo[i]?.position,
-            alive: props.s.wave.some((x, j) => x.questEnemyAppearanceMstId === id && props.s.alive[j]), buffs,
+            alive: props.s.wave.some((x, j) => x.questEnemyAppearanceMstId === id && props.s.alive[j]), cards: cardsOf(buffs),
         })
     })
     return out
 })
+interface BuffCard { key: string, type: string, lead: EnemySelfBuff, tiers: EnemySelfBuff[] }
+/** One card per buff, except the per-condition tiers of one passive / skill row set, which share a card (in game order). */
+function cardsOf(buffs: EnemySelfBuff[]): BuffCard[] {
+    const cards: BuffCard[] = []
+    const byKey = new Map<string, BuffCard>()
+    for (const b of buffs) {
+        const k = b.accum ? '' : `${b.passive ? 'p' : 's'}|${b.source}|${b.type}|${b.atEntry}|${b.removable}|${b.turn}`
+        const hit = k ? byKey.get(k) : undefined
+        if (hit) { hit.tiers.push(b); continue }
+        const card: BuffCard = { key: b.key, type: b.type, lead: b, tiers: [b] }
+        if (k) byKey.set(k, card)
+        cards.push(card)
+    }
+    return cards
+}
 const setting = (g: { id: number }, b: EnemySelfBuff) => props.s.buffSetting(g.id, b.key)
-const valueText = (b: EnemySelfBuff) => effectValue(b.detail)
+const isOn = (g: { id: number }, c: BuffCard) => c.tiers.some(b => setting(g, b).on)
+const setOn = (g: { id: number }, c: BuffCard, on: boolean) => { for (const b of c.tiers) props.s.setBuff(g.id, b.key, { on }) }
+const startTier = (g: { id: number }, c: BuffCard) => c.tiers.findIndex(b => setting(g, b).stacks > 0) + 1
+function setStartTier(g: { id: number }, c: BuffCard, raw: string) {
+    const n = Math.max(0, Math.min(c.tiers.length, Math.trunc(Number(raw) || 0)))
+    c.tiers.forEach((b, i) => props.s.setBuff(g.id, b.key, { stacks: i === n - 1 ? 1 : 0 }))
+}
+/** Changed cards (a tiered card counts once). */
+const changedCount = computed(() => groups.value.reduce((n, g) => n + g.cards.filter(c => c.tiers.some(b => {
+    const x = setting(g, b)
+    return !x.on || x.stacks > 0
+})).length, 0))
+/** One stack: its value; tiers: the lowest to the highest ("2% to 60%"). */
+function valueText(c: BuffCard): string | null {
+    if (c.tiers.length === 1) return effectValue(c.lead.detail)
+    const sorted = c.tiers.filter(b => b.value1).sort((x, y) => x.value1 - y.value1)
+    if (!sorted.length) return null
+    const lo = effectValue(sorted[0].detail), hi = effectValue(sorted[sorted.length - 1].detail)
+    return lo === hi ? lo : `${lo} to ${hi}`
+}
 function setStacks(g: { id: number }, b: EnemySelfBuff, raw: string) {
     const n = Math.max(0, Math.min(b.maxStacks, Math.trunc(Number(raw) || 0)))
     props.s.setBuff(g.id, b.key, { stacks: n })
