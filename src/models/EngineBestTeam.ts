@@ -18,7 +18,7 @@
 //   - estimates only read the objective; when it is the max they skip the non-crit run (TeamScorer maxOnly).
 import type { FindBestTeamOptions } from "../types/BestTeamTypes"
 import { combinations, generateRoleDistributions, getKioku, permute } from "./BestTeamCalculator"
-import { portraitsBestOnly, getBestCrystalises, KiokuConstants, getEX, relevantCrys, SupportIdealPortrait, type Character, type KiokuArgs } from "../types/KiokuTypes"
+import { portraitsBestOnly, getBestCrystalises, KiokuConstants, getEX, relevantCrys, SupportIdealPortrait, portraitsByAtk, suggestSupportPortraits, type Character, type KiokuArgs } from "../types/KiokuTypes"
 import type { ScoreAttackKioku } from "./ScoreAttackKioku"
 import { relevantSupportSupports } from "./SupportRelevance"
 import { KiokuElement, KiokuRole, type SupportKey } from "../types/enums"
@@ -254,7 +254,7 @@ export async function findBestTeamEngine(o: FindBestTeamOptions, score: TeamScor
         })
         const dedupe = (keys: any[][]) => [...new Map(keys.filter(k => k && k[0] !== c.name && k[0] !== p.attacker.name).map(k => [k[0], k])).values()]
         const supports = dedupe([...(relevantSupportData[KiokuRole.Debuffer] ?? []), highestAtkSupportKey, ...supportKeysFor[c.role as SupportKey], ...supportKeysFor[c.element as SupportKey]])
-        const portraitList = [...new Set([SUPPORT_PORTRAIT, ...portraitsBestOnly(c.element, optimizeAverageDamage), SupportIdealPortrait.ADD_DMG as string])]
+        const portraitList = [...new Set([SUPPORT_PORTRAIT, ...portraitsBestOnly(c.element, optimizeAverageDamage), ...portraitsByAtk.slice(0, 1)])]
         const crysList = relevantCrys(c.id).map(x => x.selectionAbilityMstId)
         const start = [...new Set([getEX(c.id)?.selectionAbilityMstId,
             ...relevantCrys(c.id).filter(x => VORTEX_SUPPORT_CRYS.includes(x.name)).map(x => x.selectionAbilityMstId), ...crysList])]
@@ -366,11 +366,14 @@ export async function findBestTeamEngine(o: FindBestTeamOptions, score: TeamScor
         })
         let max = s.max, avg = s.avg
         if (optimizeAverageDamage) [avg, max] = [max, avg]
+        // a slip support shows its preset portrait; an ADD_DMG one the highest ATK portrait still free in the team
+        const shown = suggestSupportPortraits(
+            r.totalSupports.map((m, i) => sl[i].preset ? sl[i].portrait : want.has(m.name) ? members[i].idealSupportPortrait : undefined),
+            [p.portraits[l.portrait]])
         ;(results[p.attacker.name] ??= []).push([
             max | 0, s.critRate, avg | 0, p.attacker.name, p.portraits[l.portrait], p.supportKeys[l.support]?.[0],
             ...p.crysCombos[l.crys].map((c: any) => c.selectionAbilityMstId),
-            // a slip support shows its preset portrait; others the ADD_DMG portrait when they want it
-            ...r.totalSupports.flatMap((m, i) => [m.name, sl[i].supportKey?.[0], sl[i].preset ? sl[i].portrait : want.has(m.name) ? members[i].idealSupportPortrait : undefined]),
+            ...r.totalSupports.flatMap((m, i) => [m.name, sl[i].supportKey?.[0], shown[i]]),
             // [21..24] each support's crystalis as scored, so "open in PvE Simulator" equips the same
             ...sl.map(x => x.crysIDs),
         ])
