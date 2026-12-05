@@ -126,7 +126,7 @@ function cardsOf(buffs: EnemySelfBuff[]): BuffCard[] {
     const cards: BuffCard[] = []
     const byKey = new Map<string, BuffCard>()
     for (const b of buffs) {
-        const k = b.accum ? '' : `${b.passive ? 'p' : 's'}|${b.source}|${b.type}|${b.atEntry}|${b.removable}|${b.turn}`
+        const k = b.accum ? '' : `${b.passive ? 'p' : 's'}|${b.source}|${b.type}|${b.atEntry}|${b.removable}|${b.turn}|${isTokenTier(b)}`
         const hit = k ? byKey.get(k) : undefined
         if (hit) { hit.tiers.push(b); continue }
         const card: BuffCard = { key: b.key, type: b.type, lead: b, tiers: [b], tokens: false }

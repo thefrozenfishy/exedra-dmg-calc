@@ -60,15 +60,18 @@ const CHARGE_POINT = 17, TARGET_SELF = 1
 const condById = new Map<string, any>((battleConditionsJson as any[]).map(c => [String(c.battleConditionMstId), c]))
 const condSets = new Map<string, any[]>((battleConditionSetsJson as any[]).map(s => [String(s.battleConditionSetMstId),
     String(s.battleConditionMstIdCsv).split(",").map(id => condById.get(id))]))
-/** The token tests of `b`'s active condition (csv = OR of sets, a set = AND), or undefined when it isn't only tokens. */
+const isTokenCond = (c: any) => c && c.compareContent === CHARGE_POINT && c.compareTarget === TARGET_SELF && /^-?\d+$/.test(String(c.compareValue))
+/** The token tests of `b`'s active condition (csv = OR of sets, a set = AND), or undefined when a set tests no tokens.
+ *  A set may hold other conditions too (Ferris Wheel's "tokens == 10" tier also needs "is the actor"): the battle
+ *  checks those; the display (tokenTierActive) reads the token tests only. */
 function tokenTests(b: EnemySelfBuff): { op: number, v: number }[][] | undefined {
     const csv = String(b.detail.activeConditionSetIdCsv ?? "")
     if (!csv) return undefined
     const out: { op: number, v: number }[][] = []
     for (const id of csv.split(",")) {
-        const set = condSets.get(id)
-        if (!set?.length || !set.every(c => c && c.compareContent === CHARGE_POINT && c.compareTarget === TARGET_SELF && /^-?\d+$/.test(String(c.compareValue)))) return undefined
-        out.push(set.map(c => ({ op: c.compareOperator, v: Number(c.compareValue) })))
+        const tests = (condSets.get(id) ?? []).filter(isTokenCond)
+        if (!tests.length) return undefined
+        out.push(tests.map(c => ({ op: c.compareOperator, v: Number(c.compareValue) })))
     }
     return out
 }
