@@ -32,7 +32,8 @@
                         <span v-if="valueText(c)" class="eb-value">{{ valueText(c) }}</span>
                     </div>
                     <div class="eb-desc">
-                        <template v-if="c.tiers.length > 1">{{ c.tiers.length }} stacks, each active only while its own condition holds (e.g. a token count). </template>
+                        <template v-if="c.tokens && g.tokens">One per stack (its tokens), up to {{ g.tokens.max }}<template v-if="tokenValue(g, c)">; at {{ tokens(g) }}: <b>{{ tokenValue(g, c) }}</b></template>. </template>
+                        <template v-else-if="c.tiers.length > 1">{{ c.tiers.length }} stacks, each active only while its own condition holds. </template>
                         <template v-else-if="c.lead.accum">Per stack, up to {{ c.lead.maxStacks }}. </template>
                         <template v-if="c.lead.turn > 0">{{ c.lead.turn }} turn{{ c.lead.turn > 1 ? 's' : '' }}. </template>
                         {{ c.lead.atEntry ? 'Has it from the start' : c.lead.passive ? `Gains it at ${c.lead.trigger}${c.lead.triggerConditional ? ' when its conditions are met' : ''}` : 'Gains it when it uses the skill' }}<template v-if="c.lead.conditional && c.tiers.length === 1">, active only while its condition holds</template>.
@@ -44,7 +45,14 @@
                             {{ c.lead.removable ? 'Removable' : 'Not removable' }}</span>
                     </div>
                     <div class="eb-foot">
-                        <label v-if="!c.lead.atEntry && isOn(g, c) && c.tiers.length > 1" class="eb-stacks" @click.stop
+                        <label v-if="c.tokens && g.tokens && isOn(g, c)" class="eb-stacks" @click.stop
+                            :title="`Stacks (tokens) it has when the fight starts (0-${g.tokens.max}; the game starts it at ${g.tokens.init}). Shared by all its token buffs; in the battle they then go up and down as the game plays them.`">
+                            Start stacks
+                            <input class="num" type="number" min="0" :max="g.tokens.max" :value="tokens(g)"
+                                @change="setTokens(g, ($event.target as HTMLInputElement).value)" />
+                            / {{ g.tokens.max }}
+                        </label>
+                        <label v-else-if="!c.lead.atEntry && isOn(g, c) && c.tiers.length > 1" class="eb-stacks" @click.stop
                             :title="`The stack it already has when the fight starts (0 = none, 1-${c.tiers.length})`">
                             Start stack
                             <input class="num" type="number" min="0" :max="c.tiers.length" :value="startTier(g, c)"
@@ -85,7 +93,7 @@ import { computed, type UnwrapNestedRefs } from 'vue'
 import type { StageEnemies } from '../composables/useStageEnemies'
 import { enemyName } from '../models/PvE'
 import { effectName, effectValue } from '../utils/effectText'
-import type { EnemySelfBuff } from '../battle/EngineEnemyBuffs'
+import { enemyTokens, isTokenTier, tokenTierActive, TOKENS_KEY, type EnemySelfBuff } from '../battle/EngineEnemyBuffs'
 import { useSetting } from '../store/settingsStore'
 
 const props = defineProps<{ s: UnwrapNestedRefs<StageEnemies>, battles?: boolean }>()
@@ -95,7 +103,7 @@ const collapsed = useSetting<boolean>('enemyBuffsCollapsed', false)
 // one column per distinct enemy on the field (the same appearance twice shares its settings), at its first position
 const groups = computed(() => {
     const seen = new Set<number>()
-    const out: { id: number, enemyMstId: number, name: string, position?: number, alive: boolean, cards: BuffCard[] }[] = []
+    const out: Group[] = []
     props.s.wave.forEach((a, i) => {
         const id = a.questEnemyAppearanceMstId
         if (seen.has(id)) return
@@ -105,11 +113,14 @@ const groups = computed(() => {
         out.push({
             id, enemyMstId: a.enemyMstId, name: enemyName(a), position: props.s.enemyInfo[i]?.position,
             alive: props.s.wave.some((x, j) => x.questEnemyAppearanceMstId === id && props.s.alive[j]), cards: cardsOf(buffs),
+            tokens: enemyTokens(a),
         })
     })
     return out
 })
-interface BuffCard { key: string, type: string, lead: EnemySelfBuff, tiers: EnemySelfBuff[] }
+// tokens: every tier is gated by the enemy's tokens only (EngineEnemyBuffs.isTokenTier): its stacks are those tokens
+interface BuffCard { key: string, type: string, lead: EnemySelfBuff, tiers: EnemySelfBuff[], tokens: boolean }
+interface Group { id: number, enemyMstId: number, name: string, position?: number, alive: boolean, cards: BuffCard[], tokens?: { init: number, max: number } }
 /** One card per buff, except the per-condition tiers of one passive / skill row set, which share a card (in game order). */
 function cardsOf(buffs: EnemySelfBuff[]): BuffCard[] {
     const cards: BuffCard[] = []
@@ -118,10 +129,11 @@ function cardsOf(buffs: EnemySelfBuff[]): BuffCard[] {
         const k = b.accum ? '' : `${b.passive ? 'p' : 's'}|${b.source}|${b.type}|${b.atEntry}|${b.removable}|${b.turn}`
         const hit = k ? byKey.get(k) : undefined
         if (hit) { hit.tiers.push(b); continue }
-        const card: BuffCard = { key: b.key, type: b.type, lead: b, tiers: [b] }
+        const card: BuffCard = { key: b.key, type: b.type, lead: b, tiers: [b], tokens: false }
         if (k) byKey.set(k, card)
         cards.push(card)
     }
+    for (const c of cards) c.tokens = c.tiers.length > 1 && c.tiers.every(isTokenTier)
     return cards
 }
 const setting = (g: { id: number }, b: EnemySelfBuff) => props.s.buffSetting(g.id, b.key)
@@ -132,11 +144,23 @@ function setStartTier(g: { id: number }, c: BuffCard, raw: string) {
     const n = Math.max(0, Math.min(c.tiers.length, Math.trunc(Number(raw) || 0)))
     c.tiers.forEach((b, i) => props.s.setBuff(g.id, b.key, { stacks: i === n - 1 ? 1 : 0 }))
 }
-/** Changed cards (a tiered card counts once). */
+/** The enemy's start tokens: the setting, else its CHARGE's value1 (as the game starts it). */
+const tokens = (g: Group) => props.s.buffSetting(g.id, TOKENS_KEY).tokens ?? g.tokens?.init ?? 0
+function setTokens(g: Group, raw: string) {
+    if (!g.tokens) return
+    const n = Math.max(0, Math.min(g.tokens.max, Math.trunc(Number(raw) || 0)))
+    props.s.setBuff(g.id, TOKENS_KEY, { tokens: n === g.tokens.init ? undefined : n })
+}
+/** The value of the tiers active at the start tokens ("" when none is). */
+function tokenValue(g: Group, c: BuffCard): string {
+    const n = tokens(g)
+    return c.tiers.filter(b => tokenTierActive(b, n)).map(b => effectValue(b.detail)).filter(Boolean).join(' + ')
+}
+/** Changed cards (a tiered card counts once) and changed start tokens. */
 const changedCount = computed(() => groups.value.reduce((n, g) => n + g.cards.filter(c => c.tiers.some(b => {
     const x = setting(g, b)
     return !x.on || x.stacks > 0
-})).length, 0))
+})).length + (props.s.buffSetting(g.id, TOKENS_KEY).tokens !== undefined ? 1 : 0), 0))
 /** One stack: its value; tiers: the lowest to the highest ("2% to 60%"). */
 function valueText(c: BuffCard): string | null {
     if (c.tiers.length === 1) return effectValue(c.lead.detail)

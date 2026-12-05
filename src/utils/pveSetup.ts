@@ -29,7 +29,7 @@ export interface PvESetup {
     stacks: Record<string, number>   // Max Damage stack overrides (MaxDmgEffect.key -> stacks)
     // the enemies' own buffs turned off / started with N stacks (appearance id -> EnemySelfBuff.key -> setting;
     // battle/EngineEnemyBuffs), Max Damage and the battle
-    enemyBuffs?: Record<number, Record<string, { on: boolean, stacks: number }>>
+    enemyBuffs?: Record<number, Record<string, { on: boolean, stacks: number, tokens?: number }>>
     ailmentsOff?: string[]           // Max Damage: ailments the team inflicts turned off (they missed), state types
     control: PvEControl
     rngMode: RngMode
@@ -113,10 +113,14 @@ export function sanitizePvESetup(raw: unknown): PvESetup {
     const enemyBuffs: NonNullable<PvESetup["enemyBuffs"]> = {}
     for (const [id, own] of Object.entries(asRecord(s.enemyBuffs)).slice(0, 50)) {
         if (!/^\d{1,12}$/.test(id)) continue
-        const out: Record<string, { on: boolean, stacks: number }> = {}
+        const out: Record<string, { on: boolean, stacks: number, tokens?: number }> = {}
         for (const [k, v] of Object.entries(asRecord(own)).slice(0, 100)) {
-            if (!/^[ps]\d{1,12}$/.test(k)) continue
             const r = asRecord(v)
+            if (k === "tokens") { // start tokens (EngineEnemyBuffs TOKENS_KEY)
+                if (typeof r.tokens === "number") out[k] = { on: true, stacks: 0, tokens: int(r.tokens, 0, 999, 0) }
+                continue
+            }
+            if (!/^[ps]\d{1,12}$/.test(k)) continue
             out[k] = { on: r.on !== false, stacks: int(r.stacks, 0, 999, 0) }
         }
         if (Object.keys(out).length) enemyBuffs[Number(id)] = out
