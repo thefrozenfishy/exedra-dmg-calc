@@ -12,6 +12,8 @@ import { E } from "./engineBundle"
 import { UNIT_STATE_TYPES } from "../models/StateAddFilter"
 import { appearanceById, enemyPassiveDetailRows, enemyReachableSkillIds, enemySkillDetailRows, skillName, type QuestEnemyAppearance } from "../models/PvE"
 import { passiveBase } from "../utils/helpers"
+import battleConditionSetsJson from "../assets/base_data/getBattleConditionSetMstList.json"
+import battleConditionsJson from "../assets/base_data/getBattleConditionMstList.json"
 
 // Not listed (user's call): states players don't think of as buffs. COMBO = the enemy's extra actions per turn.
 const HIDDEN = new Set(["COMBO"])
@@ -37,11 +39,51 @@ export interface EnemySelfBuff {
     triggerConditional: boolean // passives: given only when its start conditions hold
     detail: any               // the raw detail row
 }
-export interface EnemyBuffSetting { on: boolean, stacks: number }
+export interface EnemyBuffSetting {
+    on: boolean
+    stacks: number
+    /** Only under TOKENS_KEY: the tokens (ChargePoint) it starts the fight with, in place of its CHARGE's value1. */
+    tokens?: number
+}
+/** The setting key of an enemy's start tokens (not a buff: one per enemy, shared by all its token tiers). */
+export const TOKENS_KEY = "tokens"
 /** Per appearance id, per EnemySelfBuff.key. Missing = default. */
 export type EnemyBuffSettings = Record<number, Record<string, EnemyBuffSetting>>
 
-export const isDefaultSetting = (s: EnemyBuffSetting | undefined) => !s || (s.on && !(s.stacks > 0))
+export const isDefaultSetting = (s: EnemyBuffSetting | undefined) => !s || (s.on && !(s.stacks > 0) && s.tokens === undefined)
+
+// Token tiers: the game gives some enemies one row per token count (DMG taken down "when tokens == 1" ... "== 30",
+// each a separate state with its own active condition). The tokens are the enemy's ChargePoint (CompareContent 17),
+// set at battle start by its own CHARGE row (ChargeAbilityEffect.Triggering 0x196BD40: ChargePoint = value1,
+// MaxChargePoint = value2). Every enemy in the stage data with such tiers has that CHARGE row on itself.
+const CHARGE_POINT = 17, TARGET_SELF = 1
+const condById = new Map<string, any>((battleConditionsJson as any[]).map(c => [String(c.battleConditionMstId), c]))
+const condSets = new Map<string, any[]>((battleConditionSetsJson as any[]).map(s => [String(s.battleConditionSetMstId),
+    String(s.battleConditionMstIdCsv).split(",").map(id => condById.get(id))]))
+/** The token tests of `b`'s active condition (csv = OR of sets, a set = AND), or undefined when it isn't only tokens. */
+function tokenTests(b: EnemySelfBuff): { op: number, v: number }[][] | undefined {
+    const csv = String(b.detail.activeConditionSetIdCsv ?? "")
+    if (!csv) return undefined
+    const out: { op: number, v: number }[][] = []
+    for (const id of csv.split(",")) {
+        const set = condSets.get(id)
+        if (!set?.length || !set.every(c => c && c.compareContent === CHARGE_POINT && c.compareTarget === TARGET_SELF && /^-?\d+$/.test(String(c.compareValue)))) return undefined
+        out.push(set.map(c => ({ op: c.compareOperator, v: Number(c.compareValue) })))
+    }
+    return out
+}
+const OPS: Record<number, (x: number, v: number) => boolean> = { 1: (x, v) => x === v, 2: (x, v) => x !== v, 3: (x, v) => x > v, 4: (x, v) => x >= v, 5: (x, v) => x < v, 6: (x, v) => x <= v }
+/** Whether `b` is gated by its tokens only. */
+export const isTokenTier = (b: EnemySelfBuff) => !!tokenTests(b)
+/** Whether token tier `b` is active at `n` tokens (its condition only; the state must also be held). */
+export const tokenTierActive = (b: EnemySelfBuff, n: number) =>
+    !!tokenTests(b)?.some(set => set.every(t => OPS[t.op]?.(n, t.v) ?? false))
+/** The tokens `a` starts with and can hold (its own CHARGE row), if it has one. */
+export function enemyTokens(a: QuestEnemyAppearance): { init: number, max: number } | undefined {
+    const rows = [...enemyPassiveDetailRows(a.passiveSkillMstId), ...enemyReachableSkillIds(a).flatMap(enemySkillDetailRows)]
+    const r = rows.find(x => x.abilityEffectType === "CHARGE" && x.range === -1)
+    return r ? { init: r.value1, max: r.value2 } : undefined
+}
 
 const removableCache = new Map<string, boolean>()
 function isBuffState(row: any, passive: boolean): boolean {
@@ -136,6 +178,19 @@ function giveStacks(d: any, unit: any, b: EnemySelfBuff, n: number): void {
     }
 }
 
+/** `unit` starts with `n` tokens: its own CHARGE effects set ChargePoint to `n` instead of their value1 (clamped to
+ *  their max). [APPROXIMATION] app setting, not game logic: a CHARGE that runs again later (a wave start) also sets `n`. */
+function setStartTokens(unit: any, n: number): void {
+    const set = unit._SkillSet
+    const lists: any[][] = (unit._PassiveSkills ?? []).map((ps: any) => ps.launcher?._AbilityEffectList ?? [])
+    for (const s of [set?._SpecialAttack, set?._NormalAttack, ...(set?._ActiveSkills ?? []), ...(set?._SwitchableSkills ?? []), ...(set?._AdditionalSkills ?? [])]) {
+        if (s?.launcher) lists.push(s.launcher._AbilityEffectList ?? [])
+    }
+    for (const l of lists) for (const eff of l) {
+        if (eff instanceof E.ChargeAbilityEffect && eff._EffectRange === -1) eff._InitChargePoint = Math.max(0, Math.min(eff._MaxChargePoint, Math.trunc(n)))
+    }
+}
+
 /** Blocks the states turned off on `unit` from now on (UnitCondition.AddUnitState, this unit only: a state it gives
  *  itself with that detail id is refused, as if it failed to land) and takes off the ones it already holds. */
 function blockOff(unit: any, off: Set<number>): void {
@@ -170,6 +225,8 @@ export function hookEnemyBuffs(d: any, settings: EnemyBuffSettings): void {
             unit.SetActiveConditionCheckDataBundle = function (this: any, director: any) {
                 const out = set.call(this, director)
                 delete unit.SetActiveConditionCheckDataBundle
+                const tokens = own[TOKENS_KEY]?.tokens
+                if (tokens !== undefined) setStartTokens(unit, tokens)
                 for (const b of buffs) {
                     const s = own[b.key]
                     if (!s?.on || b.atEntry || !(s.stacks > 0)) continue
