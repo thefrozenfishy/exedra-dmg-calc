@@ -213,6 +213,23 @@ From the six yellow numbers choose the three you think you have the most use for
         </table>
 
         <Teleport to="body">
+            <div v-if="quickEditChar" class="asc-quick-bar" @click.stop @contextmenu.prevent>
+                <img class="asc-quick-img" :class="borderClass(quickEditChar)"
+                    :src="`/exedra-dmg-calc/kioku_images/${quickEditChar.id}_thumbnail.png`" :alt="quickEditChar.name"
+                    :title="quickEditChar.name" />
+                <div class="asc-quick-buttons">
+                    <button type="button" class="asc-quick-btn asc-quick-unowned"
+                        :class="{ active: !quickEditChar.enabled }" title="Not owned"
+                        @click="setQuickAscension(null)">✕</button>
+                    <button v-for="asc in 6" :key="asc" type="button" class="asc-quick-btn"
+                        :class="{ active: quickEditChar.enabled && quickEditChar.ascension === asc - 1 }"
+                        @click="setQuickAscension(asc - 1)">{{ asc - 1 }}</button>
+                </div>
+                <button type="button" class="asc-quick-close" title="Done" @click="isTouchJiggleMode = false">✓</button>
+            </div>
+        </Teleport>
+
+        <Teleport to="body">
             <div v-if="wishlistTooltipChar" class="wishlist-tooltip-popup"
                 :style="{ top: wishlistTooltipPos?.top + 'px', left: wishlistTooltipPos?.left + 'px' }" @click.stop>
                 {{ wishlistTooltip(wishlistTooltipChar) }}
@@ -732,6 +749,28 @@ const isTouchDevice = ref(false)
 const isTouchJiggleMode = ref(false)
 
 const touchDragged = ref<Character | null>(null)
+// Kioku shown in the quick-ascension bar at the top while in touch edit mode (the one held / last tapped).
+// Only 5★ kioku have ascension rows, so 4★/3★ never get the bar.
+const quickEditId = ref<number | null>(null)
+const quickEditChar = computed(() => {
+    if (!isTouchJiggleMode.value || quickEditId.value === null || isReadonly.value) return null
+    const ch = displayedCharactersComputed.value.find(c => c.id === quickEditId.value)
+    return ch && ch.rarity === 5 ? ch : null
+})
+const selectQuickEdit = (ch: Character) => {
+    quickEditId.value = ch.id
+}
+const setQuickAscension = (asc: number | null) => {
+    const ch = quickEditChar.value
+    if (!ch || isReadonly.value) return
+    if (asc === null) {
+        ch.enabled = false
+    } else {
+        ch.enabled = true
+        ch.ascension = asc
+    }
+    store.updateChar({ ...ch })
+}
 const touchStartPos = ref<{ x: number; y: number } | null>(null)
 const touchIsDragging = ref(false)
 const touchHoldTimer = ref<ReturnType<typeof setTimeout> | null>(null)
@@ -756,7 +795,7 @@ onUnmounted(() => {
 const onDocumentTouchToExitJiggle = (e: TouchEvent) => {
     if (!isTouchJiggleMode.value) return
     const target = e.target as HTMLElement
-    if (!target.closest(".jiggling") && !target.closest(".asc-row")) {
+    if (!target.closest(".jiggling") && !target.closest(".asc-row") && !target.closest(".asc-quick-bar")) {
         isTouchJiggleMode.value = false
     }
 }
@@ -810,9 +849,11 @@ const onTouchStart = (ch: Character, e: TouchEvent) => {
     if (isTouchJiggleMode.value) {
         touchDragged.value = ch
         draggedChar.value = ch
+        selectQuickEdit(ch)
     } else {
         touchHoldTimer.value = setTimeout(() => {
             isTouchJiggleMode.value = true
+            selectQuickEdit(ch)
             touchDragged.value = ch
             draggedChar.value = ch
             if (navigator.vibrate) navigator.vibrate(40)
@@ -1261,6 +1302,72 @@ td {
     pointer-events: auto !important;
     font-weight: 800;
     cursor: help;
+}
+
+.asc-quick-bar {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.4rem;
+    max-width: calc(100vw - 12px);
+    background: rgba(12, 12, 16, 0.92);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.asc-quick-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+}
+
+.asc-quick-buttons {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.asc-quick-btn,
+.asc-quick-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.asc-quick-btn.active {
+    background: var(--accent);
+    border-color: var(--accent-strong);
+    color: #1a1408;
+}
+
+.asc-quick-unowned.active {
+    background: #555;
+    border-color: #777;
+}
+
+.asc-quick-close {
+    background: transparent;
+    color: var(--muted);
 }
 
 .wishlist-tooltip-popup {
