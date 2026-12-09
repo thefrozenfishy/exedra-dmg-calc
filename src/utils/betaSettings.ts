@@ -363,6 +363,7 @@ export const BETA_SECTIONS = [
                     { name: "Tiro Finale", ascension: 4, },
                     { name: "Tiro Finale", ascension: 5, }, // Extra MP% gives important breakpoints
                     { name: "Judgement Earth", ascension: 4, },
+                    { name: "Limiti Esterni", ascension: 4, },
 
                     // Great supports 
                     { name: "Flame Waltz", ascension: 0 },
@@ -587,6 +588,7 @@ export const BETA_SECTIONS = [
                     { name: "L'Ombre", ascension: 4, },
                     { name: "Pluvia☆Magica", ascension: 5, },
                     { name: "Nine Phases", ascension: 5, },
+                    { name: "Limiti Esterni", ascension: 5, },
                     {
                         name: "Doppel of Agitation", ascension: 4,
                         exceptions: {
