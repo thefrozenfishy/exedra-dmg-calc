@@ -56,6 +56,8 @@ const DAMAGE = /^(DMG_|IMM_SLIP_DMG$|REMOVE_|RESET_|RECOVERY|COUNT|CONSUME_|GAIN
  *  amounts (SPD, break gauge) as they are. null for types whose value1 isn't a size (ids, counts). */
 function amount(d: SkillDetail): { value: number, unit: string } | null {
     const t = d.abilityEffectType
+    // Over Break has no single size (cap and per-hit growth, MECHANICS §13): the row only says whether the Kioku gives it
+    if (t === "OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE") return { value: 1, unit: FLAG }
     if (/^(SWITCH_SKILL|UNIQUE|DRIVE_|OVER_BREAK|TSUBAME|COUNT|SHIELD|BARRIER|VORTEX|REFLECTION|ADD_BUFF_TURN|ADD_DEBUFF_TURN|UP_HATE|CONTINUOUS_RECOVERY|REGAIN|WEAKNESS|CHARGE|GAIN_CHARGE_POINT|CONSUME_CHARGE_POINT)/.test(t)) return null
     if (!d.value1) return null
     // crit rate / DMG FIXED rows are tenths of a percent too (Helpers on Parade's "crit rate +10%" ability row is 150 at Lv. 10)
@@ -117,7 +119,7 @@ export function kiokuSheetCells(name: string): { key: string, section: SheetSect
             const top = Math.max(...g.rows.map(x => x.value * x.stacks))
             const pk = JSON.stringify(g.part)
             const p = parts.get(pk)
-            if (p) { p.value += top; p.rows.push(...g.rows) }
+            if (p) { p.value = row.unit === FLAG ? 1 : p.value + top; p.rows.push(...g.rows) }
             else parts.set(pk, { ...g.part, value: top, rows: [...g.rows] })
         }
         const isMain = (p: SheetPart) => !p.elements.length && !p.roles.length && !p.ailments.length && !p.hp && !p.ascension
@@ -145,5 +147,10 @@ export function buildSheet(names: string[]): SheetRow[] {
     return [...rows.values()].sort((a, b) => order(a.section) - order(b.section) || a.label.localeCompare(b.label) || a.unit.localeCompare(b.unit))
 }
 
-/** "12.5%" / "+40" style number for a part. */
-export const fmtPart = (value: number, unit: string) => `${Math.round(value * 100) / 100}${unit}`
+/** The unit of yes/no rows (Over Break): a cell shows "Yes", an empty cell means no. */
+export const FLAG = "yes"
+
+/** "12.5%" / "+40" style number for a part ("Yes" on a yes/no row). */
+export const fmtPart = (value: number, unit: string) => unit === FLAG ? "Yes" : `${Math.round(value * 100) / 100}${unit}`
+/** An extra part's chip text: "+12.5%", or "Yes" on a yes/no row. */
+export const fmtExtra = (value: number, unit: string) => unit === FLAG ? "Yes" : `+${fmtPart(value, unit)}`
