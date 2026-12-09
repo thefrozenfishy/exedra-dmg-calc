@@ -54,7 +54,7 @@
                                         {{ fmtPart(row.cells.get(c.name)!.main!.value, row.unit) }}</span>
                                     <span v-for="(p, i) in row.cells.get(c.name)!.extras" :key="i" class="sheet-extra"
                                         :style="{ borderColor: partColor(p), color: partColor(p) }">
-                                        +{{ fmtPart(p.value, row.unit) }}
+                                        {{ fmtExtra(p.value, row.unit) }}
                                         <img v-for="el in p.elements" :key="el" class="sheet-icon"
                                             :src="`/exedra-dmg-calc/elements/${el}.png`" :alt="el" />
                                         <img v-for="r in p.roles" :key="r" class="sheet-icon"
@@ -76,7 +76,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue"
-import { buildSheet, fmtPart, SHEET_SECTIONS, type SheetCell, type SheetPart, type SheetRow, type SheetSection } from "../models/KiokuSheet"
+import { buildSheet, fmtExtra, fmtPart, SHEET_SECTIONS, type SheetCell, type SheetPart, type SheetRow, type SheetSection } from "../models/KiokuSheet"
 import { drawSheetImage } from "../utils/sheetCanvas"
 import { useSetting } from "../store/settingsStore"
 

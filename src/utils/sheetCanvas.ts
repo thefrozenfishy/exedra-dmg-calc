@@ -1,7 +1,7 @@
 // The Kioku Sheet as an image, drawn straight onto a canvas (ImageActionsToolbar `canvas`: download, copy and share).
 // The page's usual DOM-to-image export (html-to-image) can't do this table: with every Kioku it is ~6,600 nodes and
 // ~8,800 px wide, and the browser took minutes to paint the resulting 24 MB SVG. Drawing it is instant.
-import { fmtPart, type SheetCell, type SheetPart } from "../models/KiokuSheet"
+import { fmtExtra, fmtPart, type SheetCell, type SheetPart } from "../models/KiokuSheet"
 
 export interface SheetImageColumn { id: number, name: string, borderClass: string }
 export interface SheetImageRow { label: string, unit: string, cells: (SheetCell | undefined)[] }
@@ -60,7 +60,7 @@ export async function drawSheetImage(sheet: SheetImage): Promise<HTMLCanvasEleme
 
     // layout: a cell is the main number then its extras as chips
     const mainFont = font(12, 700), chipFont = font(11, 600), ascFont = font(9, 700), heartFont = font(10, 700)
-    const chipW = (p: SheetPart, unit: string) => 6 + width(`+${fmtPart(p.value, unit)}`, chipFont)
+    const chipW = (p: SheetPart, unit: string) => 6 + width(fmtExtra(p.value, unit), chipFont)
         + iconSrcs(p).length * (ICON + 1) + (p.hp ? width("♥", heartFont) + 1 : 0) + (p.ascension ? width(`A${p.ascension}`, ascFont) + 2 : 0)
     const cellW = (c: SheetCell | undefined, unit: string) => !c ? 0
         : (c.main ? width(fmtPart(c.main.value, unit), mainFont) : 0) + c.extras.reduce((s, p) => s + 3 + chipW(p, unit), 0)
@@ -154,7 +154,7 @@ export async function drawSheetImage(sheet: SheetImage): Promise<HTMLCanvasEleme
                     ctx.strokeStyle = color; ctx.lineWidth = 1
                     roundRect(x + 0.5, my - 8.5, w - 1, 17, 6); ctx.stroke()
                     let tx = x + 3
-                    const t = `+${fmtPart(p.value, row.unit)}`
+                    const t = fmtExtra(p.value, row.unit)
                     ctx.fillStyle = color; ctx.font = chipFont; ctx.fillText(t, tx, my); tx += width(t, chipFont)
                     for (const src of iconSrcs(p)) {
                         const img = icons.get(src)
