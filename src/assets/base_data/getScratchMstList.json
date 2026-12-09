@@ -1,1 +1,13 @@
-[]
+[
+    {
+        "cardBackgroundResourceName": "1",
+        "cardCharacterResourceNameCsv": "1_1,1_2,1_3,1_4",
+        "description": "Use scratch cards to get rewards!",
+        "endTime": "2026-12-31T23:59:59+09:00",
+        "exchangeTicketItemMstId": 201151,
+        "exchangeTicketNum": 1,
+        "name": "Magia Scratch",
+        "scratchMstId": 1,
+        "startTime": "2026-12-09T12:00:00+09:00"
+    }
+]

@@ -6961,6 +6961,62 @@
         "num": 10,
         "objectId": 0,
         "objectReceiveType": 2,
+        "storyEventScenarioMstId": 109301,
+        "storyEventScenarioRewardMstId": 109301
+    },
+    {
+        "num": 10,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "storyEventScenarioMstId": 109302,
+        "storyEventScenarioRewardMstId": 109302
+    },
+    {
+        "num": 10,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "storyEventScenarioMstId": 109303,
+        "storyEventScenarioRewardMstId": 109303
+    },
+    {
+        "num": 10,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "storyEventScenarioMstId": 109304,
+        "storyEventScenarioRewardMstId": 109304
+    },
+    {
+        "num": 10,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "storyEventScenarioMstId": 109305,
+        "storyEventScenarioRewardMstId": 109305
+    },
+    {
+        "num": 10,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "storyEventScenarioMstId": 109306,
+        "storyEventScenarioRewardMstId": 109306
+    },
+    {
+        "num": 10,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "storyEventScenarioMstId": 109307,
+        "storyEventScenarioRewardMstId": 109307
+    },
+    {
+        "num": 10,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "storyEventScenarioMstId": 109308,
+        "storyEventScenarioRewardMstId": 109308
+    },
+    {
+        "num": 10,
+        "objectId": 0,
+        "objectReceiveType": 2,
         "storyEventScenarioMstId": 1100001,
         "storyEventScenarioRewardMstId": 1100001
     },

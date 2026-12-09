@@ -14548,5 +14548,505 @@
         "questStageMstId": 983651,
         "scoreAttackMstId": 32,
         "scoreAttackStageMstId": 3251
+    },
+    {
+        "comment": "",
+        "difficulty": 1,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983901,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3301
+    },
+    {
+        "comment": "",
+        "difficulty": 2,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983902,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3302
+    },
+    {
+        "comment": "",
+        "difficulty": 3,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983903,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3303
+    },
+    {
+        "comment": "",
+        "difficulty": 4,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983904,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3304
+    },
+    {
+        "comment": "",
+        "difficulty": 5,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983905,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3305
+    },
+    {
+        "comment": "",
+        "difficulty": 6,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983906,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3306
+    },
+    {
+        "comment": "",
+        "difficulty": 7,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983907,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3307
+    },
+    {
+        "comment": "",
+        "difficulty": 8,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983908,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3308
+    },
+    {
+        "comment": "",
+        "difficulty": 9,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983909,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3309
+    },
+    {
+        "comment": "",
+        "difficulty": 10,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983910,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3310
+    },
+    {
+        "comment": "",
+        "difficulty": 11,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983911,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3311
+    },
+    {
+        "comment": "",
+        "difficulty": 12,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983912,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3312
+    },
+    {
+        "comment": "",
+        "difficulty": 13,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983913,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3313
+    },
+    {
+        "comment": "",
+        "difficulty": 14,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983914,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3314
+    },
+    {
+        "comment": "",
+        "difficulty": 15,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983915,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3315
+    },
+    {
+        "comment": "",
+        "difficulty": 16,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983916,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3316
+    },
+    {
+        "comment": "",
+        "difficulty": 17,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983917,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3317
+    },
+    {
+        "comment": "",
+        "difficulty": 18,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983918,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3318
+    },
+    {
+        "comment": "",
+        "difficulty": 19,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983919,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3319
+    },
+    {
+        "comment": "",
+        "difficulty": 20,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983920,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3320
+    },
+    {
+        "comment": "",
+        "difficulty": 21,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983921,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3321
+    },
+    {
+        "comment": "",
+        "difficulty": 22,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983922,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3322
+    },
+    {
+        "comment": "",
+        "difficulty": 23,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983923,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3323
+    },
+    {
+        "comment": "",
+        "difficulty": 24,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983924,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3324
+    },
+    {
+        "comment": "",
+        "difficulty": 25,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983925,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3325
+    },
+    {
+        "comment": "",
+        "difficulty": 26,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983926,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3326
+    },
+    {
+        "comment": "",
+        "difficulty": 27,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983927,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3327
+    },
+    {
+        "comment": "",
+        "difficulty": 28,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983928,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3328
+    },
+    {
+        "comment": "",
+        "difficulty": 29,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983929,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3329
+    },
+    {
+        "comment": "",
+        "difficulty": 30,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983930,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3330
+    },
+    {
+        "comment": "",
+        "difficulty": 31,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983931,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3331
+    },
+    {
+        "comment": "",
+        "difficulty": 32,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983932,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3332
+    },
+    {
+        "comment": "",
+        "difficulty": 33,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983933,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3333
+    },
+    {
+        "comment": "",
+        "difficulty": 34,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983934,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3334
+    },
+    {
+        "comment": "",
+        "difficulty": 35,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983935,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3335
+    },
+    {
+        "comment": "",
+        "difficulty": 36,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983936,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3336
+    },
+    {
+        "comment": "",
+        "difficulty": 37,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983937,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3337
+    },
+    {
+        "comment": "",
+        "difficulty": 38,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983938,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3338
+    },
+    {
+        "comment": "",
+        "difficulty": 39,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983939,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3339
+    },
+    {
+        "comment": "",
+        "difficulty": 40,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983940,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3340
+    },
+    {
+        "comment": "",
+        "difficulty": 41,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983941,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3341
+    },
+    {
+        "comment": "",
+        "difficulty": 42,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983942,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3342
+    },
+    {
+        "comment": "",
+        "difficulty": 43,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983943,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3343
+    },
+    {
+        "comment": "",
+        "difficulty": 44,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983944,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3344
+    },
+    {
+        "comment": "",
+        "difficulty": 45,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983945,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3345
+    },
+    {
+        "comment": "",
+        "difficulty": 46,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983946,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3346
+    },
+    {
+        "comment": "",
+        "difficulty": 47,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983947,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3347
+    },
+    {
+        "comment": "",
+        "difficulty": 48,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983948,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3348
+    },
+    {
+        "comment": "",
+        "difficulty": 49,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983949,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3349
+    },
+    {
+        "comment": "",
+        "difficulty": 50,
+        "dioramaBackgroundMstId": 0,
+        "fixedDifficultyScore": 0,
+        "isEx": false,
+        "questStageMstId": 983950,
+        "scoreAttackMstId": 33,
+        "scoreAttackStageMstId": 3350
     }
 ]

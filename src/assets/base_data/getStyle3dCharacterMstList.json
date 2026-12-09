@@ -462,7 +462,7 @@
     {
         "homeMotionResourceName": "chara_10150201_home",
         "isDefault": true,
-        "isExistVoice": false,
+        "isExistVoice": true,
         "name": "Rena Minami - Christmas",
         "resourceName": "chara_101502_battle_unit",
         "sortOrder": 101502,
@@ -482,7 +482,7 @@
     {
         "homeMotionResourceName": "chara_10160201_home",
         "isDefault": true,
-        "isExistVoice": false,
+        "isExistVoice": true,
         "name": "Kaede Akino - Christmas",
         "resourceName": "chara_101602_battle_unit",
         "sortOrder": 101602,

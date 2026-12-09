@@ -10934,6 +10934,94 @@
         "viewType": 0
     },
     {
+        "advMstId": 20008101,
+        "characterStoryAlertViewMstId": 0,
+        "conditionQuestStageMstId": 983801,
+        "conditionScenarioMstId": 0,
+        "filmNo": 0,
+        "sortOrder": 1,
+        "storyEventMstId": 93,
+        "storyEventScenarioMstId": 109301,
+        "viewType": 0
+    },
+    {
+        "advMstId": 20008102,
+        "characterStoryAlertViewMstId": 0,
+        "conditionQuestStageMstId": 983802,
+        "conditionScenarioMstId": 0,
+        "filmNo": 0,
+        "sortOrder": 2,
+        "storyEventMstId": 93,
+        "storyEventScenarioMstId": 109302,
+        "viewType": 0
+    },
+    {
+        "advMstId": 20008103,
+        "characterStoryAlertViewMstId": 0,
+        "conditionQuestStageMstId": 983803,
+        "conditionScenarioMstId": 0,
+        "filmNo": 0,
+        "sortOrder": 3,
+        "storyEventMstId": 93,
+        "storyEventScenarioMstId": 109303,
+        "viewType": 0
+    },
+    {
+        "advMstId": 20008104,
+        "characterStoryAlertViewMstId": 0,
+        "conditionQuestStageMstId": 983804,
+        "conditionScenarioMstId": 0,
+        "filmNo": 0,
+        "sortOrder": 4,
+        "storyEventMstId": 93,
+        "storyEventScenarioMstId": 109304,
+        "viewType": 0
+    },
+    {
+        "advMstId": 20008105,
+        "characterStoryAlertViewMstId": 0,
+        "conditionQuestStageMstId": 983805,
+        "conditionScenarioMstId": 0,
+        "filmNo": 0,
+        "sortOrder": 5,
+        "storyEventMstId": 93,
+        "storyEventScenarioMstId": 109305,
+        "viewType": 0
+    },
+    {
+        "advMstId": 20008106,
+        "characterStoryAlertViewMstId": 0,
+        "conditionQuestStageMstId": 983806,
+        "conditionScenarioMstId": 0,
+        "filmNo": 0,
+        "sortOrder": 6,
+        "storyEventMstId": 93,
+        "storyEventScenarioMstId": 109306,
+        "viewType": 0
+    },
+    {
+        "advMstId": 20008107,
+        "characterStoryAlertViewMstId": 0,
+        "conditionQuestStageMstId": 983807,
+        "conditionScenarioMstId": 0,
+        "filmNo": 0,
+        "sortOrder": 7,
+        "storyEventMstId": 93,
+        "storyEventScenarioMstId": 109307,
+        "viewType": 0
+    },
+    {
+        "advMstId": 20008108,
+        "characterStoryAlertViewMstId": 0,
+        "conditionQuestStageMstId": 983808,
+        "conditionScenarioMstId": 0,
+        "filmNo": 0,
+        "sortOrder": 8,
+        "storyEventMstId": 93,
+        "storyEventScenarioMstId": 109308,
+        "viewType": 0
+    },
+    {
         "advMstId": 20000801,
         "characterStoryAlertViewMstId": 0,
         "conditionQuestStageMstId": 904101,

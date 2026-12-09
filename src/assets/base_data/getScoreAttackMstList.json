@@ -382,5 +382,17 @@
         "scoreAttackMstId": 32,
         "startTime": "2026-12-05T12:00:00+09:00",
         "totalScoreRewardGroupId": 27
+    },
+    {
+        "comment": "The boss's DEF and break gauge depletion RES increase based on its own Magic value.<br>Its Magic decreases based on how many of its allies are dealt critical DMG.<br><br>Assign Kioku and portraits, etc. to your party that can increase your critical rate.",
+        "dioramaBackgroundMstId": 410219,
+        "endTime": "2026-12-23T11:59:59+09:00",
+        "highScoreRewardGroupId": 33,
+        "name": "Rose Garden Witch",
+        "rankingRewardGroupId": 30,
+        "reprintNum": 0,
+        "scoreAttackMstId": 33,
+        "startTime": "2026-12-09T12:00:00+09:00",
+        "totalScoreRewardGroupId": 30
     }
 ]

@@ -1,27 +1,7 @@
 [
     {
-        "bingoMissionMstId": 4,
-        "firstMissionTitleMstId": 2007,
-        "sortOrder": 100
-    },
-    {
         "bingoMissionMstId": 8,
         "firstMissionTitleMstId": 2024,
-        "sortOrder": 100
-    },
-    {
-        "bingoMissionMstId": 10,
-        "firstMissionTitleMstId": 2030,
-        "sortOrder": 100
-    },
-    {
-        "bingoMissionMstId": 11,
-        "firstMissionTitleMstId": 2033,
-        "sortOrder": 100
-    },
-    {
-        "bingoMissionMstId": 15,
-        "firstMissionTitleMstId": 2042,
         "sortOrder": 100
     },
     {
@@ -48,5 +28,10 @@
         "bingoMissionMstId": 20,
         "firstMissionTitleMstId": 2054,
         "sortOrder": 131
+    },
+    {
+        "bingoMissionMstId": 21,
+        "firstMissionTitleMstId": 2056,
+        "sortOrder": 140
     }
 ]
