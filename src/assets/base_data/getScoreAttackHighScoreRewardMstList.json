@@ -28560,6 +28560,990 @@
         "scoreAttackHighScoreRewardMstId": 3748
     },
     {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 121005,
+        "objectReceiveType": 5,
+        "score": 10000,
+        "scoreAttackHighScoreRewardMstId": 3749
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 121008,
+        "objectReceiveType": 5,
+        "score": 11000,
+        "scoreAttackHighScoreRewardMstId": 3750
+    },
+    {
+        "groupId": 33,
+        "num": 50,
+        "objectId": 123001,
+        "objectReceiveType": 5,
+        "score": 12000,
+        "scoreAttackHighScoreRewardMstId": 3751
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 121011,
+        "objectReceiveType": 5,
+        "score": 13000,
+        "scoreAttackHighScoreRewardMstId": 3752
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 121014,
+        "objectReceiveType": 5,
+        "score": 14000,
+        "scoreAttackHighScoreRewardMstId": 3753
+    },
+    {
+        "groupId": 33,
+        "num": 2500,
+        "objectId": 180003,
+        "objectReceiveType": 5,
+        "score": 15000,
+        "scoreAttackHighScoreRewardMstId": 3754
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 121017,
+        "objectReceiveType": 5,
+        "score": 16000,
+        "scoreAttackHighScoreRewardMstId": 3755
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 121020,
+        "objectReceiveType": 5,
+        "score": 18000,
+        "scoreAttackHighScoreRewardMstId": 3756
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 202001,
+        "objectReceiveType": 5,
+        "score": 20000,
+        "scoreAttackHighScoreRewardMstId": 3757
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 113001,
+        "objectReceiveType": 5,
+        "score": 22000,
+        "scoreAttackHighScoreRewardMstId": 3758
+    },
+    {
+        "groupId": 33,
+        "num": 50,
+        "objectId": 123001,
+        "objectReceiveType": 5,
+        "score": 24000,
+        "scoreAttackHighScoreRewardMstId": 3759
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 121002,
+        "objectReceiveType": 5,
+        "score": 26000,
+        "scoreAttackHighScoreRewardMstId": 3760
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 202001,
+        "objectReceiveType": 5,
+        "score": 28000,
+        "scoreAttackHighScoreRewardMstId": 3761
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 232001,
+        "objectReceiveType": 5,
+        "score": 30000,
+        "scoreAttackHighScoreRewardMstId": 3762
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121006,
+        "objectReceiveType": 5,
+        "score": 32000,
+        "scoreAttackHighScoreRewardMstId": 3763
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121009,
+        "objectReceiveType": 5,
+        "score": 33000,
+        "scoreAttackHighScoreRewardMstId": 3764
+    },
+    {
+        "groupId": 33,
+        "num": 2500,
+        "objectId": 180003,
+        "objectReceiveType": 5,
+        "score": 35000,
+        "scoreAttackHighScoreRewardMstId": 3765
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121012,
+        "objectReceiveType": 5,
+        "score": 37000,
+        "scoreAttackHighScoreRewardMstId": 3766
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121015,
+        "objectReceiveType": 5,
+        "score": 38000,
+        "scoreAttackHighScoreRewardMstId": 3767
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370178,
+        "objectReceiveType": 5,
+        "score": 40000,
+        "scoreAttackHighScoreRewardMstId": 3768
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121018,
+        "objectReceiveType": 5,
+        "score": 44000,
+        "scoreAttackHighScoreRewardMstId": 3769
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121021,
+        "objectReceiveType": 5,
+        "score": 46000,
+        "scoreAttackHighScoreRewardMstId": 3770
+    },
+    {
+        "groupId": 33,
+        "num": 50,
+        "objectId": 123001,
+        "objectReceiveType": 5,
+        "score": 48000,
+        "scoreAttackHighScoreRewardMstId": 3771
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 121002,
+        "objectReceiveType": 5,
+        "score": 52000,
+        "scoreAttackHighScoreRewardMstId": 3772
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 113001,
+        "objectReceiveType": 5,
+        "score": 56000,
+        "scoreAttackHighScoreRewardMstId": 3773
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370178,
+        "objectReceiveType": 5,
+        "score": 60000,
+        "scoreAttackHighScoreRewardMstId": 3774
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 232001,
+        "objectReceiveType": 5,
+        "score": 64000,
+        "scoreAttackHighScoreRewardMstId": 3775
+    },
+    {
+        "groupId": 33,
+        "num": 50,
+        "objectId": 123001,
+        "objectReceiveType": 5,
+        "score": 68000,
+        "scoreAttackHighScoreRewardMstId": 3776
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 113001,
+        "objectReceiveType": 5,
+        "score": 72000,
+        "scoreAttackHighScoreRewardMstId": 3777
+    },
+    {
+        "groupId": 33,
+        "num": 5,
+        "objectId": 123002,
+        "objectReceiveType": 5,
+        "score": 76000,
+        "scoreAttackHighScoreRewardMstId": 3778
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370178,
+        "objectReceiveType": 5,
+        "score": 80000,
+        "scoreAttackHighScoreRewardMstId": 3779
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 232013,
+        "objectReceiveType": 5,
+        "score": 84000,
+        "scoreAttackHighScoreRewardMstId": 3780
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 113001,
+        "objectReceiveType": 5,
+        "score": 88000,
+        "scoreAttackHighScoreRewardMstId": 3781
+    },
+    {
+        "groupId": 33,
+        "num": 2500,
+        "objectId": 180003,
+        "objectReceiveType": 5,
+        "score": 92000,
+        "scoreAttackHighScoreRewardMstId": 3782
+    },
+    {
+        "groupId": 33,
+        "num": 5,
+        "objectId": 123002,
+        "objectReceiveType": 5,
+        "score": 96000,
+        "scoreAttackHighScoreRewardMstId": 3783
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370178,
+        "objectReceiveType": 5,
+        "score": 100000,
+        "scoreAttackHighScoreRewardMstId": 3784
+    },
+    {
+        "groupId": 33,
+        "num": 100,
+        "objectId": 121002,
+        "objectReceiveType": 5,
+        "score": 104000,
+        "scoreAttackHighScoreRewardMstId": 3785
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 113002,
+        "objectReceiveType": 5,
+        "score": 108000,
+        "scoreAttackHighScoreRewardMstId": 3786
+    },
+    {
+        "groupId": 33,
+        "num": 5,
+        "objectId": 123002,
+        "objectReceiveType": 5,
+        "score": 112000,
+        "scoreAttackHighScoreRewardMstId": 3787
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 232030,
+        "objectReceiveType": 5,
+        "score": 116000,
+        "scoreAttackHighScoreRewardMstId": 3788
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370179,
+        "objectReceiveType": 5,
+        "score": 120000,
+        "scoreAttackHighScoreRewardMstId": 3789
+    },
+    {
+        "groupId": 33,
+        "num": 2500,
+        "objectId": 180003,
+        "objectReceiveType": 5,
+        "score": 124000,
+        "scoreAttackHighScoreRewardMstId": 3790
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121006,
+        "objectReceiveType": 5,
+        "score": 130000,
+        "scoreAttackHighScoreRewardMstId": 3791
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121009,
+        "objectReceiveType": 5,
+        "score": 133000,
+        "scoreAttackHighScoreRewardMstId": 3792
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121012,
+        "objectReceiveType": 5,
+        "score": 136000,
+        "scoreAttackHighScoreRewardMstId": 3793
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 180001,
+        "objectReceiveType": 5,
+        "score": 142000,
+        "scoreAttackHighScoreRewardMstId": 3794
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 232030,
+        "objectReceiveType": 5,
+        "score": 148000,
+        "scoreAttackHighScoreRewardMstId": 3795
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 113002,
+        "objectReceiveType": 5,
+        "score": 154000,
+        "scoreAttackHighScoreRewardMstId": 3796
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370179,
+        "objectReceiveType": 5,
+        "score": 160000,
+        "scoreAttackHighScoreRewardMstId": 3797
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121006,
+        "objectReceiveType": 5,
+        "score": 166000,
+        "scoreAttackHighScoreRewardMstId": 3798
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121009,
+        "objectReceiveType": 5,
+        "score": 172000,
+        "scoreAttackHighScoreRewardMstId": 3799
+    },
+    {
+        "groupId": 33,
+        "num": 5000,
+        "objectId": 180003,
+        "objectReceiveType": 5,
+        "score": 178000,
+        "scoreAttackHighScoreRewardMstId": 3800
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121012,
+        "objectReceiveType": 5,
+        "score": 184000,
+        "scoreAttackHighScoreRewardMstId": 3801
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121015,
+        "objectReceiveType": 5,
+        "score": 186000,
+        "scoreAttackHighScoreRewardMstId": 3802
+    },
+    {
+        "groupId": 33,
+        "num": 5,
+        "objectId": 123002,
+        "objectReceiveType": 5,
+        "score": 192000,
+        "scoreAttackHighScoreRewardMstId": 3803
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121018,
+        "objectReceiveType": 5,
+        "score": 194000,
+        "scoreAttackHighScoreRewardMstId": 3804
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121021,
+        "objectReceiveType": 5,
+        "score": 196000,
+        "scoreAttackHighScoreRewardMstId": 3805
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370179,
+        "objectReceiveType": 5,
+        "score": 200000,
+        "scoreAttackHighScoreRewardMstId": 3806
+    },
+    {
+        "groupId": 33,
+        "num": 5000,
+        "objectId": 180003,
+        "objectReceiveType": 5,
+        "score": 207000,
+        "scoreAttackHighScoreRewardMstId": 3807
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 202001,
+        "objectReceiveType": 5,
+        "score": 214000,
+        "scoreAttackHighScoreRewardMstId": 3808
+    },
+    {
+        "groupId": 33,
+        "num": 20,
+        "objectId": 180004,
+        "objectReceiveType": 5,
+        "score": 220000,
+        "scoreAttackHighScoreRewardMstId": 3809
+    },
+    {
+        "groupId": 33,
+        "num": 2,
+        "objectId": 232030,
+        "objectReceiveType": 5,
+        "score": 230000,
+        "scoreAttackHighScoreRewardMstId": 3810
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370179,
+        "objectReceiveType": 5,
+        "score": 240000,
+        "scoreAttackHighScoreRewardMstId": 3811
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 180001,
+        "objectReceiveType": 5,
+        "score": 250000,
+        "scoreAttackHighScoreRewardMstId": 3812
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121003,
+        "objectReceiveType": 5,
+        "score": 260000,
+        "scoreAttackHighScoreRewardMstId": 3813
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121003,
+        "objectReceiveType": 5,
+        "score": 270000,
+        "scoreAttackHighScoreRewardMstId": 3814
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370180,
+        "objectReceiveType": 5,
+        "score": 280000,
+        "scoreAttackHighScoreRewardMstId": 3815
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121022,
+        "objectReceiveType": 5,
+        "score": 290000,
+        "scoreAttackHighScoreRewardMstId": 3816
+    },
+    {
+        "groupId": 33,
+        "num": 2,
+        "objectId": 232030,
+        "objectReceiveType": 5,
+        "score": 300000,
+        "scoreAttackHighScoreRewardMstId": 3817
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121006,
+        "objectReceiveType": 5,
+        "score": 310000,
+        "scoreAttackHighScoreRewardMstId": 3818
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121009,
+        "objectReceiveType": 5,
+        "score": 315000,
+        "scoreAttackHighScoreRewardMstId": 3819
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121012,
+        "objectReceiveType": 5,
+        "score": 320000,
+        "scoreAttackHighScoreRewardMstId": 3820
+    },
+    {
+        "groupId": 33,
+        "num": 20,
+        "objectId": 180004,
+        "objectReceiveType": 5,
+        "score": 330000,
+        "scoreAttackHighScoreRewardMstId": 3821
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370180,
+        "objectReceiveType": 5,
+        "score": 340000,
+        "scoreAttackHighScoreRewardMstId": 3822
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 113002,
+        "objectReceiveType": 5,
+        "score": 350000,
+        "scoreAttackHighScoreRewardMstId": 3823
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121023,
+        "objectReceiveType": 5,
+        "score": 360000,
+        "scoreAttackHighScoreRewardMstId": 3824
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121024,
+        "objectReceiveType": 5,
+        "score": 365000,
+        "scoreAttackHighScoreRewardMstId": 3825
+    },
+    {
+        "groupId": 33,
+        "num": 5000,
+        "objectId": 180003,
+        "objectReceiveType": 5,
+        "score": 375000,
+        "scoreAttackHighScoreRewardMstId": 3826
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121025,
+        "objectReceiveType": 5,
+        "score": 385000,
+        "scoreAttackHighScoreRewardMstId": 3827
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121026,
+        "objectReceiveType": 5,
+        "score": 390000,
+        "scoreAttackHighScoreRewardMstId": 3828
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370180,
+        "objectReceiveType": 5,
+        "score": 400000,
+        "scoreAttackHighScoreRewardMstId": 3829
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121027,
+        "objectReceiveType": 5,
+        "score": 410000,
+        "scoreAttackHighScoreRewardMstId": 3830
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121028,
+        "objectReceiveType": 5,
+        "score": 415000,
+        "scoreAttackHighScoreRewardMstId": 3831
+    },
+    {
+        "groupId": 33,
+        "num": 2,
+        "objectId": 180001,
+        "objectReceiveType": 5,
+        "score": 425000,
+        "scoreAttackHighScoreRewardMstId": 3832
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121003,
+        "objectReceiveType": 5,
+        "score": 435000,
+        "scoreAttackHighScoreRewardMstId": 3833
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 113002,
+        "objectReceiveType": 5,
+        "score": 445000,
+        "scoreAttackHighScoreRewardMstId": 3834
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370180,
+        "objectReceiveType": 5,
+        "score": 460000,
+        "scoreAttackHighScoreRewardMstId": 3835
+    },
+    {
+        "groupId": 33,
+        "num": 5000,
+        "objectId": 180003,
+        "objectReceiveType": 5,
+        "score": 470000,
+        "scoreAttackHighScoreRewardMstId": 3836
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121006,
+        "objectReceiveType": 5,
+        "score": 480000,
+        "scoreAttackHighScoreRewardMstId": 3837
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121009,
+        "objectReceiveType": 5,
+        "score": 485000,
+        "scoreAttackHighScoreRewardMstId": 3838
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370181,
+        "objectReceiveType": 5,
+        "score": 500000,
+        "scoreAttackHighScoreRewardMstId": 3839
+    },
+    {
+        "groupId": 33,
+        "num": 5,
+        "objectId": 282001,
+        "objectReceiveType": 5,
+        "score": 507000,
+        "scoreAttackHighScoreRewardMstId": 3840
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121012,
+        "objectReceiveType": 5,
+        "score": 515000,
+        "scoreAttackHighScoreRewardMstId": 3841
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121015,
+        "objectReceiveType": 5,
+        "score": 522000,
+        "scoreAttackHighScoreRewardMstId": 3842
+    },
+    {
+        "groupId": 33,
+        "num": 20,
+        "objectId": 180004,
+        "objectReceiveType": 5,
+        "score": 537000,
+        "scoreAttackHighScoreRewardMstId": 3843
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121018,
+        "objectReceiveType": 5,
+        "score": 552000,
+        "scoreAttackHighScoreRewardMstId": 3844
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121021,
+        "objectReceiveType": 5,
+        "score": 560000,
+        "scoreAttackHighScoreRewardMstId": 3845
+    },
+    {
+        "groupId": 33,
+        "num": 5,
+        "objectId": 282001,
+        "objectReceiveType": 5,
+        "score": 567000,
+        "scoreAttackHighScoreRewardMstId": 3846
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 123003,
+        "objectReceiveType": 5,
+        "score": 575000,
+        "scoreAttackHighScoreRewardMstId": 3847
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 113002,
+        "objectReceiveType": 5,
+        "score": 590000,
+        "scoreAttackHighScoreRewardMstId": 3848
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370181,
+        "objectReceiveType": 5,
+        "score": 600000,
+        "scoreAttackHighScoreRewardMstId": 3849
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 180001,
+        "objectReceiveType": 5,
+        "score": 615000,
+        "scoreAttackHighScoreRewardMstId": 3850
+    },
+    {
+        "groupId": 33,
+        "num": 5,
+        "objectId": 282001,
+        "objectReceiveType": 5,
+        "score": 622000,
+        "scoreAttackHighScoreRewardMstId": 3851
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121003,
+        "objectReceiveType": 5,
+        "score": 630000,
+        "scoreAttackHighScoreRewardMstId": 3852
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121023,
+        "objectReceiveType": 5,
+        "score": 645000,
+        "scoreAttackHighScoreRewardMstId": 3853
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121024,
+        "objectReceiveType": 5,
+        "score": 650000,
+        "scoreAttackHighScoreRewardMstId": 3854
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 121025,
+        "objectReceiveType": 5,
+        "score": 655000,
+        "scoreAttackHighScoreRewardMstId": 3855
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 113002,
+        "objectReceiveType": 5,
+        "score": 670000,
+        "scoreAttackHighScoreRewardMstId": 3856
+    },
+    {
+        "groupId": 33,
+        "num": 5,
+        "objectId": 282001,
+        "objectReceiveType": 5,
+        "score": 677000,
+        "scoreAttackHighScoreRewardMstId": 3857
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 123003,
+        "objectReceiveType": 5,
+        "score": 685000,
+        "scoreAttackHighScoreRewardMstId": 3858
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370181,
+        "objectReceiveType": 5,
+        "score": 700000,
+        "scoreAttackHighScoreRewardMstId": 3859
+    },
+    {
+        "groupId": 33,
+        "num": 20,
+        "objectId": 180004,
+        "objectReceiveType": 5,
+        "score": 720000,
+        "scoreAttackHighScoreRewardMstId": 3860
+    },
+    {
+        "groupId": 33,
+        "num": 5000,
+        "objectId": 180003,
+        "objectReceiveType": 5,
+        "score": 740000,
+        "scoreAttackHighScoreRewardMstId": 3861
+    },
+    {
+        "groupId": 33,
+        "num": 5,
+        "objectId": 282001,
+        "objectReceiveType": 5,
+        "score": 750000,
+        "scoreAttackHighScoreRewardMstId": 3862
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 113002,
+        "objectReceiveType": 5,
+        "score": 760000,
+        "scoreAttackHighScoreRewardMstId": 3863
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 123003,
+        "objectReceiveType": 5,
+        "score": 780000,
+        "scoreAttackHighScoreRewardMstId": 3864
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 370181,
+        "objectReceiveType": 5,
+        "score": 800000,
+        "scoreAttackHighScoreRewardMstId": 3865
+    },
+    {
+        "groupId": 33,
+        "num": 5,
+        "objectId": 282001,
+        "objectReceiveType": 5,
+        "score": 820000,
+        "scoreAttackHighScoreRewardMstId": 3866
+    },
+    {
+        "groupId": 33,
+        "num": 5000,
+        "objectId": 180003,
+        "objectReceiveType": 5,
+        "score": 840000,
+        "scoreAttackHighScoreRewardMstId": 3867
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 180001,
+        "objectReceiveType": 5,
+        "score": 880000,
+        "scoreAttackHighScoreRewardMstId": 3868
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 113002,
+        "objectReceiveType": 5,
+        "score": 920000,
+        "scoreAttackHighScoreRewardMstId": 3869
+    },
+    {
+        "groupId": 33,
+        "num": 1,
+        "objectId": 123003,
+        "objectReceiveType": 5,
+        "score": 960000,
+        "scoreAttackHighScoreRewardMstId": 3870
+    },
+    {
+        "groupId": 33,
+        "num": 20,
+        "objectId": 180004,
+        "objectReceiveType": 5,
+        "score": 1000000,
+        "scoreAttackHighScoreRewardMstId": 3871
+    },
+    {
         "groupId": 32,
         "num": 100,
         "objectId": 121005,

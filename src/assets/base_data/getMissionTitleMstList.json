@@ -64,120 +64,10 @@
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": true,
         "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 1033,
-        "prevMissionTitleMstId": 0,
-        "priority": 1,
-        "title": "Link Raid Season Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
         "missionTitleMstId": 1034,
         "prevMissionTitleMstId": 0,
         "priority": 1,
         "title": "Link Raid Season Missions"
-    },
-    {
-        "completeAppealDescription": "Get Portrait \"Walpurgisnacht Rising KV Part 1 Madoka\" x1!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2007,
-        "prevMissionTitleMstId": 0,
-        "priority": 130,
-        "title": "Walpurgisnacht Rising Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Portrait \"Walpurgisnacht Rising KV Part 1 Madoka\" x1!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2008,
-        "prevMissionTitleMstId": 2007,
-        "priority": 130,
-        "title": "Walpurgisnacht Rising Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Portrait \"Walpurgisnacht Rising KV Part 1 Madoka\" x1!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2009,
-        "prevMissionTitleMstId": 2008,
-        "priority": 130,
-        "title": "Walpurgisnacht Rising Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Portrait \"Walpurgisnacht Rising KV Part 1 Madoka\" x1!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2010,
-        "prevMissionTitleMstId": 2009,
-        "priority": 130,
-        "title": "Walpurgisnacht Rising Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Magica Stone x1,000!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2011,
-        "prevMissionTitleMstId": 2010,
-        "priority": 130,
-        "title": "Walpurgisnacht Rising Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Portrait \"Walpurgisnacht Rising KV Part 1 Madoka\" x1!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2012,
-        "prevMissionTitleMstId": 2011,
-        "priority": 130,
-        "title": "Walpurgisnacht Rising Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Portrait \"Walpurgisnacht Rising KV Part 1 Madoka\" x1!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2013,
-        "prevMissionTitleMstId": 2012,
-        "priority": 130,
-        "title": "Walpurgisnacht Rising Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Prism Core x1!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2014,
-        "prevMissionTitleMstId": 2013,
-        "priority": 130,
-        "title": "Walpurgisnacht Rising Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Prism Core x1!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2015,
-        "prevMissionTitleMstId": 2014,
-        "priority": 130,
-        "title": "Walpurgisnacht Rising Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Prism Core x1!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2016,
-        "prevMissionTitleMstId": 2015,
-        "priority": 130,
-        "title": "Walpurgisnacht Rising Bingo Missions"
     },
     {
         "completeAppealDescription": "Obtain 5★ Kioku [Aqua Tempest] Sorana Nagiboshi: x1",
@@ -208,86 +98,6 @@
         "prevMissionTitleMstId": 2025,
         "priority": 100,
         "title": "Sorana Magica Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Magica Stone x500!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2030,
-        "prevMissionTitleMstId": 0,
-        "priority": 170,
-        "title": "Halloween Campaign Bingo Missions Part 1"
-    },
-    {
-        "completeAppealDescription": "Get Magica Stone x500!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2031,
-        "prevMissionTitleMstId": 2030,
-        "priority": 170,
-        "title": "Halloween Campaign Bingo Missions Part 1"
-    },
-    {
-        "completeAppealDescription": "Get 3 Prism Cores!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2032,
-        "prevMissionTitleMstId": 2031,
-        "priority": 170,
-        "title": "Halloween Campaign Bingo Missions Part 1"
-    },
-    {
-        "completeAppealDescription": "Get Magica Stone x500!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2033,
-        "prevMissionTitleMstId": 0,
-        "priority": 180,
-        "title": "Halloween Campaign Bingo Missions Part 2"
-    },
-    {
-        "completeAppealDescription": "Get Magica Stone x500!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2034,
-        "prevMissionTitleMstId": 2033,
-        "priority": 180,
-        "title": "Halloween Campaign Bingo Missions Part 2"
-    },
-    {
-        "completeAppealDescription": "Get Magia Grimoire x10!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2035,
-        "prevMissionTitleMstId": 2034,
-        "priority": 180,
-        "title": "Halloween Campaign Bingo Missions Part 2"
-    },
-    {
-        "completeAppealDescription": "Get 5 Prism Orbs!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2042,
-        "prevMissionTitleMstId": 0,
-        "priority": 160,
-        "title": "Weekly Bingo Missions Week 4"
-    },
-    {
-        "completeAppealDescription": "Get Crystule (Guaranteed EX) x1!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2043,
-        "prevMissionTitleMstId": 2042,
-        "priority": 160,
-        "title": "Weekly Bingo Missions Week 4"
     },
     {
         "completeAppealDescription": "Get Magica Stone x500!",
@@ -410,6 +220,36 @@
         "title": "Forest Showcase Fate Weave Exclusive Magia Key Bingo Missions"
     },
     {
+        "completeAppealDescription": "Get Christmas Kioku (Kaede Akino / Rena Minami) Trading Medal x1!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2056,
+        "prevMissionTitleMstId": 0,
+        "priority": 240,
+        "title": "Christmas Season of Thanks Bingo Missions Part 2"
+    },
+    {
+        "completeAppealDescription": "Get Magica Stone x1,000!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2057,
+        "prevMissionTitleMstId": 2056,
+        "priority": 240,
+        "title": "Christmas Season of Thanks Bingo Missions Part 2"
+    },
+    {
+        "completeAppealDescription": "Get Magica Stone x1,000!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2058,
+        "prevMissionTitleMstId": 2057,
+        "priority": 240,
+        "title": "Christmas Season of Thanks Bingo Missions Part 2"
+    },
+    {
         "completeAppealDescription": "",
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": false,
@@ -434,90 +274,10 @@
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": false,
         "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5146,
-        "prevMissionTitleMstId": 0,
-        "priority": 86,
-        "title": "Sweet Dreams and Shifting Realities Event Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5147,
-        "prevMissionTitleMstId": 0,
-        "priority": 87,
-        "title": "Sweet Dreams and Shifting Realities Event Memorial Medal Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
         "missionTitleMstId": 5160,
         "prevMissionTitleMstId": 0,
         "priority": 10,
         "title": "Main Quest Clear Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5169,
-        "prevMissionTitleMstId": 0,
-        "priority": 103,
-        "title": "Forever Halloween Night: A Town of Farewells Part I Event Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5170,
-        "prevMissionTitleMstId": 0,
-        "priority": 104,
-        "title": "Forever Halloween Night: A Town of Farewells Part I Event Memorial Medal Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5171,
-        "prevMissionTitleMstId": 0,
-        "priority": 105,
-        "title": "Forever Halloween Night: A Town of Farewells Part II Event Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5172,
-        "prevMissionTitleMstId": 0,
-        "priority": 106,
-        "title": "Forever Halloween Night: A Town of Farewells Part II Event Memorial Medal Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5173,
-        "prevMissionTitleMstId": 0,
-        "priority": 101,
-        "title": "Felicia Mitsuki: A Doppel Tale Event Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5174,
-        "prevMissionTitleMstId": 0,
-        "priority": 102,
-        "title": "Felicia Mitsuki: A Doppel Tale Event Memorial Medal Missions"
     },
     {
         "completeAppealDescription": "",
@@ -538,6 +298,16 @@
         "prevMissionTitleMstId": 0,
         "priority": 108,
         "title": "Stellar Photo Op Hunt Event Memorial Medal Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5178,
+        "prevMissionTitleMstId": 0,
+        "priority": 10009,
+        "title": "Magia Scratch Missions"
     },
     {
         "completeAppealDescription": "",
@@ -588,5 +358,25 @@
         "prevMissionTitleMstId": 0,
         "priority": 10008,
         "title": "Exedra Crisis Play Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5184,
+        "prevMissionTitleMstId": 0,
+        "priority": 113,
+        "title": "Christmas Market Mayhem Event Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5185,
+        "prevMissionTitleMstId": 0,
+        "priority": 114,
+        "title": "Christmas Market Mayhem Event Memorial Medal Missions"
     }
 ]

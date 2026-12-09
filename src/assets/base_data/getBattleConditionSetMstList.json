@@ -20460,6 +20460,11 @@
         "description": "行動者は味方か AND 行動者は自分以外 AND 行動者は木属性 AND 行動タイプは必殺技 AND 攻撃対象にクリティカルダメージが発生"
     },
     {
+        "battleConditionMstIdCsv": "879",
+        "battleConditionSetMstId": 4159,
+        "description": "トークンが40以上のとき"
+    },
+    {
         "battleConditionMstIdCsv": "2375",
         "battleConditionSetMstId": 4160,
         "description": "自軍のデバフ数が3以上"
@@ -20533,6 +20538,81 @@
         "battleConditionMstIdCsv": "1,1345",
         "battleConditionSetMstId": 4177,
         "description": "行動者は仲間+敵軍に持続ダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "5,1634",
+        "battleConditionSetMstId": 4178,
+        "description": "行動タイプが通常攻撃で一度の攻撃で自軍に1体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "5,1635",
+        "battleConditionSetMstId": 4179,
+        "description": "行動タイプが通常攻撃で一度の攻撃で自軍に2体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "5,1636",
+        "battleConditionSetMstId": 4180,
+        "description": "行動タイプが通常攻撃で一度の攻撃で自軍に3体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "5,1637",
+        "battleConditionSetMstId": 4181,
+        "description": "行動タイプが通常攻撃で一度の攻撃で自軍に4体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "5,1638",
+        "battleConditionSetMstId": 4182,
+        "description": "行動タイプが通常攻撃で一度の攻撃で自軍に5体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "6,1634",
+        "battleConditionSetMstId": 4183,
+        "description": "行動タイプがスキル攻撃で一度の攻撃で自軍に1体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "6,1635",
+        "battleConditionSetMstId": 4184,
+        "description": "行動タイプがスキル攻撃で一度の攻撃で自軍に2体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "6,1636",
+        "battleConditionSetMstId": 4185,
+        "description": "行動タイプがスキル攻撃で一度の攻撃で自軍に3体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "6,1637",
+        "battleConditionSetMstId": 4186,
+        "description": "行動タイプがスキル攻撃で一度の攻撃で自軍に4体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "6,1638",
+        "battleConditionSetMstId": 4187,
+        "description": "行動タイプがスキル攻撃で一度の攻撃で自軍に5体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "7,1634",
+        "battleConditionSetMstId": 4188,
+        "description": "行動タイプが必殺技で一度の攻撃で自軍に1体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "7,1635",
+        "battleConditionSetMstId": 4189,
+        "description": "行動タイプが必殺技で一度の攻撃で自軍に2体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "7,1636",
+        "battleConditionSetMstId": 4190,
+        "description": "行動タイプが必殺技で一度の攻撃で自軍に3体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "7,1637",
+        "battleConditionSetMstId": 4191,
+        "description": "行動タイプが必殺技で一度の攻撃で自軍に4体クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstIdCsv": "7,1638",
+        "battleConditionSetMstId": 4192,
+        "description": "行動タイプが必殺技で一度の攻撃で自軍に5体クリティカルダメージが発生したとき"
     },
     {
         "battleConditionMstIdCsv": "2,5,2376,1507",

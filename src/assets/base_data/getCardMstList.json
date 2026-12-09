@@ -2500,6 +2500,23 @@
     },
     {
         "advPosition": 0,
+        "cardMstId": 4200112,
+        "characterMstId": 0,
+        "element": 0,
+        "illustrator": "",
+        "name": "Home for the Holidays",
+        "passiveSkill1": 4209,
+        "passiveSkill2": 0,
+        "passiveSkill3": 0,
+        "rarity": 5,
+        "releaseTime": "2026-12-09T12:00:00+09:00",
+        "resourceName": "art_04_01_0037",
+        "source": "",
+        "unlockIdCsv": "93",
+        "unlockTypeCsv": "2"
+    },
+    {
+        "advPosition": 0,
         "cardMstId": 4200113,
         "characterMstId": 0,
         "element": 0,

@@ -12922,6 +12922,66 @@
     {
         "conditionElement": 0,
         "conditionRole": 0,
+        "description": "Increases critical rate by 2.5%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 420901,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4209
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical rate by 3.5%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 420902,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4209
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical rate by 4.5%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 420903,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4209
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical rate by 5.5%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 420904,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4209
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical rate by 6.5%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 420905,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4209
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical rate by 7.5%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 420906,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4209
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
         "description": "Increases flame DMG dealt by 7.5%.<br>Equipped to Breaker:<br>Also increases SPD by 5%.",
         "level": 1,
         "name": "Ability",
@@ -41628,6 +41688,86 @@
         "passiveSkillMstId": 7005001,
         "skillButtonIcon": "",
         "skillUniqueId": 7005001
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br><br>Increases DEF and break gauge depletion RES based on own Magic value.<br>On taking critical DMG from an enemy's basic attack, battle skill, or special attack, consumes 1 Magic.<br>Magic decrease amount increases based on the number of allies who took critical DMG simultaneously.<br><br>If break bonus is under 300%, significantly decreases DMG taken.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, decreases all enemies' MP recovery rate for 3 turns. Grants 10 Magic.",
+        "level": 1,
+        "name": "Ability IV",
+        "passiveSkillMstId": 7009009,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7009009
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br><br>Increases DEF and break gauge depletion RES based on own Magic value.<br>On taking critical DMG from an enemy's basic attack, battle skill, or special attack, consumes 1 Magic.<br>Magic decrease amount increases based on the number of allies who took critical DMG simultaneously.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, decreases all enemies' MP recovery rate for 2 turns, and grants 5 Magic.",
+        "level": 1,
+        "name": "Ability IV",
+        "passiveSkillMstId": 7009010,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7009010
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br><br>Increases DEF and break gauge depletion RES based on own Magic value.<br>On taking critical DMG from an enemy's basic attack, battle skill, or special attack, consumes 1 Magic.<br>Magic decrease amount increases based on the number of allies who took critical DMG simultaneously.<br><br>When an enemy not aligned with the user's elemental weakness takes an action, decreases all enemies' MP recovery rate for 1 turn.",
+        "level": 1,
+        "name": "Ability IV",
+        "passiveSkillMstId": 7009011,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7009011
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br><br>Increases DEF and break gauge depletion RES based on own Magic value.<br>On taking critical DMG from an enemy's basic attack, battle skill, or special attack, consumes 1 Magic.<br>Magic decrease amount increases based on the number of allies who took critical DMG simultaneously.",
+        "level": 1,
+        "name": "Ability IV",
+        "passiveSkillMstId": 7009012,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7009012
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Extremely high HP makes it difficult to defeat.<br><br>Triggers a counterattack each time own Magic reaches max.<br>When an enemy not aligned with the user's elemental weakness takes an action, grants 2 Magic.<br><br>Counterattack:<br>Deals forest DMG [M] to all enemies.<br>Damage increases for enemies not aligned with the user's elemental weakness.<br>Consumes 5 Magic.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7009013,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7009013
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Extremely high HP makes it difficult to defeat.<br><br>Triggers a counterattack each time own Magic reaches max.<br>When an enemy not aligned with the user's elemental weakness takes an action, grants 2 Magic.<br><br>Counterattack:<br>Deals forest DMG [M] to all enemies.<br>Consumes 5 Magic.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7009014,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7009014
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Extremely high HP makes it difficult to defeat.<br><br>Activates assist each time own Magic reaches max.<br>When an enemy not aligned with the user's elemental weakness takes an action, grants 2 Magic.<br><br>Assist:<br>Slightly decreases all enemies' MP.<br>Effect increases for enemies not aligned with the user's elemental weakness.<br>Consumes 5 Magic.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7009015,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7009015
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Extremely high HP makes it difficult to defeat.<br><br>Activates assist each time own Magic reaches max.<br>When an enemy not aligned with the user's elemental weakness takes an action, grants 2 Magic.<br><br>Assist:<br>Slightly decreases all enemies' MP.<br>Consumes 5 Magic.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7009016,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7009016
     },
     {
         "conditionElement": 0,

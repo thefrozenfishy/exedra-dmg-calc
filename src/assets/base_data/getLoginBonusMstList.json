@@ -888,6 +888,18 @@
         "title": "Christmas Season of Thanks Countdown Login Bonus"
     },
     {
+        "appealDescription": "Get <color=#ecd19c>Magia Scratch cards</color>!",
+        "appealIconObjectId": 2110001,
+        "appealIconObjectReceiveType": 5,
+        "conditionDescription": "Log in",
+        "cycleType": 2,
+        "endTime": "2026-12-31T23:59:59+09:00",
+        "loginBonusMstId": 75,
+        "sortOrder": 1035,
+        "startTime": "2026-12-09T12:00:00+09:00",
+        "title": "Magia Scratch Login Bonus"
+    },
+    {
         "appealDescription": "Get <color=#ecd19c>Magica Stones and Orbs</color>!",
         "appealIconObjectId": 0,
         "appealIconObjectReceiveType": 2,
@@ -898,5 +910,17 @@
         "sortOrder": 1036,
         "startTime": "2026-11-30T12:00:00+09:00",
         "title": "Christmas Season of Thanks Login Bonus Part 1"
+    },
+    {
+        "appealDescription": "Get <color=#ecd19c>Magica Stones and Orbs</color>!",
+        "appealIconObjectId": 0,
+        "appealIconObjectReceiveType": 2,
+        "conditionDescription": "Log in",
+        "cycleType": 2,
+        "endTime": "2027-01-04T11:59:59+09:00",
+        "loginBonusMstId": 77,
+        "sortOrder": 1037,
+        "startTime": "2026-12-09T12:00:00+09:00",
+        "title": "Christmas Season of Thanks Login Bonus Part 2"
     }
 ]

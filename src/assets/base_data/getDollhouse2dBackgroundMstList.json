@@ -3258,5 +3258,65 @@
         "resourceName": "bg_adv_99_10174_01",
         "seriesId": 999,
         "sortOrder": 990931
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990941,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Candlestick Town - Christmas Market (Noon)",
+        "releaseTime": "2026-12-09T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10166_01",
+        "seriesId": 999,
+        "sortOrder": 990941
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990951,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Candlestick Town - Christmas Market (Night)",
+        "releaseTime": "2026-12-09T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10166_02",
+        "seriesId": 999,
+        "sortOrder": 990951
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990961,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Candlestick Town - Market - Ravaged (Noon)",
+        "releaseTime": "2026-12-09T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10166_03",
+        "seriesId": 999,
+        "sortOrder": 990961
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990971,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Candlestick Town - Market - Ravaged (Night)",
+        "releaseTime": "2026-12-09T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10166_04",
+        "seriesId": 999,
+        "sortOrder": 990971
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990981,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Candlestick Town - Street (Noon)",
+        "releaseTime": "2026-12-09T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10167_01",
+        "seriesId": 999,
+        "sortOrder": 990981
+    },
+    {
+        "dollhouse2dBackgroundMstId": 990991,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Candlestick Town - Street (Night)",
+        "releaseTime": "2026-12-09T12:00:00+09:00",
+        "resourceName": "bg_adv_99_10167_02",
+        "seriesId": 999,
+        "sortOrder": 990991
     }
 ]

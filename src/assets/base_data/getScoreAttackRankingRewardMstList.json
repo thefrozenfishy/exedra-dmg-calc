@@ -862,5 +862,101 @@
         "objectReceiveType": 5,
         "ranking": 0,
         "scoreAttackRankingRewardMstId": 108
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370182,
+        "objectReceiveType": 5,
+        "ranking": 10,
+        "scoreAttackRankingRewardMstId": 109
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370183,
+        "objectReceiveType": 5,
+        "ranking": 50,
+        "scoreAttackRankingRewardMstId": 110
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370184,
+        "objectReceiveType": 5,
+        "ranking": 100,
+        "scoreAttackRankingRewardMstId": 111
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370185,
+        "objectReceiveType": 5,
+        "ranking": 300,
+        "scoreAttackRankingRewardMstId": 112
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370186,
+        "objectReceiveType": 5,
+        "ranking": 500,
+        "scoreAttackRankingRewardMstId": 113
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370187,
+        "objectReceiveType": 5,
+        "ranking": 1000,
+        "scoreAttackRankingRewardMstId": 114
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370188,
+        "objectReceiveType": 5,
+        "ranking": 3000,
+        "scoreAttackRankingRewardMstId": 115
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370189,
+        "objectReceiveType": 5,
+        "ranking": 5000,
+        "scoreAttackRankingRewardMstId": 116
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370190,
+        "objectReceiveType": 5,
+        "ranking": 10000,
+        "scoreAttackRankingRewardMstId": 117
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370191,
+        "objectReceiveType": 5,
+        "ranking": 30000,
+        "scoreAttackRankingRewardMstId": 118
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370192,
+        "objectReceiveType": 5,
+        "ranking": 50000,
+        "scoreAttackRankingRewardMstId": 119
+    },
+    {
+        "groupId": 30,
+        "num": 1,
+        "objectId": 370193,
+        "objectReceiveType": 5,
+        "ranking": 0,
+        "scoreAttackRankingRewardMstId": 120
     }
 ]
