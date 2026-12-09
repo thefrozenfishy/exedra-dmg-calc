@@ -1,0 +1,144 @@
+<title>Exedra Christmas Market Dispatch</title>
+<meta name="claude:search" content="A player newsletter for Madoka Exedra's 9 December 2026 game data: the Christmas Market Mayhem story event, the Rose Garden Witch Score Attack and how its Magic mechanic works, a new event crys, login bonuses and traders. A single reading column of cards, like a patch-notes bulletin.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, a players' bulletin in the same series as earlier dispatches
+   IDEA a printed event flyer pinned at a Christmas market stall
+   PICTURE the Score Attack boss's Magic meter: DEF and break RES falling as crits drain it
+   COLOUR rose red leads, pine green supports, gold accent on white; deep pine at night
+   TYPE Space Grotesk + Inter
+   LAYOUT one reading column of cards; the meter figure under the summary */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1712);--surface:light-dark(#fbf7f7,#15221b);--ink:light-dark(#1b1416,#ecf2ee);--muted:light-dark(#5e5054,#a9b8af);--line:light-dark(#ecdfe1,#26382e);
+--rose:light-dark(#b3123b,#ff7d9b);--rose-soft:light-dark(#fbe5ea,#3a1b25);--pine:light-dark(#1d6b45,#7fd6a5);--pine-soft:light-dark(#e2f2e9,#173527);--gold:light-dark(#a86d00,#f1c25a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{background:var(--rose);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem);padding-bottom:2.2rem;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+:root{--bandink:#fff}
+.band .in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.band .date{font-weight:600;font-size:14px;opacity:.9}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px);font-weight:700}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.band p{font-size:17px;max-width:62ch}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:32px 64px;display:flex;flex-direction:column;gap:30px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.sub{font-size:14px;color:var(--muted)}
+.chip{font-size:13px;font-weight:600;border-radius:4px;padding:1px 8px;white-space:nowrap;background:var(--pine-soft);color:var(--pine)}
+.chip.r{background:var(--rose-soft);color:var(--rose)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.item{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.tip{border-left:3px solid var(--gold);padding:2px 0 2px 12px;color:var(--muted);font-size:15px}
+.meter{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.fill{height:100%;border-radius:7px}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:14px}
+.ctl input{flex:1 1 200px;accent-color:var(--rose);height:28px}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.d{white-space:nowrap}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:600px){table{font-size:14px}.row{grid-template-columns:6.8em minmax(0,1fr) 3.2em}}
+</style>
+
+<div class="band"><div class="in">
+  <div class="date">Madoka Exedra · new game data · 9 Dec 2026</div>
+  <h1>Christmas Market Mayhem and a crit-hungry Rose Garden Witch</h1>
+  <p>No client update today (still 3.25.1). The new data brings a Christmas story event with 15 battles, Score Attack 33 against the Rose Garden Witch, an event crys that adds critical rate, a scratch-card event and two login bonuses.</p>
+</div></div>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2>In short</h2>
+    <ul>
+      <li><b>Story event: Christmas Market Mayhem</b>, 9 Dec to 4 Jan. Rena and Kaede run the Christmas market while Momoko is away. 15 battles, an event trader and a new crys.</li>
+      <li><b>Score Attack 33: Rose Garden Witch</b>, 9 to 23 Dec, 50 ranks. The boss gets tougher the more Magic she holds, and critical hits drain it.</li>
+      <li><b>New crys: Home for the Holidays</b> (5★), +7.5% critical rate at full limit break. It comes from the story event.</li>
+      <li><b>Magia Scratch</b> scratch cards with their own login bonus and voucher trader, plus <b>Christmas Season of Thanks Login Bonus Part 2</b> (Magica Stones and Orbs).</li>
+      <li><b>Kaede Akino & Rena Minami Featured Fate Weave Trader</b>, until 5 Jan.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Score Attack 33: Rose Garden Witch</h2><span class="chip r">9–23 Dec</span></div>
+    <p>The boss starts with full <b>Magic</b>: 50 on the hardest ranks, 40, 30 or 20 on the easier ones. The more Magic she holds, the higher her DEF and her break gauge depletion RES. Each time she takes a critical hit from a basic attack, battle skill or special attack she loses 1 Magic, and more (up to 5) when several of your units land critical hits at the same time.</p>
+    <div class="meter" aria-label="Boss DEF and break RES by Magic on the hardest ranks">
+      <div class="ctl"><label for="mag">Boss Magic</label><input id="mag" type="range" min="0" max="50" step="1" value="50"><output id="magout"></output></div>
+      <div class="row"><span>Break RES</span><div class="track"><div class="fill" id="fb" style="background:var(--rose)"></div></div><span class="val" id="vb"></span></div>
+      <div class="row"><span>DEF up</span><div class="track"><div class="fill" id="fd" style="background:var(--pine)"></div></div><span class="val" id="vd"></span></div>
+      <p class="note">Hardest ranks. Steps at 50, 40, 30, 20, 10, 1 and 0 Magic. Easier ranks start lower (40, 30 or 20 Magic) with smaller bonuses at each step.</p>
+    </div>
+    <div class="item"><h3>On the hardest ranks she also</h3>
+      <ul>
+        <li>takes 80% less DMG while her break bonus is under 300%, so break her before you burst;</li>
+        <li>acts twice per turn;</li>
+        <li>whenever one of your units that doesn't hit her weakness acts, cuts all your units' MP recovery by 15% for 3 turns and gains 10 Magic back.</li>
+      </ul>
+    </div>
+    <div class="item"><h3>Her allies</h3>
+      <p>Some ranks add a companion with extremely high HP. It gains 2 Magic each time one of your off-weakness units acts, and at 5 Magic either counterattacks (forest DMG to all, stronger on off-weakness units) or casts an assist that lowers all your units' MP (also stronger on off-weakness units).</p>
+    </div>
+    <p class="tip">Teambuilding: stack critical rate (the new crys, crit kioku and portraits) and bring units that hit her weakness, since off-weakness actions refill her Magic.</p>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Christmas Market Mayhem</h2><span class="chip">9 Dec – 4 Jan</span></div>
+    <p>“Rena and Kaede take charge of the Christmas market. They manage well, despite being uneasy about Momoko's absence. But then an incident boils over into a huge fight!”</p>
+    <div class="item"><h3>What's in it</h3>
+      <ul>
+        <li>15 event battles and 8 story chapters with rewards.</li>
+        <li>Event trader (until 5 Jan) and a Christmas Candle Trader.</li>
+        <li>The crys <b>Home for the Holidays</b> (5★): +2.5% critical rate, rising to +7.5% at full limit break. A good fit for this Score Attack.</li>
+        <li>Enemies use forest attacks that hit harder on units off their weakness, MP-cutting skills that scale with their Magic, and action-order delay.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Dates</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>What</th><th>From</th><th>Until (JST)</th></tr></thead>
+      <tbody>
+        <tr><td>Christmas Market Mayhem (story event)</td><td class="d">9 Dec 12:00</td><td class="d">4 Jan 11:59</td></tr>
+        <tr><td>Score Attack 33: Rose Garden Witch</td><td class="d">9 Dec 12:00</td><td class="d">23 Dec 11:59</td></tr>
+        <tr><td>Magia Scratch + its login bonus</td><td class="d">9 Dec 12:00</td><td class="d">31 Dec 23:59</td></tr>
+        <tr><td>Magia Scratch voucher trader</td><td class="d">9 Dec 12:00</td><td class="d">1 Jan 23:59</td></tr>
+        <tr><td>Christmas Season of Thanks Login Bonus Part 2</td><td class="d">9 Dec 12:00</td><td class="d">4 Jan 11:59</td></tr>
+        <tr><td>Kaede & Rena Featured Fate Weave Trader</td><td class="d">9 Dec 12:00</td><td class="d">5 Jan 11:59</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Simulator</h2>
+    <p>The damage calc already has the new data. Every new event battle and all 50 Score Attack ranks run in the battle simulator, including the boss's Magic, break RES and MP-recovery effects. No balance changes to existing kioku or crys today.</p>
+  </section>
+
+  <footer>Made from the game's own data on 9 Dec 2026. Names are the in-game ones; numbers are from the skill data.</footer>
+</div>
+
+<script>
+{
+const breakRes=[0,20,30,50,70,80,90];
+const defUp=[0,20,30,35,40,45,50];
+const m=document.getElementById('mag');
+const set=()=>{const v=+m.value;const i=v>=50?6:v>=40?5:v>=30?4:v>=20?3:v>=10?2:v>=1?1:0;
+document.getElementById('magout').textContent=v+' Magic';
+document.getElementById('fb').style.width=breakRes[i]+'%';document.getElementById('vb').textContent=breakRes[i]+'%';
+document.getElementById('fd').style.width=defUp[i]+'%';document.getElementById('vd').textContent='+'+defUp[i]+'%';};
+m.addEventListener('input',set);set();
+}
+</script>
