@@ -586,6 +586,7 @@ export const BETA_SECTIONS = [
                     },
                     { name: "La Danse Macabre", ascension: 4, },
                     { name: "L'Ombre", ascension: 4, },
+                    { name: "Judgement Earth", ascension: 5, },
                     { name: "Pluvia☆Magica", ascension: 5, },
                     { name: "Nine Phases", ascension: 5, },
                     { name: "Limiti Esterni", ascension: 5, },
