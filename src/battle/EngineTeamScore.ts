@@ -8,6 +8,7 @@
 // scripts/sim/engineBestTeam.ts). What the old single-hit model took as inputs becomes stage states:
 //   - an enemy's DEF up / DMG taken down -> UP_DEF_RATIO / DWN_RCV_DMG_RATIO on that enemy;
 //   - active ailments -> the ailment conditions are checked against them (as Kioku Grid's Max Burst).
+//   - single-target / splash debuffs land on every enemy (MaxDmgOptions.debuffsOnAll, user's rule 2026-12-10).
 //   - "Attacker HP when using ultimate" -> the attacker's HP (MaxDmgOptions.dealerHpPercent): its HP-ratio conditions
 //     (e.g. Kugatachi's "ATK +20% while HP >= 50%") are checked against it, every other condition counts as met.
 // A real stage's mode buffs count as in battle (battle/EngineMaxDamage stageEffectsOf, EngineBattle.stagePassives /
@@ -76,7 +77,7 @@ export function scoreTeam(allies: PvPKioku[], sc: TeamScoreScenario, maxOnly = f
         landableAilments: sc.ailments.map(a => AILMENT_STATE[a]).filter(Boolean),
         fieldStates: field,
         dealerHpPercent: sc.attackerHp,
-        scoreOnly: true, onlyUltimate: true, trace: false, critOnly,
+        scoreOnly: true, onlyUltimate: true, debuffsOnAll: true, trace: false, critOnly,
     })
     const ult = result.members[0]?.skills.find(s => s.type === TargetType.specialId)
     if (!ult) return { max: 0, avg: 0, critRate: 0 }
@@ -103,7 +104,7 @@ function scoreOnStage(allies: PvPKioku[], sc: TeamScoreScenario, st: TeamScoreSt
         // the ailments that can land on the stage: only those the team inflicts count (MaxDmgOptions.landableAilments)
         landableAilments: sc.ailments.map(a => AILMENT_STATE[a]).filter(Boolean),
         dealerHpPercent: sc.attackerHp,
-        scoreOnly: true, onlyUltimate: true, trace: false, critOnly: maxOnly,
+        scoreOnly: true, onlyUltimate: true, debuffsOnAll: true, trace: false, critOnly: maxOnly,
     })
     const ult = result.members[0]?.skills.find(s => s.type === TargetType.specialId)
     if (!ult) return { max: 0, avg: 0, critRate: 0 }

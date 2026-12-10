@@ -6,7 +6,7 @@
                 <span class="eb-chevron" :class="{ closed: collapsed }">▾</span>
                 <h3 class="eb-title">Enemy buffs</h3>
             </button>
-            <span class="eb-count">{{ changedCount ? `${changedCount} changed` : 'as in the game' }}</span>
+            <span class="eb-count">{{ changedCount ? `${changedCount} changed` : s.buffsOffByDefault ? 'all off (Score Attack)' : 'as in the game' }}</span>
             <button v-if="changedCount" type="button" class="link-btn" @click="s.resetBuffs()">Reset to the defaults</button>
         </div>
         <template v-if="!collapsed">
@@ -14,7 +14,9 @@
             The buffs each enemy gives itself. <b>Max Damage</b> counts the ones it has from the start; the ones it gains
             during the fight (like stacks each time it's hit) are at 0 unless you give it start
             stacks<template v-if="battles">, and the <b>battle simulator</b> plays them as they come</template>.
-            Click one to turn it off<template v-if="battles"> (in the battle it never lands)</template>.
+            <template v-if="s.buffsOffByDefault">On a Score Attack stage they start off (the max damage is set with
+            the enemies' buffs gone); click one to turn it on.</template>
+            <template v-else>Click one to turn it off<template v-if="battles"> (in the battle it never lands)</template>.</template>
             Shared with the {{ battles ? 'Highest Dmg Calc' : 'PvE Simulator' }} for the same enemy.
         </p>
         <div class="eb-grid" :class="{ single: groups.length === 1 }">
@@ -159,7 +161,7 @@ function tokenValue(g: Group, c: BuffCard): string {
 /** Changed cards (a tiered card counts once) and changed start tokens. */
 const changedCount = computed(() => groups.value.reduce((n, g) => n + g.cards.filter(c => c.tiers.some(b => {
     const x = setting(g, b)
-    return !x.on || x.stacks > 0
+    return x.on === props.s.buffsOffByDefault || x.stacks > 0
 })).length + (props.s.buffSetting(g.id, TOKENS_KEY).tokens !== undefined ? 1 : 0), 0))
 /** One stack: its value; tiers: the lowest to the highest ("2% to 60%"). */
 function valueText(c: BuffCard): string | null {
