@@ -69,6 +69,9 @@ export interface MaxDmgOptions {
     // engine Max Damage: the single-target ally buffs (range 1) of one skill (MaxDmgEffect.allyGroup) given to these team
     // positions instead of the dealer only; [] = off
     allyTargets?: Record<string, number[]>
+    // App rule (Highest Dmg Calc, battle/EngineTeamScore): single-target / splash debuffs land on every enemy, each as if
+    // it were the main target (battle/EngineMaxDamage giveEffects)
+    debuffsOnAll?: boolean
     stacks?: Map<string, number>
     broken?: boolean[]            // per enemy: evaluate as broken
     breakRate?: (number | undefined)[] // per enemy broken damage rate in % (default: the enemy's max)

@@ -4,10 +4,10 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import { useSetting } from '../store/settingsStore'
 import { stageWaveMeta, wavePositionIds, enemyName, summonCandidates, breakMstOf, ELEMENT_KEYS, type QuestEnemyAppearance, type ModeChangeInfo } from '../models/PvE'
-import { wavePhases, waveStartUnits } from '../models/PvEBattle'
+import { wavePhases, waveStartUnits, stageBattleType } from '../models/PvEBattle'
 import { phaseWave } from '../battle/EngineMaxDamage'
 import { enemySelfBuffs, isDefaultSetting, type EnemyBuffSetting, type EnemyBuffSettings } from '../battle/EngineEnemyBuffs'
-import { Ailment, elementMap, type KiokuElement } from '../types/enums'
+import { Ailment, BattleType, elementMap, type KiokuElement } from '../types/enums'
 import type { MaxDmgOptions } from '../models/MaxDamage'
 
 const fmt = (n: number) => Math.round(n).toLocaleString()
@@ -119,7 +119,7 @@ export function useStageEnemies(stageId: Ref<number>, waveIdx: Ref<number>, phas
     const ailments = computed<Ailment[]>(() => Object.values(Ailment).filter(a => aliveWave.value.some(e => ((e as any)[PARRY_FIELD[a]] ?? 0) < 1000)))
 
     // Enemy buffs (battle/EngineEnemyBuffs, components/EnemyBuffs): the states each enemy gives itself, turned off or
-    // started with N stacks. Kept per appearance id; missing = the game's default. One setting shared by the PvE
+    // started with N stacks. Kept per appearance id; missing = the stage's default (buffsOffByDefault). One setting shared by the PvE
     // Simulator and the Highest Dmg Calc (user's rule: set it once for the stage on either page, it holds on the other,
     // across reloads; another enemy has its own). A page can switch to its own copy (setBuffsLocal): the PvE Simulator
     // while a saved team is loaded uses that team's settings and leaves the shared ones alone.
@@ -134,12 +134,15 @@ export function useStageEnemies(stageId: Ref<number>, waveIdx: Ref<number>, phas
         if (local) localBuffs.value = JSON.parse(JSON.stringify(init ?? sharedBuffs.value))
         buffsLocal.value = local
     }
+    // Default of a buff without a setting (user's rule, 2026-12-10): off on a Score Attack stage (the max damage there
+    // is set with the enemies' buffs gone; turning one on is the edge case), on elsewhere (as the game gives it).
+    const buffsOffByDefault = computed(() => !!stageId.value && stageBattleType(stageId.value) === BattleType.ScoreAttack)
     const buffsOf = (i: number) => wave.value[i] ? enemySelfBuffs(wave.value[i]) : []
-    const buffSetting = (appId: number, key: string): EnemyBuffSetting => enemyBuffs.value[appId]?.[key] ?? { on: true, stacks: 0 }
+    const buffSetting = (appId: number, key: string): EnemyBuffSetting => enemyBuffs.value[appId]?.[key] ?? { on: !buffsOffByDefault.value, stacks: 0 }
     const setBuff = (appId: number, key: string, patch: Partial<EnemyBuffSetting>) => {
         const next = { ...buffSetting(appId, key), ...patch }
         const own = { ...(enemyBuffs.value[appId] ?? {}) }
-        if (isDefaultSetting(next)) delete own[key]
+        if (isDefaultSetting(next, !buffsOffByDefault.value)) delete own[key]
         else own[key] = next
         const all = { ...enemyBuffs.value }
         if (Object.keys(own).length) all[appId] = own
@@ -154,12 +157,27 @@ export function useStageEnemies(stageId: Ref<number>, waveIdx: Ref<number>, phas
     const enemyBuffOpts = (): EnemyBuffSettings | undefined => {
         const out: EnemyBuffSettings = {}
         for (const a of wave.value) {
-            const own = enemyBuffs.value[a.questEnemyAppearanceMstId]
-            if (own && Object.keys(own).length) out[a.questEnemyAppearanceMstId] = JSON.parse(JSON.stringify(own))
+            const own: Record<string, EnemyBuffSetting> = JSON.parse(JSON.stringify(enemyBuffs.value[a.questEnemyAppearanceMstId] ?? {}))
+            // off by default: the engine's missing = on (battle/EngineEnemyBuffs), so every unset buff goes in as off
+            if (buffsOffByDefault.value) for (const b of enemySelfBuffs(a)) own[b.key] ??= { on: false, stacks: 0 }
+            if (Object.keys(own).length) out[a.questEnemyAppearanceMstId] = own
         }
         return Object.keys(out).length ? out : undefined
     }
-    const changedBuffCount = computed(() => wave.value.reduce((n, a) => n + Object.keys(enemyBuffs.value[a.questEnemyAppearanceMstId] ?? {}).length, 0))
+    /** Every enemy's settings for a battle (all waves, their adds and the shown forms; plain data). Off by default:
+     *  each unset buff of those enemies goes in as off. [APPROXIMATION] A unit not in those lists (another wave's form
+     *  change) keeps the engine's default (on). */
+    const battleBuffOpts = (): EnemyBuffSettings | undefined => {
+        const out: EnemyBuffSettings = JSON.parse(JSON.stringify(enemyBuffs.value))
+        if (buffsOffByDefault.value) {
+            const apps = new Map<number, QuestEnemyAppearance>()
+            for (const a of [...waveMetas.value.flatMap(m => m.appearances), ...wave.value, ...summons.value]) apps.set(a.questEnemyAppearanceMstId, a)
+            for (const [id, a] of apps) for (const b of enemySelfBuffs(a)) (out[id] ??= {})[b.key] ??= { on: false, stacks: 0 }
+        }
+        return Object.keys(out).length ? out : undefined
+    }
+    const changedBuffCount = computed(() => wave.value.reduce((n, a) => n + Object.values(enemyBuffs.value[a.questEnemyAppearanceMstId] ?? {})
+        .filter(x => !isDefaultSetting(x, !buffsOffByDefault.value)).length, 0))
 
     /** The per-enemy Max Damage options for `aliveWave` (plain data). */
     const maxDmgEnemyOpts = (): Pick<MaxDmgOptions, 'broken' | 'breakRate' | 'mainTargetIdx' | 'removedEnemies' | 'enemyBuffs'> => ({
@@ -179,7 +197,7 @@ export function useStageEnemies(stageId: Ref<number>, waveIdx: Ref<number>, phas
         waveMetas, waves, wavePos, waveMeta, phases, phasePos, phaseTitle, summons,
         wave, waveAddCounts, mainTargetIdx, broken, breakRate, alive, aliveCount, setAlive, setBroken,
         setBreakRate, formLabel, formTag, enemyInfo, aliveIdx, aliveWave, aliveInfo, removed, weakElements, ailments,
-        maxDmgEnemyOpts, enemyBuffs, setBuffsLocal, buffsOf, buffSetting, setBuff, resetBuffs, enemyBuffOpts, changedBuffCount,
+        maxDmgEnemyOpts, enemyBuffs, buffsOffByDefault, setBuffsLocal, buffsOf, buffSetting, setBuff, resetBuffs, enemyBuffOpts, battleBuffOpts, changedBuffCount,
     }
 }
 export type StageEnemies = ReturnType<typeof useStageEnemies>

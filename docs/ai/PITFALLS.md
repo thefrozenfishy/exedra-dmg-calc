@@ -454,3 +454,6 @@
   Help -> Troubleshooting -> "Free Up Cowork Disk Space" in the desktop app.
 - verdiff's "engine coverage" (MISSING effect types / conditions) reads src/models, not src/engine: check
   UnitStateFactory / AbilityEffectFactory / the condition checkers in src/engine before porting anything.
+- Probing a real stage with `scoreTeam` / `computeMaxDamageEngine`: `broken` / `breakRate` are per enemy of the wave
+  (SA 33's wave is 4 minions + the boss at index 2); a one-element array leaves the others unbroken. Copy what
+  `useStageEnemies.maxDmgEnemyOpts` builds (all breakable enemies broken, the boss as main target).

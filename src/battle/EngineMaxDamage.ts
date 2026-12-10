@@ -482,7 +482,7 @@ function blendGroups(ctx: Ctx, pos: number, effects: MaxDmgEffect[]): Map<string
 }
 
 type Reach = { dealer: boolean, enemies: number[], allies: number[], rate: number }
-function giveEffects(b: Built, list: Given, vortexEnemies?: Record<string, number[]>, allyTargets?: Record<string, number[]>, follow = new Set<string>()): Map<string, Reach> {
+function giveEffects(b: Built, list: Given, vortexEnemies?: Record<string, number[]>, allyTargets?: Record<string, number[]>, follow = new Set<string>(), debuffsOnAll = false): Map<string, Reach> {
     const reach = new Map<string, Reach>()
     // buff / debuff strength first: it scales every state its holder gives afterwards
     const landed: { key: string, mstId: number, casterId: number, rate: number }[] = []
@@ -507,6 +507,32 @@ function giveEffects(b: Built, list: Given, vortexEnemies?: Record<string, numbe
         let friends: any[] = (isAllyTargetBuff(e) && e.allyGroup ? allyTargets?.[e.allyGroup]?.map(i => b.allies[i]).filter(Boolean) : undefined) ?? [b.dealer]
         // [CONFIRMED data] CUTOUT start condition set 1278 (cond 783 MainTarget.IsActor == FALSE): never on its caster
         if (e.detail.abilityEffectType === "CUTOUT") friends = friends.filter(f => f !== caster)
+        // App rule (user's, 2026-12-10; MaxDmgOptions.debuffsOnAll, Highest Dmg Calc): a single-target / splash debuff
+        // (range 1 / 2: [CONFIRMED 3.25] AbilityEffectBase.SelectTargets 0x1963B80 gives range 1 to the main target, range
+        // 2 to it and the nearest enemy on each side by PositionId) lands on every enemy, as a team aiming it at
+        // different enemies on earlier turns gets it. Each enemy gets exactly what it gets as the main target: the
+        // effect is given once per enemy as main target, from that enemy's state before it, and only the main target
+        // keeps that launch's state (a re-given state blends into the one there, UnitCondition.AddUnitState 0x15EDED0,
+        // so the neighbours' copies would add stacks). A vortex keeps its own rule (vortexEnemies).
+        if (debuffsOnAll && !onlyOn && e.side === "enemy" && (e.detail.range === targetRange.TARGET || e.detail.range === targetRange.PROXIMITY)) {
+            const isMine = (st: any) => st._MstId === info._MstId && st._UserUnitId === caster._Id
+            const units = b.enemies.filter(Boolean)
+            const pre = new Map(units.map(u => [u, (u._Condition._StateList as any[]).filter(isMine)]))
+            const kept = new Map<any, any[]>()
+            const setMine = (u: any, mine: any[]) => { u._Condition._StateList = [...u._Condition._StateList.filter((st: any) => !isMine(st)), ...mine] }
+            for (const main of units) {
+                for (const u of units) setMine(u, pre.get(u)!)
+                for (let n = 0; n < stacks * (copies ?? 1); n++) {
+                    const r = launchOnce(b, e, caster, info, main, b.dealer, follow)
+                    if (r === undefined) break
+                    if (n === 0) rate = r
+                }
+                kept.set(main, (main._Condition._StateList as any[]).filter(isMine))
+            }
+            for (const u of units) setMine(u, kept.get(u) ?? pre.get(u)!)
+            landed.push({ key: e.key, mstId: info._MstId, casterId: caster._Id, rate })
+            continue
+        }
         for (const main of onlyOn ? onlyOn.map(i => b.enemies[i]).filter(Boolean) : [b.main]) for (const friend of friends) {
             const before = new Set(onlyOn ? vortexStates().map(x => x.st) : [])
             // every equipped copy of a crystalis is its own passive (the effect list merges them into one row)
@@ -625,7 +651,7 @@ function runOnce(ctx: Ctx, dealerPos: number, pick: SkillPick, crit: boolean, ef
         if (!skill) return undefined
         const type = actorSkillTypeOf(skill)
         const allowed = effects.filter(({ e }) => { const r = actorSkillTypeRestriction(e.detail.activeConditionSetIdCsv); return !r || r.has(type) })
-        giveEffects(b, allowed, ctx.opts.vortexEnemies, ctx.opts.allyTargets, ctx.follow)
+        giveEffects(b, allowed, ctx.opts.vortexEnemies, ctx.opts.allyTargets, ctx.follow, !!ctx.opts.debuffsOnAll)
         overBreakAtCap(b.enemies)
         const list: any[] = skill.launcher._AbilityEffectList
         const own = list.filter((eff: any, i: number) => {
@@ -917,7 +943,7 @@ export function computeMaxDamageEngine(allies: PvPKioku[], stage: EngineMaxDmgSt
             new MaxDamageRandom(false, 0).run(() => {
                 const b = buildBattle(ctx, pos, new MaxDamageRandom(false, 0))
                 if (!b.dealer) return
-                const reach = giveEffects(b, given, ctx.opts.vortexEnemies, ctx.opts.allyTargets, ctx.follow)
+                const reach = giveEffects(b, given, ctx.opts.vortexEnemies, ctx.opts.allyTargets, ctx.follow, !!ctx.opts.debuffsOnAll)
                 for (const e of passEffects) {
                     const x = reach.get(e.key)
                     if (!x) continue

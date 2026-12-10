@@ -50,7 +50,8 @@ export const TOKENS_KEY = "tokens"
 /** Per appearance id, per EnemySelfBuff.key. Missing = default. */
 export type EnemyBuffSettings = Record<number, Record<string, EnemyBuffSetting>>
 
-export const isDefaultSetting = (s: EnemyBuffSetting | undefined) => !s || (s.on && !(s.stacks > 0) && s.tokens === undefined)
+/** Whether `s` is the default: `defaultOn` = the stage's default (composables/useStageEnemies buffsOffByDefault). */
+export const isDefaultSetting = (s: EnemyBuffSetting | undefined, defaultOn = true) => !s || (s.on === defaultOn && !(s.stacks > 0) && s.tokens === undefined)
 
 // Token tiers: the game gives some enemies one row per token count (DMG taken down "when tokens == 1" ... "== 30",
 // each a separate state with its own active condition). The tokens are the enemy's ChargePoint (CompareContent 17),

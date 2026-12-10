@@ -1623,8 +1623,8 @@ function newBattle(): EngineBattle {
     const opts = {
         seed: seed.value, rngMode: rngMode.value, decisions: decisions.value, relaxedPicks: relaxedPicksRun,
         manualTargeting: targetMode.value === 'manual',
-        // every enemy's own buff settings (all waves: the battle plays them all)
-        enemyBuffs: Object.keys(se.enemyBuffs.value).length ? JSON.parse(JSON.stringify(se.enemyBuffs.value)) : undefined,
+        // every enemy's own buff settings (all waves: the battle plays them all; off by default on a Score Attack stage)
+        enemyBuffs: se.battleBuffOpts(),
     }
     if (linkRaid.value) {
         const bossHp = linkRaidBossHp.value && linkRaidBossHp.value > 0 ? Math.min(linkRaidBossHp.value, linkRaidFullHp.value) : undefined

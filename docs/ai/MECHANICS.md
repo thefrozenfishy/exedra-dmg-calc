@@ -146,6 +146,9 @@ Ultimates (SpecialAttackAct) and follow-ups: only ExecuteSkill - no TurnStart/Tu
   ultimates), `PvPTeam.runAdditionalTurn`. Until 2026-10-07 the extra turn went to the targets (enemies for ally A4s,
   allies for the 99 enemy uses). RE_ACTION_TURN_UNIT_ACT (0x18fd2a0): a ReActionTurnUnitAct per target, no cool time,
   interruptible by ultimates; TS still runs it right after the action (`pendingBonusTurns`) [~].
+- Effect targets (`AbilityEffectBase.SelectTargets` 0x1963B80, 3.25): range -1 self, 3 every unit of the side, 1 the
+  main target, 2 the main target + the nearest unit on each side by PositionId (live units unless the effect includes
+  dead ones). [C]
 - Follow-ups (`AdditionalSkillActAbilityEffectBase.Triggering` 0x18ea740): none from a broken / can't-act unit,
   none while the same unit's same follow-up is queued/running. value2 AdditionalSkillTargetType 1 + enemy actor =
   counter that actor. [C]
