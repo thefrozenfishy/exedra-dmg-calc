@@ -255,6 +255,14 @@
                         @input="e => pendingBulk[stat.key] = (e.target as HTMLInputElement).valueAsNumber" />
                 </label>
                 <button class="btn btn-apply" @click="applyBulk">Apply</button>
+                <div class="bulk-toggle-group">
+                    <button class="btn btn-apply" title="Mark every shown Kioku as owned" @click="setAllEnabled(true)">
+                        Enable all
+                    </button>
+                    <button class="btn btn-apply" title="Mark every shown Kioku as not owned" @click="setAllEnabled(false)">
+                        Disable all
+                    </button>
+                </div>
 
                 <div class="right-leaning resource-chip player-exp-chip" @click="toggleMissingAndWhole"
                     :title="formatTitle()">
@@ -805,6 +813,15 @@ export default defineComponent({
             triggerRecalc()
         }
 
+        // Enable/disable every Kioku currently listed (rarity toggles + filters), owned or not.
+        function setAllEnabled(enabled: boolean) {
+            const targets = store.characters.filter(c =>
+                c.enabled !== enabled && isRarityToggleVisible(c) && matchesFilters(c))
+            if (targets.length === 0) return
+            store.setCharacters(targets.map(c => ({ ...c, enabled })))
+            triggerRecalc()
+        }
+
         function handleFileChange(e: Event) {
             const file = (e.target as HTMLInputElement).files?.[0]
             if (file) {
@@ -836,6 +853,7 @@ export default defineComponent({
             stats,
             pendingBulk,
             applyBulk,
+            setAllEnabled,
             handleFileChange,
             exportCharacters: store.exportCharacters,
             highestPwr,
@@ -1051,6 +1069,13 @@ export default defineComponent({
     display: flex;
     flex-direction: column;
     gap: 3px;
+}
+
+.bulk-toggle-group {
+    display: inline-flex;
+    gap: 0.35rem;
+    padding-left: 0.65rem;
+    border-left: 1px solid var(--border);
 }
 
 .bulk-label {
