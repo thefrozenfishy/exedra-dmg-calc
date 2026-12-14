@@ -8,6 +8,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 100,
         "storyEventMstId": 1
     },
@@ -20,6 +21,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 101,
         "storyEventMstId": 1
     },
@@ -32,6 +34,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 102,
         "storyEventMstId": 1
     },
@@ -44,6 +47,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 103,
         "storyEventMstId": 1
     },
@@ -56,6 +60,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 104,
         "storyEventMstId": 1
     },
@@ -68,6 +73,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 300,
         "storyEventMstId": 3
     },
@@ -80,6 +86,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 301,
         "storyEventMstId": 3
     },
@@ -92,6 +99,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 302,
         "storyEventMstId": 3
     },
@@ -104,6 +112,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 303,
         "storyEventMstId": 3
     },
@@ -116,6 +125,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 304,
         "storyEventMstId": 3
     },
@@ -128,6 +138,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 400,
         "storyEventMstId": 4
     },
@@ -140,6 +151,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 401,
         "storyEventMstId": 4
     },
@@ -152,6 +164,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 402,
         "storyEventMstId": 4
     },
@@ -164,6 +177,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 403,
         "storyEventMstId": 4
     },
@@ -176,6 +190,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 404,
         "storyEventMstId": 4
     },
@@ -188,6 +203,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 500,
         "storyEventMstId": 5
     },
@@ -200,6 +216,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 501,
         "storyEventMstId": 5
     },
@@ -212,6 +229,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 502,
         "storyEventMstId": 5
     },
@@ -224,6 +242,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 503,
         "storyEventMstId": 5
     },
@@ -236,6 +255,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 504,
         "storyEventMstId": 5
     },
@@ -248,6 +268,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 600,
         "storyEventMstId": 6
     },
@@ -260,6 +281,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 601,
         "storyEventMstId": 6
     },
@@ -272,6 +294,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 602,
         "storyEventMstId": 6
     },
@@ -284,6 +307,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 603,
         "storyEventMstId": 6
     },
@@ -296,6 +320,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 604,
         "storyEventMstId": 6
     },
@@ -308,6 +333,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 605,
         "storyEventMstId": 6
     },
@@ -320,6 +346,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 606,
         "storyEventMstId": 6
     },
@@ -332,6 +359,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 700,
         "storyEventMstId": 7
     },
@@ -344,6 +372,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 701,
         "storyEventMstId": 7
     },
@@ -356,6 +385,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 702,
         "storyEventMstId": 7
     },
@@ -368,6 +398,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 703,
         "storyEventMstId": 7
     },
@@ -380,6 +411,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 704,
         "storyEventMstId": 7
     },
@@ -392,6 +424,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 900,
         "storyEventMstId": 9
     },
@@ -404,6 +437,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 901,
         "storyEventMstId": 9
     },
@@ -416,6 +450,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 902,
         "storyEventMstId": 9
     },
@@ -428,6 +463,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 903,
         "storyEventMstId": 9
     },
@@ -440,6 +476,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 904,
         "storyEventMstId": 9
     },
@@ -452,6 +489,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1000,
         "storyEventMstId": 10
     },
@@ -464,6 +502,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1001,
         "storyEventMstId": 10
     },
@@ -476,6 +515,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1002,
         "storyEventMstId": 10
     },
@@ -488,6 +528,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1003,
         "storyEventMstId": 10
     },
@@ -500,6 +541,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1100,
         "storyEventMstId": 11
     },
@@ -512,6 +554,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1101,
         "storyEventMstId": 11
     },
@@ -524,6 +567,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1102,
         "storyEventMstId": 11
     },
@@ -536,6 +580,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1103,
         "storyEventMstId": 11
     },
@@ -548,6 +593,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1104,
         "storyEventMstId": 11
     },
@@ -560,6 +606,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1105,
         "storyEventMstId": 11
     },
@@ -572,6 +619,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1106,
         "storyEventMstId": 11
     },
@@ -584,6 +632,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1200,
         "storyEventMstId": 12
     },
@@ -596,6 +645,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1201,
         "storyEventMstId": 12
     },
@@ -608,6 +658,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1202,
         "storyEventMstId": 12
     },
@@ -620,6 +671,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1203,
         "storyEventMstId": 12
     },
@@ -632,6 +684,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1204,
         "storyEventMstId": 12
     },
@@ -644,6 +697,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1500,
         "storyEventMstId": 15
     },
@@ -656,6 +710,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1501,
         "storyEventMstId": 15
     },
@@ -668,6 +723,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1502,
         "storyEventMstId": 15
     },
@@ -680,6 +736,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1503,
         "storyEventMstId": 15
     },
@@ -692,6 +749,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1504,
         "storyEventMstId": 15
     },
@@ -704,6 +762,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1505,
         "storyEventMstId": 15
     },
@@ -716,6 +775,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1600,
         "storyEventMstId": 16
     },
@@ -728,6 +788,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1601,
         "storyEventMstId": 16
     },
@@ -740,6 +801,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1602,
         "storyEventMstId": 16
     },
@@ -752,6 +814,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1603,
         "storyEventMstId": 16
     },
@@ -764,6 +827,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1700,
         "storyEventMstId": 17
     },
@@ -776,6 +840,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1701,
         "storyEventMstId": 17
     },
@@ -788,6 +853,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1702,
         "storyEventMstId": 17
     },
@@ -800,6 +866,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1703,
         "storyEventMstId": 17
     },
@@ -812,6 +879,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1704,
         "storyEventMstId": 17
     },
@@ -824,6 +892,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1705,
         "storyEventMstId": 17
     },
@@ -836,6 +905,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1800,
         "storyEventMstId": 18
     },
@@ -848,6 +918,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1801,
         "storyEventMstId": 18
     },
@@ -860,6 +931,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1802,
         "storyEventMstId": 18
     },
@@ -872,6 +944,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1803,
         "storyEventMstId": 18
     },
@@ -884,6 +957,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1804,
         "storyEventMstId": 18
     },
@@ -896,6 +970,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2000,
         "storyEventMstId": 20
     },
@@ -908,6 +983,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2001,
         "storyEventMstId": 20
     },
@@ -920,6 +996,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2002,
         "storyEventMstId": 20
     },
@@ -932,6 +1009,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2003,
         "storyEventMstId": 20
     },
@@ -944,6 +1022,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2004,
         "storyEventMstId": 20
     },
@@ -956,6 +1035,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2100,
         "storyEventMstId": 21
     },
@@ -968,6 +1048,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2101,
         "storyEventMstId": 21
     },
@@ -980,6 +1061,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2102,
         "storyEventMstId": 21
     },
@@ -992,6 +1074,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2103,
         "storyEventMstId": 21
     },
@@ -1004,6 +1087,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2200,
         "storyEventMstId": 22
     },
@@ -1016,6 +1100,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2201,
         "storyEventMstId": 22
     },
@@ -1028,6 +1113,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2202,
         "storyEventMstId": 22
     },
@@ -1040,6 +1126,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2203,
         "storyEventMstId": 22
     },
@@ -1052,6 +1139,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2204,
         "storyEventMstId": 22
     },
@@ -1064,6 +1152,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2300,
         "storyEventMstId": 23
     },
@@ -1076,6 +1165,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2301,
         "storyEventMstId": 23
     },
@@ -1088,6 +1178,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2302,
         "storyEventMstId": 23
     },
@@ -1100,6 +1191,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2303,
         "storyEventMstId": 23
     },
@@ -1112,6 +1204,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2400,
         "storyEventMstId": 24
     },
@@ -1124,6 +1217,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2401,
         "storyEventMstId": 24
     },
@@ -1136,6 +1230,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2402,
         "storyEventMstId": 24
     },
@@ -1148,6 +1243,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2403,
         "storyEventMstId": 24
     },
@@ -1160,6 +1256,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2600,
         "storyEventMstId": 26
     },
@@ -1172,6 +1269,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2601,
         "storyEventMstId": 26
     },
@@ -1184,6 +1282,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2602,
         "storyEventMstId": 26
     },
@@ -1196,6 +1295,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2603,
         "storyEventMstId": 26
     },
@@ -1208,6 +1308,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2700,
         "storyEventMstId": 27
     },
@@ -1220,6 +1321,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2701,
         "storyEventMstId": 27
     },
@@ -1232,6 +1334,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2702,
         "storyEventMstId": 27
     },
@@ -1244,6 +1347,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2703,
         "storyEventMstId": 27
     },
@@ -1256,6 +1360,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2800,
         "storyEventMstId": 28
     },
@@ -1268,6 +1373,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2801,
         "storyEventMstId": 28
     },
@@ -1280,6 +1386,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2802,
         "storyEventMstId": 28
     },
@@ -1292,6 +1399,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2803,
         "storyEventMstId": 28
     },
@@ -1304,6 +1412,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2900,
         "storyEventMstId": 29
     },
@@ -1316,6 +1425,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2901,
         "storyEventMstId": 29
     },
@@ -1328,6 +1438,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2902,
         "storyEventMstId": 29
     },
@@ -1340,6 +1451,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2903,
         "storyEventMstId": 29
     },
@@ -1352,6 +1464,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 2904,
         "storyEventMstId": 29
     },
@@ -1364,6 +1477,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3000,
         "storyEventMstId": 30
     },
@@ -1376,6 +1490,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3001,
         "storyEventMstId": 30
     },
@@ -1388,6 +1503,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3002,
         "storyEventMstId": 30
     },
@@ -1400,6 +1516,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3003,
         "storyEventMstId": 30
     },
@@ -1412,6 +1529,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3100,
         "storyEventMstId": 31
     },
@@ -1424,6 +1542,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3101,
         "storyEventMstId": 31
     },
@@ -1436,6 +1555,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3102,
         "storyEventMstId": 31
     },
@@ -1448,6 +1568,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3103,
         "storyEventMstId": 31
     },
@@ -1460,6 +1581,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3200,
         "storyEventMstId": 32
     },
@@ -1472,6 +1594,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3201,
         "storyEventMstId": 32
     },
@@ -1484,6 +1607,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3202,
         "storyEventMstId": 32
     },
@@ -1496,6 +1620,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3203,
         "storyEventMstId": 32
     },
@@ -1508,6 +1633,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3204,
         "storyEventMstId": 32
     },
@@ -1520,6 +1646,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3300,
         "storyEventMstId": 33
     },
@@ -1532,6 +1659,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3301,
         "storyEventMstId": 33
     },
@@ -1544,6 +1672,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3302,
         "storyEventMstId": 33
     },
@@ -1556,6 +1685,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3303,
         "storyEventMstId": 33
     },
@@ -1568,6 +1698,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3304,
         "storyEventMstId": 33
     },
@@ -1580,6 +1711,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3400,
         "storyEventMstId": 34
     },
@@ -1592,6 +1724,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3401,
         "storyEventMstId": 34
     },
@@ -1604,6 +1737,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3402,
         "storyEventMstId": 34
     },
@@ -1616,6 +1750,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3403,
         "storyEventMstId": 34
     },
@@ -1628,6 +1763,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3500,
         "storyEventMstId": 35
     },
@@ -1640,6 +1776,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3501,
         "storyEventMstId": 35
     },
@@ -1652,6 +1789,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3502,
         "storyEventMstId": 35
     },
@@ -1664,6 +1802,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3503,
         "storyEventMstId": 35
     },
@@ -1676,6 +1815,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3600,
         "storyEventMstId": 36
     },
@@ -1688,6 +1828,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3601,
         "storyEventMstId": 36
     },
@@ -1700,6 +1841,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3602,
         "storyEventMstId": 36
     },
@@ -1712,6 +1854,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3603,
         "storyEventMstId": 36
     },
@@ -1724,6 +1867,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3800,
         "storyEventMstId": 38
     },
@@ -1736,6 +1880,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3801,
         "storyEventMstId": 38
     },
@@ -1748,6 +1893,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3802,
         "storyEventMstId": 38
     },
@@ -1760,6 +1906,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 3803,
         "storyEventMstId": 38
     },
@@ -1772,6 +1919,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4000,
         "storyEventMstId": 40
     },
@@ -1784,6 +1932,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4001,
         "storyEventMstId": 40
     },
@@ -1796,6 +1945,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4002,
         "storyEventMstId": 40
     },
@@ -1808,6 +1958,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4003,
         "storyEventMstId": 40
     },
@@ -1820,6 +1971,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4004,
         "storyEventMstId": 40
     },
@@ -1832,6 +1984,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4005,
         "storyEventMstId": 40
     },
@@ -1844,6 +1997,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4100,
         "storyEventMstId": 41
     },
@@ -1856,6 +2010,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4101,
         "storyEventMstId": 41
     },
@@ -1868,6 +2023,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4102,
         "storyEventMstId": 41
     },
@@ -1880,6 +2036,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4103,
         "storyEventMstId": 41
     },
@@ -1892,6 +2049,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4104,
         "storyEventMstId": 41
     },
@@ -1904,6 +2062,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4200,
         "storyEventMstId": 42
     },
@@ -1916,6 +2075,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4201,
         "storyEventMstId": 42
     },
@@ -1928,6 +2088,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4202,
         "storyEventMstId": 42
     },
@@ -1940,6 +2101,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4203,
         "storyEventMstId": 42
     },
@@ -1952,6 +2114,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4204,
         "storyEventMstId": 42
     },
@@ -1964,6 +2127,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4205,
         "storyEventMstId": 42
     },
@@ -1976,6 +2140,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4300,
         "storyEventMstId": 43
     },
@@ -1988,6 +2153,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4301,
         "storyEventMstId": 43
     },
@@ -2000,6 +2166,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4302,
         "storyEventMstId": 43
     },
@@ -2012,6 +2179,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4303,
         "storyEventMstId": 43
     },
@@ -2024,6 +2192,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4304,
         "storyEventMstId": 43
     },
@@ -2036,6 +2205,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4400,
         "storyEventMstId": 44
     },
@@ -2048,6 +2218,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4401,
         "storyEventMstId": 44
     },
@@ -2060,6 +2231,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4402,
         "storyEventMstId": 44
     },
@@ -2072,6 +2244,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4403,
         "storyEventMstId": 44
     },
@@ -2084,6 +2257,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4404,
         "storyEventMstId": 44
     },
@@ -2096,6 +2270,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4405,
         "storyEventMstId": 44
     },
@@ -2108,6 +2283,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4700,
         "storyEventMstId": 47
     },
@@ -2120,6 +2296,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4701,
         "storyEventMstId": 47
     },
@@ -2132,6 +2309,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4702,
         "storyEventMstId": 47
     },
@@ -2144,6 +2322,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4703,
         "storyEventMstId": 47
     },
@@ -2156,6 +2335,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4704,
         "storyEventMstId": 47
     },
@@ -2168,6 +2348,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4705,
         "storyEventMstId": 47
     },
@@ -2180,6 +2361,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4706,
         "storyEventMstId": 47
     },
@@ -2192,6 +2374,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4707,
         "storyEventMstId": 47
     },
@@ -2204,6 +2387,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4708,
         "storyEventMstId": 47
     },
@@ -2216,6 +2400,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4709,
         "storyEventMstId": 47
     },
@@ -2228,6 +2413,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4710,
         "storyEventMstId": 47
     },
@@ -2240,6 +2426,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4711,
         "storyEventMstId": 47
     },
@@ -2252,6 +2439,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4800,
         "storyEventMstId": 48
     },
@@ -2264,6 +2452,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4801,
         "storyEventMstId": 48
     },
@@ -2276,6 +2465,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4802,
         "storyEventMstId": 48
     },
@@ -2288,6 +2478,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4803,
         "storyEventMstId": 48
     },
@@ -2300,6 +2491,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4804,
         "storyEventMstId": 48
     },
@@ -2312,6 +2504,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4805,
         "storyEventMstId": 48
     },
@@ -2324,6 +2517,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4806,
         "storyEventMstId": 48
     },
@@ -2336,6 +2530,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4807,
         "storyEventMstId": 48
     },
@@ -2348,6 +2543,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4808,
         "storyEventMstId": 48
     },
@@ -2360,6 +2556,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4809,
         "storyEventMstId": 48
     },
@@ -2372,6 +2569,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4810,
         "storyEventMstId": 48
     },
@@ -2384,6 +2582,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4811,
         "storyEventMstId": 48
     },
@@ -2396,6 +2595,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4900,
         "storyEventMstId": 49
     },
@@ -2408,6 +2608,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4901,
         "storyEventMstId": 49
     },
@@ -2420,6 +2621,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4902,
         "storyEventMstId": 49
     },
@@ -2432,6 +2634,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4903,
         "storyEventMstId": 49
     },
@@ -2444,6 +2647,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4904,
         "storyEventMstId": 49
     },
@@ -2456,6 +2660,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 4905,
         "storyEventMstId": 49
     },
@@ -2468,6 +2673,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5000,
         "storyEventMstId": 50
     },
@@ -2480,6 +2686,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5001,
         "storyEventMstId": 50
     },
@@ -2492,6 +2699,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5002,
         "storyEventMstId": 50
     },
@@ -2504,6 +2712,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5003,
         "storyEventMstId": 50
     },
@@ -2516,6 +2725,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5004,
         "storyEventMstId": 50
     },
@@ -2528,6 +2738,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5005,
         "storyEventMstId": 50
     },
@@ -2540,6 +2751,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5006,
         "storyEventMstId": 50
     },
@@ -2552,6 +2764,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5200,
         "storyEventMstId": 52
     },
@@ -2564,6 +2777,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5201,
         "storyEventMstId": 52
     },
@@ -2576,6 +2790,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5202,
         "storyEventMstId": 52
     },
@@ -2588,6 +2803,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5203,
         "storyEventMstId": 52
     },
@@ -2600,6 +2816,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5204,
         "storyEventMstId": 52
     },
@@ -2612,6 +2829,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5300,
         "storyEventMstId": 53
     },
@@ -2624,6 +2842,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5301,
         "storyEventMstId": 53
     },
@@ -2636,6 +2855,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5302,
         "storyEventMstId": 53
     },
@@ -2648,6 +2868,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5303,
         "storyEventMstId": 53
     },
@@ -2660,6 +2881,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5304,
         "storyEventMstId": 53
     },
@@ -2672,6 +2894,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5400,
         "storyEventMstId": 54
     },
@@ -2684,6 +2907,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5401,
         "storyEventMstId": 54
     },
@@ -2696,6 +2920,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5402,
         "storyEventMstId": 54
     },
@@ -2708,6 +2933,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5403,
         "storyEventMstId": 54
     },
@@ -2720,6 +2946,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5404,
         "storyEventMstId": 54
     },
@@ -2732,6 +2959,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5500,
         "storyEventMstId": 55
     },
@@ -2744,6 +2972,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5501,
         "storyEventMstId": 55
     },
@@ -2756,6 +2985,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5502,
         "storyEventMstId": 55
     },
@@ -2768,6 +2998,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5503,
         "storyEventMstId": 55
     },
@@ -2780,6 +3011,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5504,
         "storyEventMstId": 55
     },
@@ -2792,6 +3024,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5505,
         "storyEventMstId": 55
     },
@@ -2804,6 +3037,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5600,
         "storyEventMstId": 56
     },
@@ -2816,6 +3050,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5601,
         "storyEventMstId": 56
     },
@@ -2828,6 +3063,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5602,
         "storyEventMstId": 56
     },
@@ -2840,6 +3076,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5603,
         "storyEventMstId": 56
     },
@@ -2852,6 +3089,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5604,
         "storyEventMstId": 56
     },
@@ -2864,6 +3102,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5700,
         "storyEventMstId": 57
     },
@@ -2876,6 +3115,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5701,
         "storyEventMstId": 57
     },
@@ -2888,6 +3128,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5702,
         "storyEventMstId": 57
     },
@@ -2900,6 +3141,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5703,
         "storyEventMstId": 57
     },
@@ -2912,6 +3154,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5704,
         "storyEventMstId": 57
     },
@@ -2924,6 +3167,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5705,
         "storyEventMstId": 57
     },
@@ -2936,6 +3180,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5800,
         "storyEventMstId": 58
     },
@@ -2948,6 +3193,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5801,
         "storyEventMstId": 58
     },
@@ -2960,6 +3206,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5802,
         "storyEventMstId": 58
     },
@@ -2972,6 +3219,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5803,
         "storyEventMstId": 58
     },
@@ -2984,6 +3232,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5804,
         "storyEventMstId": 58
     },
@@ -2996,6 +3245,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5805,
         "storyEventMstId": 58
     },
@@ -3008,6 +3258,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5806,
         "storyEventMstId": 58
     },
@@ -3020,6 +3271,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5900,
         "storyEventMstId": 59
     },
@@ -3032,6 +3284,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5901,
         "storyEventMstId": 59
     },
@@ -3044,6 +3297,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5902,
         "storyEventMstId": 59
     },
@@ -3056,6 +3310,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5903,
         "storyEventMstId": 59
     },
@@ -3068,6 +3323,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 5904,
         "storyEventMstId": 59
     },
@@ -3080,6 +3336,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6100,
         "storyEventMstId": 61
     },
@@ -3092,6 +3349,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6101,
         "storyEventMstId": 61
     },
@@ -3104,6 +3362,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6102,
         "storyEventMstId": 61
     },
@@ -3116,6 +3375,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6103,
         "storyEventMstId": 61
     },
@@ -3128,6 +3388,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6104,
         "storyEventMstId": 61
     },
@@ -3140,6 +3401,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6105,
         "storyEventMstId": 61
     },
@@ -3152,6 +3414,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6600,
         "storyEventMstId": 66
     },
@@ -3164,6 +3427,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6601,
         "storyEventMstId": 66
     },
@@ -3176,6 +3440,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6602,
         "storyEventMstId": 66
     },
@@ -3188,6 +3453,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6603,
         "storyEventMstId": 66
     },
@@ -3200,6 +3466,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6604,
         "storyEventMstId": 66
     },
@@ -3212,6 +3479,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6605,
         "storyEventMstId": 66
     },
@@ -3224,6 +3492,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6700,
         "storyEventMstId": 67
     },
@@ -3236,6 +3505,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6701,
         "storyEventMstId": 67
     },
@@ -3248,6 +3518,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6702,
         "storyEventMstId": 67
     },
@@ -3260,6 +3531,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6703,
         "storyEventMstId": 67
     },
@@ -3272,6 +3544,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6704,
         "storyEventMstId": 67
     },
@@ -3284,6 +3557,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6705,
         "storyEventMstId": 67
     },
@@ -3296,6 +3570,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6800,
         "storyEventMstId": 68
     },
@@ -3308,6 +3583,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6801,
         "storyEventMstId": 68
     },
@@ -3320,6 +3596,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6802,
         "storyEventMstId": 68
     },
@@ -3332,6 +3609,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6803,
         "storyEventMstId": 68
     },
@@ -3344,6 +3622,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6804,
         "storyEventMstId": 68
     },
@@ -3356,6 +3635,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6805,
         "storyEventMstId": 68
     },
@@ -3368,6 +3648,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6900,
         "storyEventMstId": 69
     },
@@ -3380,6 +3661,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6901,
         "storyEventMstId": 69
     },
@@ -3392,6 +3674,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6902,
         "storyEventMstId": 69
     },
@@ -3404,6 +3687,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6903,
         "storyEventMstId": 69
     },
@@ -3416,6 +3700,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6904,
         "storyEventMstId": 69
     },
@@ -3428,6 +3713,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 6905,
         "storyEventMstId": 69
     },
@@ -3440,6 +3726,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 7900,
         "storyEventMstId": 79
     },
@@ -3452,6 +3739,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 7901,
         "storyEventMstId": 79
     },
@@ -3464,6 +3752,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 7902,
         "storyEventMstId": 79
     },
@@ -3476,6 +3765,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 7903,
         "storyEventMstId": 79
     },
@@ -3488,6 +3778,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 7904,
         "storyEventMstId": 79
     },
@@ -3500,6 +3791,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 7905,
         "storyEventMstId": 79
     },
@@ -3512,6 +3804,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8000,
         "storyEventMstId": 80
     },
@@ -3524,6 +3817,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8001,
         "storyEventMstId": 80
     },
@@ -3536,6 +3830,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8002,
         "storyEventMstId": 80
     },
@@ -3548,6 +3843,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8003,
         "storyEventMstId": 80
     },
@@ -3560,6 +3856,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8004,
         "storyEventMstId": 80
     },
@@ -3572,6 +3869,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8005,
         "storyEventMstId": 80
     },
@@ -3584,6 +3882,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8200,
         "storyEventMstId": 82
     },
@@ -3596,6 +3895,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8201,
         "storyEventMstId": 82
     },
@@ -3608,6 +3908,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8202,
         "storyEventMstId": 82
     },
@@ -3620,6 +3921,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8203,
         "storyEventMstId": 82
     },
@@ -3632,6 +3934,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8204,
         "storyEventMstId": 82
     },
@@ -3644,6 +3947,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8300,
         "storyEventMstId": 83
     },
@@ -3656,6 +3960,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8301,
         "storyEventMstId": 83
     },
@@ -3668,6 +3973,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8302,
         "storyEventMstId": 83
     },
@@ -3680,6 +3986,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8303,
         "storyEventMstId": 83
     },
@@ -3692,6 +3999,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8304,
         "storyEventMstId": 83
     },
@@ -3704,6 +4012,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8305,
         "storyEventMstId": 83
     },
@@ -3716,6 +4025,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8400,
         "storyEventMstId": 84
     },
@@ -3728,6 +4038,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8401,
         "storyEventMstId": 84
     },
@@ -3740,6 +4051,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8402,
         "storyEventMstId": 84
     },
@@ -3752,6 +4064,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8403,
         "storyEventMstId": 84
     },
@@ -3764,6 +4077,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8404,
         "storyEventMstId": 84
     },
@@ -3776,6 +4090,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8405,
         "storyEventMstId": 84
     },
@@ -3788,6 +4103,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8406,
         "storyEventMstId": 84
     },
@@ -3800,6 +4116,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8500,
         "storyEventMstId": 85
     },
@@ -3812,6 +4129,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8501,
         "storyEventMstId": 85
     },
@@ -3824,6 +4142,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8502,
         "storyEventMstId": 85
     },
@@ -3836,6 +4155,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8503,
         "storyEventMstId": 85
     },
@@ -3848,6 +4168,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8504,
         "storyEventMstId": 85
     },
@@ -3860,6 +4181,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8600,
         "storyEventMstId": 86
     },
@@ -3872,6 +4194,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8601,
         "storyEventMstId": 86
     },
@@ -3884,6 +4207,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8602,
         "storyEventMstId": 86
     },
@@ -3896,6 +4220,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8603,
         "storyEventMstId": 86
     },
@@ -3908,6 +4233,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8604,
         "storyEventMstId": 86
     },
@@ -3920,6 +4246,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8605,
         "storyEventMstId": 86
     },
@@ -3932,6 +4259,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8606,
         "storyEventMstId": 86
     },
@@ -3944,6 +4272,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8800,
         "storyEventMstId": 88
     },
@@ -3956,6 +4285,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8801,
         "storyEventMstId": 88
     },
@@ -3968,6 +4298,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8802,
         "storyEventMstId": 88
     },
@@ -3980,6 +4311,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8803,
         "storyEventMstId": 88
     },
@@ -3992,6 +4324,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8804,
         "storyEventMstId": 88
     },
@@ -4004,6 +4337,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8900,
         "storyEventMstId": 89
     },
@@ -4016,6 +4350,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8901,
         "storyEventMstId": 89
     },
@@ -4028,6 +4363,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8902,
         "storyEventMstId": 89
     },
@@ -4040,6 +4376,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8903,
         "storyEventMstId": 89
     },
@@ -4052,6 +4389,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 8904,
         "storyEventMstId": 89
     },
@@ -4064,6 +4402,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9100,
         "storyEventMstId": 91
     },
@@ -4076,6 +4415,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9101,
         "storyEventMstId": 91
     },
@@ -4088,6 +4428,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9102,
         "storyEventMstId": 91
     },
@@ -4100,6 +4441,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9103,
         "storyEventMstId": 91
     },
@@ -4112,6 +4454,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9104,
         "storyEventMstId": 91
     },
@@ -4124,6 +4467,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9200,
         "storyEventMstId": 92
     },
@@ -4136,6 +4480,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9201,
         "storyEventMstId": 92
     },
@@ -4148,6 +4493,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9202,
         "storyEventMstId": 92
     },
@@ -4160,6 +4506,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9203,
         "storyEventMstId": 92
     },
@@ -4172,6 +4519,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9204,
         "storyEventMstId": 92
     },
@@ -4184,6 +4532,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9300,
         "storyEventMstId": 93
     },
@@ -4196,6 +4545,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9301,
         "storyEventMstId": 93
     },
@@ -4208,6 +4558,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9302,
         "storyEventMstId": 93
     },
@@ -4220,6 +4571,7 @@
         "limitBreakCount3Rate": 350,
         "limitBreakCount4Rate": 400,
         "limitBreakCount5Rate": 500,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9303,
         "storyEventMstId": 93
     },
@@ -4232,6 +4584,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9304,
         "storyEventMstId": 93
     },
@@ -4244,6 +4597,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9305,
         "storyEventMstId": 93
     },
@@ -4256,6 +4610,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 9306,
         "storyEventMstId": 93
     },
@@ -4268,6 +4623,7 @@
         "limitBreakCount3Rate": 2200,
         "limitBreakCount4Rate": 2600,
         "limitBreakCount5Rate": 3000,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1000000,
         "storyEventMstId": 10000
     },
@@ -4280,6 +4636,7 @@
         "limitBreakCount3Rate": 190,
         "limitBreakCount4Rate": 220,
         "limitBreakCount5Rate": 250,
+        "releaseTime": "1970-01-02T02:00:00+09:00",
         "storyEventBonusRateMstId": 1000001,
         "storyEventMstId": 10000
     }
