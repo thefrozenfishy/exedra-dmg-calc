@@ -1,306 +1,357 @@
 [
     {
         "iconName": "battle_icon_unique_004",
+        "iconPriority": 0,
         "name": "Candyholic",
         "stateFlipName": "Candyholic",
         "uniqueStatePatternMstId": 1
     },
     {
         "iconName": "battle_icon_unique_006",
+        "iconPriority": 0,
         "name": "Phantom Trick",
         "stateFlipName": "Phantom Trick",
         "uniqueStatePatternMstId": 2
     },
     {
         "iconName": "battle_icon_unique_005",
+        "iconPriority": 0,
         "name": "Invisible",
         "stateFlipName": "Invisible",
         "uniqueStatePatternMstId": 3
     },
     {
         "iconName": "battle_icon_unique_008",
+        "iconPriority": 0,
         "name": "Yuletide Gleam",
         "stateFlipName": "Yuletide Gleam",
         "uniqueStatePatternMstId": 4
     },
     {
         "iconName": "battle_icon_unique_009",
+        "iconPriority": 0,
         "name": "Yuletide Trouble",
         "stateFlipName": "Yuletide Trouble",
         "uniqueStatePatternMstId": 5
     },
     {
         "iconName": "battle_icon_unique_010",
+        "iconPriority": 0,
         "name": "Midwinter Blessing",
         "stateFlipName": "Midwinter Blessing",
         "uniqueStatePatternMstId": 6
     },
     {
         "iconName": "battle_icon_unique_011",
+        "iconPriority": 0,
         "name": "Midwinter Mirage",
         "stateFlipName": "Midwinter Mirage",
         "uniqueStatePatternMstId": 7
     },
     {
         "iconName": "battle_icon_unique_012",
+        "iconPriority": 0,
         "name": "Happy New Year",
         "stateFlipName": "Happy New Year",
         "uniqueStatePatternMstId": 8
     },
     {
         "iconName": "battle_icon_unique_014",
+        "iconPriority": 0,
         "name": "Devil Sigil",
         "stateFlipName": "Devil Sigil",
         "uniqueStatePatternMstId": 9
     },
     {
         "iconName": "battle_icon_unique_015",
+        "iconPriority": 0,
         "name": "Curious Cheese",
         "stateFlipName": "Curious Cheese",
         "uniqueStatePatternMstId": 10
     },
     {
         "iconName": "battle_icon_unique_016",
+        "iconPriority": 0,
         "name": "Madeleine of Courage",
         "stateFlipName": "Madeleine of Courage",
         "uniqueStatePatternMstId": 11
     },
     {
         "iconName": "battle_icon_unique_017",
+        "iconPriority": 0,
         "name": "Donut of Love",
         "stateFlipName": "Donut of Love",
         "uniqueStatePatternMstId": 12
     },
     {
         "iconName": "battle_icon_unique_018",
+        "iconPriority": 0,
         "name": "Guiding Light",
         "stateFlipName": "Guiding Light",
         "uniqueStatePatternMstId": 13
     },
     {
         "iconName": "battle_icon_unique_019",
+        "iconPriority": 0,
         "name": "Undead Magical Girl",
         "stateFlipName": "Undead Magical Girl",
         "uniqueStatePatternMstId": 14
     },
     {
         "iconName": "battle_icon_unique_020",
+        "iconPriority": 0,
         "name": "Disorienting Magical Girl",
         "stateFlipName": "Disorienting Magical Girl",
         "uniqueStatePatternMstId": 15
     },
     {
         "iconName": "battle_icon_unique_021",
+        "iconPriority": 0,
         "name": "Doll Magical Girl",
         "stateFlipName": "Doll Magical Girl",
         "uniqueStatePatternMstId": 16
     },
     {
         "iconName": "battle_icon_unique_022",
+        "iconPriority": 0,
         "name": "Flowers Blooming in Full Splendor",
         "stateFlipName": "Flowers Blooming in Full Splendor",
         "uniqueStatePatternMstId": 17
     },
     {
         "iconName": "battle_icon_unique_023",
+        "iconPriority": 0,
         "name": "Abyssal Rose",
         "stateFlipName": "Abyssal Rose",
         "uniqueStatePatternMstId": 18
     },
     {
         "iconName": "battle_icon_unique_025",
+        "iconPriority": 0,
         "name": "Perfect Irregular",
         "stateFlipName": "Perfect Irregular",
         "uniqueStatePatternMstId": 19
     },
     {
         "iconName": "battle_icon_unique_024",
+        "iconPriority": 0,
         "name": "Surging Wrath",
         "stateFlipName": "Surging Wrath",
         "uniqueStatePatternMstId": 20
     },
     {
         "iconName": "battle_icon_unique_026",
+        "iconPriority": 0,
         "name": "Kyubey Blast",
         "stateFlipName": "Kyubey Blast",
         "uniqueStatePatternMstId": 21
     },
     {
         "iconName": "battle_icon_unique_027",
+        "iconPriority": 0,
         "name": "Beachball's Boon",
         "stateFlipName": "Beachball's Boon",
         "uniqueStatePatternMstId": 22
     },
     {
         "iconName": "battle_icon_unique_028",
+        "iconPriority": 0,
         "name": "Magical Floatie",
         "stateFlipName": "Magical Floatie",
         "uniqueStatePatternMstId": 23
     },
     {
         "iconName": "battle_icon_unique_029",
+        "iconPriority": 0,
         "name": "Tidal Focus",
         "stateFlipName": "Tidal Focus",
         "uniqueStatePatternMstId": 24
     },
     {
         "iconName": "battle_icon_unique_030",
+        "iconPriority": 0,
         "name": "Divine Might",
         "stateFlipName": "Divine Might",
         "uniqueStatePatternMstId": 25
     },
     {
         "iconName": "battle_icon_unique_031",
+        "iconPriority": 0,
         "name": "Dissenter's Mark",
         "stateFlipName": "Dissenter's Mark",
         "uniqueStatePatternMstId": 26
     },
     {
         "iconName": "battle_icon_unique_033",
+        "iconPriority": 0,
         "name": "Crescendo",
         "stateFlipName": "Crescendo",
         "uniqueStatePatternMstId": 27
     },
     {
         "iconName": "battle_icon_unique_034",
+        "iconPriority": 0,
         "name": "Signal Shot for Victory",
         "stateFlipName": "Signal Shot for Victory",
         "uniqueStatePatternMstId": 28
     },
     {
         "iconName": "battle_icon_unique_032",
+        "iconPriority": 0,
         "name": "Iridescent Chains",
         "stateFlipName": "Iridescent Chains",
         "uniqueStatePatternMstId": 29
     },
     {
         "iconName": "battle_icon_unique_035",
+        "iconPriority": 0,
         "name": "Ember Feather",
         "stateFlipName": "Ember Feather",
         "uniqueStatePatternMstId": 30
     },
     {
         "iconName": "battle_icon_unique_036",
+        "iconPriority": 0,
         "name": "Plushie Cheer",
         "stateFlipName": "Plushie Cheer",
         "uniqueStatePatternMstId": 31
     },
     {
         "iconName": "battle_icon_unique_039",
+        "iconPriority": 0,
         "name": "Orchestration",
         "stateFlipName": "Orchestration",
         "uniqueStatePatternMstId": 32
     },
     {
         "iconName": "battle_icon_unique_038",
+        "iconPriority": 0,
         "name": "Pumpkin Panic",
         "stateFlipName": "Pumpkin Panic",
         "uniqueStatePatternMstId": 33
     },
     {
         "iconName": "battle_icon_unique_037",
+        "iconPriority": 0,
         "name": "Spirit-Sealing Hairpin",
         "stateFlipName": "Spirit-Sealing Hairpin",
         "uniqueStatePatternMstId": 34
     },
     {
         "iconName": "battle_icon_unique_040",
+        "iconPriority": 0,
         "name": "Cadence Echo",
         "stateFlipName": "Cadence Echo",
         "uniqueStatePatternMstId": 35
     },
     {
         "iconName": "battle_icon_unique_041",
+        "iconPriority": 0,
         "name": "Poppin' Candy",
         "stateFlipName": "Poppin' Candy",
         "uniqueStatePatternMstId": 36
     },
     {
         "iconName": "battle_icon_unique_042",
+        "iconPriority": 0,
         "name": "Murk of Obsession",
         "stateFlipName": "Murk of Obsession",
         "uniqueStatePatternMstId": 37
     },
     {
         "iconName": "battle_icon_unique_044",
+        "iconPriority": 0,
         "name": "Nagisa's Helper",
         "stateFlipName": "Nagisa's Helper",
         "uniqueStatePatternMstId": 38
     },
     {
         "iconName": "battle_icon_unique_043",
+        "iconPriority": 0,
         "name": "Gravita",
         "stateFlipName": "Gravita",
         "uniqueStatePatternMstId": 39
     },
     {
         "iconName": "battle_icon_unique_045",
+        "iconPriority": 0,
         "name": "Holy Thorns",
         "stateFlipName": "Holy Thorns",
         "uniqueStatePatternMstId": 40
     },
     {
         "iconName": "battle_icon_unique_046",
+        "iconPriority": 0,
         "name": "Star Anise",
         "stateFlipName": "Star Anise",
         "uniqueStatePatternMstId": 41
     },
     {
         "iconName": "battle_icon_unique_013",
+        "iconPriority": 0,
         "name": "Dark Field",
         "stateFlipName": "Dark Field",
         "uniqueStatePatternMstId": 10001
     },
     {
         "iconName": "battle_icon_field_forest",
+        "iconPriority": 0,
         "name": "Forest Field",
         "stateFlipName": "Forest Field",
         "uniqueStatePatternMstId": 10002
     },
     {
         "iconName": "battle_icon_field_aqua",
+        "iconPriority": 0,
         "name": "Aqua Field",
         "stateFlipName": "Aqua Field",
         "uniqueStatePatternMstId": 10003
     },
     {
         "iconName": "battle_icon_field_fire",
+        "iconPriority": 0,
         "name": "Flame Field",
         "stateFlipName": "Flame Field",
         "uniqueStatePatternMstId": 10004
     },
     {
         "iconName": "battle_icon_field_neutral",
+        "iconPriority": 0,
         "name": "Void Field",
         "stateFlipName": "Void Field",
         "uniqueStatePatternMstId": 10005
     },
     {
         "iconName": "battle_icon_element_damage_light",
+        "iconPriority": 0,
         "name": "Bound by Grace",
         "stateFlipName": "Bound by Grace",
         "uniqueStatePatternMstId": 20001
     },
     {
         "iconName": "battle_icon_element_damage_fire",
+        "iconPriority": 0,
         "name": "Flame Chain",
         "stateFlipName": "Flame Chain",
         "uniqueStatePatternMstId": 20002
     },
     {
         "iconName": "battle_icon_element_damage_aqua",
+        "iconPriority": 0,
         "name": "Aqua Chain",
         "stateFlipName": "Aqua Chain",
         "uniqueStatePatternMstId": 20003
     },
     {
         "iconName": "battle_icon_element_drive_neutral",
+        "iconPriority": 0,
         "name": "Void Drive",
         "stateFlipName": "Void Drive",
         "uniqueStatePatternMstId": 30001
     },
     {
         "iconName": "battle_icon_element_drive_forest",
+        "iconPriority": 0,
         "name": "Forest Drive",
         "stateFlipName": "Forest Drive",
         "uniqueStatePatternMstId": 30002

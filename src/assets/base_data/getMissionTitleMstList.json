@@ -354,16 +354,6 @@
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": false,
         "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5183,
-        "prevMissionTitleMstId": 0,
-        "priority": 10008,
-        "title": "Exedra Crisis Play Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
         "missionTitleMstId": 5184,
         "prevMissionTitleMstId": 0,
         "priority": 113,
