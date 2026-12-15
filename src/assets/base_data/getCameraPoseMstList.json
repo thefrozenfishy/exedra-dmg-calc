@@ -15591,6 +15591,56 @@
     },
     {
         "animation": "motion_000",
+        "cameraPoseMstId": 21154051,
+        "face": "10",
+        "name": "Pose 1",
+        "objectMstId": 115405,
+        "reactionResourceName": "",
+        "sortOrder": 21154051,
+        "type": 2
+    },
+    {
+        "animation": "motion_100",
+        "cameraPoseMstId": 21154052,
+        "face": "11",
+        "name": "Pose 2",
+        "objectMstId": 115405,
+        "reactionResourceName": "",
+        "sortOrder": 21154052,
+        "type": 2
+    },
+    {
+        "animation": "motion_200",
+        "cameraPoseMstId": 21154053,
+        "face": "20",
+        "name": "Pose 3",
+        "objectMstId": 115405,
+        "reactionResourceName": "",
+        "sortOrder": 21154053,
+        "type": 2
+    },
+    {
+        "animation": "motion_300",
+        "cameraPoseMstId": 21154054,
+        "face": "30",
+        "name": "Pose 4",
+        "objectMstId": 115405,
+        "reactionResourceName": "",
+        "sortOrder": 21154054,
+        "type": 2
+    },
+    {
+        "animation": "motion_400",
+        "cameraPoseMstId": 21154055,
+        "face": "50",
+        "name": "Pose 5",
+        "objectMstId": 115405,
+        "reactionResourceName": "",
+        "sortOrder": 21154055,
+        "type": 2
+    },
+    {
+        "animation": "motion_000",
         "cameraPoseMstId": 21155011,
         "face": "10",
         "name": "Pose 1",

@@ -23826,5 +23826,19 @@
         "soundType": 3,
         "unlockId": 0,
         "unlockType": 0
+    },
+    {
+        "cueName": "bgm_sorana_115701_theme",
+        "cueSheetName": "bgm_sorana",
+        "displayType": 0,
+        "name": "Clockwork Lunatic",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "seriesId": 4,
+        "songComposer": "",
+        "songWriter": "",
+        "soundMstId": 3001413,
+        "soundType": 2,
+        "unlockId": 0,
+        "unlockType": 1
     }
 ]

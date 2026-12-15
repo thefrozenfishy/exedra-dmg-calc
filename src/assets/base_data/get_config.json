@@ -1053,6 +1053,8 @@
         },
         "gachaConfig": {
             "gachaBonusPointMax": 9990,
+            "gachaKeepReceiveDays": 7,
+            "gachaResetHour": 5,
             "gachaTabReleaseTime": "2026-09-27T21:00:00+09:00"
         },
         "gatheringConfig": {
@@ -1795,6 +1797,7 @@
         },
         "styleConfig": {
             "defaultSpecialAttackMaxLevel": 4,
+            "enhanceRewardReleaseTime": "2026-12-18T12:00:00+09:00",
             "levelUpCost": [
                 {
                     "exp": 30,
@@ -4087,6 +4090,14 @@
                     "releaseStageName": "Sorana Nagiboshi's Memory - Luna",
                     "releaseTalkFlag": 199,
                     "talkId": 70000350
+                },
+                {
+                    "fieldStageMstId": 663021,
+                    "isForceIndividualDisplay": false,
+                    "releaseFlag": 245,
+                    "releaseStageName": "Sorana Nagiboshi's Memory - Mars",
+                    "releaseTalkFlag": 246,
+                    "talkId": 70000370
                 }
             ],
             "tutorialBattleFixedAllyInfoList": [

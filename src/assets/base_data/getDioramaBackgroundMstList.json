@@ -2002,6 +2002,32 @@
         "unlockType": 1
     },
     {
+        "backgroundResourceName": "bg_3d_663_00_01_001",
+        "dioramaBackgroundMstId": 1110311,
+        "enemyType": 1,
+        "fieldSeriesMstId": 66302,
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "seriesId": 11,
+        "sortOrder": 1,
+        "stageName": "Mars (Noon)",
+        "stageThumbnailName": "bg_3d_663_00_01_001",
+        "unlockId": 0,
+        "unlockType": 1
+    },
+    {
+        "backgroundResourceName": "bg_3d_663_00_00_001",
+        "dioramaBackgroundMstId": 1110319,
+        "enemyType": 2,
+        "fieldSeriesMstId": 66302,
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "seriesId": 11,
+        "sortOrder": 2,
+        "stageName": "Mars (Dawn)",
+        "stageThumbnailName": "bg_3d_663_00_00_001",
+        "unlockId": 0,
+        "unlockType": 1
+    },
+    {
         "backgroundResourceName": "bg_3d_665_00_01_001",
         "dioramaBackgroundMstId": 1210111,
         "enemyType": 1,

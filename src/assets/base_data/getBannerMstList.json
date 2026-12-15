@@ -3577,6 +3577,20 @@
         "name": ""
     },
     {
+        "bannerLabelMstId": 4,
+        "bannerMstId": 526,
+        "destination": "MainQuest",
+        "imageName": "banner_00450",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 0,
+        "bannerMstId": 528,
+        "destination": "",
+        "imageName": "banner_00454",
+        "name": ""
+    },
+    {
         "bannerLabelMstId": 0,
         "bannerMstId": 531,
         "destination": "",

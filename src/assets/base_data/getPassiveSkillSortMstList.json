@@ -1266,6 +1266,18 @@
         "sortOrder": 310
     },
     {
+        "passiveSkillSortCategoryMstId": 102,
+        "passiveSkillSortMstId": 4213,
+        "skillUniqueId": 4213,
+        "sortOrder": 30
+    },
+    {
+        "passiveSkillSortCategoryMstId": 118,
+        "passiveSkillSortMstId": 4214,
+        "skillUniqueId": 4214,
+        "sortOrder": 190
+    },
+    {
         "passiveSkillSortCategoryMstId": 103,
         "passiveSkillSortMstId": 5001,
         "skillUniqueId": 5001,
@@ -1834,6 +1846,18 @@
         "passiveSkillSortMstId": 5095,
         "skillUniqueId": 5095,
         "sortOrder": 200
+    },
+    {
+        "passiveSkillSortCategoryMstId": 104,
+        "passiveSkillSortMstId": 5096,
+        "skillUniqueId": 5096,
+        "sortOrder": 50
+    },
+    {
+        "passiveSkillSortCategoryMstId": 118,
+        "passiveSkillSortMstId": 5097,
+        "skillUniqueId": 5097,
+        "sortOrder": 190
     },
     {
         "passiveSkillSortCategoryMstId": 127,

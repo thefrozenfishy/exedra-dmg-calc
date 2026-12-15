@@ -442,6 +442,19 @@
         "styleMstId": 0
     },
     {
+        "advMstId": 70000370,
+        "assetbundleName": "66302_01",
+        "backgroundResourcePath": "",
+        "endTime": "2050-01-02T10:00:00+09:00",
+        "fieldSeriesMstId": 66302,
+        "name": "Sorana Nagiboshi's Memory - Mars",
+        "questGroupMstId": 66302,
+        "questMapMstId": 11,
+        "sortOrder": 1,
+        "startTime": "2026-12-15T12:00:00+09:00",
+        "styleMstId": 0
+    },
+    {
         "advMstId": 70000360,
         "assetbundleName": "66700_01",
         "backgroundResourcePath": "",

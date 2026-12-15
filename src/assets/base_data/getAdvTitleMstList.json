@@ -1168,5 +1168,15 @@
         "advTitleMstId": 239,
         "isViewCollection": true,
         "title": "Spoonful of Dreams"
+    },
+    {
+        "advTitleMstId": 240,
+        "isViewCollection": true,
+        "title": "Chapter 3: Acting"
+    },
+    {
+        "advTitleMstId": 241,
+        "isViewCollection": true,
+        "title": "Taking Five on Phobos"
     }
 ]

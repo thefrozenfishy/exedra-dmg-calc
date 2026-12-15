@@ -2918,6 +2918,18 @@
     {
         "cheekParam": 0,
         "defaultOption": "",
+        "isDefault": false,
+        "isExistVoice": true,
+        "name": "Sorana Nagiboshi - School Uniform",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "413035",
+        "sortOrder": 115405,
+        "styleLive2dCostumeMstId": 115405,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "",
         "isDefault": true,
         "isExistVoice": true,
         "name": "Lilly Candy - Magical Girl",

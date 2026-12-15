@@ -2205,6 +2205,24 @@
         "maxBreakedDamageReceiveRate": 5000
     },
     {
+        "breakMstId": 11570101,
+        "breakPoint": 750,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 2200,
+        "breakedDamageReceiveRateIncreaseRate": 2000,
+        "initialBreakedDamageReceiveRate": 3000,
+        "maxBreakedDamageReceiveRate": 5000
+    },
+    {
+        "breakMstId": 11570102,
+        "breakPoint": 900,
+        "breakPointRecoveryPerTurn": 0,
+        "breakTurnGaugeSlowRatio": 1800,
+        "breakedDamageReceiveRateIncreaseRate": 2000,
+        "initialBreakedDamageReceiveRate": 5000,
+        "maxBreakedDamageReceiveRate": 7000
+    },
+    {
         "breakMstId": 60000101,
         "breakPoint": 300,
         "breakPointRecoveryPerTurn": 0,

@@ -1326,6 +1326,45 @@
         "subTitle": "Chapter 2"
     },
     {
+        "backgroundCardMstId": 4100039,
+        "clearFieldPointMstId": 0,
+        "difficulty": 1,
+        "fieldSeriesMstId": 66302,
+        "fieldStageMstId": 663021,
+        "firstClearRewardGroupId": 102,
+        "name": "Sorana Nagiboshi's Memory - Mars",
+        "prevFieldStageMstId": 663011,
+        "prevFieldStageMstId2": 0,
+        "stageAssetbundleName": "",
+        "subTitle": "Ch. 3"
+    },
+    {
+        "backgroundCardMstId": 4100039,
+        "clearFieldPointMstId": 0,
+        "difficulty": 2,
+        "fieldSeriesMstId": 66302,
+        "fieldStageMstId": 663022,
+        "firstClearRewardGroupId": 102,
+        "name": "Sorana Nagiboshi's Memory - Mars",
+        "prevFieldStageMstId": 663021,
+        "prevFieldStageMstId2": 663012,
+        "stageAssetbundleName": "",
+        "subTitle": "Ch. 3"
+    },
+    {
+        "backgroundCardMstId": 5100060,
+        "clearFieldPointMstId": 0,
+        "difficulty": 3,
+        "fieldSeriesMstId": 66302,
+        "fieldStageMstId": 663023,
+        "firstClearRewardGroupId": 102,
+        "name": "Sorana Nagiboshi's Memory - Mars",
+        "prevFieldStageMstId": 663021,
+        "prevFieldStageMstId2": 663013,
+        "stageAssetbundleName": "",
+        "subTitle": "Ch. 3"
+    },
+    {
         "backgroundCardMstId": 4100038,
         "clearFieldPointMstId": 0,
         "difficulty": 1,

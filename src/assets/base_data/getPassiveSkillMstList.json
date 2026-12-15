@@ -13162,6 +13162,126 @@
     {
         "conditionElement": 0,
         "conditionRole": 0,
+        "description": "Increases ATK by 5%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 421301,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4213
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 6%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 421302,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4213
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 7%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 421303,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4213
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 8%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 421304,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4213
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 9%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 421305,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4213
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases ATK by 10%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 421306,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4213
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 1.5%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 421401,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4214
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 2.7%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 421402,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4214
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 3.9%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 421403,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4214
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 5.1%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 421404,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4214
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 6.3%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 421405,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4214
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 7.5%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 421406,
+        "skillButtonIcon": "",
+        "skillUniqueId": 4214
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
         "description": "Increases DEF by 15%.",
         "level": 1,
         "name": "Ability",
@@ -18858,6 +18978,126 @@
         "passiveSkillMstId": 509506,
         "skillButtonIcon": "",
         "skillUniqueId": 5095
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases max HP by 10%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 509601,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5096
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases max HP by 11%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 509602,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5096
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases max HP by 12%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 509603,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5096
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases max HP by 13%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 509604,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5096
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases max HP by 14%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 509605,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5096
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases max HP by 15%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 509606,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5096
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 7.5%.",
+        "level": 1,
+        "name": "Ability",
+        "passiveSkillMstId": 509701,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5097
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 9%.",
+        "level": 2,
+        "name": "Ability",
+        "passiveSkillMstId": 509702,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5097
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 10.5%.",
+        "level": 3,
+        "name": "Ability",
+        "passiveSkillMstId": 509703,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5097
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 12%.",
+        "level": 4,
+        "name": "Ability",
+        "passiveSkillMstId": 509704,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5097
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 13.5%.",
+        "level": 5,
+        "name": "Ability",
+        "passiveSkillMstId": 509705,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5097
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Increases critical DMG by 15%.",
+        "level": 6,
+        "name": "Ability",
+        "passiveSkillMstId": 509706,
+        "skillButtonIcon": "",
+        "skillUniqueId": 5097
     },
     {
         "conditionElement": 0,
@@ -41908,6 +42148,26 @@
         "passiveSkillMstId": 7010016,
         "skillButtonIcon": "",
         "skillUniqueId": 7010016
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Damage increases on poisoned enemies.<br>Increases SPD based on how many poisoned enemies are present.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010017,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010017
+    },
+    {
+        "conditionElement": 0,
+        "conditionRole": 0,
+        "description": "Grants 2 actions.<br>Damage increases on poisoned enemies.<br>Increases SPD based on how many poisoned enemies are present.",
+        "level": 1,
+        "name": "Ability VI",
+        "passiveSkillMstId": 7010018,
+        "skillButtonIcon": "",
+        "skillUniqueId": 7010018
     },
     {
         "conditionElement": 0,

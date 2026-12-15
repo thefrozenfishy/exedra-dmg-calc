@@ -922,5 +922,17 @@
         "sortOrder": 1037,
         "startTime": "2026-12-09T12:00:00+09:00",
         "title": "Christmas Season of Thanks Login Bonus Part 2"
+    },
+    {
+        "appealDescription": "Get <color=#ecd19c>Elemental Cores</color>!",
+        "appealIconObjectId": 121022,
+        "appealIconObjectReceiveType": 5,
+        "conditionDescription": "Log in",
+        "cycleType": 2,
+        "endTime": "2027-01-15T11:59:59+09:00",
+        "loginBonusMstId": 78,
+        "sortOrder": 1038,
+        "startTime": "2026-12-15T12:00:00+09:00",
+        "title": "Sorana Magica Chapter 3 Release Celebration Login Bonus"
     }
 ]
