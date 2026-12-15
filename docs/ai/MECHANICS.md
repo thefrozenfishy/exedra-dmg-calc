@@ -10,7 +10,9 @@
 3.25.0 (2026-11-27): battle logic identical to 3.24.0 again (12 "changed" ReDriveBattleCore methods, all the same code
 under `decdiff --ignore-offsets --loose`); @rva tags were 3.25.0 (docs/versions/3.25.0).
 3.25.1 (2026-12-02): battle logic identical to 3.25.0 (8 "changed" methods, same code under decdiff); src/engine @rva
-tags are 3.25.1 (docs/versions/3.25.1).
+tags were 3.25.1 (docs/versions/3.25.1).
+3.27.0 (2026-12-14): two battle changes, both ported: the win target follows the boss's current form (section 11) and
+unique states have an icon priority (section 13). Everything else is the same code; @rva tags are 3.27.0.
 
 Every line is from the decompile unless tagged. **[C]** confirmed in code, **[D]** from master data,
 **[G]** confirmed by an in-game fixture, **[?]** inferred/unverified. RVAs are for 3.19.0 (`xq rva`, `xq fn`).
@@ -443,6 +445,19 @@ Ultimates (SpecialAttackAct) and follow-ups: only ExecuteSkill - no TurnStart/Tu
   r30 4 rounds -> 21,875). HP: the result screen shows the % rounded up, the score floors the real ratio (53% shown -> 7,800). [U]
   App: models/PvEScore (whole-number hpPercent = the shown %, scored as (d-1)%; fractional = exact ratio).
 
+### Win target of a boss that changes form (game 3.27.0, ported 2026-12-15)
+- `SoloGameDirectorBase.ChangeMainTargetToCurrentModeChangeEnemy` 0x1546CB0 (new): if `ModeChangeReferee.GetCurrentModeChangeInfo`
+  0x15418C0 is not null and the judge is a QuestJudgeResultReferee, its mainTargetQuestEnemyAppearanceMstId = that
+  form's questEnemyAppearanceMstId (`QuestJudgeResultReferee.ChangeMainTarget` 0x8B1240). [C]
+- Called right after `ModeChangeReferee.Init` in SetupBattleStage 0x15477B0 (inlined), SetupBattleStageForSoloRaid 0x165F5B0,
+  WaveTransition 0x1548880 (+ the force-win debug twin 0x1548450), and after ModeChangeEnemyBattleUnit in
+  `ActExecutor.ExecuteModeChange` 0x199A050. No form changes on the stage: the target stays the quest row's. [C]
+- Before 3.27.0 the target was the stage's first main row (constructor) or the wave's last one (SetWaveMainTarget), so the
+  final form of a one-wave boss, or the boss of a Crisis attempt resumed in wave 2, did not match it. [C]
+- In practice Crisis wave 2 has link HP type 2 (boss HP), which ends the battle at 0 anyway
+  (CheckBattleFinishAfterActWithHpLink). The only other stage with forms today is 1307101 (no link HP). [D]
+- Checks: `scripts/sim/checkEngine327.ts`.
+
 ## 12. Solo Raid (BattleType 9, SoloRaidGameDirector)
 
 - Link HP type 1 (endless minions): pool 100, each dead enemy -linkHpWeight (10); empty positions 1-5 refilled
@@ -566,6 +581,11 @@ Ultimates (SpecialAttackAct) and follow-ups: only ExecuteSkill - no TurnStart/Tu
   OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE 1000/1000/1000 (cap +100, +100 per qualifying SA hit for any role). In a bench
   battle the first qualifying SA opens the cap and the next one fills it (bonus 100 = broken rate 500 -> 600). Since
   2026-11-16 Max Damage / Max Burst count Over Break at its cap whenever the team gives it (app rule, see STATUS). [C]
+
+### State icon / detail priority (game 3.27.0, display only)
+- `UniqueUnitStateBase.get_IconPriority` 0x1784880 = UniqueStatePattern `iconPriority` (new field, 0 in every row on
+  2026-12-15); get_DetailDisplayPriority 0x1784860 returns the same. UNIQUE_10030301 / UNIQUE_10070201 = 10000, CUTOUT,
+  TSUBAME_CORE, TSUBAME_LINK = 10 (0x17824A0, 0x124A710). No effect on the battle. [C]
 
 ## 14. PvP specifics
 

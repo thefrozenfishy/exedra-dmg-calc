@@ -457,3 +457,7 @@
 - Probing a real stage with `scoreTeam` / `computeMaxDamageEngine`: `broken` / `breakRate` are per enemy of the wave
   (SA 33's wave is 4 minions + the boss at index 2); a one-element array leaves the others unbroken. Copy what
   `useStageEnemies.maxDmgEnemyOpts` builds (all breakable enemies broken, the boss as main target).
+- Run every check in the cloud container, not the VM (2026-12-15): tar `src scripts index.html package.json package-lock.json
+  vite.config.ts tsconfig*.json` (5 MB) before and after the change into a connected folder, stage both, `npm install
+  --ignore-scripts --legacy-peer-deps` (npm ci fails on the peer conflict), then bundle, engine tsc, vue-tsc and the sims all
+  run there in a few minutes. In the VM both tsc runs go out of memory. Strip the directory from the error lines before diffing.
