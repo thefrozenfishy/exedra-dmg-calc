@@ -36,36 +36,36 @@ export class CommandStepUpSkill extends CommandBase {
     set ExpectedConsumeSp(v: int) { this.set_ExpectedConsumeSp(v); }
     get CanStepUpFurther(): boolean { return this.get_CanStepUpFurther(); }
     set CanStepUpFurther(v: boolean) { this.set_CanStepUpFurther(v); }
-    /** @rva 0x18593B0 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0x1895A10 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 34 as CommandType; /* asm: mov eax, 0x22; ret */ }
-    /** @rva 0x76C820  public int get_UnitId() { } */
+    /** @rva 0x772820  public int get_UnitId() { } */
     get_UnitId(): int { return this._UnitId; /* auto-property */ }
-    /** @rva 0x8AB240  public void set_UnitId(int value) { } */
+    /** @rva 0x8B1240  public void set_UnitId(int value) { } */
     set_UnitId(value: int): void { this._UnitId = value; /* auto-property */ }
-    /** @rva 0x802800  public int get_SkillMstId() { } */
+    /** @rva 0x808800  public int get_SkillMstId() { } */
     get_SkillMstId(): int { return this._SkillMstId; /* auto-property */ }
-    /** @rva 0x802820  public void set_SkillMstId(int value) { } */
+    /** @rva 0x808820  public void set_SkillMstId(int value) { } */
     set_SkillMstId(value: int): void { this._SkillMstId = value; /* auto-property */ }
-    /** @rva 0x767D70  public int get_Sp() { } */
+    /** @rva 0x76DD70  public int get_Sp() { } */
     get_Sp(): int { return this._Sp; /* auto-property */ }
-    /** @rva 0x8AB230  public void set_Sp(int value) { } */
+    /** @rva 0x8B1230  public void set_Sp(int value) { } */
     set_Sp(value: int): void { this._Sp = value; /* auto-property */ }
-    /** @rva 0x8AB1C0  public bool get_IsSucceeded() { } */
+    /** @rva 0x8B11C0  public bool get_IsSucceeded() { } */
     get_IsSucceeded(): boolean { return this._IsSucceeded; /* auto-property */ }
-    /** @rva 0x8AB270  public void set_IsSucceeded(bool value) { } */
+    /** @rva 0x8B1270  public void set_IsSucceeded(bool value) { } */
     set_IsSucceeded(value: boolean): void { this._IsSucceeded = value; /* auto-property */ }
-    /** @rva 0x76C7A0  public int get_StepLevel() { } */
+    /** @rva 0x7727A0  public int get_StepLevel() { } */
     get_StepLevel(): int { return this._StepLevel; /* auto-property */ }
-    /** @rva 0x8AB250  public void set_StepLevel(int value) { } */
+    /** @rva 0x8B1250  public void set_StepLevel(int value) { } */
     set_StepLevel(value: int): void { this._StepLevel = value; /* auto-property */ }
-    /** @rva 0x867530  public int get_ExpectedConsumeSp() { } */
+    /** @rva 0x86D530  public int get_ExpectedConsumeSp() { } */
     get_ExpectedConsumeSp(): int { return this._ExpectedConsumeSp; /* auto-property */ }
-    /** @rva 0x8AB260  public void set_ExpectedConsumeSp(int value) { } */
+    /** @rva 0x8B1260  public void set_ExpectedConsumeSp(int value) { } */
     set_ExpectedConsumeSp(value: int): void { this._ExpectedConsumeSp = value; /* auto-property */ }
-    /** @rva 0x768800  public bool get_CanStepUpFurther() { } */
+    /** @rva 0x76E800  public bool get_CanStepUpFurther() { } */
     get_CanStepUpFurther(): boolean { return this._CanStepUpFurther; /* auto-property */ }
-    /** @rva 0x768830  public void set_CanStepUpFurther(bool value) { } */
+    /** @rva 0x76E830  public void set_CanStepUpFurther(bool value) { } */
     set_CanStepUpFurther(value: boolean): void { this._CanStepUpFurther = value; /* auto-property */ }
-    /** @rva 0x7395E0  public void .ctor() { } */
+    /** @rva 0x73F5E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x72f170 */ }
 }

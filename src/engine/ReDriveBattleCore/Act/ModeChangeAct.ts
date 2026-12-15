@@ -11,11 +11,11 @@ export class ModeChangeAct extends ActBase {
     _Priority$ModeChangeAct: int = 0;
     /** 0x34 public int NextModeChangeStep */
     NextModeChangeStep: int = 0;
-    /** @rva 0x767D60 slot 4  public override int get_Priority() { } */
+    /** @rva 0x76DD60 slot 4  public override int get_Priority() { } */
     get_Priority(): int { return this._Priority$ModeChangeAct; /* auto-property */ }
-    /** @rva 0x87D5A0 slot 5  public override void set_Priority(int value) { } */
+    /** @rva 0x8835A0 slot 5  public override void set_Priority(int value) { } */
     set_Priority(value: int): void { this._Priority$ModeChangeAct = value; /* auto-property */ }
-    /** @rva 0x1974360  public void .ctor() { } */
+    /** @rva 0x19A9710  public void .ctor() { } */
     ctor(): this {
         this._Priority$ModeChangeAct = ActBase_Define.ModeChangeActPriority;
         return super.ctor();

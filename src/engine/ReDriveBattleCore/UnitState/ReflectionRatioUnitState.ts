@@ -14,23 +14,23 @@ export class ReflectionRatioUnitState extends ReflectionUnitStateBase {
     _ReflectionRatio: float = 0;
     get ReflectionRatio(): float { return this.get_ReflectionRatio(); }
     set ReflectionRatio(v: float) { this.set_ReflectionRatio(v); }
-    /** @rva 0x75D560  public float get_ReflectionRatio() { } */
+    /** @rva 0x763560  public float get_ReflectionRatio() { } */
     get_ReflectionRatio(): float { return this._ReflectionRatio; /* auto-property */ }
-    /** @rva 0x75D810  public void set_ReflectionRatio(float value) { } */
+    /** @rva 0x763810  public void set_ReflectionRatio(float value) { } */
     set_ReflectionRatio(value: float): void { this._ReflectionRatio = value; /* auto-property */ }
-    /** @rva 0x173DF50  protected void .ctor() { } */
+    /** @rva 0x1770470  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x17469D0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x177B430  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         UnitStateBase.prototype.ctor$AbilityEffectInfo.call(this, info); // the game calls UnitStateBase..ctor directly
         this._DamageTarget = (info._EffectValue2 > 0 ? 1 : 0) as any;
         this._ReflectionRatio = f32(f32(info._EffectValue1) / 10);
         return this;
     }
-    /** @rva 0x17467A0 slot 25  protected override Decimal GetDamageBase(BattleUnit userUnit) { } */
+    /** @rva 0x177B200 slot 25  protected override Decimal GetDamageBase(BattleUnit userUnit) { } */
     GetDamageBase(userUnit: BattleUnit): Decimal {
         const barrierEndurance = userUnit._Condition._BarrierEndurance;
         const first = Decimal.fromFloat(this._ReflectionRatio).div(Decimal.fromInt(100)).mul(Decimal.fromInt(barrierEndurance));

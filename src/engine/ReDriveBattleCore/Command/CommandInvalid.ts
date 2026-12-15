@@ -10,13 +10,13 @@ export class CommandInvalid extends CommandBase {
     /** 0x0 private static readonly CommandInvalid <Default>k__BackingField */
     static _Default: CommandInvalid = null!;
     static get Default(): CommandInvalid { return CommandInvalid.get_Default(); }
-    /** @rva 0x74C1D0 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0x7521D0 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 0 as CommandType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x7395E0  private void .ctor() { } */
+    /** @rva 0x73F5E0  private void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x18570D0  public static CommandInvalid get_Default() { } */
+    /** @rva 0x1893730  public static CommandInvalid get_Default() { } */
     static get_Default(): CommandInvalid { return CommandInvalid._Default; /* auto-property */ }
-    /** @rva 0x1857060  private static void .cctor() { } */
+    /** @rva 0x18936C0  private static void .cctor() { } */
     static cctor(): void {
         CommandInvalid._Default = new CommandInvalid().ctor();
     }

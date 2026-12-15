@@ -13,21 +13,21 @@ export class BpCharger {
     static ActiveSkillChargePoint: int = 0;
     /** 0x8 private static readonly int EpAbilityEffectChargePoint */
     static EpAbilityEffectChargePoint: int = 0;
-    /** @rva 0x1502D50  public static void ChargeByNormalAttack(BattleUnit attacker) { } */
+    /** @rva 0x1532C40  public static void ChargeByNormalAttack(BattleUnit attacker) { } */
     static ChargeByNormalAttack(attacker: BattleUnit): void {
         attacker.AddBP(BpCharger.NormalAttackChargePoint); // tail call
     }
-    /** @rva 0x1502C70  public static void ChargeByActiveSkill(BattleUnit attacker) { } */
+    /** @rva 0x1532B60  public static void ChargeByActiveSkill(BattleUnit attacker) { } */
     static ChargeByActiveSkill(attacker: BattleUnit): void {
         attacker.AddBP(BpCharger.ActiveSkillChargePoint); // tail call
     }
-    /** @rva 0x1502CE0  public static void ChargeByEpAbilityEffect(BattleUnit targetUnit) { } */
+    /** @rva 0x1532BD0  public static void ChargeByEpAbilityEffect(BattleUnit targetUnit) { } */
     static ChargeByEpAbilityEffect(targetUnit: BattleUnit): void {
         targetUnit.AddBP(BpCharger.EpAbilityEffectChargePoint); // tail call
     }
-    /** @rva 0x7395E0  public void .ctor() { } */
+    /** @rva 0x73F5E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1502DC0  private static void .cctor() { } */
+    /** @rva 0x1532CB0  private static void .cctor() { } */
     static cctor(): void {
         BpCharger.NormalAttackChargePoint = 1;
         BpCharger.ActiveSkillChargePoint = 2;

@@ -10,16 +10,16 @@ export class KnockDownAdditionalEnemyCondition extends AdditionalEnemyCondition 
     targetEnemyAppearanceMstId: int = 0;
     /** 0x14 private bool isFulfill */
     isFulfill: boolean = false;
-    /** @rva 0x85B290 slot 4  public override bool get_IsFulfill() { } */
+    /** @rva 0x861290 slot 4  public override bool get_IsFulfill() { } */
     get_IsFulfill(): boolean { return this.isFulfill; /* asm: movzx eax, byte ptr [rcx + 0x14]; ret */ }
-    /** @rva 0x7395E0  protected void .ctor() { } */
+    /** @rva 0x73F5E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x73CEE0  public void .ctor(int enemyAppearanceMstId) { } */
+    /** @rva 0x742EE0  public void .ctor(int enemyAppearanceMstId) { } */
     ctor$int(enemyAppearanceMstId: int): this {
         this.targetEnemyAppearanceMstId = enemyAppearanceMstId;
         return this;
     }
-    /** @rva 0x13FB120  public void CheckTargetEnemy(int enemyAppearanceMstId) { } */
+    /** @rva 0x1430220  public void CheckTargetEnemy(int enemyAppearanceMstId) { } */
     CheckTargetEnemy(enemyAppearanceMstId: int): void {
         if (this.targetEnemyAppearanceMstId === enemyAppearanceMstId) {
             this.isFulfill = true;

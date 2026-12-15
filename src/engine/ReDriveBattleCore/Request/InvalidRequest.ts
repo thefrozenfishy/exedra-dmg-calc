@@ -9,13 +9,13 @@ export class InvalidRequest extends RequestBase {
     /** 0x0 private static readonly InvalidRequest <Default>k__BackingField */
     static _Default: InvalidRequest = null!;
     static get Default(): InvalidRequest { return InvalidRequest.get_Default(); }
-    /** @rva 0x74C1D0 slot 4  public override RequestType get_RequestType() { } */
+    /** @rva 0x7521D0 slot 4  public override RequestType get_RequestType() { } */
     get_RequestType(): RequestType { return 0 as RequestType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x7395E0  private void .ctor() { } */
+    /** @rva 0x73F5E0  private void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x1742B70  public static InvalidRequest get_Default() { } */
+    /** @rva 0x17775D0  public static InvalidRequest get_Default() { } */
     static get_Default(): InvalidRequest { return InvalidRequest._Default; /* auto-property */ }
-    /** @rva 0x1742B00  private static void .cctor() { } */
+    /** @rva 0x1777560  private static void .cctor() { } */
     static cctor(): void {
         InvalidRequest._Default = new InvalidRequest().ctor();
     }

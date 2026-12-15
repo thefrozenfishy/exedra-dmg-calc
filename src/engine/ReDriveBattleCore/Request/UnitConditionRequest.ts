@@ -10,8 +10,8 @@ import type { RequestType } from "./RequestType";
 export class UnitConditionRequest extends RequestBase {
     /** 0x10 public int battleUnitId */
     battleUnitId: int = 0;
-    /** @rva 0x10A1E00 slot 4  public override RequestType get_RequestType() { } */
+    /** @rva 0x10CE440 slot 4  public override RequestType get_RequestType() { } */
     get_RequestType(): RequestType { return 5 as RequestType; /* asm: mov eax, 5; ret */ }
-    /** @rva 0x7395E0  public void .ctor() { } */
+    /** @rva 0x73F5E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
 }

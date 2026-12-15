@@ -1,6 +1,6 @@
 # Effect types: data usage vs engine coverage (GENERATED - do not edit)
 
-Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regenerate after switching branches or changing the engine: `python3 scripts/ai/xq.py build`. Details for one type: `python3 scripts/ai/xq.py effect <TYPE>`.
+Built from `main @ df8db53e 2026-12-15`. Regenerate after switching branches or changing the engine: `python3 scripts/ai/xq.py build`. Details for one type: `python3 scripts/ai/xq.py effect <TYPE>`.
 
 - **kiokus** = collectable kiokus (getStyleMstList) whose kit uses it (all levels, id*100+lvl keys, follow-ups followed).
 - **stages** = quest stages whose enemies use it (skill sets + enemy passives).
@@ -11,7 +11,7 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | ADDITIONAL_COUNTDOWN_CANCEL_SKILL_ACT | AdditionalCountdownCancelSkillActAbilityEffect | 0 | 54 | prefix/template? | KiokuArchetypes.ts, KiokuSheet.ts, sheetCanvas.ts |  |
 | ADDITIONAL_COUNTDOWN_ZERO_SKILL_ACT | AdditionalCountdownZeroSkillActAbilityEffect | 0 | 54 | prefix/template? | KiokuArchetypes.ts, KiokuSheet.ts, sheetCanvas.ts |  |
 | ADDITIONAL_DAMAGE | AdditionalDamageUnitState | 5 | 0 | yes | EffectSide.ts, KiokuArchetypes.ts, KiokuSheet.ts, effectText.ts, sheetCanvas.ts | Aqua Tempest, Helpers on Parade, Luminous Tenet |
-| ADDITIONAL_SKILL_ACT | AdditionalSkillActAbilityEffect | 38 | 651 | yes | KiokuArchetypes.ts, KiokuSheet.ts, KitLimits.ts, sheetCanvas.ts | A Tale of Cherry Blossoms, Absolute Venus, Aqua Tempest |
+| ADDITIONAL_SKILL_ACT | AdditionalSkillActAbilityEffect | 38 | 701 | yes | KiokuArchetypes.ts, KiokuSheet.ts, KitLimits.ts, sheetCanvas.ts | A Tale of Cherry Blossoms, Absolute Venus, Aqua Tempest |
 | ADDITIONAL_TURN_UNIT_ACT | AdditionalTurnUnitActAbilityEffect | 17 | 99 | yes | EffectSide.ts, KiokuArchetypes.ts, KiokuSheet.ts, PvE.ts, sheetCanvas.ts | A Tale of Cherry Blossoms, Absolute Rain, Concentrated Missile Fire |
 | ADD_BUFF_TURN | AddBuffTurnUnitState | 26 | 0 | yes | EffectSide.ts, KiokuArchetypes.ts, KiokuSheet.ts, effectText.ts, sheetCanvas.ts | Aqua Tempest, Baldamente Fortissimo, Buon Natale Grazioso |
 | ADD_BUFF_TURN_IMM | AddBuffTurnImmAbilityEffect | 2 | 16 | yes | EffectSide.ts, KiokuArchetypes.ts, KiokuSheet.ts, sheetCanvas.ts | Absolute Venus, Scorchin' Summer Spike |
@@ -53,7 +53,7 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | ADD_DMG_HP_STUN_ALL |  | 0 | 0 | prefix/template? | KiokuArchetypes.ts, KiokuSheet.ts, sheetCanvas.ts |  |
 | ADD_DMG_HP_WEAKNESS |  | 0 | 0 | prefix/template? | KiokuArchetypes.ts, KiokuSheet.ts, sheetCanvas.ts |  |
 | ADD_DMG_HP_WEAKNESS_ALL |  | 0 | 0 | prefix/template? | KiokuArchetypes.ts, KiokuSheet.ts, sheetCanvas.ts |  |
-| BARRIER | BarrierUnitState | 9 | 287 | yes | EffectSide.ts, KiokuSheet.ts, SupportRelevance.ts, effectText.ts | Baldamente Fortissimo, Folter Gefängnis, La Lumière |
+| BARRIER | BarrierUnitState | 9 | 293 | yes | EffectSide.ts, KiokuSheet.ts, SupportRelevance.ts, effectText.ts | Baldamente Fortissimo, Folter Gefängnis, La Lumière |
 | BLEED_ATK | BleedAtkUnitState | 1 | 276 | **LISTED ONLY** |  | Soul Salvation |
 | BLEED_BREAK |  | 0 | 0 | - |  |  |
 | BLEED_DEF | BleedDefUnitState | 0 | 60 | **LISTED ONLY** |  |  |
@@ -63,9 +63,9 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | BURN_DEF | BurnDefUnitState | 0 | 20 | **LISTED ONLY** |  |  |
 | BURN_HP | BurnHpUnitState | 0 | 0 | listed |  |  |
 | CHANGE_SKILL |  | 0 | 0 | - |  |  |
-| CHARGE | ChargeAbilityEffect | 48 | 1387 | yes | EffectSide.ts, KiokuSheet.ts, helpers.ts | A Tale of Cherry Blossoms, Absolute Venus, Aqua Tempest |
-| COMBO | ComboUnitState | 0 | 2399 | yes | EffectSide.ts |  |
-| CONSUME_CHARGE_POINT | ConsumeChargePointAbilityEffect | 42 | 1076 | yes | EffectSide.ts, KiokuSheet.ts | A Tale of Cherry Blossoms, Absolute Venus, Assault Paranoia |
+| CHARGE | ChargeAbilityEffect | 48 | 1437 | yes | EffectSide.ts, KiokuSheet.ts, helpers.ts | A Tale of Cherry Blossoms, Absolute Venus, Aqua Tempest |
+| COMBO | ComboUnitState | 0 | 2458 | yes | EffectSide.ts |  |
+| CONSUME_CHARGE_POINT | ConsumeChargePointAbilityEffect | 42 | 1126 | yes | EffectSide.ts, KiokuSheet.ts | A Tale of Cherry Blossoms, Absolute Venus, Assault Paranoia |
 | CONSUME_COUNT_POINT | ConsumeCountPointAbilityEffect | 1 | 0 | **LISTED ONLY** |  | Dark Art Dominion |
 | CONSUME_SELF_HP | ConsumeSelfHpAbilityEffect | 1 | 55 | **MISSING** |  | Venusta Dissonanza |
 | CONSUME_ZONE_STACK | ConsumeZoneStackAbilityEffect | 5 | 0 | **LISTED ONLY** |  | Evoluzione Presente, Falsified Phenomena, Floral Ironspike |
@@ -83,12 +83,12 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | CUTOUT | CutoutUnitState | 1 | 0 | yes | EffectSide.ts, KiokuArchetypes.ts, KiokuSheet.ts, effectText.ts | Hollow Woman |
 | DEC_BUFF_TURN_IMM | DecBuffTurnImmAbilityEffect | 0 | 8 | **MISSING** |  |  |
 | DEC_DEBUFF_TURN_IMM | DecDebuffTurnImmAbilityEffect | 0 | 6 | **MISSING** |  |  |
-| DMG_ATK | DmgAtkAbilityEffect | 121 | 4892 | yes | EffectSide.ts | A Tale of Cherry Blossoms, Absolute Rain, Absolute Venus |
+| DMG_ATK | DmgAtkAbilityEffect | 121 | 5004 | yes | EffectSide.ts | A Tale of Cherry Blossoms, Absolute Rain, Absolute Venus |
 | DMG_DEF | DmgDefAbilityEffect | 3 | 215 | yes | EffectSide.ts, LuxBench.ts | Baldamente Fortissimo, Soaring Storyteller, Vampire Fang |
 | DMG_HP | DmgHpAbilityEffect | 0 | 0 | yes | EffectSide.ts |  |
 | DMG_MAGIC |  | 0 | 0 | - |  |  |
 | DMG_NMAGIC |  | 0 | 0 | - |  |  |
-| DMG_RANDOM | DmgRandomAbilityEffect | 4 | 634 | **LISTED ONLY** |  | Falsified Phenomena, Metallicized Projectile, Tiro Finale Liberation |
+| DMG_RANDOM | DmgRandomAbilityEffect | 4 | 640 | **LISTED ONLY** |  | Falsified Phenomena, Metallicized Projectile, Tiro Finale Liberation |
 | DMG_RATIO | DmgRatioAbilityEffect | 0 | 490 | yes | BattleConditionParser.ts |  |
 | DMG_SMAGIC |  | 0 | 0 | - |  |  |
 | DRAIN |  | 0 | 0 | - |  |  |
@@ -101,7 +101,7 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | DWN_ATK_ACCUM_RATIO | DwnAtkAccumRatioUnitState | 0 | 80 | **MISSING** |  |  |
 | DWN_ATK_CONSUME_RATIO | DwnAtkConsumeRatioUnitState | 0 | 0 | - |  |  |
 | DWN_ATK_FIXED |  | 0 | 0 | - |  |  |
-| DWN_ATK_RATIO | DwnAtkRatioUnitState | 6 | 877 | yes | EffectSide.ts, effectText.ts | All Souls' Repose, Pumpkin Death Squall, Structure Destruction |
+| DWN_ATK_RATIO | DwnAtkRatioUnitState | 6 | 890 | yes | EffectSide.ts, effectText.ts | All Souls' Repose, Pumpkin Death Squall, Structure Destruction |
 | DWN_BARRIER_VALUE | DwnBarrierValueUnitState | 0 | 184 | **MISSING** |  |  |
 | DWN_BREAKED_DAMAGE_RECEIVE_RATIO | DwnBreakedDamageReceiveRatioUnitState | 0 | 0 | - |  |  |
 | DWN_BREAK_DAMAGE_RECEIVE_RATIO | DwnBreakedDamageReceiveRatioUnitState | 0 | 0 | - |  |  |
@@ -117,10 +117,10 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | DWN_DEBUFF_EFFECT_VALUE | DwnDebuffEffectValueUnitState | 0 | 68 | yes | EffectSide.ts, PvPKioku.ts |  |
 | DWN_DEF_ACCUM_RATIO | DwnDefAccumRatioUnitState | 5 | 313 | yes | effectText.ts | Désintégration, La Danse Macabre, Soul Salvation |
 | DWN_DEF_FIXED |  | 0 | 0 | - |  |  |
-| DWN_DEF_RATIO | DwnDefRatioUnitState | 19 | 721 | yes | EffectSide.ts, effectText.ts | Atomo Arrabbiato, Bebe-O'-Lantern, Cherry Ballad |
+| DWN_DEF_RATIO | DwnDefRatioUnitState | 19 | 740 | yes | EffectSide.ts, effectText.ts | Atomo Arrabbiato, Bebe-O'-Lantern, Cherry Ballad |
 | DWN_ELEMENT_DMG_RATE_RATIO | DwnElementDmgRateRatioUnitState | 0 | 0 | - |  |  |
-| DWN_ELEMENT_RESIST_ACCUM_RATIO | DwnElementResistRatioAccumUnitState | 14 | 731 | yes | EffectSide.ts, LuxBench.ts, effectText.ts | Absolute Venus, All Souls' Repose, Atomo Arrabbiato |
-| DWN_EP_RECOVER_RATE_RATIO | DwnRecoveryEpRateRatioRatioUnitState | 0 | 670 | **MISSING** |  |  |
+| DWN_ELEMENT_RESIST_ACCUM_RATIO | DwnElementResistRatioAccumUnitState | 14 | 744 | yes | EffectSide.ts, LuxBench.ts, effectText.ts | Absolute Venus, All Souls' Repose, Atomo Arrabbiato |
+| DWN_EP_RECOVER_RATE_RATIO | DwnRecoveryEpRateRatioRatioUnitState | 0 | 685 | **MISSING** |  |  |
 | DWN_GIV_BLEED_DMG_RATIO | DwnGivBleedDmgRatioUnitState | 0 | 0 | - |  |  |
 | DWN_GIV_BREAK_POINT_DMG_FIXED | DwnGivBreakPointDmgFixedUnitState | 0 | 0 | - |  |  |
 | DWN_GIV_BURN_DMG_RATIO | DwnGivBurnDmgRatioUnitState | 0 | 0 | - |  |  |
@@ -143,9 +143,9 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | DWN_NMATK_RATIO |  | 0 | 0 | - |  |  |
 | DWN_NMDEF_FIXED |  | 0 | 0 | - |  |  |
 | DWN_NMDEF_RATIO |  | 0 | 0 | - |  |  |
-| DWN_RCV_BREAK_POINT_DMG_RATIO | DwnRcvBreakPointDmgRatioUnitState | 0 | 1139 | **MISSING** |  |  |
+| DWN_RCV_BREAK_POINT_DMG_RATIO | DwnRcvBreakPointDmgRatioUnitState | 0 | 1195 | **MISSING** |  |  |
 | DWN_RCV_DMG_FIXED |  | 0 | 0 | - |  |  |
-| DWN_RCV_DMG_RATIO | DwnRcvDmgRatioUnitState | 45 | 1793 | yes | EffectSide.ts, effectText.ts | Absolute Venus, Aqua Tempest, Baldamente Fortissimo |
+| DWN_RCV_DMG_RATIO | DwnRcvDmgRatioUnitState | 45 | 1794 | yes | EffectSide.ts, effectText.ts | Absolute Venus, Aqua Tempest, Baldamente Fortissimo |
 | DWN_RCV_NMDMG_FIXED |  | 0 | 0 | - |  |  |
 | DWN_RCV_NMDMG_RATIO |  | 0 | 0 | - |  |  |
 | DWN_RCV_RECOVERY_FIXED |  | 0 | 0 | - |  |  |
@@ -161,7 +161,7 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | DWN_SPD_FIXED | DwnSpdFixedUnitState | 0 | 0 | - |  |  |
 | DWN_SPD_RATIO | DwnSpdRatioUnitState | 7 | 1064 | yes | EffectSide.ts, effectText.ts | All Souls' Repose, Infinite Cheers, La Danse Macabre |
 | GAIN_BP_FIXED | GainBpFixedAbilityEffect | 2 | 0 | yes | KiokuSheet.ts | Metallicized Projectile, Vinctio☆Magica |
-| GAIN_CHARGE_POINT | GainChargePointAbilityEffect | 48 | 1040 | yes | EffectSide.ts, KiokuSheet.ts, effectText.ts | A Tale of Cherry Blossoms, Absolute Venus, Aqua Tempest |
+| GAIN_CHARGE_POINT | GainChargePointAbilityEffect | 48 | 1090 | yes | EffectSide.ts, KiokuSheet.ts, effectText.ts | A Tale of Cherry Blossoms, Absolute Venus, Aqua Tempest |
 | GAIN_COUNT_POINT | GainCountPointAbilityEffect | 1 | 0 | yes | KiokuSheet.ts | Dark Art Dominion |
 | GAIN_EP_FIXED | GainEpFixedAbilityEffect | 71 | 0 | yes | EffectSide.ts, KiokuArchetypes.ts, effectText.ts | A Tale of Cherry Blossoms, Absolute Rain, Absolute Venus |
 | GAIN_EP_RATIO | GainEpRatioAbilityEffect | 30 | 0 | yes | EffectSide.ts, KiokuArchetypes.ts, effectText.ts | A Tale of Cherry Blossoms, Absolute Rain, Brilliant Beam |
@@ -176,15 +176,15 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | LOCK_TURN_ORDER | LockTurnOrderUnitState | 0 | 46 | **MISSING** |  |  |
 | LOSE_BP_FIXED | LoseBpFixedAbilityEffect | 0 | 0 | - |  |  |
 | LOSE_EP_FIXED | LoseEpFixedAbilityEffect | 0 | 11 | **MISSING** |  |  |
-| LOSE_EP_RATIO | LoseEpRatioAbilityEffect | 0 | 454 | **MISSING** |  |  |
-| OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE | OverBreakDamageReceiveRateDriveUnitState | 2 | 0 | yes | KiokuArchetypes.ts, KitLimits.ts, effectText.ts | Evergreen Bloom, Overdrive Impulse |
-| POISON_ATK | PoisonAtkUnitState | 2 | 216 | **LISTED ONLY** |  | Atomo Arrabbiato, My Creations |
+| LOSE_EP_RATIO | LoseEpRatioAbilityEffect | 0 | 504 | **MISSING** |  |  |
+| OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE | OverBreakDamageReceiveRateDriveUnitState | 2 | 0 | yes | KiokuArchetypes.ts, KiokuSheet.ts, KitLimits.ts, effectText.ts | Evergreen Bloom, Overdrive Impulse |
+| POISON_ATK | PoisonAtkUnitState | 2 | 219 | **LISTED ONLY** |  | Atomo Arrabbiato, My Creations |
 | POISON_BREAK |  | 0 | 0 | - |  |  |
 | POISON_DEF | PoisonDefUnitState | 0 | 1 | **LISTED ONLY** |  |  |
 | POISON_HP | PoisonHpUnitState | 0 | 0 | listed |  |  |
 | PREVENT_ABNORMAL | PreventAbnormalUnitState | 0 | 184 | **MISSING** |  |  |
 | RCV_FINAL_DAMAGE | RcvFinalDamageUnitState | 3 | 0 | yes | KiokuSheet.ts, effectText.ts | Infinite Cheers, Pumpkin Death Squall, Vinctio☆Magica |
-| RECOVERY_HP | RecoveryHpAbilityEffect | 20 | 1662 | yes | EffectSide.ts | Baldamente Fortissimo, Circle Of Fire, Folter Gefängnis |
+| RECOVERY_HP | RecoveryHpAbilityEffect | 20 | 1697 | yes | EffectSide.ts | Baldamente Fortissimo, Circle Of Fire, Folter Gefängnis |
 | RECOVERY_HP_ATK | RecoveryHpAtkAbilityEffect | 5 | 0 | yes | EffectSide.ts | All Souls' Repose, Doppel of Silence, Grandioso Sinfonia |
 | REFLECTION_RATIO | ReflectionRatioUnitState | 1 | 0 | yes | EffectSide.ts, effectText.ts | Vampire Fang |
 | REGAIN_ATK | RegainAtkUnitState | 2 | 0 | yes | effectText.ts | Grandioso Sinfonia, Panna Vorticosa |
@@ -192,14 +192,14 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | REGAIN_HP | RegainHpUnitState | 0 | 0 | - |  |  |
 | REMOVE_ALL_ABNORMAL | RemoveAllAbnormalAbilityEffect | 5 | 477 | yes | EffectSide.ts, KiokuArchetypes.ts | Circle Of Fire, Glitterjoy Snow Globe, Grandioso Sinfonia |
 | REMOVE_ALL_BUFF | RemoveAllBuffAbilityEffect | 10 | 475 | yes | EffectSide.ts, KiokuArchetypes.ts | Atomo Arrabbiato, Cherry Ballad, Dark Art Dominion |
-| REMOVE_ALL_DEBUFF | RemoveAllDebuffAbilityEffect | 7 | 504 | yes | EffectSide.ts, KiokuArchetypes.ts | All Souls' Repose, Aqua Tempest, My Gigantic Heart |
+| REMOVE_ALL_DEBUFF | RemoveAllDebuffAbilityEffect | 7 | 526 | yes | EffectSide.ts, KiokuArchetypes.ts | All Souls' Repose, Aqua Tempest, My Gigantic Heart |
 | REMOVE_ALL_UNABLE_ACTION | RemoveAllUnableActionAbilityEffect | 0 | 50 | yes | EffectSide.ts |  |
 | RESET_UNIQUE_BUFF | ResetUniqueBuffAbilityEffect | 3 | 0 | yes | EffectSide.ts | Désintégration, Metallicized Projectile, Venusta Dissonanza |
 | RESET_UNIQUE_DEBUFF | ResetUniqueDebuffAbilityEffect | 0 | 0 | listed |  |  |
 | REVIVAL_RATIO | RevivalRatioAbilityEffect | 0 | 0 | yes | EffectSide.ts |  |
 | RE_ACTION_TURN_UNIT_ACT | ReActionTurnUnitActAbilityEffect | 6 | 0 | yes | EffectSide.ts | Dark Art Dominion, Falsified Phenomena, Final Fatebloom |
 | SHIELD | ShieldUnitState | 13 | 565 | yes | EffectSide.ts, KiokuSheet.ts, SupportRelevance.ts, effectText.ts | Baldamente Fortissimo, Fiore Finale, Folter Gefängnis |
-| SLOW | SlowAbilityEffect | 6 | 907 | yes | EffectSide.ts, KiokuSheet.ts, effectText.ts | Infinite Poseidon, Meteor Punch, Nightmare Stinger |
+| SLOW | SlowAbilityEffect | 6 | 957 | yes | EffectSide.ts, KiokuSheet.ts, effectText.ts | Infinite Poseidon, Meteor Punch, Nightmare Stinger |
 | STEP_UP_SKILL | StepUpSkillUnitState | 1 | 0 | yes | KiokuArchetypes.ts, KiokuSheet.ts | Venusta Dissonanza |
 | STUN | StunUnitState | 1 | 403 | yes | EffectSide.ts | Ultra Great Big Hammer |
 | SUMMON | SummonAbilityEffect | 0 | 412 | yes | PvE.ts |  |
@@ -217,7 +217,7 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | UNIQUE_ELEMENT_STACK | UniqueElementStackUnitState | 3 | 0 | yes | effectText.ts | Infinite Cheers, Pumpkin Death Squall, Vinctio☆Magica |
 | UNIQUE_ENEMY_639002 | UniqueEnemy639002UnitState | 0 | 1 | prefix/template? | effectText.ts |  |
 | UNIQUE_ZONE | UniqueZoneUnitState | 5 | 0 | yes | effectText.ts | Evoluzione Presente, Falsified Phenomena, Floral Ironspike |
-| UP_ABNORMAL_HIT_RATE_RATIO | UpAbnormalHitRateRatioUnitState | 9 | 288 | yes | EffectSide.ts, effectText.ts | All Souls' Repose, Atomo Arrabbiato, Marigold Dadaism |
+| UP_ABNORMAL_HIT_RATE_RATIO | UpAbnormalHitRateRatioUnitState | 9 | 291 | yes | EffectSide.ts, effectText.ts | All Souls' Repose, Atomo Arrabbiato, Marigold Dadaism |
 | UP_ABNORMAL_PARRY_RATE_RATIO | UpAbnormalParryRateRatioUnitState | 0 | 165 | yes | EffectSide.ts |  |
 | UP_AIM_GIV_DMG_FIXED |  | 0 | 0 | - |  |  |
 | UP_AIM_GIV_DMG_RATIO | UpAimGivDmgRatioUnitState | 0 | 358 | **MISSING** |  |  |
@@ -227,7 +227,7 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | UP_ATK_CONSUME_FIXED | UpAtkConsumeFixedUnitState | 0 | 0 | - |  |  |
 | UP_ATK_CONSUME_RATIO | UpAtkConsumeRatioUnitState | 2 | 0 | yes | effectText.ts | L'Ombre, Pluvia☆Neujahr |
 | UP_ATK_FIXED | UpAtkFixedUnitState | 0 | 0 | yes | effectText.ts |  |
-| UP_ATK_RATIO | UpAtkRatioUnitState | 62 | 1700 | yes | EffectSide.ts, KiokuArchetypes.ts, effectText.ts | A Tale of Cherry Blossoms, Absolute Rain, All Souls' Repose |
+| UP_ATK_RATIO | UpAtkRatioUnitState | 62 | 1807 | yes | EffectSide.ts, KiokuArchetypes.ts, effectText.ts | A Tale of Cherry Blossoms, Absolute Rain, All Souls' Repose |
 | UP_BREAKED_DAMAGE_RECEIVE_RATIO | UpBreakedDamageReceiveRatioUnitState | 0 | 0 | - |  |  |
 | UP_BREAK_DAMAGE_RECEIVE_RATIO | UpBreakedDamageReceiveRatioUnitState | 21 | 0 | yes | EffectSide.ts, effectText.ts | Absolute Venus, Assault Paranoia, Cherry Blizzard |
 | UP_BREAK_EFFECT | UpBreakEffectRatioUnitState | 15 | 0 | yes | effectText.ts | Cherry Blizzard, Diamond Splash, Doppel of Agitation |
@@ -244,7 +244,7 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | UP_DEBUFF_EFFECT_VALUE | UpDebuffEffectValueUnitState | 19 | 230 | yes | EffectSide.ts, PvPKioku.ts, effectText.ts | Atomo Arrabbiato, Bebe-O'-Lantern, Cherry Ballad |
 | UP_DEF_ACCUM_RATIO | UpDefAccumRatioUnitState | 5 | 791 | yes | effectText.ts | Baldamente Fortissimo, Folter Gefängnis, Kokoro's Kioku |
 | UP_DEF_FIXED | UpDefFixedUnitState | 0 | 0 | - |  |  |
-| UP_DEF_RATIO | UpDefRatioUnitState | 23 | 1214 | yes | effectText.ts | Baldamente Fortissimo, Evoluzione Presente, Folter Gefängnis |
+| UP_DEF_RATIO | UpDefRatioUnitState | 23 | 1270 | yes | effectText.ts | Baldamente Fortissimo, Evoluzione Presente, Folter Gefängnis |
 | UP_EFFECT_HIT_RATE_RATIO | UpEffectHitRateRatioUnitState | 4 | 1 | yes | EffectSide.ts, effectText.ts | Désintégration, Hazuki's Kioku, Mito's Kioku |
 | UP_EFFECT_PARRY_RATE_RATIO | UpEffectParryRateRatioUnitState | 0 | 112 | yes | EffectSide.ts |  |
 | UP_ELEMENT_DMG_RATE_RATIO | UpElementDmgRateRatioUnitState | 10 | 130 | yes | EffectSide.ts, LuxBench.ts, effectText.ts | Evoluzione Presente, Falsified Phenomena, Fiore Finale |
@@ -259,7 +259,7 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | UP_GIV_DMG_ACCUM_RATIO | UpGivDmgAccumRatioUnitState | 9 | 0 | yes | EffectSide.ts, effectText.ts | Evergreen Bloom, Helpers on Parade, Kiss-shot |
 | UP_GIV_DMG_CONSUME_RATIO | UpGivDmgConsumeRatioUnitState | 0 | 0 | - |  |  |
 | UP_GIV_DMG_FIXED |  | 0 | 0 | - |  |  |
-| UP_GIV_DMG_RATIO | UpGivDmgRatioUnitState | 71 | 1296 | yes | EffectSide.ts, effectText.ts | A Tale of Cherry Blossoms, Absolute Rain, Absolute Venus |
+| UP_GIV_DMG_RATIO | UpGivDmgRatioUnitState | 71 | 1349 | yes | EffectSide.ts, effectText.ts | A Tale of Cherry Blossoms, Absolute Rain, Absolute Venus |
 | UP_GIV_NMDMG_FIXED |  | 0 | 0 | - |  |  |
 | UP_GIV_NMDMG_RATIO |  | 0 | 0 | - |  |  |
 | UP_GIV_POISON_DMG_RATIO | UpGivPoisonDmgRatioUnitState | 0 | 0 | - |  |  |
@@ -280,7 +280,7 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | UP_RCV_CTD_RATIO | UpRcvCtdRatioUnitState | 1 | 0 | yes | effectText.ts | Pumpkin Death Squall |
 | UP_RCV_CTR_RATIO | UpRcvCtrRatioUnitState | 8 | 0 | yes | effectText.ts | Assault Paranoia, Atomo Arrabbiato, Final Fatebloom |
 | UP_RCV_DMG_FIXED |  | 0 | 0 | - |  |  |
-| UP_RCV_DMG_RATIO | UpRcvDmgRatioUnitState | 21 | 568 | yes | EffectSide.ts, effectText.ts | All Souls' Repose, Atomo Arrabbiato, Bebe-O'-Lantern |
+| UP_RCV_DMG_RATIO | UpRcvDmgRatioUnitState | 21 | 574 | yes | EffectSide.ts, effectText.ts | All Souls' Repose, Atomo Arrabbiato, Bebe-O'-Lantern |
 | UP_RCV_NMDMG_FIXED |  | 0 | 0 | - |  |  |
 | UP_RCV_NMDMG_RATIO |  | 0 | 0 | - |  |  |
 | UP_RCV_SMDMG_FIXED |  | 0 | 0 | - |  |  |
@@ -292,7 +292,7 @@ Built from `main @ 968853b0 2026-12-01` + uncommitted src/models changes. Regene
 | UP_SMDEF_RATIO |  | 0 | 0 | - |  |  |
 | UP_SPD_ACCUM_RATIO | UpSpdAccumRatioUnitState | 21 | 919 | yes | effectText.ts | Ayame's Kioku, Doppel of Invitations, Floral Ironspike |
 | UP_SPD_FIXED | UpSpdFixedUnitState | 31 | 0 | yes | EffectSide.ts, effectText.ts | Ashley's Kioku, Asuka's Kioku, Ayame's Kioku |
-| UP_SPD_RATIO | UpSpdRatioUnitState | 94 | 1523 | yes | EffectSide.ts, KiokuArchetypes.ts, effectText.ts | Absolute Rain, Absolute Venus, All Souls' Repose |
+| UP_SPD_RATIO | UpSpdRatioUnitState | 94 | 1549 | yes | EffectSide.ts, KiokuArchetypes.ts, effectText.ts | Absolute Rain, Absolute Venus, All Souls' Repose |
 | UP_WEAK_ELEMENT_DMG_ACCUM_RATIO | UpWeakElementDmgAccumRatioUnitState | 1 | 0 | yes | effectText.ts | Evoluzione Presente |
 | UP_WEAK_ELEMENT_DMG_CONSUME_RATIO | UpWeakElementDmgConsumeRatioUnitState | 0 | 0 | - |  |  |
 | UP_WEAK_ELEMENT_DMG_RATIO | UpWeakElementDmgRatioUnitState | 36 | 0 | yes | EffectSide.ts, effectText.ts | A Tale of Cherry Blossoms, Aqua Tempest, Buon Natale Grazioso |

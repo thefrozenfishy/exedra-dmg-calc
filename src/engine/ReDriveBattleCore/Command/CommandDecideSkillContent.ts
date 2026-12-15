@@ -60,50 +60,50 @@ export class CommandDecideSkillContent extends CommandBase {
     get CanStepUpSkill(): boolean { return this.get_CanStepUpSkill(); }
     set HasStepUpSkill(v: boolean) { this.set_HasStepUpSkill(v); }
     get HasStepUpSkill(): boolean { return this.get_HasStepUpSkill(); }
-    /** @rva 0x1856940 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0x1892FA0 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 17 as CommandType; /* asm: mov eax, 0x11; ret */ }
-    /** @rva 0x8027F0  public bool get_IsSpecialAttack() { } */
+    /** @rva 0x8087F0  public bool get_IsSpecialAttack() { } */
     get_IsSpecialAttack(): boolean { return this._IsSpecialAttack; /* auto-property */ }
-    /** @rva 0x802810  public void set_IsSpecialAttack(bool value) { } */
+    /** @rva 0x808810  public void set_IsSpecialAttack(bool value) { } */
     set_IsSpecialAttack(value: boolean): void { this._IsSpecialAttack = value; /* auto-property */ }
-    /** @rva 0x802800  public int get_UnitId() { } */
+    /** @rva 0x808800  public int get_UnitId() { } */
     get_UnitId(): int { return this._UnitId; /* auto-property */ }
-    /** @rva 0x802820  public void set_UnitId(int value) { } */
+    /** @rva 0x808820  public void set_UnitId(int value) { } */
     set_UnitId(value: int): void { this._UnitId = value; /* auto-property */ }
-    /** @rva 0x8B50D0  public bool get_IsAdditionalTurnAct() { } */
+    /** @rva 0x8BB0D0  public bool get_IsAdditionalTurnAct() { } */
     get_IsAdditionalTurnAct(): boolean { return this._IsAdditionalTurnAct; /* auto-property */ }
-    /** @rva 0x8B50E0  public void set_IsAdditionalTurnAct(bool value) { } */
+    /** @rva 0x8BB0E0  public void set_IsAdditionalTurnAct(bool value) { } */
     set_IsAdditionalTurnAct(value: boolean): void { this._IsAdditionalTurnAct = value; /* auto-property */ }
-    /** @rva 0x8DF500  public bool get_IsReActionTurnAct() { } */
+    /** @rva 0x8E5B10  public bool get_IsReActionTurnAct() { } */
     get_IsReActionTurnAct(): boolean { return this._IsReActionTurnAct; /* auto-property */ }
-    /** @rva 0x8DF530  public void set_IsReActionTurnAct(bool value) { } */
+    /** @rva 0x8E5B40  public void set_IsReActionTurnAct(bool value) { } */
     set_IsReActionTurnAct(value: boolean): void { this._IsReActionTurnAct = value; /* auto-property */ }
-    /** @rva 0x73FEA0  public Dictionary<int, List<IRequiredStateForDecide>> get_UnitStateListForDecideDic() { } */
+    /** @rva 0x745EA0  public Dictionary<int, List<IRequiredStateForDecide>> get_UnitStateListForDecideDic() { } */
     get_UnitStateListForDecideDic(): Dictionary<int, List<IRequiredStateForDecide>> { return this._UnitStateListForDecideDic; /* auto-property */ }
-    /** @rva 0x73FF10  public void set_UnitStateListForDecideDic(Dictionary<int, List<IRequiredStateForDecide>> value) { } */
+    /** @rva 0x745F10  public void set_UnitStateListForDecideDic(Dictionary<int, List<IRequiredStateForDecide>> value) { } */
     set_UnitStateListForDecideDic(value: Dictionary<int, List<IRequiredStateForDecide>>): void { this._UnitStateListForDecideDic = value; /* auto-property */ }
-    /** @rva 0x73FF00  public IEffectValueVariation[] get_EffectValueVariations() { } */
+    /** @rva 0x745F00  public IEffectValueVariation[] get_EffectValueVariations() { } */
     get_EffectValueVariations(): IEffectValueVariation[] { return this._EffectValueVariations; /* auto-property */ }
-    /** @rva 0x73FF30  public void set_EffectValueVariations(IEffectValueVariation[] value) { } */
+    /** @rva 0x745F30  public void set_EffectValueVariations(IEffectValueVariation[] value) { } */
     set_EffectValueVariations(value: IEffectValueVariation[]): void { this._EffectValueVariations = value; /* auto-property */ }
-    /** @rva 0x73F970  public SwitchedActiveSkillInfo get_SwitchedActiveSkillInfo() { } */
+    /** @rva 0x745970  public SwitchedActiveSkillInfo get_SwitchedActiveSkillInfo() { } */
     get_SwitchedActiveSkillInfo(): SwitchedActiveSkillInfo { return this._SwitchedActiveSkillInfo; /* auto-property */ }
-    /** @rva 0x73FA30  public void set_SwitchedActiveSkillInfo(SwitchedActiveSkillInfo value) { } */
+    /** @rva 0x745A30  public void set_SwitchedActiveSkillInfo(SwitchedActiveSkillInfo value) { } */
     set_SwitchedActiveSkillInfo(value: SwitchedActiveSkillInfo): void { this._SwitchedActiveSkillInfo = value; /* auto-property */ }
-    /** @rva 0xA09160  public void set_CanStepUpSkill(bool value) { } */
+    /** @rva 0xA0E9D0  public void set_CanStepUpSkill(bool value) { } */
     set_CanStepUpSkill(value: boolean): void { this._CanStepUpSkill = value; /* auto-property */ }
-    /** @rva 0xA09150  public bool get_CanStepUpSkill() { } */
+    /** @rva 0xA0E9C0  public bool get_CanStepUpSkill() { } */
     get_CanStepUpSkill(): boolean { return this._CanStepUpSkill; /* auto-property */ }
-    /** @rva 0x90AAE0  public void set_HasStepUpSkill(bool value) { } */
+    /** @rva 0x911130  public void set_HasStepUpSkill(bool value) { } */
     set_HasStepUpSkill(value: boolean): void { this._HasStepUpSkill = value; /* auto-property */ }
-    /** @rva 0x90AAA0  public bool get_HasStepUpSkill() { } */
+    /** @rva 0x9110F0  public bool get_HasStepUpSkill() { } */
     get_HasStepUpSkill(): boolean { return this._HasStepUpSkill; /* auto-property */ }
-    /** @rva 0x1856CC0  public void .ctor() { } */
+    /** @rva 0x1893320  public void .ctor() { } */
     ctor(): this {
         this._EffectValueVariations = [];
         return this;
     }
-    /** @rva 0x1856950  public void .ctor(int unitId, bool isSpecialAttack, bool isAdditionalTurnAct, bool isReActionTurnAct, Dictionary<int, BattleUnit> unitDic) { } */
+    /** @rva 0x1892FB0  public void .ctor(int unitId, bool isSpecialAttack, bool isAdditionalTurnAct, bool isReActionTurnAct, Dictionary<int, BattleUnit> unitDic) { } */
     ctor$int_bool_bool_bool_DictionaryintBattleUnit(unitId: int, isSpecialAttack: boolean, isAdditionalTurnAct: boolean, isReActionTurnAct: boolean, unitDic: Dictionary<int, BattleUnit>): this {
         this._EffectValueVariations = [];
         this._IsReActionTurnAct = isReActionTurnAct;
@@ -125,7 +125,7 @@ export class CommandDecideSkillContent extends CommandBase {
         }
         return this;
     }
-    /** @rva 0x18565F0  public static CommandDecideSkillContent Create(ActBase currentAct, Dictionary<int, BattleUnit> unitDic, SpReferee spReferee) { } */
+    /** @rva 0x1892C50  public static CommandDecideSkillContent Create(ActBase currentAct, Dictionary<int, BattleUnit> unitDic, SpReferee spReferee) { } */
     static Create(currentAct: ActBase, unitDic: Dictionary<int, BattleUnit>, spReferee: SpReferee): CommandDecideSkillContent {
         const unitId = currentAct.actUnitId;
         const command = new CommandDecideSkillContent().ctor$int_bool_bool_bool_DictionaryintBattleUnit(unitId,

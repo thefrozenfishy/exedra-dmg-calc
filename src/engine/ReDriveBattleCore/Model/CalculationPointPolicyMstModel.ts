@@ -15,21 +15,21 @@ export class CalculationPointPolicyMstModel extends MstModelBase<CalculationPoin
     get ConditionValue(): int { return this.get_ConditionValue(); }
     get Value(): int { return this.get_Value(); }
     get StartTime(): any /* DateTimeOffset */ { return this.get_StartTime(); }
-    /** @rva 0x173DFA0  public void .ctor(CalculationPointPolicyMstRecord record) { } */
+    /** @rva 0x17704C0  public void .ctor(CalculationPointPolicyMstRecord record) { } */
     ctor$CalculationPointPolicyMstRecord(record: CalculationPointPolicyMstRecord): this {
         super.ctor$TRecord(record);
         return this;
     }
-    /** @rva 0x90B1E0  public int get_CalculationPointPolicyMstId() { } */
+    /** @rva 0x911A00  public int get_CalculationPointPolicyMstId() { } */
     get_CalculationPointPolicyMstId(): int { return this.record.calculationPointPolicyMstId; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x901785; mov eax, dword ptr [rax + 0x10]; add rsp, 0x28; ret */ }
-    /** @rva 0x90B200  public CalculationPointPolicyType get_PolicyType() { } */
+    /** @rva 0x911A20  public CalculationPointPolicyType get_PolicyType() { } */
     get_PolicyType(): CalculationPointPolicyType { return this.record.policyType as CalculationPointPolicyType; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x9017a5; mov eax, dword ptr [rax + 0x14]; add rsp, 0x28; ret */ }
-    /** @rva 0x867540  public string get_CoefficientName() { } */
+    /** @rva 0x86D540  public string get_CoefficientName() { } */
     get_CoefficientName(): string { return this.record.coefficientName; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0x85e556; mov rax, qword ptr [rax + 0x18]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09090  public int get_ConditionValue() { } */
+    /** @rva 0xA0E900  public int get_ConditionValue() { } */
     get_ConditionValue(): int { return this.record.conditionValue; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0d855; mov eax, dword ptr [rax + 0x20]; add rsp, 0x28; ret */ }
-    /** @rva 0xA09570  public int get_Value() { } */
+    /** @rva 0xA0EDE0  public int get_Value() { } */
     get_Value(): int { return this.record.value; /* asm: sub rsp, 0x28; mov rax, qword ptr [rcx + 0x10]; test rax, rax; je 0xa0e7a5; mov eax, dword ptr [rax + 0x28]; add rsp, 0x28; ret */ }
-    /** @rva 0x173DFF0  public DateTimeOffset get_StartTime() { } */
+    /** @rva 0x1770510  public DateTimeOffset get_StartTime() { } */
     get_StartTime(): any /* DateTimeOffset */ { return this.record.startTime; }
 }

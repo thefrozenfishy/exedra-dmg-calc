@@ -9,16 +9,16 @@ import type { DamageCategory } from "../DamageCategory";
 
 // ---- ReDriveBattleCore.AbilityEffect.DmgAtkAbilityEffect  (TypeDefIndex 1175, public class) ----
 export class DmgAtkAbilityEffect extends DamageAbilityEffectBase {
-    /** @rva 0x762B30 slot 9  protected override DamageBaseType get_DamageBaseType() { } */
+    /** @rva 0x768B30 slot 9  protected override DamageBaseType get_DamageBaseType() { } */
     get_DamageBaseType(): DamageBaseType { return 1 as DamageBaseType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x762B30 slot 13  public override DamageCategory get_DamageCategory() { } */
+    /** @rva 0x768B30 slot 13  public override DamageCategory get_DamageCategory() { } */
     get_DamageCategory(): DamageCategory { return 1 as DamageCategory; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x196F9D0  protected void .ctor() { } */
+    /** @rva 0x19A4C80  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x196F9C0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x19A4C70  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;

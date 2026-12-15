@@ -15,17 +15,17 @@ export class BattleUnitSpeedAccumulator {
     remainRecastTimeSec: int = 0;
     get AccumulatedSpeed(): int { return this.get_AccumulatedSpeed(); }
     set AccumulatedSpeed(v: int) { this.set_AccumulatedSpeed(v); }
-    /** @rva 0x73F4F0  public int get_AccumulatedSpeed() { } */
+    /** @rva 0x7454F0  public int get_AccumulatedSpeed() { } */
     get_AccumulatedSpeed(): int { return this._AccumulatedSpeed; /* auto-property */ }
-    /** @rva 0x742D00  private void set_AccumulatedSpeed(int value) { } */
+    /** @rva 0x748D00  private void set_AccumulatedSpeed(int value) { } */
     set_AccumulatedSpeed(value: int): void { this._AccumulatedSpeed = value; /* auto-property */ }
-    /** @rva 0x1502C30  public void .ctor(int useSpeedAmount, int recastTimeSecRegulation) { } */
+    /** @rva 0x1532B20  public void .ctor(int useSpeedAmount, int recastTimeSecRegulation) { } */
     ctor$int_int(useSpeedAmount: int, recastTimeSecRegulation: int): this {
         this.useSpeedAmount = useSpeedAmount;
         this.recastTimeSec = recastTimeSecRegulation;
         return this;
     }
-    /** @rva 0x1502C10  public void TryUpdate(int addSpeedIfNotRecasting) { } */
+    /** @rva 0x1532B00  public void TryUpdate(int addSpeedIfNotRecasting) { } */
     TryUpdate(addSpeedIfNotRecasting: int): void {
         if (this.remainRecastTimeSec < 1) {
             this._AccumulatedSpeed = (this._AccumulatedSpeed + addSpeedIfNotRecasting) | 0;
@@ -33,12 +33,12 @@ export class BattleUnitSpeedAccumulator {
         }
         this.remainRecastTimeSec = (this.remainRecastTimeSec - 1) | 0;
     }
-    /** @rva 0x1502BF0  public bool IsCanUseSpeed() { } */
+    /** @rva 0x1532AE0  public bool IsCanUseSpeed() { } */
     IsCanUseSpeed(): boolean {
         if (this._AccumulatedSpeed < this.useSpeedAmount) return false;
         return this.remainRecastTimeSec === 0;
     }
-    /** @rva 0x1502C20  public void UseSpeed() { } */
+    /** @rva 0x1532B10  public void UseSpeed() { } */
     UseSpeed(): void {
         this._AccumulatedSpeed = (this._AccumulatedSpeed - this.useSpeedAmount) | 0;
         this.remainRecastTimeSec = this.recastTimeSec;

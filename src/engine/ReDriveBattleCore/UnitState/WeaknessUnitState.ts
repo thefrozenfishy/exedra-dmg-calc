@@ -18,37 +18,37 @@ export class WeaknessUnitState extends AbnormalUnitStateBase {  // implements IA
     get IDefVariation$Addition(): AdditionType { return this.get_IDefVariation$Addition(); }
     get DownAtkRatio(): int { return this.get_DownAtkRatio(); }
     get DownDefRatio(): int { return this.get_DownDefRatio(); }
-    /** @rva 0x16423B0 slot 7  public override string get_IconName() { } */
+    /** @rva 0x1673DE0 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "weakness";
     }
-    /** @rva 0x1642380 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x1673DB0 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_state_weakness_001";
     }
-    /** @rva 0x762B30 slot 25  private AdditionType ReDriveBattleCore.UnitState.IAtkVariation.get_Addition() { } */
+    /** @rva 0x768B30 slot 25  private AdditionType ReDriveBattleCore.UnitState.IAtkVariation.get_Addition() { } */
     get_IAtkVariation$Addition(): AdditionType { return 1 as AdditionType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x762B30 slot 27  private AdditionType ReDriveBattleCore.UnitState.IDefVariation.get_Addition() { } */
+    /** @rva 0x768B30 slot 27  private AdditionType ReDriveBattleCore.UnitState.IDefVariation.get_Addition() { } */
     get_IDefVariation$Addition(): AdditionType { return 1 as AdditionType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x121BF50  public int get_DownAtkRatio() { } */
+    /** @rva 0x124A710  public int get_DownAtkRatio() { } */
     get_DownAtkRatio(): int { return 10; /* asm: mov eax, 0xa; ret */ }
-    /** @rva 0x121BF50  public int get_DownDefRatio() { } */
+    /** @rva 0x124A710  public int get_DownDefRatio() { } */
     get_DownDefRatio(): int { return 10; /* asm: mov eax, 0xa; ret */ }
-    /** @rva 0x16422D0  protected void .ctor() { } */
+    /** @rva 0x1673D00  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1642320  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1673D50  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;
     }
-    /** @rva 0x16420D0 slot 26  public Decimal GetAtkVariationValue(BattleUnit unit, Decimal processingValue) { } */
+    /** @rva 0x1673B00 slot 26  public Decimal GetAtkVariationValue(BattleUnit unit, Decimal processingValue) { } */
     GetAtkVariationValue(unit: BattleUnit, processingValue: Decimal): Decimal {
         return processingValue.mul(Decimal.fromInt(10).div(Decimal.fromInt(100))).neg();
     }
-    /** @rva 0x16421D0 slot 28  public Decimal GetDefVariationValue(BattleUnit unit, Decimal processingValue) { } */
+    /** @rva 0x1673C00 slot 28  public Decimal GetDefVariationValue(BattleUnit unit, Decimal processingValue) { } */
     GetDefVariationValue(unit: BattleUnit, processingValue: Decimal): Decimal {
         return processingValue.mul(Decimal.fromInt(10).div(Decimal.fromInt(100))).neg();
     }

@@ -26,32 +26,32 @@ export abstract class ReflectionUnitStateBase extends UnitStateBase {  // implem
     _DamageTarget: ReflectionUnitStateBase_DamageTargetType = 0 as ReflectionUnitStateBase_DamageTargetType;
     get DamageTarget(): ReflectionUnitStateBase_DamageTargetType { return this.get_DamageTarget(); }
     set DamageTarget(v: ReflectionUnitStateBase_DamageTargetType) { this.set_DamageTarget(v); }
-    /** @rva 0x74C1D0 slot 6  public override UnitStateBase.DirectionType get_Direction() { } */
+    /** @rva 0x7521D0 slot 6  public override UnitStateBase.DirectionType get_Direction() { } */
     get_Direction(): UnitStateBase_DirectionType { return 0 as UnitStateBase_DirectionType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x1747470 slot 7  public override string get_IconName() { } */
+    /** @rva 0x177BED0 slot 7  public override string get_IconName() { } */
     get_IconName(): string {
         return "battle_icon_reflection";
     }
-    /** @rva 0x1747440 slot 13  public override string get_GiveVisualEffectName() { } */
+    /** @rva 0x177BEA0 slot 13  public override string get_GiveVisualEffectName() { } */
     get_GiveVisualEffectName(): string {
         return "eff_cmn_act_buff_appear_001";
     }
-    /** @rva 0x90A7B0  public ReflectionUnitStateBase.DamageTargetType get_DamageTarget() { } */
+    /** @rva 0x911C40  public ReflectionUnitStateBase.DamageTargetType get_DamageTarget() { } */
     get_DamageTarget(): ReflectionUnitStateBase_DamageTargetType { return this._DamageTarget; /* auto-property */ }
-    /** @rva 0x90A830  public void set_DamageTarget(ReflectionUnitStateBase.DamageTargetType value) { } */
+    /** @rva 0x911CB0  public void set_DamageTarget(ReflectionUnitStateBase.DamageTargetType value) { } */
     set_DamageTarget(value: ReflectionUnitStateBase_DamageTargetType): void { this._DamageTarget = value; /* auto-property */ }
-    /** @rva 0x173DF50  protected void .ctor() { } */
+    /** @rva 0x1770470  protected void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x17473F0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x177BE50  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._DamageTarget = (info._EffectValue2 > 0 ? 1 : 0) as ReflectionUnitStateBase_DamageTargetType;
         return this;
     }
-    /** @rva 0x1746C60  protected List<BattleUnit> GetTargetUnitList(BattleUnit userUnit, BattleUnit attackUnit, List<BattleUnit> selectUnitList) { } */
+    /** @rva 0x177B6C0  protected List<BattleUnit> GetTargetUnitList(BattleUnit userUnit, BattleUnit attackUnit, List<BattleUnit> selectUnitList) { } */
     GetTargetUnitList(userUnit: BattleUnit, attackUnit: BattleUnit, selectUnitList: List<BattleUnit>): List<BattleUnit> {
         const list: BattleUnit[] = [];
         if (this._DamageTarget === 1) {
@@ -63,7 +63,7 @@ export abstract class ReflectionUnitStateBase extends UnitStateBase {  // implem
         }
         return list;
     }
-    /** @rva 0x1747100  public AffectedUnitNoticeBundle Triggering(BattleUnit userUnit, BattleUnit attackUnit, List<BattleUnit> selectUnitList, BattleType battleType, GameDirectorBase gameDirector) { } */
+    /** @rva 0x177BB60  public AffectedUnitNoticeBundle Triggering(BattleUnit userUnit, BattleUnit attackUnit, List<BattleUnit> selectUnitList, BattleType battleType, GameDirectorBase gameDirector) { } */
     Triggering(userUnit: BattleUnit, attackUnit: BattleUnit, selectUnitList: List<BattleUnit>, battleType: BattleType, gameDirector: GameDirectorBase): AffectedUnitNoticeBundle {
         const bundle = new AffectedUnitNoticeBundle().ctor();
         for (const targetUnit of this.GetTargetUnitList(userUnit, attackUnit, selectUnitList)) {
@@ -82,13 +82,13 @@ export abstract class ReflectionUnitStateBase extends UnitStateBase {  // implem
     }
     /** @rva -1 slot 25  protected abstract Decimal GetDamageBase(BattleUnit userUnit); */
     abstract GetDamageBase(userUnit: BattleUnit): Decimal;
-    /** @rva 0x1746A30 slot 23  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, RangeType effectRange, GameDirectorBase gameDirector) { } */
+    /** @rva 0x177B490 slot 23  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, RangeType effectRange, GameDirectorBase gameDirector) { } */
     GetAIFilteredTargets(userUnit: BattleUnit, targetUnitList: List<BattleUnit>, skillType: SkillType, effectRange: RangeType, gameDirector: GameDirectorBase): List<BattleUnit> {
         let list = targetUnitList.filter(x => !x.get_IsDead()); // <>c.b__16_0
         if (list.length > 0) list = list.filter(unit => unit._Condition._BarrierEndurance > 0); // b__16_1
         return list;
     }
-    /** @rva 0x1746EA0 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
+    /** @rva 0x177B900 slot 24  public override AISkillTargetSelector.UnitFilterFuncOrder GetUnitFilterFuncOrder(BattleUnit userUnit, IEnumerable<BattleUnit> candidateUnits) { } */
     GetUnitFilterFuncOrder(userUnit: BattleUnit, candidateUnits: IEnumerable<BattleUnit>): AISkillTargetSelector_UnitFilterFuncOrder {
         const list: List<(a0: IEnumerable<BattleUnit>) => IEnumerable<BattleUnit>> = [];
         list.push(AISkillTargetSelector.UnitFilterByMainTarget);
