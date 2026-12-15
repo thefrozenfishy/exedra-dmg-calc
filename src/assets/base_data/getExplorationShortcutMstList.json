@@ -16,5 +16,14 @@
         "questMapMstId": 11,
         "sortOrder": 111,
         "startTime": "2026-11-13T12:00:00+09:00"
+    },
+    {
+        "description": "Start Chapter 3",
+        "endTime": "2027-01-04T11:59:59+09:00",
+        "explorationShortcutMstId": 66302,
+        "imgAssetBundleName": "appealthumbnail_11_01",
+        "questMapMstId": 11,
+        "sortOrder": 121,
+        "startTime": "2026-12-15T12:00:00+09:00"
     }
 ]

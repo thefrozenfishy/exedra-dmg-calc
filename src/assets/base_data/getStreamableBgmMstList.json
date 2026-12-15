@@ -528,5 +528,10 @@
         "cueName": "bgm_battle_26christmas_majo",
         "cueSheetName": "bgm_battle_26christmas",
         "streamableBgmMstId": 106
+    },
+    {
+        "cueName": "bgm_sorana_115701_theme",
+        "cueSheetName": "bgm_sorana",
+        "streamableBgmMstId": 107
     }
 ]

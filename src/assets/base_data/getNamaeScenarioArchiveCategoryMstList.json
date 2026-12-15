@@ -220,5 +220,11 @@
         "primaryCategory": 12,
         "secondaryCategory": 66700,
         "sortOrder": 1300
+    },
+    {
+        "namaeScenarioArchiveCategoryMstId": 336,
+        "primaryCategory": 11,
+        "secondaryCategory": 66302,
+        "sortOrder": 1200
     }
 ]

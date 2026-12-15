@@ -1194,6 +1194,12 @@
         "value1": 0
     },
     {
+        "title": "Sorana Magica: Sorana Nagiboshi's Memory - Mars (Standard) Ace",
+        "titleType": 0,
+        "userTitleMstId": 20901003,
+        "value1": 0
+    },
+    {
         "title": "Sorana Magica: Sorana Nagiboshi's Memory - Earth (Battler) Ace",
         "titleType": 0,
         "userTitleMstId": 20902001,
@@ -1206,6 +1212,12 @@
         "value1": 0
     },
     {
+        "title": "Sorana Magica: Sorana Nagiboshi's Memory - Mars (Battler) Ace",
+        "titleType": 0,
+        "userTitleMstId": 20902003,
+        "value1": 0
+    },
+    {
         "title": "Sorana Magica: Sorana Nagiboshi's Memory - Earth (Nightmare) Ace",
         "titleType": 0,
         "userTitleMstId": 20903001,
@@ -1215,6 +1227,12 @@
         "title": "Sorana Magica: Sorana Nagiboshi's Memory - Luna (Nightmare) Ace",
         "titleType": 0,
         "userTitleMstId": 20903002,
+        "value1": 0
+    },
+    {
+        "title": "Sorana Magica: Sorana Nagiboshi's Memory - Mars (Nightmare) Ace",
+        "titleType": 0,
+        "userTitleMstId": 20903003,
         "value1": 0
     },
     {

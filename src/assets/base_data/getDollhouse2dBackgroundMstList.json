@@ -2280,6 +2280,106 @@
         "sortOrder": 110151
     },
     {
+        "dollhouse2dBackgroundMstId": 110161,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Chryse City",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "bg_adv_10_10101_01",
+        "seriesId": 11,
+        "sortOrder": 110161
+    },
+    {
+        "dollhouse2dBackgroundMstId": 110171,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Melas Chasma, Valles Marineris",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "bg_adv_10_10122_01",
+        "seriesId": 11,
+        "sortOrder": 110171
+    },
+    {
+        "dollhouse2dBackgroundMstId": 110181,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Melas Chasma, Valles Marineris - Vehicle Interior",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "bg_adv_10_10122_02",
+        "seriesId": 11,
+        "sortOrder": 110181
+    },
+    {
+        "dollhouse2dBackgroundMstId": 110191,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Melas Chasma, Valles Marineris - Depths (Noon)",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "bg_adv_10_10104_01",
+        "seriesId": 11,
+        "sortOrder": 110191
+    },
+    {
+        "dollhouse2dBackgroundMstId": 110201,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Melas Chasma, Valles Marineris - Depths (Night)",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "bg_adv_10_10104_02",
+        "seriesId": 11,
+        "sortOrder": 110201
+    },
+    {
+        "dollhouse2dBackgroundMstId": 110211,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Noctis Labyrinthus - Pine Grove",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "bg_adv_10_10117_01",
+        "seriesId": 11,
+        "sortOrder": 110211
+    },
+    {
+        "dollhouse2dBackgroundMstId": 110221,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Noctis Labyrinthus - Stream",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "bg_adv_10_10118_01",
+        "seriesId": 11,
+        "sortOrder": 110221
+    },
+    {
+        "dollhouse2dBackgroundMstId": 110231,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Noctis Labyrinthus - Waterfall",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "bg_adv_10_10119_01",
+        "seriesId": 11,
+        "sortOrder": 110231
+    },
+    {
+        "dollhouse2dBackgroundMstId": 110241,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Akina's Laboratory (Night)",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "bg_adv_10_10139_01",
+        "seriesId": 11,
+        "sortOrder": 110241
+    },
+    {
+        "dollhouse2dBackgroundMstId": 110251,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Akina's Laboratory (Dawn)",
+        "releaseTime": "2026-12-15T12:00:00+09:00",
+        "resourceName": "bg_adv_10_10139_02",
+        "seriesId": 11,
+        "sortOrder": 110251
+    },
+    {
         "dollhouse2dBackgroundMstId": 120001,
         "isDefault": false,
         "lightingType": 0,

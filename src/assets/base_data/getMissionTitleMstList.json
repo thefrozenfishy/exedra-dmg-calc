@@ -250,6 +250,36 @@
         "title": "Christmas Season of Thanks Bingo Missions Part 2"
     },
     {
+        "completeAppealDescription": "Get Prism Orb x3!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2059,
+        "prevMissionTitleMstId": 0,
+        "priority": 250,
+        "title": "Sorana Magica Chapter 3 Release Celebration Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get Prism Orb x3!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2060,
+        "prevMissionTitleMstId": 2059,
+        "priority": 250,
+        "title": "Sorana Magica Chapter 3 Release Celebration Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get Prism Orb x3!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2061,
+        "prevMissionTitleMstId": 2060,
+        "priority": 250,
+        "title": "Sorana Magica Chapter 3 Release Celebration Bingo Missions"
+    },
+    {
         "completeAppealDescription": "",
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": false,

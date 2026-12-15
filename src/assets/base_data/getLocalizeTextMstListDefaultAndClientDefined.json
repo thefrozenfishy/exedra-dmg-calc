@@ -76,6 +76,10 @@
         "textMstId": "00c52b08366565c85f055d12bf73ea0e1"
     },
     {
+        "text": "Clearance Rate",
+        "textMstId": "00e331224515deb15c53e066fbe1cc8a1"
+    },
+    {
         "text": "Unlocks from Magic Lvl. {0}.",
         "textMstId": "00f1318c4e13501d02218e4d73e92c0d1"
     },
@@ -312,6 +316,10 @@
         "textMstId": "0434a392b1d9b7323cb66721b921d4ee1"
     },
     {
+        "text": "Total Great Hunt Pts",
+        "textMstId": "043606ded730155802818265e2f3a9a01"
+    },
+    {
         "text": "Patay",
         "textMstId": "043ef2621a505c4d8774c6875cc1e63a1"
     },
@@ -482,6 +490,10 @@
     {
         "text": "Daito Apartment Complex",
         "textMstId": "06d8d6190d902d2e82d90fed960a3f121"
+    },
+    {
+        "text": "Bonus Active",
+        "textMstId": "06da3e70655f1e526d9b8e3fd81269a31"
     },
     {
         "text": "Classmates",
@@ -1144,6 +1156,10 @@
         "textMstId": "0f2cef2ba5fd69b3e3d6effaad8bd2d41"
     },
     {
+        "text": "There is an unfinished Encore Fate Weave.\nContinue drawing?",
+        "textMstId": "0f34ba628cf30aa1f9be2328745b4ff31"
+    },
+    {
         "text": "No matching items found.",
         "textMstId": "0f361407ef801ac0704da4a7f68ed1c31"
     },
@@ -1238,6 +1254,10 @@
     {
         "text": "Next",
         "textMstId": "10ac3d04253ef7e1ddc73e6091c0cd551"
+    },
+    {
+        "text": "Claim",
+        "textMstId": "10bb19c6beb4e851491c2b8a4bb6671d1"
     },
     {
         "text": "Aqua RES",
@@ -1346,6 +1366,10 @@
     {
         "text": "An alert is displayed when your total monthly purchases exceed 100,000 JPY.",
         "textMstId": "120bf7b6be042d773ae2f43cb15186681"
+    },
+    {
+        "text": "Resets each day at {0}.",
+        "textMstId": "1222dc1a3718a01653230b769332b4881"
     },
     {
         "text": "Credits",
@@ -2656,6 +2680,10 @@
         "textMstId": "22844ffd13faa8e6316fcf8dc2172dc51"
     },
     {
+        "text": "Link Raid: Great Hunt has ended.",
+        "textMstId": "228a67ed142419a0fcff7e85b86783be1"
+    },
+    {
         "text": "PvP Pre-Battle Page",
         "textMstId": "228e959255556e2dba671002c64d2ecd1"
     },
@@ -3300,6 +3328,10 @@
         "textMstId": "2ac551e3728088381dee02148b4c15bd1"
     },
     {
+        "text": "There is an unfinished One More Fate Weave.\nContinue drawing?",
+        "textMstId": "2acd5d85826744f3cb6788a71c0eb1ba1"
+    },
+    {
         "text": "You've reached your restore limit.",
         "textMstId": "2ad21a4c694698a365264773390281701"
     },
@@ -3574,6 +3606,10 @@
     {
         "text": "Link",
         "textMstId": "2e639c8ce919b6dd3be07e07dd1cf2c41"
+    },
+    {
+        "text": "The Fate Weave results cannot be received until the claim period begins.",
+        "textMstId": "2e66dd5a3fe7afbc5fd7c45ad3ca62581"
     },
     {
         "text": "Unassign the following player from union submaster?",
@@ -3956,6 +3992,14 @@
         "textMstId": "32d6c4204c9fd5397bdc9543fde6b5441"
     },
     {
+        "text": "00,000",
+        "textMstId": "32dc896a7d2f68de772d87c7c3df41241"
+    },
+    {
+        "text": "Continue to draw x{0}",
+        "textMstId": "32e5b2fc3fdae05cf17ae6ef65af6e221"
+    },
+    {
         "text": "High Difficulty\nModifier",
         "textMstId": "32edf2ddea10553d9615ff4889d6b7ee1"
     },
@@ -4044,6 +4088,10 @@
         "textMstId": "33d372c96e9085a5e27fe5593856a9161"
     },
     {
+        "text": "Fate Weave results have been saved.",
+        "textMstId": "33d3c8af3f4c641fc7480ff131ebf5141"
+    },
+    {
         "text": "Value...",
         "textMstId": "33dc77a0b30a6ef36b2e322a1a56fb981"
     },
@@ -4122,6 +4170,10 @@
     {
         "text": "Time",
         "textMstId": "346ff32eaa3c09983fb2ec057816d3521"
+    },
+    {
+        "text": "Compare to Collection",
+        "textMstId": "347d51e636a7749cbeeff142f82e38111"
     },
     {
         "text": "PSA/SCTA Notice",
@@ -4230,6 +4282,10 @@
     {
         "text": "The battle in progress ended. The valid battle time expired.",
         "textMstId": "35c4228073a03c82de47409d9ad545ea1"
+    },
+    {
+        "text": "Draw Fate Weave",
+        "textMstId": "35c4b48a9ec1a562b138e234a24bc9351"
     },
     {
         "text": "Favorite Magical Girl(s)",
@@ -4344,6 +4400,10 @@
         "textMstId": "369914e6c578e5e65bfc5a9d92311ab61"
     },
     {
+        "text": "Completed",
+        "textMstId": "369aa08b3c1441df447d7491946434d21"
+    },
+    {
         "text": "Bonus Rewards Obtainable",
         "textMstId": "36a1969a8667c92b5ac01d6a04d0a7fd1"
     },
@@ -4402,6 +4462,10 @@
     {
         "text": "Any",
         "textMstId": "3724f16cf4193ada8d4371a3af3b2a791"
+    },
+    {
+        "text": "Check Encore Fate Weave",
+        "textMstId": "37365f42407fe571e5fabde54ce62b6b1"
     },
     {
         "text": "Stock",
@@ -4852,6 +4916,10 @@
         "textMstId": "3db358488afd25f54a34c558c21510ad1"
     },
     {
+        "text": "Bonus",
+        "textMstId": "3dbb542b446fb2e305504b272445b5891"
+    },
+    {
         "text": "aaaaaaaa",
         "textMstId": "3dbe00a167653a1aaee01d93e77e730e1"
     },
@@ -4924,6 +4992,10 @@
         "textMstId": "3eaf708610cff30a289e653a3813a4f81"
     },
     {
+        "text": "Select Results",
+        "textMstId": "3eb654f44d588120e2f86696d27d3b3f1"
+    },
+    {
         "text": "Enter a friend's Friend Code.",
         "textMstId": "3ec799e3d471bff1826e47a08d9beead1"
     },
@@ -4956,6 +5028,10 @@
         "textMstId": "3f20fe04523d5d9ea127d4d8a6c237c41"
     },
     {
+        "text": "Claim Period: {0}",
+        "textMstId": "3f65cd99258e2624d7da0b465c9480621"
+    },
+    {
         "text": "Cannot reduce further.",
         "textMstId": "3f6e153412e7ddfcdb168358d7d421391"
     },
@@ -4966,6 +5042,10 @@
     {
         "text": "Storewide Announcement",
         "textMstId": "3f91ac00d02b447ea6b2323c905551a01"
+    },
+    {
+        "text": "Raising your Player Lvl. increases the level cap of your Kioku.",
+        "textMstId": "3f926d95b53f0979c3ea422f1f223e341"
     },
     {
         "text": "Sell All",
@@ -5140,6 +5220,10 @@
         "textMstId": "417e21a72642fccdb068dd5f3b0e50441"
     },
     {
+        "text": "Link Raid: Great Hunt has ended.\nReward Claim Period: {0} ~ {1}",
+        "textMstId": "418bd6d0d333795637fa6de35f142bce1"
+    },
+    {
         "text": "An network error has occurred.\nReturning to the Title screen.\n(Code: {0})",
         "textMstId": "418bf7ee801e11881d33d594b4a2fd991"
     },
@@ -5198,6 +5282,10 @@
     {
         "text": "x3",
         "textMstId": "42285a4a80411c26b9eeff189df8554e1"
+    },
+    {
+        "text": "Check One More Fate Weave",
+        "textMstId": "422a2ec1f5195666ec579f35263649571"
     },
     {
         "text": "Continues <size=18>every</size> {0} <size=18>Pts!</size>",
@@ -5908,6 +5996,10 @@
         "textMstId": "49d994932a2abfa5894f27f24023e97b1"
     },
     {
+        "text": "x",
+        "textMstId": "49dd5c7b9a563b27e5e90662883d8ff71"
+    },
+    {
         "text": "Cannot select a higher rank until you've cleared the quest on preceding ranks.",
         "textMstId": "49f07a7b41b3289f85a7af300f3894e91"
     },
@@ -6354,6 +6446,10 @@
     {
         "text": "Additional {0} required: <color=#d98b96>{1}</color>.\nPurchase now?",
         "textMstId": "4ee00a4349983f24cba41ad38abbb2431"
+    },
+    {
+        "text": "Ascension Lvl. reflects the current collection.",
+        "textMstId": "4f02414fcee8e2b8addcbcf2f23285f91"
     },
     {
         "text": "Total PWR",
@@ -7136,6 +7232,14 @@
         "textMstId": "589d7a8c22355d209af782a18b56e4461"
     },
     {
+        "text": "Part {0}",
+        "textMstId": "589f5254e231c95a3d84f6b81491ef5b1"
+    },
+    {
+        "text": "Great Hunt Pts Target",
+        "textMstId": "58a8b7937762abcb7af6cb6c8cd0bd801"
+    },
+    {
         "text": "Skip Special Attack Animations",
         "textMstId": "58ac265d1418fa727f6a29c3b43aa5361"
     },
@@ -7376,6 +7480,10 @@
         "textMstId": "5b2879b7a8db57db2a330f815523d2de1"
     },
     {
+        "text": "No special attack",
+        "textMstId": "5b2b820aa7c88654b7137de29b20bfff1"
+    },
+    {
         "text": "Username Username",
         "textMstId": "5b3e5f4f5755ef7210462da0bca7a5201"
     },
@@ -7400,12 +7508,20 @@
         "textMstId": "5b9e23e23e40d226174f933d84a14c001"
     },
     {
+        "text": "Please select the results you wish to receive.",
+        "textMstId": "5bc29120ecc7a84c6800cc0cc9971a8a1"
+    },
+    {
         "text": "High Score Rewards",
         "textMstId": "5bcce6c1505dcacec1cc9d85ee2749c81"
     },
     {
         "text": "Delete Conditions Set",
         "textMstId": "5bda48bb8ffab44a7d28f0ebca793e981"
+    },
+    {
+        "text": "Claim By: {0}",
+        "textMstId": "5bfa1b6c997fb82a46a17375f632fb321"
     },
     {
         "text": "You can deal efficient damage in a break!",
@@ -7804,6 +7920,10 @@
         "textMstId": "60d92116dabb8dcc612cd8e96e19b2461"
     },
     {
+        "text": "Link Raid: Great Hunt",
+        "textMstId": "60e2c02f9009db3e68fd1c65df2292841"
+    },
+    {
         "text": "Profile photo saved.\n{0}",
         "textMstId": "60eab7394859f2d684fd3798a39f56451"
     },
@@ -7894,6 +8014,10 @@
     {
         "text": "Collected tickets can be used to get rewards!",
         "textMstId": "6210a2872d51d5a5524ade50c86e2d281"
+    },
+    {
+        "text": "Reward Claim Period:",
+        "textMstId": "62141a286bfa5d9cb8463f8caf6b9a631"
     },
     {
         "text": "Ayame Mikuri",
@@ -8120,6 +8244,10 @@
         "textMstId": "646d7148c8576be37d4c8219e0d0fa091"
     },
     {
+        "text": "{0}\n{1}",
+        "textMstId": "646fff537877ebe042f979d9dd9d0cd81"
+    },
+    {
         "text": "Role Bonus",
         "textMstId": "648bb3ca881394941bad10ab9a1fb2601"
     },
@@ -8230,6 +8358,10 @@
     {
         "text": "{0} left the chat.",
         "textMstId": "659ac0db3f5096d3ed6fd15eba98e2ed1"
+    },
+    {
+        "text": "Finish",
+        "textMstId": "65be33879c8588fc712070d9bbf9b9561"
     },
     {
         "text": "xX",
@@ -8516,6 +8648,10 @@
         "textMstId": "691540ac9f88333a0b906b68b8fad4f71"
     },
     {
+        "text": "Claim By: {0}",
+        "textMstId": "691987c99b5426cccf3dbcc722f69b471"
+    },
+    {
         "text": "<color=#ecd19c>{0}★</color> <size=40px><color=#fff8eb> x{1}</color></size> <color=#ecd19c>guaranteed!</color>",
         "textMstId": "691c6c0f616008cc1aff60e1119bb1f51"
     },
@@ -8590,6 +8726,10 @@
     {
         "text": "Magia Box Full Alert",
         "textMstId": "69e84a383cb2e6b8b28fda9cadba84571"
+    },
+    {
+        "text": "Keeper Fate Weave results cannot be received until the claim period begins.",
+        "textMstId": "69e9074962b7ea53d47613b9be53bb8a1"
     },
     {
         "text": "Delete Account",
@@ -8914,6 +9054,10 @@
     {
         "text": "{0}<size=26px>%</size>",
         "textMstId": "6f0541060d7bdda22c5b79278509aba41"
+    },
+    {
+        "text": "Kioku Lvl.",
+        "textMstId": "6f2196f353a509175096ed8b192f19c81"
     },
     {
         "text": "Proceed to add LP using {0} immediately.",
@@ -9628,6 +9772,10 @@
         "textMstId": "78a029e2658657798ef2e5330ef48f831"
     },
     {
+        "text": "Raise Kioku Lvl. to unlock this cap.",
+        "textMstId": "78a408c365bb912938fb896342a09f661"
+    },
+    {
         "text": "Memspark List",
         "textMstId": "78a661a5b83aa82b86b147ba26a012ea1"
     },
@@ -9658,6 +9806,10 @@
     {
         "text": "TTID",
         "textMstId": "7902b5c47df0fd4d0af7c59b97dd5eb01"
+    },
+    {
+        "text": "+10 Draws",
+        "textMstId": "7918793a4841b956d5092473c25384fc1"
     },
     {
         "text": "Rewards will be sent to your Gift Box.",
@@ -10288,12 +10440,20 @@
         "textMstId": "80bc5a3f14a0f6e5167d6a20d394c3c41"
     },
     {
+        "text": "Total Hunts",
+        "textMstId": "80c722216f05c3f824926aae279e78711"
+    },
+    {
         "text": "Ability Slot {0}",
         "textMstId": "80ce887f11b5b967cc2a8f75b1430abf1"
     },
     {
         "text": "<color=#D98B96>{0}</color>: {1}",
         "textMstId": "81175c13c21bc9ccf2027c5a86a5a3601"
+    },
+    {
+        "text": "CLEAR",
+        "textMstId": "813461e0c58e7ad59a2fd83ca2237fec1"
     },
     {
         "text": "Next Level Up:",
@@ -10434,6 +10594,10 @@
     {
         "text": "Oriko Mikuni (N)",
         "textMstId": "82cd400bbb3e538bdb1ecb16f370190e1"
+    },
+    {
+        "text": "{0} ~\n{1}",
+        "textMstId": "82d623cef55e813d0685d8520f554df61"
     },
     {
         "text": "Opponent",
@@ -10670,6 +10834,10 @@
     {
         "text": "Asuka Tatsuki",
         "textMstId": "850fa7811f825e1b161edd342e43956e1"
+    },
+    {
+        "text": "{0} Draw(s)",
+        "textMstId": "85113d50405bd96088c8a9a9bf4f6cf11"
     },
     {
         "text": "Some movies may use a large amount of data. We recommend watching in a stable network environment, such as a Wi-Fi connection.",
@@ -11070,6 +11238,10 @@
     {
         "text": "Login Bonus",
         "textMstId": "89795687e9b96ea1235aef773f95973f1"
+    },
+    {
+        "text": "Do you wish to receive the results of the Fate Weave above?",
+        "textMstId": "897b988700570dcf7ef0f4d2ad1c86e41"
     },
     {
         "text": "Prep",
@@ -11750,6 +11922,10 @@
     {
         "text": "Items with Exchange Vouchers",
         "textMstId": "911bd12d812f2ad408a075102247f2771"
+    },
+    {
+        "text": "Go to Link Raid",
+        "textMstId": "912680918f85c3434cc92868580ab64e1"
     },
     {
         "text": "Stage 4",
@@ -13332,6 +13508,10 @@
         "textMstId": "a569c0c1cc43103c9bd9053330086f2c1"
     },
     {
+        "text": "+5 Draws",
+        "textMstId": "a578d6283c3e3fae9b7156e6979d0e7b1"
+    },
+    {
         "text": "30<size=24px>%</size>\n",
         "textMstId": "a57be972da2b3cc629077fad87575c681"
     },
@@ -13444,6 +13624,10 @@
         "textMstId": "a72c8f574b2d239701b562af074b9d0b1"
     },
     {
+        "text": "Great Hunt Pts",
+        "textMstId": "a736b42b6265dec109e908016a395b531"
+    },
+    {
         "text": "Available Free Plays: 5 / 5",
         "textMstId": "a737aacffc1c8d3f80daa2cb75db22fe1"
     },
@@ -13540,6 +13724,10 @@
         "textMstId": "a812995a6ef51d331ae002b50609ea261"
     },
     {
+        "text": "+1 Draw",
+        "textMstId": "a85eeb906d77e2c0b35bf074f68004c31"
+    },
+    {
         "text": "4",
         "textMstId": "a87ff679a2f3e71d9181a67b7542122c1"
     },
@@ -13572,6 +13760,10 @@
         "textMstId": "a8ba61ecba1dd8ffa4cfd41c45796a521"
     },
     {
+        "text": "Today's Total Draws",
+        "textMstId": "a8bb179d6b84211d7c606e5f661bf8b51"
+    },
+    {
         "text": "Cannot upgrade further.",
         "textMstId": "a8c440fb438d3796568abb718f44f4e31"
     },
@@ -13586,6 +13778,10 @@
     {
         "text": "x5",
         "textMstId": "a8e1287a0d1d94b5d970b51a5ffbd7b21"
+    },
+    {
+        "text": "2 days left",
+        "textMstId": "a8f6c890ba6180aa46aa54d82de8cf441"
     },
     {
         "text": "You can use <color=#ecd19c>{0}</color> to purchase the following.",
@@ -13702,6 +13898,10 @@
     {
         "text": "Magical Girl (2D)",
         "textMstId": "aa4030e2438e79a152bb51637d8d87871"
+    },
+    {
+        "text": "The limit has been reached.",
+        "textMstId": "aa4b5ae74f3341fa2473f4970f11d2ef1"
     },
     {
         "text": "Union Name (Limit 20 characters.)",
@@ -13834,6 +14034,10 @@
     {
         "text": "You cannot add more LP.",
         "textMstId": "ab9f7f5be2d6fe1e2ff00be5ae5f411b1"
+    },
+    {
+        "text": "Claim",
+        "textMstId": "aba38cf3e9c92718eca27a2f0c1882861"
     },
     {
         "text": "Until a selected Kioku is obtained",
@@ -14088,7 +14292,7 @@
         "textMstId": "ae7858ca90c73a8b61166e146cdf62041"
     },
     {
-        "text": "Calculating",
+        "text": "Pending",
         "textMstId": "ae7cbfae80c3dd93e8d11501506de0f91"
     },
     {
@@ -14342,6 +14546,10 @@
     {
         "text": "You gain MP by performing actions and taking damage from enemies.",
         "textMstId": "b1b085aae0458d9e86a0d8d1535de99c1"
+    },
+    {
+        "text": "Great Hunt",
+        "textMstId": "b1b633660a17c7ac62a0da8513fa01b61"
     },
     {
         "text": "x0.2",
@@ -14702,6 +14910,10 @@
     {
         "text": "Cannot start battle. You do not have enough plays.",
         "textMstId": "b6fff091ba5dbf1d432d2b65d898193f1"
+    },
+    {
+        "text": "Crystalis Abilities",
+        "textMstId": "b700a25a4e1e084bfec7b98e285c7d821"
     },
     {
         "text": "999",
@@ -15888,6 +16100,10 @@
         "textMstId": "c541699d5bdb788b658be9fa1f42e3bd1"
     },
     {
+        "text": "Reward obtained from Link Raid: Great Hunt Part {0}.",
+        "textMstId": "c55a054e56d324ddc8990c90c4db23a21"
+    },
+    {
         "text": "Opponent list updated.",
         "textMstId": "c55cc3d99dd084a5d64695b7a32375411"
     },
@@ -16114,6 +16330,10 @@
     {
         "text": "The player level cap has been unlocked, so stored player EXP has been added.",
         "textMstId": "c83d4679883334cc299edfa7fd49b8a31"
+    },
+    {
+        "text": "Fate Weave Results",
+        "textMstId": "c84027cb8debba92288a4f76a8c68f041"
     },
     {
         "text": "Obtain Memsparks from each Window Into Memory.",
@@ -17064,6 +17284,10 @@
         "textMstId": "d40205ce7c7aa9e92386e352a8add2b01"
     },
     {
+        "text": "Order of Obtainable Rewards",
+        "textMstId": "d40c22ba63d366f81cc71136bfb648a31"
+    },
+    {
         "text": "Cannot further filter backup request target.",
         "textMstId": "d412a27e845f6f4fc4ea1b9887b72b561"
     },
@@ -17516,6 +17740,10 @@
         "textMstId": "d9ee5c027dcdf2c795d3f79ba1793f0d1"
     },
     {
+        "text": "Kioku Training Rewards",
+        "textMstId": "d9effb7d70b51d77adb447530c8ded961"
+    },
+    {
         "text": "<color=#ECD19C>4★</color> <size=28px>or higher</size> <size=28px>x2</size> guaranteed!",
         "textMstId": "d9f2de155186e4c6e002f93769a1d9231"
     },
@@ -17776,6 +18004,10 @@
         "textMstId": "dcbbb95dd50def6863ff24983f9eeba01"
     },
     {
+        "text": "Clearance Rate: {0}%",
+        "textMstId": "dcc22ece7e90c801f0e298385efdd8bb1"
+    },
+    {
         "text": "00000",
         "textMstId": "dcddb75469b4b4875094e14561e573d81"
     },
@@ -17942,6 +18174,10 @@
     {
         "text": "<color=#ECCB8F>3</color> left",
         "textMstId": "de862aa1ead456fa83cfe235e99f12b31"
+    },
+    {
+        "text": "Today's Fate Weave is over.",
+        "textMstId": "de95c76bd5d44c6e32629206634d179b1"
     },
     {
         "text": "Ticket x{0:#,##0}",
@@ -18908,6 +19144,10 @@
         "textMstId": "e990849c173bc91f5750e90798236acb1"
     },
     {
+        "text": "Ascension Lvl. reflects the current collection.",
+        "textMstId": "e9bd39c6016097c1c27b881de042105c1"
+    },
+    {
         "text": "Max Lvl.",
         "textMstId": "e9c82163bbe273e61029378d8855ea9b1"
     },
@@ -19122,6 +19362,10 @@
     {
         "text": "No battles joined.",
         "textMstId": "ec47ec23fa66f36f6d157c3fc10d38521"
+    },
+    {
+        "text": "Bonus Active +{0}%",
+        "textMstId": "ec7556ad080244927ba152592f6a2b191"
     },
     {
         "text": "Vanguard Points: {0} / {1}",
@@ -19712,6 +19956,10 @@
         "textMstId": "f3ad71e123a1622deee3de589b55adca1"
     },
     {
+        "text": "Reward Claim Period: {0} ~ {1}",
+        "textMstId": "f3b02503da1c5fbcb752fd15dfa570e31"
+    },
+    {
         "text": "EX Lvl. {0}",
         "textMstId": "f3b03c7e8ba96fd8b95e1d64f3caf1421"
     },
@@ -19998,6 +20246,10 @@
     {
         "text": "Specify role",
         "textMstId": "f735c7a38a52b9918c142536d4ae9b651"
+    },
+    {
+        "text": "A Keeper Fate Weave\nis available to claim.",
+        "textMstId": "f73b573beb80f5ff35dc6f0102e129b11"
     },
     {
         "text": "x7",
@@ -20336,6 +20588,10 @@
         "textMstId": "fb472880230d04541dda5d5e7c824f3a1"
     },
     {
+        "text": "Total Draws Overall",
+        "textMstId": "fb51380597372e2aeb1858dad400b8991"
+    },
+    {
         "text": "Witch Labyrinths",
         "textMstId": "fb6a38a53eb155bc2ca5e4c0c35a75ce1"
     },
@@ -20638,6 +20894,10 @@
     {
         "text": "Move Character",
         "textMstId": "ff0b23e548242d2c1f73d19390f56cf31"
+    },
+    {
+        "text": "+{0} Draw(s)",
+        "textMstId": "ff0c6b18cdf19e9faa5a6c12789080d21"
     },
     {
         "text": "CTR",

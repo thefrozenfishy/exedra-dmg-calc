@@ -2002,6 +2002,62 @@
         "resourceName": ""
     },
     {
+        "bossDirectionMstId": 4001,
+        "nextBossDirectionMstId": 4002,
+        "nextSceneType": 2,
+        "objectId": 136113,
+        "resourceName": ""
+    },
+    {
+        "bossDirectionMstId": 4002,
+        "nextBossDirectionMstId": 0,
+        "nextSceneType": 1,
+        "objectId": 16400005,
+        "resourceName": ""
+    },
+    {
+        "bossDirectionMstId": 4011,
+        "nextBossDirectionMstId": 4012,
+        "nextSceneType": 2,
+        "objectId": 136114,
+        "resourceName": ""
+    },
+    {
+        "bossDirectionMstId": 4012,
+        "nextBossDirectionMstId": 0,
+        "nextSceneType": 1,
+        "objectId": 16400008,
+        "resourceName": ""
+    },
+    {
+        "bossDirectionMstId": 4021,
+        "nextBossDirectionMstId": 4022,
+        "nextSceneType": 2,
+        "objectId": 136115,
+        "resourceName": ""
+    },
+    {
+        "bossDirectionMstId": 4022,
+        "nextBossDirectionMstId": 0,
+        "nextSceneType": 1,
+        "objectId": 16400010,
+        "resourceName": ""
+    },
+    {
+        "bossDirectionMstId": 4031,
+        "nextBossDirectionMstId": 4032,
+        "nextSceneType": 2,
+        "objectId": 136316,
+        "resourceName": ""
+    },
+    {
+        "bossDirectionMstId": 4032,
+        "nextBossDirectionMstId": 0,
+        "nextSceneType": 1,
+        "objectId": 16400012,
+        "resourceName": ""
+    },
+    {
         "bossDirectionMstId": 5501,
         "nextBossDirectionMstId": 5502,
         "nextSceneType": 1,

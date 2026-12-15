@@ -33,5 +33,10 @@
         "bingoMissionMstId": 21,
         "firstMissionTitleMstId": 2056,
         "sortOrder": 140
+    },
+    {
+        "bingoMissionMstId": 22,
+        "firstMissionTitleMstId": 2059,
+        "sortOrder": 150
     }
 ]

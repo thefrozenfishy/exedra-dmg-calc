@@ -984,28 +984,28 @@
         "fieldSeriesMstId": 66301
     },
     {
-        "advMstId1": 70000341,
-        "advMstId2": 70000342,
+        "advMstId1": 70000371,
+        "advMstId2": 70000372,
         "collectionConditionGroupMstId": 133,
         "conditionGroupId1": 11118,
         "conditionGroupId2": 11119,
-        "fieldSeriesMstId": 0
+        "fieldSeriesMstId": 66302
     },
     {
         "advMstId1": 0,
-        "advMstId2": 70000343,
+        "advMstId2": 70000373,
         "collectionConditionGroupMstId": 134,
         "conditionGroupId1": 0,
         "conditionGroupId2": 11112,
-        "fieldSeriesMstId": 0
+        "fieldSeriesMstId": 66302
     },
     {
-        "advMstId1": 70000344,
-        "advMstId2": 70000345,
+        "advMstId1": 70000374,
+        "advMstId2": 70000375,
         "collectionConditionGroupMstId": 135,
         "conditionGroupId1": 11111,
         "conditionGroupId2": 11120,
-        "fieldSeriesMstId": 0
+        "fieldSeriesMstId": 66302
     },
     {
         "advMstId1": 70000341,

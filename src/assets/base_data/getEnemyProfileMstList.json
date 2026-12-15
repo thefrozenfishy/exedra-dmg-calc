@@ -1288,6 +1288,20 @@
         "unlockType": 0
     },
     {
+        "description": "Future Witch Minion. Role: Observer.<br>In the Labyrinth, these weaklings occupy the bottom of the food chain. They are born ceaselessly from a goldfish bowl growing out of the central tower.<br>They live in every cranny of the Labyrinth, observing everything for the Witch.<br>Extremely curious in nature, they swarm to any incident, link up in a chain, and observe the event from all angles.<br>They're very fond of the kind of knit caps and bonnets often worn by infants.",
+        "enemyMstId": 664011,
+        "enemyProfileMstId": 664011,
+        "enemyUniqueId": 664011,
+        "isCollectionDisp": true,
+        "name": "Future Witch Minion",
+        "releaseTime": "2050-01-02T10:00:00+09:00",
+        "runesName": "Millions",
+        "seriesId": 11,
+        "sortOrder": 80010101,
+        "unlockId": 1,
+        "unlockType": 1
+    },
+    {
         "description": "Hyades Daybreak's Familiars. Nature: Hex.<br>They are what becomes of Magical Girls who, having fallen into despair, cling to their former selves. Their prayers snarl into hexes, and they don smiling masks to hide their sorrow and lament.",
         "enemyMstId": 667004,
         "enemyProfileMstId": 667004,

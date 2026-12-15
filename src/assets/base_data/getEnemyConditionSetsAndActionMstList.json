@@ -60578,5 +60578,135 @@
         "priority": 1,
         "questEnemyAppearanceMstId": 1,
         "skillMstIdCsv": "1040036"
+    },
+    {
+        "conditionSetMstIdCsv": "64",
+        "enemyConditionSetsAndActionMstId": 118001001,
+        "enemyConditionSkillSetId": 118001,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021005"
+    },
+    {
+        "conditionSetMstIdCsv": "65",
+        "enemyConditionSetsAndActionMstId": 118001002,
+        "enemyConditionSkillSetId": 118001,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021002"
+    },
+    {
+        "conditionSetMstIdCsv": "66",
+        "enemyConditionSetsAndActionMstId": 118001003,
+        "enemyConditionSkillSetId": 118001,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021001"
+    },
+    {
+        "conditionSetMstIdCsv": "67",
+        "enemyConditionSetsAndActionMstId": 118001004,
+        "enemyConditionSkillSetId": 118001,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021003"
+    },
+    {
+        "conditionSetMstIdCsv": "68",
+        "enemyConditionSetsAndActionMstId": 118001005,
+        "enemyConditionSkillSetId": 118001,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021004"
+    },
+    {
+        "conditionSetMstIdCsv": "676",
+        "enemyConditionSetsAndActionMstId": 118002001,
+        "enemyConditionSkillSetId": 118002,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021010"
+    },
+    {
+        "conditionSetMstIdCsv": "677",
+        "enemyConditionSetsAndActionMstId": 118002002,
+        "enemyConditionSkillSetId": 118002,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021007"
+    },
+    {
+        "conditionSetMstIdCsv": "678",
+        "enemyConditionSetsAndActionMstId": 118002003,
+        "enemyConditionSkillSetId": 118002,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021010"
+    },
+    {
+        "conditionSetMstIdCsv": "679",
+        "enemyConditionSetsAndActionMstId": 118002004,
+        "enemyConditionSkillSetId": 118002,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021008"
+    },
+    {
+        "conditionSetMstIdCsv": "680",
+        "enemyConditionSetsAndActionMstId": 118002005,
+        "enemyConditionSkillSetId": 118002,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021007"
+    },
+    {
+        "conditionSetMstIdCsv": "681",
+        "enemyConditionSetsAndActionMstId": 118002006,
+        "enemyConditionSkillSetId": 118002,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021006"
+    },
+    {
+        "conditionSetMstIdCsv": "682",
+        "enemyConditionSetsAndActionMstId": 118002007,
+        "enemyConditionSkillSetId": 118002,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021009"
+    },
+    {
+        "conditionSetMstIdCsv": "683",
+        "enemyConditionSetsAndActionMstId": 118002008,
+        "enemyConditionSkillSetId": 118002,
+        "isSkillBundle": false,
+        "isSkillReusable": true,
+        "priority": 1,
+        "questEnemyAppearanceMstId": 1,
+        "skillMstIdCsv": "4021008"
     }
 ]
