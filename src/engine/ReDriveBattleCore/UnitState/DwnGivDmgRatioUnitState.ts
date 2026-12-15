@@ -12,20 +12,20 @@ import { f32 } from "../../runtime";
 // ---- ReDriveBattleCore.UnitState.DwnGivDmgRatioUnitState  (TypeDefIndex 574, public class) ----
 export class DwnGivDmgRatioUnitState extends DownGiveDamageUnitStateBase {
     get DownRatio(): float { return this.get_DownRatio(); }
-    /** @rva 0x74C1D0 slot 27  public override DamageVariationUnitStateBase.CalculationType get_Calculation() { } */
+    /** @rva 0x7521D0 slot 27  public override DamageVariationUnitStateBase.CalculationType get_Calculation() { } */
     get_Calculation(): DamageVariationUnitStateBase_CalculationType { return 0 as DamageVariationUnitStateBase_CalculationType; /* asm: xor eax, eax; ret */ }
-    /** @rva 0x762B30 slot 28  public override AdditionType get_Addition() { } */
+    /** @rva 0x768B30 slot 28  public override AdditionType get_Addition() { } */
     get_Addition(): AdditionType { return 1 as AdditionType; /* asm: mov eax, 1; ret */ }
-    /** @rva 0x162BF60  public float get_DownRatio() { } */
+    /** @rva 0x165C970  public float get_DownRatio() { } */
     get_DownRatio(): float {
         return f32(this._UpdateableEffectValue / 10);
     }
-    /** @rva 0x16244F0  protected void .ctor() { } */
+    /** @rva 0x16567C0  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1625CA0  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x1657F70  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         return this;

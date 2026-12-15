@@ -52,16 +52,16 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
     /** 0x98 protected readonly ModeChangeReferee modeChangeReferee */
     modeChangeReferee: ModeChangeReferee = null!;
     get ModeChangeReferee(): ModeChangeReferee { return this.get_ModeChangeReferee(); }
-    /** @rva 0x740DA0  public ModeChangeReferee get_ModeChangeReferee() { } */
+    /** @rva 0x746DA0  public ModeChangeReferee get_ModeChangeReferee() { } */
     get_ModeChangeReferee(): ModeChangeReferee { return this.modeChangeReferee; /* asm: mov rax, qword ptr [rcx + 0x98]; ret */ }
-    /** @rva 0x1518E90  public void .ctor() { } */
+    /** @rva 0x1548F30  public void .ctor() { } */
     ctor(): this {
         this.waveReferee = new WaveReferee().ctor();
         this.modeChangeReferee = new ModeChangeReferee().ctor(); // inlined in the game
         super.ctor();
         return this;
     }
-    /** @rva 0x1517860  public void SetupBattleStage(int questStageMstId, int repeatNum, IBattleUnitProvider unitProvider, int campUpDmg = 0, int campUpBreakPointDmg = 0, int victoryRound = 0) { } */
+    /** @rva 0x15477B0  public void SetupBattleStage(int questStageMstId, int repeatNum, IBattleUnitProvider unitProvider, int campUpDmg = 0, int campUpBreakPointDmg = 0, int victoryRound = 0) { } */
     SetupBattleStage(questStageMstId: int, repeatNum: int, unitProvider: IBattleUnitProvider, campUpDmg?: int /* = 0 */, campUpBreakPointDmg?: int /* = 0 */, victoryRound?: int /* = 0 */): void {
         campUpDmg ??= 0; campUpBreakPointDmg ??= 0; victoryRound ??= 0;
         this.elapsedTime = 0;
@@ -82,6 +82,7 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         const wave = this.waveReferee.mode === 1 ? this.waveReferee.currentWave : WaveReferee.NoneWaveValue;
         this.additionalEnemyReferee.Initialize(questStageMstId, wave, this.battleUnitBundle.enemyList);
         this.modeChangeReferee.Init(questStageMstId, this.waveReferee.currentWave, this.battleUnitBundle.enemyList);
+        this.ChangeMainTargetToCurrentModeChangeEnemy(); // 3.27.0 (inlined in the game)
         this.InitializeBattle();
         this.unitBrain.SetEnabledActiveEnemyUnitsStartConditionTimingAction(this.battleUnitBundle.enemyList, 1);
         if (this.waveReferee.mode === 1) this.unitBrain.SetEnabledActiveEnemyUnitsStartConditionTimingAction(this.battleUnitBundle.enemyList, 2);
@@ -93,7 +94,7 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         }
         this.BattlePhase = 0 as Phase;
     }
-    /** @rva 0x1516BF0 slot 9  public override void BattleEnd() { } */
+    /** @rva 0x1546A10 slot 9  public override void BattleEnd() { } */
     BattleEnd(): void {
         if (this.judgeResultReferee.result === ResultStatus.Winning && this.waveReferee.HasNextWave) {
             this.waveReferee.BeginTransition();
@@ -105,7 +106,7 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         this.ChangeBattlePhase(Phase.Finish);
         this.SyncGameSituation();
     }
-    /** @rva 0x1518190 slot 10  public override int TurnTransition() { } */
+    /** @rva 0x15481C0 slot 10  public override int TurnTransition() { } */
     TurnTransition(): int {
         const waveReferee = this.waveReferee;
         const currentWave = waveReferee.currentWave;
@@ -115,7 +116,7 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         this.turnActSystem.turnReferee.ShiftNextTurn(this.battleUnitBundle.activeList, this);
         return currentWave;
     }
-    /** @rva 0x15187E0 slot 20  protected virtual void WaveTransition() { } */
+    /** @rva 0x1548880 slot 20  protected virtual void WaveTransition() { } */
     WaveTransition(): void {
         PassiveSkill.RemoveByTeam(BattleUnit_TeamType.Enemy, this.battleUnitBundle.dic);
         this.battleUnitBundle.RemoveAllEnemyUnits();
@@ -132,6 +133,7 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         const alive = this.battleUnitBundle.enemyList.filter(x => !x.IsDead); // <>c.b__8_1
         this.turnActSystem.actReferee.SetRandomTarget(alive, this.battleUnitBundle.dic);
         this.modeChangeReferee.Init(this.waveReferee.questStageMstId, this.waveReferee.currentWave, this.battleUnitBundle.enemyList);
+        this.ChangeMainTargetToCurrentModeChangeEnemy(); // 3.27.0
         this.StoreCommand(new CommandSyncModeChange().ctor$ListModeChangeRefereeModeChangeInfo_int(this.modeChangeReferee.modeChangeInfoList, this.modeChangeReferee.currentModeChangeStep));
         this.unitBrain.SetEnabledActiveEnemyUnitsStartConditionTimingAction(this.battleUnitBundle.enemyList, 2);
         const registered = this.unitBrain.RegisterEnemyUnitsStartConditionTimingAction(this.battleUnitBundle.enemyList, this.turnActSystem.actReferee);
@@ -141,7 +143,7 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         this.StoreCommand(new CommandSyncLinkHp().ctor$LinkHpType_string_int_int(r.linkHpType, r.linkHpName, r.currentLinkHp, r.maxLinkHp));
         this.StoreCommand(new CommandBeginWave().ctor$int_int_ListBattleUnit_TurnActOrderUnitInfo(this.waveReferee.questStageMstId, this.waveReferee.currentWave, this.battleUnitBundle.enemyList, orderInfo));
     }
-    /** @rva 0x15183C0 slot 21  protected virtual void WaveTransitionForForceWinDebug() { } */
+    /** @rva 0x1548450 slot 21  protected virtual void WaveTransitionForForceWinDebug() { } */
     WaveTransitionForForceWinDebug(): void {
         PassiveSkill.RemoveByTeam(BattleUnit_TeamType.Enemy, this.battleUnitBundle.dic);
         this.battleUnitBundle.RemoveAllEnemyUnits();
@@ -158,11 +160,20 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         const alive = this.battleUnitBundle.enemyList.filter(x => !x.IsDead); // <>c.b__9_1
         this.turnActSystem.actReferee.SetRandomTarget(alive, this.battleUnitBundle.dic);
         this.modeChangeReferee.Init(this.waveReferee.questStageMstId, this.waveReferee.currentWave, this.battleUnitBundle.enemyList);
+        this.ChangeMainTargetToCurrentModeChangeEnemy(); // 3.27.0
         this.unitBrain.SetEnabledActiveEnemyUnitsStartConditionTimingAction(this.battleUnitBundle.enemyList, 2); // tail call (inlined in the decompile)
     }
-    /** @rva 0x1516E90 slot 17  protected override void CheckModeChange() { } */
+    /** @rva 0x1546CB0  public void ChangeMainTargetToCurrentModeChangeEnemy() { } */
+    ChangeMainTargetToCurrentModeChangeEnemy(): void {
+        // New in 3.27.0: the win-condition target follows the boss's current form (no mode change on the stage: unchanged).
+        const info = this.modeChangeReferee.GetCurrentModeChangeInfo();
+        const judge = this.judgeResultReferee;
+        if (info == null || judge == null) return;
+        if (judge instanceof QuestJudgeResultReferee) judge.ChangeMainTarget(info.QuestEnemyAppearanceMstId); // inlined in the game
+    }
+    /** @rva 0x1546D40 slot 17  protected override void CheckModeChange() { } */
     CheckModeChange(): void {
-        const result = this.modeChangeReferee.CanModeChange(this.battleUnitBundle.enemyList) as [boolean, BattleUnit, int]; // <>c__DisplayClass10_0
+        const result = this.modeChangeReferee.CanModeChange(this.battleUnitBundle.enemyList) as [boolean, BattleUnit, int]; // <>c__DisplayClass11_0
         const unit = result[1];
         const step = result[2];
         if (!result[0]) return;
@@ -174,7 +185,7 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         act.NextModeChangeStep = step;
         actReferee.AddAct$ActBase(act);
     }
-    /** @rva 0x1517070 slot 11  protected override CommandInitialize CreateCommandInitialize(BattleUnitInfo[] battleUnitInfoArray, TargetReferee targetReferee, SpReferee spReferee, GameSituationData gameSituationData) { } */
+    /** @rva 0x1546F20 slot 11  protected override CommandInitialize CreateCommandInitialize(BattleUnitInfo[] battleUnitInfoArray, TargetReferee targetReferee, SpReferee spReferee, GameSituationData gameSituationData) { } */
     CreateCommandInitialize(battleUnitInfoArray: BattleUnitInfo[], targetReferee: TargetReferee, spReferee: SpReferee, gameSituationData: GameSituationData): CommandInitialize {
         const command = new CommandInitialize().ctor$BattleUnitInfo_int_int_int_int_int_int_bool_GameSituationData(battleUnitInfoArray,
             targetReferee.allyAttackTargetId, targetReferee.allyFriendTargetId, targetReferee.enemyAttackTargetId, targetReferee.enemyFriendTargetId,
@@ -186,7 +197,7 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         command.SetModeChangeData(this.modeChangeReferee.modeChangeInfoList, this.modeChangeReferee.currentModeChangeStep);
         return command;
     }
-    /** @rva 0x1517220 slot 13  public override void Request(RequestBase request, bool dontFlushCommand = False, CancellationToken cancellationToken) { } */
+    /** @rva 0x15470D0 slot 13  public override void Request(RequestBase request, bool dontFlushCommand = False, CancellationToken cancellationToken) { } */
     Request(request: RequestBase, dontFlushCommand: boolean /* = False */, cancellationToken: any /* CancellationToken */): void {
         const type = request.RequestType;
         if (type === 3) {
@@ -209,7 +220,7 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
                 if (!(this instanceof SoloRaidGameDirector)) { super.Request(request, dontFlushCommand, cancellationToken); return; }
                 if (!this.soloRaidBuffReferee.CheckActive()) { super.Request(request, dontFlushCommand, cancellationToken); return; }
                 const noticeList = PassiveSkill.Triggering$6(this, 10 as ProcessTiming, null!, null!, null!, null!).GetNoticeList();
-                for (const unit of this.battleUnitBundle.activeList) unit.Refresh(); // <>c.b__12_0 (List.ForEach)
+                for (const unit of this.battleUnitBundle.activeList) unit.Refresh(); // <>c.b__13_0 (List.ForEach)
                 const situation = GameDirectorBase_GameSituationDataCreator.Create(this);
                 this.StoreCommand(new CommandSituationSync().ctor$GameSituationData_float(situation, this.elapsedTime));
                 const buffReferee = this.soloRaidBuffReferee;
@@ -223,11 +234,11 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         }
         super.Request(request, dontFlushCommand, cancellationToken);
     }
-    /** @rva 0x739170  private void OnForceWinDebugRequested() { } */
+    /** @rva 0x73F170  private void OnForceWinDebugRequested() { } */
     OnForceWinDebugRequested(): void { /* asm: ret 0 */ }
-    /** @rva 0x739170  protected void ResetForceWinDebugRequestFlag() { } */
+    /** @rva 0x73F170  protected void ResetForceWinDebugRequestFlag() { } */
     ResetForceWinDebugRequestFlag(): void { /* asm: ret 0 */ }
-    /** @rva 0x15176A0 slot 14  protected override void RunBattleToEnd(CancellationToken ct) { } */
+    /** @rva 0x15475F0 slot 14  protected override void RunBattleToEnd(CancellationToken ct) { } */
     RunBattleToEnd(ct: any /* CancellationToken */): void {
         if (this.waveReferee.mode === 0) {
             while (this.BattlePhase !== Phase.Finish) {
@@ -252,38 +263,38 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
             judge = this.judgeResultReferee;
         }
     }
-    /** @rva 0x1517200 slot 19  protected override void PrepareEndlessEnemySupply() { } */
+    /** @rva 0x15470B0 slot 19  protected override void PrepareEndlessEnemySupply() { } */
     PrepareEndlessEnemySupply(): void {
         this.targetReferee.CacheAttackTargetBeforeEndlessSupply(); // inlined in the game
     }
-    /** @rva 0x1518090  protected List<BattleUnit> TrySupplyEndlessEnemyUnits() { } */
+    /** @rva 0x15480C0  protected List<BattleUnit> TrySupplyEndlessEnemyUnits() { } */
     TrySupplyEndlessEnemyUnits(): List<BattleUnit> {
         const list = this.additionalEnemyReferee.CreateSuppliedEndlessEnemyUnitList(this.battleUnitBundle.enemyList);
         if (list == null) return list;
         if (!(list.length > 0)) return null!;
-        list.forEach(bindDelegate(this, this.$TrySupplyEndlessEnemyUnits$b__17_0));
+        list.forEach(bindDelegate(this, this.$TrySupplyEndlessEnemyUnits$b__18_0));
         return list;
     }
-    /** @rva 0x1517D40  private void SupplyEndlessEnemy(List<BattleUnit> suppliedEndlessEnemyUnitList) { } */
+    /** @rva 0x1547D70  private void SupplyEndlessEnemy(List<BattleUnit> suppliedEndlessEnemyUnitList) { } */
     SupplyEndlessEnemy(suppliedEndlessEnemyUnitList: List<BattleUnit>): void {
         this.ChangeAttackTargetAtSamePosition(this.targetReferee.attackTargetIdBeforeEndlessSupply, BattleUnit_TeamType.Ally); // inlined in the game
         this.CheckTargetUnit(BattleUnit_TeamType.Ally);
         this.CheckTargetUnit(BattleUnit_TeamType.Enemy);
-        const alive = this.battleUnitBundle.enemyList.filter(x => !x.IsDead); // <>c.b__18_0
+        const alive = this.battleUnitBundle.enemyList.filter(x => !x.IsDead); // <>c.b__19_0
         this.turnActSystem.actReferee.SetRandomTarget(alive, this.battleUnitBundle.dic);
         this.StoreCommand(new CommandAddEndlessEnemy().ctor$ListBattleUnit(suppliedEndlessEnemyUnitList));
         this.commandSender.Flush();
     }
-    /** @rva 0x1516D00  private void ChangeAttackTargetAtSamePosition(int attackTargetId, BattleUnit.TeamType targetTeam) { } */
+    /** @rva 0x1546B20  private void ChangeAttackTargetAtSamePosition(int attackTargetId, BattleUnit.TeamType targetTeam) { } */
     ChangeAttackTargetAtSamePosition(attackTargetId: int, targetTeam: BattleUnit_TeamType): void {
-        if (this.BattlePhase === Phase.Finish) return; // <>c__DisplayClass19_0
+        if (this.BattlePhase === Phase.Finish) return; // <>c__DisplayClass20_0
         const target = this.battleUnitBundle.dic.get(attackTargetId);
         if (target === undefined) return;
         if (this.battleUnitBundle.activeList.includes(target)) return;
         const unit = this.battleUnitBundle.activeList.find(u => u.Team !== targetTeam && u.PositionId === target.PositionId) ?? null; // b__0
         if (unit != null) this.ChangeTarget(targetTeam, TargetReferee_TargetType.Attack, unit.Id, true);
     }
-    /** @rva 0x15182C0  internal static bool <SetupBattleStage>g__TryGetQuestJudgeData|5_0(int stageMstId, out JudgeResultType judgeResultType, out int judgeResultValue) { } */
+    /** @rva 0x15482F0  internal static bool <SetupBattleStage>g__TryGetQuestJudgeData|5_0(int stageMstId, out JudgeResultType judgeResultType, out int judgeResultValue) { } */
     static $SetupBattleStage$g__TryGetQuestJudgeData_5_0(stageMstId: int, judgeResultType: Ref<JudgeResultType>, judgeResultValue: Ref<int>): boolean {
         judgeResultType.v = 0 as JudgeResultType;
         judgeResultValue.v = 0;
@@ -293,20 +304,20 @@ export abstract class SoloGameDirectorBase extends EnemyAppearanceGameDirectorBa
         judgeResultValue.v = stage.JudgeResultValue;
         return true;
     }
-    /** @rva 0x1507970  private void <TurnTransition>b__7_0(BattleUnit unit) { } */
+    /** @rva 0x15377A0  private void <TurnTransition>b__7_0(BattleUnit unit) { } */
     $TurnTransition$b__7_0(unit: BattleUnit): void {
         this.AddEnemyBattleUnit(unit, true, true); // same code as <OnBattleUnitDeath>b__5_0
     }
-    /** @rva 0x15183A0  private void <WaveTransition>b__8_0(BattleUnit unit) { } */
+    /** @rva 0x1548430  private void <WaveTransition>b__8_0(BattleUnit unit) { } */
     $WaveTransition$b__8_0(unit: BattleUnit): void {
         this.AddEnemyBattleUnit(unit, false, false);
     }
-    /** @rva 0x15183A0  private void <WaveTransitionForForceWinDebug>b__9_0(BattleUnit unit) { } */
+    /** @rva 0x1548430  private void <WaveTransitionForForceWinDebug>b__9_0(BattleUnit unit) { } */
     $WaveTransitionForForceWinDebug$b__9_0(unit: BattleUnit): void {
         this.AddEnemyBattleUnit(unit, false, false);
     }
-    /** @rva 0x1518380  private void <TrySupplyEndlessEnemyUnits>b__17_0(BattleUnit unit) { } */
-    $TrySupplyEndlessEnemyUnits$b__17_0(unit: BattleUnit): void {
+    /** @rva 0x1548410  private void <TrySupplyEndlessEnemyUnits>b__18_0(BattleUnit unit) { } */
+    $TrySupplyEndlessEnemyUnits$b__18_0(unit: BattleUnit): void {
         this.AddEnemyBattleUnit(unit, false, true);
     }
 }

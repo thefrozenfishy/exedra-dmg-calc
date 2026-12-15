@@ -15,13 +15,13 @@ export class CommandGveSyncHpDirection extends CommandBase {
     _ChainDataArray: GveChainData[] = null!;
     get HistoryDataArray(): GveHistoryData[] { return this.get_HistoryDataArray(); }
     get ChainDataArray(): GveChainData[] { return this.get_ChainDataArray(); }
-    /** @rva 0xDC7670 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xDF2210 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 15 as CommandType; /* asm: mov eax, 0xf; ret */ }
-    /** @rva 0x73CE90  public GveHistoryData[] get_HistoryDataArray() { } */
+    /** @rva 0x742E90  public GveHistoryData[] get_HistoryDataArray() { } */
     get_HistoryDataArray(): GveHistoryData[] { return this._HistoryDataArray; /* auto-property */ }
-    /** @rva 0x73F9E0  public GveChainData[] get_ChainDataArray() { } */
+    /** @rva 0x7459E0  public GveChainData[] get_ChainDataArray() { } */
     get_ChainDataArray(): GveChainData[] { return this._ChainDataArray; /* auto-property */ }
-    /** @rva 0x914220  public void .ctor(GveHistoryData[] historyDataArray, GveChainData[] chainDataArray) { } */
+    /** @rva 0x94E620  public void .ctor(GveHistoryData[] historyDataArray, GveChainData[] chainDataArray) { } */
     ctor$GveHistoryData_GveChainData(historyDataArray: GveHistoryData[], chainDataArray: GveChainData[]): this {
         this._HistoryDataArray = historyDataArray;
         this._ChainDataArray = chainDataArray;

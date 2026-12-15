@@ -15,17 +15,17 @@ export class ElementAimDamageRate {
     set Element(v: ElementType) { this.set_Element(v); }
     get DamageRate(): int { return this.get_DamageRate(); }
     set DamageRate(v: int) { this.set_DamageRate(v); }
-    /** @rva 0x73F4F0  public ElementType get_Element() { } */
+    /** @rva 0x7454F0  public ElementType get_Element() { } */
     get_Element(): ElementType { return this._Element; /* auto-property */ }
-    /** @rva 0x742D00  public void set_Element(ElementType value) { } */
+    /** @rva 0x748D00  public void set_Element(ElementType value) { } */
     set_Element(value: ElementType): void { this._Element = value; /* auto-property */ }
-    /** @rva 0x80C350  public int get_DamageRate() { } */
+    /** @rva 0x812350  public int get_DamageRate() { } */
     get_DamageRate(): int { return this._DamageRate; /* auto-property */ }
-    /** @rva 0x80C540  public void set_DamageRate(int value) { } */
+    /** @rva 0x812540  public void set_DamageRate(int value) { } */
     set_DamageRate(value: int): void { this._DamageRate = value; /* auto-property */ }
-    /** @rva 0x7395E0  public void .ctor() { } */
+    /** @rva 0x73F5E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x93ECA0  public void .ctor(ElementType element, int damageRate) { } */
+    /** @rva 0x9771D0  public void .ctor(ElementType element, int damageRate) { } */
     ctor$ElementType_int(element: ElementType, damageRate: int): this {
         this._Element = element;
         this._DamageRate = damageRate;

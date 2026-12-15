@@ -10,17 +10,17 @@ import { f32 } from "../../runtime";
 
 // ---- ReDriveBattleCore.UnitState.UpGivCurseDmgRatioUnitState  (TypeDefIndex 791, public class) ----
 export class UpGivCurseDmgRatioUnitState extends UpGiveSlipDamageRatioUnitStateBase {
-    /** @rva 0x173DF50  public void .ctor() { } */
+    /** @rva 0x1770470  public void .ctor() { } */
     ctor(): this {
         this._IconName = "";
         return this;
     }
-    /** @rva 0x162BC30  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x165D0B0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._UpdateableEffectValue = f32(info._EffectValue1);
         return this;
     }
-    /** @rva 0x1755F10 slot 31  public override bool IsTarget(UnitStateBase state) { } */
+    /** @rva 0x178A180 slot 31  public override bool IsTarget(UnitStateBase state) { } */
     IsTarget(state: UnitStateBase): boolean { return state instanceof CurseUnitStateBase; }
 }

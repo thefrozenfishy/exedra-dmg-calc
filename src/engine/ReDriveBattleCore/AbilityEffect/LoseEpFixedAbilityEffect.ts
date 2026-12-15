@@ -10,18 +10,18 @@ import { AbilityEffectBase_TargetSideType } from "./AbilityEffectBase";
 
 // ---- ReDriveBattleCore.AbilityEffect.LoseEpFixedAbilityEffect  (TypeDefIndex 1190, public class) ----
 export class LoseEpFixedAbilityEffect extends LoseEpAbilityEffectBase {
-    /** @rva 0x196A770  protected void .ctor() { } */
+    /** @rva 0x199F990  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x1973B20  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x19A8ED0  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._TargetSide = 1 as AbilityEffectBase_TargetSideType;
         this.effectValue = info._EffectValue1;
         return this;
     }
-    /** @rva 0x8AB220 slot 8  public override int GetLosePoint(BattleUnit targetUnit) { } */
+    /** @rva 0x8B1220 slot 8  public override int GetLosePoint(BattleUnit targetUnit) { } */
     GetLosePoint(targetUnit: BattleUnit): int { return this.effectValue; /* asm: mov eax, dword ptr [rcx + 0x64]; ret */ }
 }

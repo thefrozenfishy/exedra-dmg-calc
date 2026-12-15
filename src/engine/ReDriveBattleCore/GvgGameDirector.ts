@@ -10,14 +10,14 @@ import type { IBattleUnitProvider } from "./IBattleUnitProvider";
 
 // ---- ReDriveBattleCore.GvgGameDirector  (TypeDefIndex 409, public class) ----
 export class GvgGameDirector extends GameDirectorBase {
-    /** @rva 0xDC7350 slot 4  public override BattleType get_BattleType() { } */
+    /** @rva 0xDF1EF0 slot 4  public override BattleType get_BattleType() { } */
     get_BattleType(): BattleType { return 4 as BattleType; /* asm: mov eax, 4; ret */ }
-    /** @rva 0x150FB70  public void .ctor() { } */
+    /** @rva 0x153F9A0  public void .ctor() { } */
     ctor(): this {
         super.ctor(); // GameDirectorBase..ctor (tail call)
         return this;
     }
-    /** @rva 0x150FA00  public void SetupBattleStage(IBattleUnitProvider unitProvider) { } */
+    /** @rva 0x153F830  public void SetupBattleStage(IBattleUnitProvider unitProvider) { } */
     SetupBattleStage(unitProvider: IBattleUnitProvider): void {
         this.elapsedTime = 0;
         this.isForcedAutomatic = true;

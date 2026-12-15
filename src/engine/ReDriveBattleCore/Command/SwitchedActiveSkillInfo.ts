@@ -24,23 +24,23 @@ export class SwitchedActiveSkillInfo {
     set VisualEffectNo(v: int) { this.set_VisualEffectNo(v); }
     get VisualEffectElement(): TargetElementType { return this.get_VisualEffectElement(); }
     set VisualEffectElement(v: TargetElementType) { this.set_VisualEffectElement(v); }
-    /** @rva 0x73F4F0  public SkillType get_SkillType() { } */
+    /** @rva 0x7454F0  public SkillType get_SkillType() { } */
     get_SkillType(): SkillType { return this._SkillType; /* auto-property */ }
-    /** @rva 0x742D00  public void set_SkillType(SkillType value) { } */
+    /** @rva 0x748D00  public void set_SkillType(SkillType value) { } */
     set_SkillType(value: SkillType): void { this._SkillType = value; /* auto-property */ }
-    /** @rva 0x80C350  public int get_ActiveSkillMstId() { } */
+    /** @rva 0x812350  public int get_ActiveSkillMstId() { } */
     get_ActiveSkillMstId(): int { return this._ActiveSkillMstId; /* auto-property */ }
-    /** @rva 0x80C540  public void set_ActiveSkillMstId(int value) { } */
+    /** @rva 0x812540  public void set_ActiveSkillMstId(int value) { } */
     set_ActiveSkillMstId(value: int): void { this._ActiveSkillMstId = value; /* auto-property */ }
-    /** @rva 0x76C820  public int get_VisualEffectNo() { } */
+    /** @rva 0x772820  public int get_VisualEffectNo() { } */
     get_VisualEffectNo(): int { return this._VisualEffectNo; /* auto-property */ }
-    /** @rva 0x8AB240  public void set_VisualEffectNo(int value) { } */
+    /** @rva 0x8B1240  public void set_VisualEffectNo(int value) { } */
     set_VisualEffectNo(value: int): void { this._VisualEffectNo = value; /* auto-property */ }
-    /** @rva 0x802800  public TargetElementType get_VisualEffectElement() { } */
+    /** @rva 0x808800  public TargetElementType get_VisualEffectElement() { } */
     get_VisualEffectElement(): TargetElementType { return this._VisualEffectElement; /* auto-property */ }
-    /** @rva 0x802820  public void set_VisualEffectElement(TargetElementType value) { } */
+    /** @rva 0x808820  public void set_VisualEffectElement(TargetElementType value) { } */
     set_VisualEffectElement(value: TargetElementType): void { this._VisualEffectElement = value; /* auto-property */ }
-    /** @rva 0xC3B780  public void .ctor(SkillType skillType, int activeSkillMstId, int visualEffectNo, TargetElementType visualEffectElement) { } */
+    /** @rva 0xC7F8F0  public void .ctor(SkillType skillType, int activeSkillMstId, int visualEffectNo, TargetElementType visualEffectElement) { } */
     ctor$SkillType_int_int_TargetElementType(skillType: SkillType, activeSkillMstId: int, visualEffectNo: int, visualEffectElement: TargetElementType): this {
         this._SkillType = skillType;
         this._VisualEffectNo = visualEffectNo;

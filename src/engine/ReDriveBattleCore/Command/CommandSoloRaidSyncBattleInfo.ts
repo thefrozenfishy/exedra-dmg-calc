@@ -11,15 +11,15 @@ export class CommandSoloRaidSyncBattleInfo extends CommandBase {
     _BattleInfo: any /* BattleInfo */ = null!;
     get BattleInfo(): any /* BattleInfo */ { return this.get_BattleInfo(); }
     set BattleInfo(v: any /* BattleInfo */) { this.set_BattleInfo(v); }
-    /** @rva 0xECD6F0 slot 4  public override CommandType GetCommandType() { } */
+    /** @rva 0xEF84D0 slot 4  public override CommandType GetCommandType() { } */
     GetCommandType(): CommandType { return 28 as CommandType; /* asm: mov eax, 0x1c; ret */ }
-    /** @rva 0x73CE90  public BattleInfo get_BattleInfo() { } */
+    /** @rva 0x742E90  public BattleInfo get_BattleInfo() { } */
     get_BattleInfo(): any /* BattleInfo */ { return this._BattleInfo; /* auto-property */ }
-    /** @rva 0x73FAB0  public void set_BattleInfo(BattleInfo value) { } */
+    /** @rva 0x745AB0  public void set_BattleInfo(BattleInfo value) { } */
     set_BattleInfo(value: any /* BattleInfo */): void { this._BattleInfo = value; /* auto-property */ }
-    /** @rva 0x7395E0  public void .ctor() { } */
+    /** @rva 0x73F5E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x9C9F80  public void .ctor(BattleInfo battleInfo) { } */
+    /** @rva 0x9EA1A0  public void .ctor(BattleInfo battleInfo) { } */
     ctor$BattleInfo(battleInfo: any /* BattleInfo */): this {
         this._BattleInfo = battleInfo;
         return this;

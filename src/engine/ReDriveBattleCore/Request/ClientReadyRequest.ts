@@ -7,8 +7,8 @@ import type { RequestType } from "./RequestType";
 
 // ---- ReDriveBattleCore.Request.ClientReadyRequest  (TypeDefIndex 827, public sealed class) ----
 export class ClientReadyRequest extends RequestBase {
-    /** @rva 0xDF0240 slot 4  public override RequestType get_RequestType() { } */
+    /** @rva 0xE1A9B0 slot 4  public override RequestType get_RequestType() { } */
     get_RequestType(): RequestType { return 8 as RequestType; /* asm: mov eax, 8; ret */ }
-    /** @rva 0x7395E0  public void .ctor() { } */
+    /** @rva 0x73F5E0  public void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
 }

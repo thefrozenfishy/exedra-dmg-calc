@@ -26,19 +26,19 @@ export abstract class ActBase {
     get IsExecuted(): boolean { return this.get_IsExecuted(); }
     set IsExecuted(v: boolean) { this.set_IsExecuted(v); }
     get ShouldShow(): boolean { return this.get_ShouldShow(); }
-    /** @rva 0x763830 slot 4  public virtual int get_Priority() { } */
+    /** @rva 0x769830 slot 4  public virtual int get_Priority() { } */
     get_Priority(): int { return this._Priority; /* auto-property */ }
-    /** @rva 0x763840 slot 5  public virtual void set_Priority(int value) { } */
+    /** @rva 0x769840 slot 5  public virtual void set_Priority(int value) { } */
     set_Priority(value: int): void { this._Priority = value; /* auto-property */ }
-    /** @rva 0x7434E0  public bool get_IsExecuted() { } */
+    /** @rva 0x7494E0  public bool get_IsExecuted() { } */
     get_IsExecuted(): boolean { return this._IsExecuted; /* auto-property */ }
-    /** @rva 0x7434F0  public void set_IsExecuted(bool value) { } */
+    /** @rva 0x7494F0  public void set_IsExecuted(bool value) { } */
     set_IsExecuted(value: boolean): void { this._IsExecuted = value; /* auto-property */ }
-    /** @rva 0x778830 slot 6  public virtual bool get_ShouldShow() { } */
+    /** @rva 0x77E830 slot 6  public virtual bool get_ShouldShow() { } */
     get_ShouldShow(): boolean { return true; /* asm: mov al, 1; ret */ }
-    /** @rva 0x81AD40  public void SetIsExecuted() { } */
+    /** @rva 0x820D40  public void SetIsExecuted() { } */
     SetIsExecuted(): void { this._IsExecuted = true; /* asm: mov byte ptr [rcx + 0x28], 1; ret */ }
-    /** @rva 0x1964710  protected void .ctor() { } */
+    /** @rva 0x1999920  protected void .ctor() { } */
     ctor(): this {
         this._Priority = ActBase_Define.DefaultPriority;
         return this;
@@ -63,7 +63,7 @@ export class ActBase_Define {
     static StartTimingActPriority: int = 0;
     /** 0x1C public static readonly int CountdownAdditionalSkillActPriority */
     static CountdownAdditionalSkillActPriority: int = 0;
-    /** @rva 0x196F8F0  private static void .cctor() { } */
+    /** @rva 0x19A4BA0  private static void .cctor() { } */
     static cctor(): void {
         ActBase_Define.DefaultPriority = 0;
         ActBase_Define.TurnBeginPriority = 100;

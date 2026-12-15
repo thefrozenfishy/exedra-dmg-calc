@@ -15,21 +15,21 @@ import { AbilityEffectBase_TargetSideType } from "./AbilityEffectBase";
 export class GainCountPointAbilityEffect extends CountPointVariationAbilityEffectBase {
     /** 0x60 protected int gainPoint */
     gainPoint: int = 0;
-    /** @rva 0x196A770  protected void .ctor() { } */
+    /** @rva 0x199F990  protected void .ctor() { } */
     ctor(): this {
         super.ctor();
         return this;
     }
-    /** @rva 0x196CA60  public void .ctor(AbilityEffectInfo info) { } */
+    /** @rva 0x19A1D10  public void .ctor(AbilityEffectInfo info) { } */
     ctor$AbilityEffectInfo(info: AbilityEffectInfo): this {
         super.ctor$AbilityEffectInfo(info);
         this._TargetSide = 1 as AbilityEffectBase_TargetSideType;
         this.gainPoint = info._EffectValue1;
         return this;
     }
-    /** @rva 0x8AB200 slot 8  protected override int GetModifyCountPoint() { } */
+    /** @rva 0x8B1200 slot 8  protected override int GetModifyCountPoint() { } */
     GetModifyCountPoint(): int { return this.gainPoint; /* asm: mov eax, dword ptr [rcx + 0x60]; ret */ }
-    /** @rva 0x1971B20 slot 6  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, GameDirectorBase gameDirector) { } */
+    /** @rva 0x19A6EC0 slot 6  public override List<BattleUnit> GetAIFilteredTargets(BattleUnit userUnit, List<BattleUnit> targetUnitList, SkillType skillType, GameDirectorBase gameDirector) { } */
     GetAIFilteredTargets(userUnit: BattleUnit, targetUnitList: List<BattleUnit>, skillType: SkillType, gameDirector: GameDirectorBase): List<BattleUnit> {
         let list = targetUnitList.filter(x => !x.get_IsDead()); // <>c.b__4_0
         if (list.length > 0) list = list.filter(unit => { // <>c.b__4_1

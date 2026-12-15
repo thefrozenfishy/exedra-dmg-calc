@@ -7,13 +7,13 @@ import { SkillDecisionActBase } from "./SkillDecisionActBase";
 
 // ---- ReDriveBattleCore.Act.TurnUnitActBase  (TypeDefIndex 1105, public abstract class) ----
 export abstract class TurnUnitActBase extends SkillDecisionActBase {
-    /** @rva 0x778830 slot 7  public override bool get_IsCanInterrupt() { } */
+    /** @rva 0x77E830 slot 7  public override bool get_IsCanInterrupt() { } */
     get_IsCanInterrupt(): boolean { return true; /* asm: mov al, 1; ret */ }
-    /** @rva 0x1979680  public void SetDecisionContent(int decisionSkillMstId, int friendUnitId) { } */
+    /** @rva 0x19ACCB0  public void SetDecisionContent(int decisionSkillMstId, int friendUnitId) { } */
     SetDecisionContent(decisionSkillMstId: int, friendUnitId: int): void {
         this.skillMstId = decisionSkillMstId;
         this.targetFriendUnitId = friendUnitId;
     }
-    /** @rva 0x1964710  protected void .ctor() { } */
+    /** @rva 0x1999920  protected void .ctor() { } */
     ctor(): this { return super.ctor(); /* folded: ActBase..ctor */ }
 }

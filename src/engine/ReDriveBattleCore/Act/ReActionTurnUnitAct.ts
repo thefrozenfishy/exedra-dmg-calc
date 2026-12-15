@@ -6,6 +6,6 @@ import { TurnUnitActBase } from "./TurnUnitActBase";
 
 // ---- ReDriveBattleCore.Act.ReActionTurnUnitAct  (TypeDefIndex 1109, public class) ----
 export class ReActionTurnUnitAct extends TurnUnitActBase {
-    /** @rva 0x1964710  public void .ctor() { } */
+    /** @rva 0x1999920  public void .ctor() { } */
     ctor(): this { return super.ctor(); /* folded: ActBase..ctor */ }
 }

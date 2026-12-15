@@ -76,77 +76,77 @@ export class BattleParameter {
     set MaxBreakedDamageReceiveRate(v: int) { this.set_MaxBreakedDamageReceiveRate(v); }
     get BreakedDamageReceiveRateIncreaseRate(): int { return this.get_BreakedDamageReceiveRateIncreaseRate(); }
     set BreakedDamageReceiveRateIncreaseRate(v: int) { this.set_BreakedDamageReceiveRateIncreaseRate(v); }
-    /** @rva 0x73F4F0  public int get_ATK() { } */
+    /** @rva 0x7454F0  public int get_ATK() { } */
     get_ATK(): int { return this._ATK; /* auto-property */ }
-    /** @rva 0x742D00  public void set_ATK(int value) { } */
+    /** @rva 0x748D00  public void set_ATK(int value) { } */
     set_ATK(value: int): void { this._ATK = value; /* auto-property */ }
-    /** @rva 0x80C350  public int get_DEF() { } */
+    /** @rva 0x812350  public int get_DEF() { } */
     get_DEF(): int { return this._DEF; /* auto-property */ }
-    /** @rva 0x80C540  public void set_DEF(int value) { } */
+    /** @rva 0x812540  public void set_DEF(int value) { } */
     set_DEF(value: int): void { this._DEF = value; /* auto-property */ }
-    /** @rva 0x76C820  public int get_CTR() { } */
+    /** @rva 0x772820  public int get_CTR() { } */
     get_CTR(): int { return this._CTR; /* auto-property */ }
-    /** @rva 0x8AB240  public void set_CTR(int value) { } */
+    /** @rva 0x8B1240  public void set_CTR(int value) { } */
     set_CTR(value: int): void { this._CTR = value; /* auto-property */ }
-    /** @rva 0x802800  public int get_CTD() { } */
+    /** @rva 0x808800  public int get_CTD() { } */
     get_CTD(): int { return this._CTD; /* auto-property */ }
-    /** @rva 0x802820  public void set_CTD(int value) { } */
+    /** @rva 0x808820  public void set_CTD(int value) { } */
     set_CTD(value: int): void { this._CTD = value; /* auto-property */ }
-    /** @rva 0x767D70  public int get_HP() { } */
+    /** @rva 0x76DD70  public int get_HP() { } */
     get_HP(): int { return this._HP; /* auto-property */ }
-    /** @rva 0x8AB230  public void set_HP(int value) { } */
+    /** @rva 0x8B1230  public void set_HP(int value) { } */
     set_HP(value: int): void { this._HP = value; /* auto-property */ }
-    /** @rva 0x763830  public int get_Speed() { } */
+    /** @rva 0x769830  public int get_Speed() { } */
     get_Speed(): int { return this._Speed; /* auto-property */ }
-    /** @rva 0x763840  public void set_Speed(int value) { } */
+    /** @rva 0x769840  public void set_Speed(int value) { } */
     set_Speed(value: int): void { this._Speed = value; /* auto-property */ }
-    /** @rva 0x76C7A0  public int get_HealRate() { } */
+    /** @rva 0x7727A0  public int get_HealRate() { } */
     get_HealRate(): int { return this._HealRate; /* auto-property */ }
-    /** @rva 0x8AB250  public void set_HealRate(int value) { } */
+    /** @rva 0x8B1250  public void set_HealRate(int value) { } */
     set_HealRate(value: int): void { this._HealRate = value; /* auto-property */ }
-    /** @rva 0x867530  public int get_EffectHitRate() { } */
+    /** @rva 0x86D530  public int get_EffectHitRate() { } */
     get_EffectHitRate(): int { return this._EffectHitRate; /* auto-property */ }
-    /** @rva 0x8AB260  public void set_EffectHitRate(int value) { } */
+    /** @rva 0x8B1260  public void set_EffectHitRate(int value) { } */
     set_EffectHitRate(value: int): void { this._EffectHitRate = value; /* auto-property */ }
-    /** @rva 0x767D60  public int get_EffectParryRate() { } */
+    /** @rva 0x76DD60  public int get_EffectParryRate() { } */
     get_EffectParryRate(): int { return this._EffectParryRate; /* auto-property */ }
-    /** @rva 0x87D5A0  public void set_EffectParryRate(int value) { } */
+    /** @rva 0x8835A0  public void set_EffectParryRate(int value) { } */
     set_EffectParryRate(value: int): void { this._EffectParryRate = value; /* auto-property */ }
-    /** @rva 0x73F970  public ElementDamageRate[] get_ElementDamageRates() { } */
+    /** @rva 0x745970  public ElementDamageRate[] get_ElementDamageRates() { } */
     get_ElementDamageRates(): ElementDamageRate[] { return this._ElementDamageRates; /* auto-property */ }
-    /** @rva 0x73FA30  public void set_ElementDamageRates(ElementDamageRate[] value) { } */
+    /** @rva 0x745A30  public void set_ElementDamageRates(ElementDamageRate[] value) { } */
     set_ElementDamageRates(value: ElementDamageRate[]): void { this._ElementDamageRates = value; /* auto-property */ }
-    /** @rva 0x73F8E0  public ElementResistRate[] get_ElementResistRates() { } */
+    /** @rva 0x7458E0  public ElementResistRate[] get_ElementResistRates() { } */
     get_ElementResistRates(): ElementResistRate[] { return this._ElementResistRates; /* auto-property */ }
-    /** @rva 0x73FF20  public void set_ElementResistRates(ElementResistRate[] value) { } */
+    /** @rva 0x745F20  public void set_ElementResistRates(ElementResistRate[] value) { } */
     set_ElementResistRates(value: ElementResistRate[]): void { this._ElementResistRates = value; /* auto-property */ }
-    /** @rva 0x85D810  public int get_BreakPoint() { } */
+    /** @rva 0x863810  public int get_BreakPoint() { } */
     get_BreakPoint(): int { return this._BreakPoint; /* auto-property */ }
-    /** @rva 0x90AC50  public void set_BreakPoint(int value) { } */
+    /** @rva 0x9112C0  public void set_BreakPoint(int value) { } */
     set_BreakPoint(value: int): void { this._BreakPoint = value; /* auto-property */ }
-    /** @rva 0x884CD0  public int get_BreakPointRecoveryPerTurn() { } */
+    /** @rva 0x88ACD0  public int get_BreakPointRecoveryPerTurn() { } */
     get_BreakPointRecoveryPerTurn(): int { return this._BreakPointRecoveryPerTurn; /* auto-property */ }
-    /** @rva 0x90AB10  public void set_BreakPointRecoveryPerTurn(int value) { } */
+    /** @rva 0x911180  public void set_BreakPointRecoveryPerTurn(int value) { } */
     set_BreakPointRecoveryPerTurn(value: int): void { this._BreakPointRecoveryPerTurn = value; /* auto-property */ }
-    /** @rva 0x75D5F0  public int get_BreakTurnGaugeSlowRatio() { } */
+    /** @rva 0x7635F0  public int get_BreakTurnGaugeSlowRatio() { } */
     get_BreakTurnGaugeSlowRatio(): int { return this._BreakTurnGaugeSlowRatio; /* auto-property */ }
-    /** @rva 0x75D8B0  public void set_BreakTurnGaugeSlowRatio(int value) { } */
+    /** @rva 0x7638B0  public void set_BreakTurnGaugeSlowRatio(int value) { } */
     set_BreakTurnGaugeSlowRatio(value: int): void { this._BreakTurnGaugeSlowRatio = value; /* auto-property */ }
-    /** @rva 0x8AB210  public int get_InitialBreakedDamageReceiveRate() { } */
+    /** @rva 0x8B1210  public int get_InitialBreakedDamageReceiveRate() { } */
     get_InitialBreakedDamageReceiveRate(): int { return this._InitialBreakedDamageReceiveRate; /* auto-property */ }
-    /** @rva 0x8AB2E0  public void set_InitialBreakedDamageReceiveRate(int value) { } */
+    /** @rva 0x8B12E0  public void set_InitialBreakedDamageReceiveRate(int value) { } */
     set_InitialBreakedDamageReceiveRate(value: int): void { this._InitialBreakedDamageReceiveRate = value; /* auto-property */ }
-    /** @rva 0x740C40  public int get_MaxBreakedDamageReceiveRate() { } */
+    /** @rva 0x746C40  public int get_MaxBreakedDamageReceiveRate() { } */
     get_MaxBreakedDamageReceiveRate(): int { return this._MaxBreakedDamageReceiveRate; /* auto-property */ }
-    /** @rva 0x740DF0  public void set_MaxBreakedDamageReceiveRate(int value) { } */
+    /** @rva 0x746DF0  public void set_MaxBreakedDamageReceiveRate(int value) { } */
     set_MaxBreakedDamageReceiveRate(value: int): void { this._MaxBreakedDamageReceiveRate = value; /* auto-property */ }
-    /** @rva 0x75D4F0  public int get_BreakedDamageReceiveRateIncreaseRate() { } */
+    /** @rva 0x7634F0  public int get_BreakedDamageReceiveRateIncreaseRate() { } */
     get_BreakedDamageReceiveRateIncreaseRate(): int { return this._BreakedDamageReceiveRateIncreaseRate; /* auto-property */ }
-    /** @rva 0x75D7A0  public void set_BreakedDamageReceiveRateIncreaseRate(int value) { } */
+    /** @rva 0x7637A0  public void set_BreakedDamageReceiveRateIncreaseRate(int value) { } */
     set_BreakedDamageReceiveRateIncreaseRate(value: int): void { this._BreakedDamageReceiveRateIncreaseRate = value; /* auto-property */ }
-    /** @rva 0x7395E0  protected void .ctor() { } */
+    /** @rva 0x73F5E0  protected void .ctor() { } */
     ctor(): this { return this; /* asm: xor edx, edx; jmp 0x730170 */ }
-    /** @rva 0x13F0A30  public void .ctor(in int atk, in int def, in int ctr, in int ctd, in int hp, in int speed, in int healRate, in int effectHitRate, in int effectParryRate, in ElementDamageRate[] elementDamageRates, in ElementResistRate[] elementResistRates) { } */
+    /** @rva 0x1425B30  public void .ctor(in int atk, in int def, in int ctr, in int ctd, in int hp, in int speed, in int healRate, in int effectHitRate, in int effectParryRate, in ElementDamageRate[] elementDamageRates, in ElementResistRate[] elementResistRates) { } */
     ctor$int_int_int_int_int_int_int_int_int_ElementDamageRate_ElementResistRate(atk: int, def: int, ctr: int, ctd: int, hp: int, speed: int, healRate: int, effectHitRate: int, effectParryRate: int, elementDamageRates: ElementDamageRate[], elementResistRates: ElementResistRate[]): this {
         // asm 0x1381740 (Ghidra dropped the last stack argument)
         this._EffectParryRate = effectParryRate;

@@ -12,4 +12,6 @@ export interface UniqueStatePatternMstRecord {
     stateFlipName: string;
     /** 0x28 string */
     iconName: string;
+    /** 0x30 int */
+    iconPriority: int;
 }

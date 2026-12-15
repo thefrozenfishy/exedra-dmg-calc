@@ -398,6 +398,7 @@
 "201": "StyleParamUpTrainingTop",
 "210": "SelectionAbilityTrainingTop",
 "220": "CharacterHeartTop",
+"230": "StyleEnhanceRewardTop",
 "300": "MultiRaidTop",
 "310": "TowerTop",
 "311": "ByTowerQuestStageMstId",
@@ -458,7 +459,8 @@
 "11": "SelectionAbilityTraining",
 "12": "CharacterHeart",
 "13": "CollectionFirstView",
-"14": "Mission"
+"14": "Mission",
+"15": "StyleEnhanceReward"
 },
 "TabType": {
 "0": "None",
@@ -1002,6 +1004,9 @@
 "242": "StoryKazumiNightmareUnlockEffected",
 "243": "KazumiNormalUnLocked",
 "244": "KazumiNormalUnLockedEffected",
+"245": "SoranaNormalPart3UnLocked",
+"246": "SoranaNormalPart3UnLockedEffected",
+"249": "MultiRaidSubjugationExplanation",
 "300": "FinishTutorialWallBannerEffected",
 "301": "NamaeStoryEpisode02Unlocked",
 "302": "NamaeStoryEpisode02UnlockedEffected",
@@ -1058,10 +1063,12 @@
 "419": "LoginCheckForSoranaNormalPart2UnLocked",
 "420": "LoginCheckForStoryKazumiUnlock",
 "421": "LoginCheckForKazumiNormalUnLocked",
+"422": "LoginCheckForSoranaNormalPart3UnLocked",
 "490": "ConvertDollhouseCollectionCreatedTime",
 "491": "ConvertMainStoryTutorialUnlock",
 "492": "CharacterHeartObjectRewardChanges",
 "493": "ConvertSelectionAbilitySwapSystem",
+"494": "GrantStyleEnhanceReward",
 "495": "ConvertItemPeriodForMaintenance",
 "496": "ConvertGachaPtItemPeriod",
 "500": "UserExpStoredMessageByLevel100",
@@ -1224,14 +1231,22 @@
 "5": "Tutorial",
 "6": "Bonus",
 "8": "WishlistNormal",
-"9": "WishlistStepUp"
+"9": "WishlistStepUp",
+"10": "Encore"
 },
 "GachaDrawType": {
 "1": "Normal",
 "2": "StepUp",
 "3": "Tutorial",
 "5": "WishlistNormal",
-"6": "WishlistStepUp"
+"6": "WishlistStepUp",
+"7": "Encore"
+},
+"EncoreStatus": {
+"1": "NotStarted",
+"2": "InProgress",
+"3": "FinishedToday",
+"4": "Completed"
 },
 "BadgeType": {
 "0": "None",
@@ -1463,6 +1478,14 @@
 "LimitedType": {
 "0": "None",
 "1": "Limited"
+},
+"EnhanceRewardConditionType": {
+"0": "None",
+"1": "StyleLevel",
+"2": "StyleParamUp",
+"3": "SpecialAttackLevel",
+"4": "SelectionAbilityRarityS",
+"5": "SelectionAbilityRarityEx"
 },
 "EnemyType": {
 "0": "None",
