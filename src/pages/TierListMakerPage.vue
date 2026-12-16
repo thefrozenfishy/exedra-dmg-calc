@@ -131,8 +131,9 @@
                                     :class="{ dragging: draggedCharId === charId }" :draggable="!isReadonly"
                                     @dragstart="onChipDragStart(charId, row.id, $event)" @dragend="resetDragState"
                                     @touchstart="onChipTouchStart(charId, row.id, $event)"
-                                    @touchmove="onChipTouchMove($event)" @touchend="onChipTouchEnd($event)">
-                                    <img class="chip-img" :class="characterBorderClass(charById.get(charId))"
+                                    @touchmove="onChipTouchMove($event)" @touchend="onChipTouchEnd($event)"
+                                    @touchcancel="onChipTouchCancel" @contextmenu="onChipContextMenu">
+                                    <img class="chip-img" draggable="false" :class="characterBorderClass(charById.get(charId))"
                                         :src="`/exedra-dmg-calc/kioku_images/${charId}_thumbnail.png`"
                                         :alt="charById.get(charId)?.name" :title="charById.get(charId)?.name" />
                                     <button v-if="!isReadonly" class="chip-remove" title="Send back to pool"
@@ -180,8 +181,9 @@
                             :class="{ dragging: draggedCharId === ch.id }" draggable="true"
                             @dragstart="onChipDragStart(ch.id, null, $event)" @dragend="resetDragState"
                             @touchstart="onChipTouchStart(ch.id, null, $event)" @touchmove="onChipTouchMove($event)"
-                            @touchend="onChipTouchEnd($event)">
-                            <img class="chip-img" :class="characterBorderClass(ch)"
+                            @touchend="onChipTouchEnd($event)" @touchcancel="onChipTouchCancel"
+                            @contextmenu="onChipContextMenu">
+                            <img class="chip-img" draggable="false" :class="characterBorderClass(ch)"
                                 :src="`/exedra-dmg-calc/kioku_images/${ch.id}_thumbnail.png`" :alt="ch.name"
                                 :title="ch.name" />
                         </div>
@@ -848,6 +850,22 @@ function onChipTouchEnd(e: TouchEvent) {
     touchStartPos.value = null
 }
 
+function onChipTouchCancel() {
+    if (touchHoldTimer.value) {
+        clearTimeout(touchHoldTimer.value)
+        touchHoldTimer.value = null
+    }
+    if (isTouchDragging.value) resetDragState()
+    isTouchDragging.value = false
+    touchStartPos.value = null
+}
+
+// A long press on a chip is the touch drag gesture: keep the browser's own long-press menu
+// (save/share image, open in new tab) from opening over it. Read-only lists keep the menu.
+function onChipContextMenu(e: Event) {
+    if (!isReadonly.value) e.preventDefault()
+}
+
 onUnmounted(() => {
     if (touchHoldTimer.value) clearTimeout(touchHoldTimer.value)
     if (confirmDeleteTimeout) clearTimeout(confirmDeleteTimeout)
@@ -1287,6 +1305,13 @@ function retrySync() {
     position: relative;
     cursor: grab;
     touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.tier-chip .chip-img {
+    -webkit-user-drag: none;
 }
 
 .tier-chip.dragging {
