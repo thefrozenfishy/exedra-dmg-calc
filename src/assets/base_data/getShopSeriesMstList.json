@@ -1570,7 +1570,7 @@
     {
         "category": 3,
         "description": "",
-        "endTime": "2026-12-01T11:59:59+09:00",
+        "endTime": "2026-12-23T11:59:59+09:00",
         "isRecommendExcluded": true,
         "payId": 201135,
         "payType": 3,
@@ -1584,7 +1584,7 @@
     {
         "category": 3,
         "description": "",
-        "endTime": "2026-12-01T11:59:59+09:00",
+        "endTime": "2026-12-23T11:59:59+09:00",
         "isRecommendExcluded": false,
         "payId": 201131,
         "payType": 3,
@@ -1598,7 +1598,7 @@
     {
         "category": 3,
         "description": "",
-        "endTime": "2026-12-01T11:59:59+09:00",
+        "endTime": "2026-12-23T11:59:59+09:00",
         "isRecommendExcluded": true,
         "payId": 201134,
         "payType": 3,
@@ -1612,7 +1612,7 @@
     {
         "category": 3,
         "description": "",
-        "endTime": "2026-12-01T11:59:59+09:00",
+        "endTime": "2026-12-23T11:59:59+09:00",
         "isRecommendExcluded": true,
         "payId": 201136,
         "payType": 3,
@@ -1850,7 +1850,7 @@
     {
         "category": 3,
         "description": "",
-        "endTime": "2026-12-01T11:59:59+09:00",
+        "endTime": "2026-12-23T11:59:59+09:00",
         "isRecommendExcluded": false,
         "payId": 201115,
         "payType": 3,
@@ -1864,7 +1864,7 @@
     {
         "category": 3,
         "description": "",
-        "endTime": "2026-12-01T11:59:59+09:00",
+        "endTime": "2026-12-23T11:59:59+09:00",
         "isRecommendExcluded": false,
         "payId": 201110,
         "payType": 3,
