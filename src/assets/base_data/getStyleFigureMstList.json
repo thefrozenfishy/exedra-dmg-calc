@@ -862,5 +862,13 @@
         "sortOrder": 0,
         "styleFigureMstId": 115501,
         "voiceCueSheetName": "cv_115501_{0}"
+    },
+    {
+        "characterMstId": 1157,
+        "iconName": "115701",
+        "modelName": "chara_115701_battle_unit",
+        "sortOrder": 1,
+        "styleFigureMstId": 115701,
+        "voiceCueSheetName": "cv_115701_{0}"
     }
 ]

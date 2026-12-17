@@ -934,5 +934,41 @@
         "sortOrder": 1038,
         "startTime": "2026-12-15T12:00:00+09:00",
         "title": "Sorana Magica Chapter 3 Release Celebration Login Bonus"
+    },
+    {
+        "appealDescription": "and get <color=#ecd19c>Magia Exedraw Tickets</color>!",
+        "appealIconObjectId": 2100005,
+        "appealIconObjectReceiveType": 5,
+        "conditionDescription": "Log in",
+        "cycleType": 2,
+        "endTime": "2027-01-14T11:59:59+09:00",
+        "loginBonusMstId": 79,
+        "sortOrder": 1039,
+        "startTime": "2026-12-24T12:00:00+09:00",
+        "title": "Magia Exedraw Ticket Login Bonus"
+    },
+    {
+        "appealDescription": "to get <color=#ecd19c>Magica Stones</color>!",
+        "appealIconObjectId": 0,
+        "appealIconObjectReceiveType": 2,
+        "conditionDescription": "Based on Special Login Bonus Tickets, log in",
+        "cycleType": 6,
+        "endTime": "2027-02-28T11:59:59+09:00",
+        "loginBonusMstId": 80,
+        "sortOrder": 1041,
+        "startTime": "2027-01-15T12:00:00+09:00",
+        "title": "Magia Exedraw Special Login Bonus"
+    },
+    {
+        "appealDescription": "Get a <color=#ecd19c>total of 3,000 Magica Stones</color>!",
+        "appealIconObjectId": 0,
+        "appealIconObjectReceiveType": 2,
+        "conditionDescription": "Log in for <color=#ecd19c>10 days</color>",
+        "cycleType": 3,
+        "endTime": "2027-02-20T11:59:59+09:00",
+        "loginBonusMstId": 81,
+        "sortOrder": 500,
+        "startTime": "2026-12-29T20:00:00+09:00",
+        "title": "Welcome Back Login Bonus"
     }
 ]

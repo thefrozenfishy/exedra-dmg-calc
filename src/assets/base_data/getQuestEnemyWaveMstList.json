@@ -150,6 +150,206 @@
         "wave": 3
     },
     {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121010,
+        "questStageMstId": 1212101,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121020,
+        "questStageMstId": 1212102,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121030,
+        "questStageMstId": 1212103,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121040,
+        "questStageMstId": 1212104,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121050,
+        "questStageMstId": 1212105,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121060,
+        "questStageMstId": 1212106,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121070,
+        "questStageMstId": 1212107,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121080,
+        "questStageMstId": 1212108,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121090,
+        "questStageMstId": 1212109,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121100,
+        "questStageMstId": 1212110,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121110,
+        "questStageMstId": 1212111,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121120,
+        "questStageMstId": 1212112,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121130,
+        "questStageMstId": 1212113,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121140,
+        "questStageMstId": 1212114,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121150,
+        "questStageMstId": 1212115,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121160,
+        "questStageMstId": 1212116,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121170,
+        "questStageMstId": 1212117,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121180,
+        "questStageMstId": 1212118,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121190,
+        "questStageMstId": 1212119,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
+        "dioramaBackGroundMstId": 0,
+        "enemyTipsText": "",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 12121200,
+        "questStageMstId": 1212120,
+        "stagePrefabName": "",
+        "wave": 0
+    },
+    {
         "dioramaBackGroundMstId": 110313,
         "enemyTipsText": "",
         "linkHpName": "Witch Minions",

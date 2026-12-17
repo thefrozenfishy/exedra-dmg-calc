@@ -6078,5 +6078,53 @@
         "maxHp": 10098,
         "styleLevelUpMstId": 11550101300,
         "styleMstId": 11550101
+    },
+    {
+        "level": 120,
+        "maxAtk": 1260,
+        "maxDef": 2520,
+        "maxHp": 5729,
+        "styleLevelUpMstId": 11570101120,
+        "styleMstId": 11570101
+    },
+    {
+        "level": 140,
+        "maxAtk": 1400,
+        "maxDef": 2800,
+        "maxHp": 6154,
+        "styleLevelUpMstId": 11570101140,
+        "styleMstId": 11570101
+    },
+    {
+        "level": 160,
+        "maxAtk": 1540,
+        "maxDef": 3080,
+        "maxHp": 6578,
+        "styleLevelUpMstId": 11570101160,
+        "styleMstId": 11570101
+    },
+    {
+        "level": 180,
+        "maxAtk": 1680,
+        "maxDef": 3360,
+        "maxHp": 7003,
+        "styleLevelUpMstId": 11570101180,
+        "styleMstId": 11570101
+    },
+    {
+        "level": 200,
+        "maxAtk": 1820,
+        "maxDef": 3640,
+        "maxHp": 7427,
+        "styleLevelUpMstId": 11570101200,
+        "styleMstId": 11570101
+    },
+    {
+        "level": 300,
+        "maxAtk": 2520,
+        "maxDef": 5040,
+        "maxHp": 9549,
+        "styleLevelUpMstId": 11570101300,
+        "styleMstId": 11570101
     }
 ]

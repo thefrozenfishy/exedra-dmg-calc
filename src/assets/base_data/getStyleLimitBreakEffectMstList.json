@@ -1422,5 +1422,13 @@
         "targetType": 3,
         "value1": 8511101,
         "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "name": "",
+        "styleLimitBreakEffectMstId": 5110,
+        "targetType": 3,
+        "value1": 8511201,
+        "value2": 0
     }
 ]

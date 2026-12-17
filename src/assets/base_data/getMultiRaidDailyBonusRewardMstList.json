@@ -334,5 +334,82 @@
         "num": 10,
         "objectId": 232030,
         "objectReceiveType": 5
+    },
+    {
+        "groupId": 113,
+        "multiRaidDailyBonusRewardMstId": 11301,
+        "num": 2,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 113,
+        "multiRaidDailyBonusRewardMstId": 11302,
+        "num": 3,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 113,
+        "multiRaidDailyBonusRewardMstId": 11303,
+        "num": 1,
+        "objectId": 121022,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 113,
+        "multiRaidDailyBonusRewardMstId": 11304,
+        "num": 5,
+        "objectId": 232030,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 114,
+        "multiRaidDailyBonusRewardMstId": 11401,
+        "num": 1,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 114,
+        "multiRaidDailyBonusRewardMstId": 11402,
+        "num": 2,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 114,
+        "multiRaidDailyBonusRewardMstId": 11403,
+        "num": 1,
+        "objectId": 121022,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 114,
+        "multiRaidDailyBonusRewardMstId": 11404,
+        "num": 5,
+        "objectId": 232030,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 115,
+        "multiRaidDailyBonusRewardMstId": 11501,
+        "num": 1,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 115,
+        "multiRaidDailyBonusRewardMstId": 11502,
+        "num": 1,
+        "objectId": 121022,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 115,
+        "multiRaidDailyBonusRewardMstId": 11503,
+        "num": 5,
+        "objectId": 232030,
+        "objectReceiveType": 5
     }
 ]

@@ -1018,5 +1018,20 @@
         "teamId2": 0,
         "weakPoint": "0",
         "weapon": "0"
+    },
+    {
+        "age": "0",
+        "characterMstId": 1157,
+        "characterVoice": "May Tachibana",
+        "description": "A Magical Girl of Mars.<br>She was admitted young to the renowned Olympus Institute of Technology, where she pursues a doctorate.<br>With many interests, she enjoys things like cooking, painting, and figure-making, in addition to engineering.<br>An admitted dopamine addict, her curiosity and adrenaline constantly send her chasing thrills.<br>But many often see her as a nuisance because she puts her own interests above all else.",
+        "gift": "0",
+        "regionId": 1,
+        "schoolName": "Olympus Institute of Technology Graduate School",
+        "seriesId": 11,
+        "sortOrder": 0,
+        "teamId1": 0,
+        "teamId2": 0,
+        "weakPoint": "0",
+        "weapon": "0"
     }
 ]

@@ -209,6 +209,17 @@
         "towerThemeMstId": 0
     },
     {
+        "bannerImageName": "",
+        "endTime": "2027-01-19T11:59:59+09:00",
+        "eventType": 1,
+        "playableMaxFloor": 130,
+        "reprintNum": 20261220,
+        "startTime": "2026-12-21T12:00:00+09:00",
+        "themeImageName": "permanent",
+        "towerMstId": 20,
+        "towerThemeMstId": 0
+    },
+    {
         "bannerImageName": "theme_0001",
         "endTime": "2026-09-30T11:59:59+09:00",
         "eventType": 3,

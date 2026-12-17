@@ -18816,6 +18816,14 @@
         "description": "敵軍にXレナ専用デバフ人数が1以上"
     },
     {
+        "battleConditionMstId": 2374,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 1,
+        "compareValue": "42",
+        "description": "自分にアキナ専用バフが付与されているとき"
+    },
+    {
         "battleConditionMstId": 2375,
         "compareContent": 208,
         "compareOperator": 4,
@@ -18830,5 +18838,93 @@
         "compareTarget": 5,
         "compareValue": "1",
         "description": "一度の攻撃で自軍に1体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstId": 2381,
+        "compareContent": 14,
+        "compareOperator": 1,
+        "compareTarget": 1,
+        "compareValue": "1157",
+        "description": "自分のキャラクターが「アキナ」"
+    },
+    {
+        "battleConditionMstId": 2382,
+        "compareContent": 303,
+        "compareOperator": 4,
+        "compareTarget": 5,
+        "compareValue": "2",
+        "description": "一度の攻撃で自軍に2体以上クリティカルダメージが発生したとき"
+    },
+    {
+        "battleConditionMstId": 2383,
+        "compareContent": 27,
+        "compareOperator": 1,
+        "compareTarget": 1,
+        "compareValue": "42,15",
+        "description": "アキナ専用バフの累積数15"
+    },
+    {
+        "battleConditionMstId": 2402,
+        "compareContent": 304,
+        "compareOperator": 4,
+        "compareTarget": 6,
+        "compareValue": "2000",
+        "description": "敵軍に2000以上のダメージを与えた"
+    },
+    {
+        "battleConditionMstId": 2403,
+        "compareContent": 304,
+        "compareOperator": 4,
+        "compareTarget": 6,
+        "compareValue": "5000",
+        "description": "敵軍に5000以上のダメージを与えた"
+    },
+    {
+        "battleConditionMstId": 2405,
+        "compareContent": 20,
+        "compareOperator": 1,
+        "compareTarget": 8,
+        "compareValue": "Healer",
+        "description": "対象がヒーラーのとき"
+    },
+    {
+        "battleConditionMstId": 2406,
+        "compareContent": 20,
+        "compareOperator": 1,
+        "compareTarget": 8,
+        "compareValue": "Attacker",
+        "description": "対象がアタッカーのとき"
+    },
+    {
+        "battleConditionMstId": 2407,
+        "compareContent": 20,
+        "compareOperator": 1,
+        "compareTarget": 8,
+        "compareValue": "Breaker",
+        "description": "対象がブレイカーのとき"
+    },
+    {
+        "battleConditionMstId": 2408,
+        "compareContent": 20,
+        "compareOperator": 1,
+        "compareTarget": 8,
+        "compareValue": "Defender",
+        "description": "対象がディフェンダーのとき"
+    },
+    {
+        "battleConditionMstId": 2409,
+        "compareContent": 17,
+        "compareOperator": 4,
+        "compareTarget": 1,
+        "compareValue": "17",
+        "description": "トークンが17以上のとき"
+    },
+    {
+        "battleConditionMstId": 2410,
+        "compareContent": 17,
+        "compareOperator": 5,
+        "compareTarget": 1,
+        "compareValue": "17",
+        "description": "トークンが17未満のとき"
     }
 ]

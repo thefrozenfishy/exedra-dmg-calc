@@ -4573,5 +4573,20 @@
         "targetType": 2,
         "value1": 1150085,
         "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "description": "Decreases all allies' all-target DMG taken from enemies by 10%.<br>Increases all allies' DMG dealt by 15%.",
+        "name": "A Little Detour Never Hurt Anybody",
+        "rarity": 4,
+        "resourceIconName": "battle_icon_selection_ability_ex",
+        "selectionAbilityEffectId": 171,
+        "selectionAbilityMstId": 7086,
+        "selectionAbilityType": 1,
+        "sortOrder": 0,
+        "styleMstId": 11570101,
+        "targetType": 2,
+        "value1": 1150087,
+        "value2": 0
     }
 ]

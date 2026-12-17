@@ -1,1 +1,162 @@
-[]
+[
+    {
+        "conditionType": 1,
+        "conditionValue": 25,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 1
+    },
+    {
+        "conditionType": 1,
+        "conditionValue": 50,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 2
+    },
+    {
+        "conditionType": 1,
+        "conditionValue": 75,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 3
+    },
+    {
+        "conditionType": 1,
+        "conditionValue": 100,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 4
+    },
+    {
+        "conditionType": 1,
+        "conditionValue": 120,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 5
+    },
+    {
+        "conditionType": 1,
+        "conditionValue": 140,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 6
+    },
+    {
+        "conditionType": 1,
+        "conditionValue": 160,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 7
+    },
+    {
+        "conditionType": 2,
+        "conditionValue": 30,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 8
+    },
+    {
+        "conditionType": 2,
+        "conditionValue": 60,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 9
+    },
+    {
+        "conditionType": 2,
+        "conditionValue": 90,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 10
+    },
+    {
+        "conditionType": 2,
+        "conditionValue": 110,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 11
+    },
+    {
+        "conditionType": 2,
+        "conditionValue": 120,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 12
+    },
+    {
+        "conditionType": 2,
+        "conditionValue": 130,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 13
+    },
+    {
+        "conditionType": 3,
+        "conditionValue": 2,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 14
+    },
+    {
+        "conditionType": 3,
+        "conditionValue": 3,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 15
+    },
+    {
+        "conditionType": 3,
+        "conditionValue": 4,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 16
+    },
+    {
+        "conditionType": 4,
+        "conditionValue": 1,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 17
+    },
+    {
+        "conditionType": 4,
+        "conditionValue": 2,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 18
+    },
+    {
+        "conditionType": 4,
+        "conditionValue": 3,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 19
+    },
+    {
+        "conditionType": 5,
+        "conditionValue": 1,
+        "num": 5,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "styleEnhanceRewardMstId": 20
+    }
+]

@@ -1,1 +1,35 @@
-[]
+[
+    {
+        "achievementRewardGroupId": 1,
+        "autoBonusStartDay": 3,
+        "bannerImageName": "603020",
+        "bonusRateGroupId": 1,
+        "eventGroupId": 1,
+        "multiRaidSubjugationMstId": 101,
+        "pointGroupId": 1,
+        "receiveEndTime": "2027-01-07T11:59:59+09:00",
+        "targetPoint": 18000000
+    },
+    {
+        "achievementRewardGroupId": 2,
+        "autoBonusStartDay": 3,
+        "bannerImageName": "600004",
+        "bonusRateGroupId": 2,
+        "eventGroupId": 1,
+        "multiRaidSubjugationMstId": 201,
+        "pointGroupId": 2,
+        "receiveEndTime": "2027-01-07T11:59:59+09:00",
+        "targetPoint": 20000000
+    },
+    {
+        "achievementRewardGroupId": 3,
+        "autoBonusStartDay": 3,
+        "bannerImageName": "618011",
+        "bonusRateGroupId": 3,
+        "eventGroupId": 1,
+        "multiRaidSubjugationMstId": 301,
+        "pointGroupId": 3,
+        "receiveEndTime": "2027-01-07T11:59:59+09:00",
+        "targetPoint": 25000000
+    }
+]

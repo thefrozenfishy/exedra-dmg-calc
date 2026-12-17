@@ -50,5 +50,18 @@
         "rewardReceivableStartTime": "2026-10-16T12:00:00+09:00",
         "startTime": "2026-09-10T12:00:00+09:00",
         "ticketItemMstId": 2100004
+    },
+    {
+        "backgroundImagePath": "1",
+        "endTime": "2027-01-21T11:59:59+09:00",
+        "iconImagePath": "1",
+        "lotteryMstId": 5,
+        "lotteryNumberUpperLimit": 9999999999,
+        "lotteryReceivableEndTime": "2027-01-14T11:59:59+09:00",
+        "lotteryType": 0,
+        "name": "Magia Exedraw",
+        "rewardReceivableStartTime": "2027-01-15T12:00:00+09:00",
+        "startTime": "2026-12-24T12:00:00+09:00",
+        "ticketItemMstId": 2100005
     }
 ]

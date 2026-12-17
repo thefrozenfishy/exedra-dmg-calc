@@ -1178,5 +1178,15 @@
         "advTitleMstId": 241,
         "isViewCollection": true,
         "title": "Taking Five on Phobos"
+    },
+    {
+        "advTitleMstId": 242,
+        "isViewCollection": true,
+        "title": "Our Little Trip to Mars"
+    },
+    {
+        "advTitleMstId": 243,
+        "isViewCollection": true,
+        "title": "Team AAA Back Again?!"
     }
 ]

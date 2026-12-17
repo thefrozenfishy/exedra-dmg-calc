@@ -1438,5 +1438,20 @@
         "styleLive2dCostumeGroupMstId": 1155031,
         "styleLive2dCostumeMstId": 115503,
         "styleMstId": 11550101
+    },
+    {
+        "styleLive2dCostumeGroupMstId": 1157011,
+        "styleLive2dCostumeMstId": 115701,
+        "styleMstId": 11570101
+    },
+    {
+        "styleLive2dCostumeGroupMstId": 1157021,
+        "styleLive2dCostumeMstId": 115702,
+        "styleMstId": 11570101
+    },
+    {
+        "styleLive2dCostumeGroupMstId": 1157031,
+        "styleLive2dCostumeMstId": 115703,
+        "styleMstId": 11570101
     }
 ]

@@ -4338,5 +4338,40 @@
         "styleLimitBreakEffectMstId2": 1002,
         "styleLimitBreakMstId": 1155010105,
         "styleMstId": 11550101
+    },
+    {
+        "limitBreakCount": 1,
+        "styleLimitBreakEffectMstId1": 1001,
+        "styleLimitBreakEffectMstId2": 5011,
+        "styleLimitBreakMstId": 1157010101,
+        "styleMstId": 11570101
+    },
+    {
+        "limitBreakCount": 2,
+        "styleLimitBreakEffectMstId1": 1001,
+        "styleLimitBreakEffectMstId2": 5110,
+        "styleLimitBreakMstId": 1157010102,
+        "styleMstId": 11570101
+    },
+    {
+        "limitBreakCount": 3,
+        "styleLimitBreakEffectMstId1": 1001,
+        "styleLimitBreakEffectMstId2": 1002,
+        "styleLimitBreakMstId": 1157010103,
+        "styleMstId": 11570101
+    },
+    {
+        "limitBreakCount": 4,
+        "styleLimitBreakEffectMstId1": 1001,
+        "styleLimitBreakEffectMstId2": 5012,
+        "styleLimitBreakMstId": 1157010104,
+        "styleMstId": 11570101
+    },
+    {
+        "limitBreakCount": 5,
+        "styleLimitBreakEffectMstId1": 1001,
+        "styleLimitBreakEffectMstId2": 1002,
+        "styleLimitBreakMstId": 1157010105,
+        "styleMstId": 11570101
     }
 ]

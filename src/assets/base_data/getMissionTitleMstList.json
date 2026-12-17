@@ -70,6 +70,36 @@
         "title": "Link Raid Season Missions"
     },
     {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 1035,
+        "prevMissionTitleMstId": 0,
+        "priority": 1,
+        "title": "Link Raid Season Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 1036,
+        "prevMissionTitleMstId": 0,
+        "priority": 1,
+        "title": "Link Raid Season Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 1037,
+        "prevMissionTitleMstId": 0,
+        "priority": 1,
+        "title": "Link Raid Season Missions"
+    },
+    {
         "completeAppealDescription": "Obtain 5★ Kioku [Aqua Tempest] Sorana Nagiboshi: x1",
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": true,
@@ -398,5 +428,35 @@
         "prevMissionTitleMstId": 0,
         "priority": 114,
         "title": "Christmas Market Mayhem Event Memorial Medal Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5186,
+        "prevMissionTitleMstId": 0,
+        "priority": 115,
+        "title": "Our Little Trip to Mars Event Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5187,
+        "prevMissionTitleMstId": 0,
+        "priority": 116,
+        "title": "Our Little Trip to Mars Event Memorial Medal Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5188,
+        "prevMissionTitleMstId": 0,
+        "priority": 1,
+        "title": "Welcome Back Missions"
     }
 ]
