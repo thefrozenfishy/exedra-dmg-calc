@@ -7296,6 +7296,54 @@
         "limitBreakCount": 5
     },
     {
+        "atk": 23,
+        "cardLimitBreakMstId": 42001150,
+        "cardMstId": 4200115,
+        "def": 104,
+        "hp": 155,
+        "limitBreakCount": 0
+    },
+    {
+        "atk": 35,
+        "cardLimitBreakMstId": 42001151,
+        "cardMstId": 4200115,
+        "def": 159,
+        "hp": 235,
+        "limitBreakCount": 1
+    },
+    {
+        "atk": 48,
+        "cardLimitBreakMstId": 42001152,
+        "cardMstId": 4200115,
+        "def": 213,
+        "hp": 316,
+        "limitBreakCount": 2
+    },
+    {
+        "atk": 60,
+        "cardLimitBreakMstId": 42001153,
+        "cardMstId": 4200115,
+        "def": 268,
+        "hp": 397,
+        "limitBreakCount": 3
+    },
+    {
+        "atk": 72,
+        "cardLimitBreakMstId": 42001154,
+        "cardMstId": 4200115,
+        "def": 322,
+        "hp": 478,
+        "limitBreakCount": 4
+    },
+    {
+        "atk": 84,
+        "cardLimitBreakMstId": 42001155,
+        "cardMstId": 4200115,
+        "def": 376,
+        "hp": 558,
+        "limitBreakCount": 5
+    },
+    {
         "atk": 24,
         "cardLimitBreakMstId": 43000010,
         "cardMstId": 4300001,
@@ -10221,6 +10269,54 @@
         "cardMstId": 4300061,
         "def": 136,
         "hp": 367,
+        "limitBreakCount": 5
+    },
+    {
+        "atk": 31,
+        "cardLimitBreakMstId": 43000630,
+        "cardMstId": 4300063,
+        "def": 28,
+        "hp": 107,
+        "limitBreakCount": 0
+    },
+    {
+        "atk": 50,
+        "cardLimitBreakMstId": 43000631,
+        "cardMstId": 4300063,
+        "def": 45,
+        "hp": 172,
+        "limitBreakCount": 1
+    },
+    {
+        "atk": 69,
+        "cardLimitBreakMstId": 43000632,
+        "cardMstId": 4300063,
+        "def": 63,
+        "hp": 237,
+        "limitBreakCount": 2
+    },
+    {
+        "atk": 89,
+        "cardLimitBreakMstId": 43000633,
+        "cardMstId": 4300063,
+        "def": 81,
+        "hp": 302,
+        "limitBreakCount": 3
+    },
+    {
+        "atk": 108,
+        "cardLimitBreakMstId": 43000634,
+        "cardMstId": 4300063,
+        "def": 98,
+        "hp": 367,
+        "limitBreakCount": 4
+    },
+    {
+        "atk": 127,
+        "cardLimitBreakMstId": 43000635,
+        "cardMstId": 4300063,
+        "def": 116,
+        "hp": 433,
         "limitBreakCount": 5
     },
     {

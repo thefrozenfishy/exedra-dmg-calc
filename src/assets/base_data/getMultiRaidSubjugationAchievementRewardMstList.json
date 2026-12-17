@@ -1,1 +1,242 @@
-[]
+[
+    {
+        "achievementRate": 100,
+        "groupId": 1,
+        "multiRaidSubjugationAchievementRewardMstId": 101,
+        "num": 10,
+        "objectId": 232030,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 200,
+        "groupId": 1,
+        "multiRaidSubjugationAchievementRewardMstId": 102,
+        "num": 50,
+        "objectId": 282001,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 300,
+        "groupId": 1,
+        "multiRaidSubjugationAchievementRewardMstId": 103,
+        "num": 10,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 400,
+        "groupId": 1,
+        "multiRaidSubjugationAchievementRewardMstId": 104,
+        "num": 2000000,
+        "objectId": 0,
+        "objectReceiveType": 11
+    },
+    {
+        "achievementRate": 500,
+        "groupId": 1,
+        "multiRaidSubjugationAchievementRewardMstId": 105,
+        "num": 1000,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "achievementRate": 600,
+        "groupId": 1,
+        "multiRaidSubjugationAchievementRewardMstId": 106,
+        "num": 10,
+        "objectId": 263001,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 700,
+        "groupId": 1,
+        "multiRaidSubjugationAchievementRewardMstId": 107,
+        "num": 20,
+        "objectId": 123003,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 800,
+        "groupId": 1,
+        "multiRaidSubjugationAchievementRewardMstId": 108,
+        "num": 20,
+        "objectId": 113002,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 900,
+        "groupId": 1,
+        "multiRaidSubjugationAchievementRewardMstId": 109,
+        "num": 10,
+        "objectId": 121022,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 999,
+        "groupId": 1,
+        "multiRaidSubjugationAchievementRewardMstId": 110,
+        "num": 5,
+        "objectId": 181003,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 100,
+        "groupId": 2,
+        "multiRaidSubjugationAchievementRewardMstId": 201,
+        "num": 10,
+        "objectId": 232030,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 200,
+        "groupId": 2,
+        "multiRaidSubjugationAchievementRewardMstId": 202,
+        "num": 50,
+        "objectId": 282001,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 300,
+        "groupId": 2,
+        "multiRaidSubjugationAchievementRewardMstId": 203,
+        "num": 10,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 400,
+        "groupId": 2,
+        "multiRaidSubjugationAchievementRewardMstId": 204,
+        "num": 2000000,
+        "objectId": 0,
+        "objectReceiveType": 11
+    },
+    {
+        "achievementRate": 500,
+        "groupId": 2,
+        "multiRaidSubjugationAchievementRewardMstId": 205,
+        "num": 1000,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "achievementRate": 600,
+        "groupId": 2,
+        "multiRaidSubjugationAchievementRewardMstId": 206,
+        "num": 10,
+        "objectId": 263001,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 700,
+        "groupId": 2,
+        "multiRaidSubjugationAchievementRewardMstId": 207,
+        "num": 20,
+        "objectId": 123003,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 800,
+        "groupId": 2,
+        "multiRaidSubjugationAchievementRewardMstId": 208,
+        "num": 20,
+        "objectId": 113002,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 900,
+        "groupId": 2,
+        "multiRaidSubjugationAchievementRewardMstId": 209,
+        "num": 10,
+        "objectId": 121022,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 999,
+        "groupId": 2,
+        "multiRaidSubjugationAchievementRewardMstId": 210,
+        "num": 5,
+        "objectId": 181003,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 100,
+        "groupId": 3,
+        "multiRaidSubjugationAchievementRewardMstId": 301,
+        "num": 10,
+        "objectId": 232030,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 200,
+        "groupId": 3,
+        "multiRaidSubjugationAchievementRewardMstId": 302,
+        "num": 50,
+        "objectId": 282001,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 300,
+        "groupId": 3,
+        "multiRaidSubjugationAchievementRewardMstId": 303,
+        "num": 10,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 400,
+        "groupId": 3,
+        "multiRaidSubjugationAchievementRewardMstId": 304,
+        "num": 2000000,
+        "objectId": 0,
+        "objectReceiveType": 11
+    },
+    {
+        "achievementRate": 500,
+        "groupId": 3,
+        "multiRaidSubjugationAchievementRewardMstId": 305,
+        "num": 1000,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "achievementRate": 600,
+        "groupId": 3,
+        "multiRaidSubjugationAchievementRewardMstId": 306,
+        "num": 10,
+        "objectId": 263001,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 700,
+        "groupId": 3,
+        "multiRaidSubjugationAchievementRewardMstId": 307,
+        "num": 20,
+        "objectId": 123003,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 800,
+        "groupId": 3,
+        "multiRaidSubjugationAchievementRewardMstId": 308,
+        "num": 20,
+        "objectId": 113002,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 900,
+        "groupId": 3,
+        "multiRaidSubjugationAchievementRewardMstId": 309,
+        "num": 10,
+        "objectId": 121022,
+        "objectReceiveType": 5
+    },
+    {
+        "achievementRate": 999,
+        "groupId": 3,
+        "multiRaidSubjugationAchievementRewardMstId": 310,
+        "num": 5,
+        "objectId": 181003,
+        "objectReceiveType": 5
+    }
+]

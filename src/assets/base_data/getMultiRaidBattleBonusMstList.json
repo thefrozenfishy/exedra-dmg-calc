@@ -1,5 +1,80 @@
 [
     {
+        "groupId": 14,
+        "multiRaidBattleBonusMstId": 1406,
+        "passiveSkillMstId": 1050
+    },
+    {
+        "groupId": 14,
+        "multiRaidBattleBonusMstId": 1405,
+        "passiveSkillMstId": 1049
+    },
+    {
+        "groupId": 14,
+        "multiRaidBattleBonusMstId": 1404,
+        "passiveSkillMstId": 1048
+    },
+    {
+        "groupId": 14,
+        "multiRaidBattleBonusMstId": 1403,
+        "passiveSkillMstId": 1047
+    },
+    {
+        "groupId": 14,
+        "multiRaidBattleBonusMstId": 1402,
+        "passiveSkillMstId": 1021
+    },
+    {
+        "groupId": 14,
+        "multiRaidBattleBonusMstId": 1401,
+        "passiveSkillMstId": 1019
+    },
+    {
+        "groupId": 13,
+        "multiRaidBattleBonusMstId": 1305,
+        "passiveSkillMstId": 1051
+    },
+    {
+        "groupId": 13,
+        "multiRaidBattleBonusMstId": 1304,
+        "passiveSkillMstId": 1048
+    },
+    {
+        "groupId": 13,
+        "multiRaidBattleBonusMstId": 1303,
+        "passiveSkillMstId": 1047
+    },
+    {
+        "groupId": 13,
+        "multiRaidBattleBonusMstId": 1302,
+        "passiveSkillMstId": 1020
+    },
+    {
+        "groupId": 13,
+        "multiRaidBattleBonusMstId": 1301,
+        "passiveSkillMstId": 1017
+    },
+    {
+        "groupId": 12,
+        "multiRaidBattleBonusMstId": 1204,
+        "passiveSkillMstId": 1048
+    },
+    {
+        "groupId": 12,
+        "multiRaidBattleBonusMstId": 1203,
+        "passiveSkillMstId": 1047
+    },
+    {
+        "groupId": 12,
+        "multiRaidBattleBonusMstId": 1202,
+        "passiveSkillMstId": 1018
+    },
+    {
+        "groupId": 12,
+        "multiRaidBattleBonusMstId": 1201,
+        "passiveSkillMstId": 1016
+    },
+    {
         "groupId": 11,
         "multiRaidBattleBonusMstId": 1107,
         "passiveSkillMstId": 1048

@@ -98,5 +98,10 @@
         "bannerLabelMstId": 21,
         "labelBgColor": "#be8379",
         "labelContent": "Wishlist Fate Weave"
+    },
+    {
+        "bannerLabelMstId": 22,
+        "labelBgColor": "#b15076",
+        "labelContent": "One More Fate Weave"
     }
 ]

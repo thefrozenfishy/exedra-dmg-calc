@@ -1278,6 +1278,18 @@
         "sortOrder": 190
     },
     {
+        "passiveSkillSortCategoryMstId": 130,
+        "passiveSkillSortMstId": 4215,
+        "skillUniqueId": 4215,
+        "sortOrder": 310
+    },
+    {
+        "passiveSkillSortCategoryMstId": 130,
+        "passiveSkillSortMstId": 4216,
+        "skillUniqueId": 4216,
+        "sortOrder": 310
+    },
+    {
         "passiveSkillSortCategoryMstId": 103,
         "passiveSkillSortMstId": 5001,
         "skillUniqueId": 5001,

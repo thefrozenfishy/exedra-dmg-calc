@@ -30,6 +30,16 @@
         "startTime": "2026-08-28T22:00:00+09:00"
     },
     {
+        "buffType": 1,
+        "buffValue": 500,
+        "description": "Increases DMG dealt by 50%.",
+        "difficulty": 1,
+        "endTime": "2027-01-31T11:59:59+09:00",
+        "questBuffMstId": 1004,
+        "questCategoryMstId": 1,
+        "startTime": "2026-12-29T20:00:00+09:00"
+    },
+    {
         "buffType": 2,
         "buffValue": 500,
         "description": "Increases break gauge depletion by 50%.",
@@ -58,6 +68,16 @@
         "questBuffMstId": 2003,
         "questCategoryMstId": 1,
         "startTime": "2026-08-28T22:00:00+09:00"
+    },
+    {
+        "buffType": 2,
+        "buffValue": 500,
+        "description": "Increases break gauge depletion by 50%.",
+        "difficulty": 1,
+        "endTime": "2027-01-31T11:59:59+09:00",
+        "questBuffMstId": 2004,
+        "questCategoryMstId": 1,
+        "startTime": "2026-12-29T20:00:00+09:00"
     },
     {
         "buffType": 1,

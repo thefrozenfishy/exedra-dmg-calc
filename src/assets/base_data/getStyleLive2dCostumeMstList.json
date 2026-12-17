@@ -2962,5 +2962,41 @@
         "sortOrder": 115503,
         "styleLive2dCostumeMstId": 115503,
         "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": true,
+        "isExistVoice": true,
+        "name": "Akina Abiora Azunika - Magical Girl",
+        "releaseTime": "2026-12-18T12:00:00+09:00",
+        "resourceName": "413330",
+        "sortOrder": 115701,
+        "styleLive2dCostumeMstId": 115701,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": false,
+        "isExistVoice": true,
+        "name": "Akina Abiora Azunika - Casualwear",
+        "releaseTime": "2026-12-18T12:00:00+09:00",
+        "resourceName": "413331",
+        "sortOrder": 115702,
+        "styleLive2dCostumeMstId": 115702,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "[ParamSoulgem:SlotHide]",
+        "isDefault": false,
+        "isExistVoice": true,
+        "name": "Akina Abiora Azunika - School Uniform",
+        "releaseTime": "2026-12-18T12:00:00+09:00",
+        "resourceName": "413332",
+        "sortOrder": 115703,
+        "styleLive2dCostumeMstId": 115703,
+        "type": 1
     }
 ]

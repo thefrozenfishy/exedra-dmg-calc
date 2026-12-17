@@ -306,5 +306,103 @@
         "num": 1,
         "objectId": 234014,
         "objectReceiveType": 5
+    },
+    {
+        "groupId": 51,
+        "lotteryRewardMstId": 511,
+        "num": 30000,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "groupId": 51,
+        "lotteryRewardMstId": 512,
+        "num": 1,
+        "objectId": 234015,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 52,
+        "lotteryRewardMstId": 521,
+        "num": 10000,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "groupId": 52,
+        "lotteryRewardMstId": 522,
+        "num": 1,
+        "objectId": 234016,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 53,
+        "lotteryRewardMstId": 531,
+        "num": 3000,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "groupId": 53,
+        "lotteryRewardMstId": 532,
+        "num": 1,
+        "objectId": 234017,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 54,
+        "lotteryRewardMstId": 541,
+        "num": 1000,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "groupId": 54,
+        "lotteryRewardMstId": 542,
+        "num": 1,
+        "objectId": 234018,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 55,
+        "lotteryRewardMstId": 551,
+        "num": 600,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "groupId": 55,
+        "lotteryRewardMstId": 552,
+        "num": 1,
+        "objectId": 234019,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 56,
+        "lotteryRewardMstId": 561,
+        "num": 300,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "groupId": 56,
+        "lotteryRewardMstId": 562,
+        "num": 1,
+        "objectId": 234020,
+        "objectReceiveType": 5
+    },
+    {
+        "groupId": 57,
+        "lotteryRewardMstId": 571,
+        "num": 100,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "groupId": 57,
+        "lotteryRewardMstId": 572,
+        "num": 1,
+        "objectId": 234021,
+        "objectReceiveType": 5
     }
 ]

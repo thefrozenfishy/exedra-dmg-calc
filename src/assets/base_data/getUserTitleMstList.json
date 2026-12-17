@@ -510,6 +510,12 @@
         "value1": 11550101
     },
     {
+        "title": "Quantum Collapse",
+        "titleType": 1,
+        "userTitleMstId": 11570101,
+        "value1": 11570101
+    },
+    {
         "title": "Nameless Girl",
         "titleType": 0,
         "userTitleMstId": 20000000,
@@ -1786,6 +1792,12 @@
         "titleType": 2,
         "userTitleMstId": 60000070,
         "value1": 4200112
+    },
+    {
+        "title": "Our Little Trip to Mars Ace",
+        "titleType": 2,
+        "userTitleMstId": 60000071,
+        "value1": 4200115
     },
     {
         "title": "Mirrors Ranking S☆☆☆",

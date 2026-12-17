@@ -1118,5 +1118,15 @@
         "sortOrder": 115501,
         "style3dCharacterMstId": 115501,
         "type": 1
+    },
+    {
+        "homeMotionResourceName": "chara_11570101_home",
+        "isDefault": true,
+        "isExistVoice": true,
+        "name": "Akina Abiora Azunika - Magical Girl",
+        "resourceName": "chara_115701_battle_unit",
+        "sortOrder": 115701,
+        "style3dCharacterMstId": 115701,
+        "type": 1
     }
 ]

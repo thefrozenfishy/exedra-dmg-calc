@@ -1216,6 +1216,15 @@
     },
     {
         "advMstId": 0,
+        "description": "Link Raid: Great Hunt is an event where players work together. Each enemy defeated adds to players' Great Hunt pts to get rewards after each Link Raid ends. Pass the pts target and get even greater rewards by advancing. * Rewards only available to players who have cleared a battle they triggered in Link Raid.",
+        "miniTutorialMstId": 24901,
+        "miniTutorialNumber": 249,
+        "resourceName": "multi_raid_12",
+        "sortOrder": 1,
+        "title": "Link Raid: Great Hunt"
+    },
+    {
+        "advMstId": 0,
         "description": "Under Key Bindings, you can customize the keyboard controls for various actions.\nBind frequently used actions to easily accessible keys to improve your gameplay experience.",
         "miniTutorialMstId": 31701,
         "miniTutorialNumber": 317,

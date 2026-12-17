@@ -610,5 +610,14 @@
         "enCapsName": "LILLY CANDY",
         "iconResourceName": "1155",
         "name": "Lilly Candy"
+    },
+    {
+        "awakeItemMstId": 0,
+        "canSelectProfileFavorite": true,
+        "characterMstId": 1157,
+        "colorCode": "#FCFF34",
+        "enCapsName": "Akina Abiora Azunika",
+        "iconResourceName": "1157",
+        "name": "Akina Abiora Azunika"
     }
 ]

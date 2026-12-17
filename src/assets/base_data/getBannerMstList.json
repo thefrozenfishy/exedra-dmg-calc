@@ -3577,6 +3577,41 @@
         "name": ""
     },
     {
+        "bannerLabelMstId": 22,
+        "bannerMstId": 520,
+        "destination": "",
+        "imageName": "banner_00447",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 17,
+        "bannerMstId": 522,
+        "destination": "Gacha",
+        "imageName": "banner_00449",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 9,
+        "bannerMstId": 523,
+        "destination": "Gacha",
+        "imageName": "banner_00449",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 10,
+        "bannerMstId": 524,
+        "destination": "Gacha",
+        "imageName": "banner_00449",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 19,
+        "bannerMstId": 525,
+        "destination": "Gacha",
+        "imageName": "banner_00448",
+        "name": ""
+    },
+    {
         "bannerLabelMstId": 4,
         "bannerMstId": 526,
         "destination": "MainQuest",
@@ -3584,10 +3619,31 @@
         "name": ""
     },
     {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 527,
+        "destination": "StoryEvent",
+        "imageName": "banner_00451",
+        "name": ""
+    },
+    {
         "bannerLabelMstId": 0,
         "bannerMstId": 528,
         "destination": "",
         "imageName": "banner_00454",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 5,
+        "bannerMstId": 529,
+        "destination": "",
+        "imageName": "banner_00452",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 530,
+        "destination": "",
+        "imageName": "banner_00453",
         "name": ""
     },
     {
