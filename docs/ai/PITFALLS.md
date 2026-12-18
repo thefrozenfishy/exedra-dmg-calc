@@ -241,6 +241,10 @@
   `scaleGivenState(detail, giverEffects)` itself (buff/debuff strength, UP/DWN_BUFF/DEBUFF_EFFECT_VALUE, is
   applied at give time, not baked into the kit). MaxDamage.ts skipped it, so ascension-granted buff/debuff
   strength (e.g. Flame Waltz A4 +50%) had no effect on Max Damage until 2026-09-30.
+- Buff/debuff strength scales `UpdateableEffectValue` of every IHasUpdateableEffectValue state, but MP-recovery states
+  (Up/DwnRecoveryEpRateRatioRatio, GveUpFinalGainEpRatio) read their own UpRatio/DownRatio copied from v1 in the ctor,
+  so strength never changes them in game (A4 text: "excluding MP recovery"). The PvE page's "×rate from buff strength"
+  label (EngineMaxDamage.effectValueRate) showed Tiro Finale's MP recovery ×1.5 until 2026-12-18; it now returns 1.
 - "Nothing reads X" claims from grepping a getter's RVA miss folded getters and direct field reads: BP was declared dead
   but `IsSpecialAttackPointMax` reads BattleUnit+0x34/+0x3C directly, and `BpCharger` writes +0x34 without AddBP.
   Grep the field offset and `<Name>Charger`-style static helpers too, not only the setter/adder.

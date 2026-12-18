@@ -411,6 +411,13 @@ function effectValueRate(caster: any, effect: any): number {
     const state = effect?._GiveUnitState
     // StateAbilityEffect.Triggering: only AbilitySource 1 (the unit's own kit) goes through ChangeGiveUnitState
     if (!state || effect._AbilitySource !== 1 || !E.isImpl(state, "IHasUpdateableEffectValue")) return 1
+    // [CONFIRMED 3.19, unchanged 3.27] ChangeGiveUnitState scales UpdateableEffectValue (0x88) of these states too, but
+    // their effect reads a ratio copied from v1 in the ctor: UpRecoveryEpRateRatioRatioUnitState.ctor (0x1775950) sets
+    // UpRatio (0x90) and GetRecoveryEpRateRatioVariationValue (0x763560) returns it; DwnRecoveryEpRateRatioRatio
+    // (DownRatio) and GveUpFinalGainEpRatio (UpRatio, GetGainEpVariationValue) likewise. So buff/debuff strength
+    // never changes MP recovery (matches the A4 text "excluding MP recovery"); show them unscaled.
+    if (state instanceof E.UpRecoveryEpRateRatioRatioUnitState || state instanceof E.DwnRecoveryEpRateRatioRatioUnitState
+        || state instanceof E.GveUpFinalGainEpRatioUnitState) return 1
     let rate = 0
     for (const s of caster._Condition._StateList) {
         if (E.isImpl(s, "IEffectValueVariation") && s.IsActive$BattleUnit(caster)) rate += s.GetEffectValueVariationRate(state)
