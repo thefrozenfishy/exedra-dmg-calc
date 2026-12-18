@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exedra Mars Trip Dispatch</title>
+<meta name="claude:search" content="A player newsletter for Madoka Exedra's 18 December 2026 game data: the new Flame Defender kioku Quantum Collapse and its Full Throttle stacks, the Our Little Trip to Mars story event, the first Link Raid Great Hunt with its three seasons, plus Fate Weaves, login bonuses and dates. A single reading column of cards, like a patch-notes bulletin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, a players' bulletin in the same series as earlier dispatches
+   IDEA a red-planet postcard at the turn of the year
+   PICTURE the Great Hunt: three seasons laid out along 18-31 Dec
+   COLOUR Mars red leads, deep space violet supports, sunrise gold accent on white; deep space at night
+   TYPE Space Grotesk + Inter
+   LAYOUT one reading column of cards; the season strip under the summary */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120e1a);--surface:light-dark(#fbf6f4,#1c1626);--ink:light-dark(#1d1416,#f0ecf4);--muted:light-dark(#5f4f4f,#b4aac0);--line:light-dark(#efdfda,#302742);
+--mars:light-dark(#b23a1c,#ff8a63);--mars-soft:light-dark(#fbe4dc,#3d1f19);--space:light-dark(#3d2a6b,#b9a6f2);--space-soft:light-dark(#ebe5f8,#2a2240);--gold:light-dark(#a86d00,#f1c25a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{background:#b23a1c;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem);padding-bottom:2.2rem;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+:root[data-theme=dark] .band{background:#5a1d10}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .band{background:#5a1d10}}
+.band .in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.band .date{font-weight:600;font-size:14px;opacity:.9}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px);font-weight:700}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.band p{font-size:17px;max-width:62ch}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:32px 64px;display:flex;flex-direction:column;gap:30px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.chip{font-size:13px;font-weight:600;border-radius:4px;padding:1px 8px;white-space:nowrap;background:var(--space-soft);color:var(--space)}
+.chip.r{background:var(--mars-soft);color:var(--mars)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.item{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.tip{border-left:3px solid var(--gold);padding:2px 0 2px 12px;color:var(--muted);font-size:15px}
+.note{font-size:13px;color:var(--muted)}
+.hunt{display:flex;flex-direction:column;gap:10px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lane{position:relative;height:44px;background:var(--line);border-radius:8px;overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:2px solid var(--surface)}
+.seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.season{border-top:4px solid;padding-top:8px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.season b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:16px}
+.season .when{color:var(--muted);font-size:13px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.d{white-space:nowrap}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+
+<div class="band"><div class="in">
+  <div class="date">Madoka Exedra · new game data · 18 Dec 2026</div>
+  <h1>A trip to Mars, Quantum Collapse and the first Great Hunt</h1>
+  <p>No client update today (still 3.27.0). The new data brings Akina Abiora Azunika's first kioku, a New Year story event on Mars, Link Raid: Great Hunt with three seasons up to New Year's Eve, a returning Witch Tower and a run of Fate Weaves and login bonuses.</p>
+</div></div>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2>In short</h2>
+    <ul>
+      <li><b>New kioku: Quantum Collapse</b> (5★ Flame Defender), Akina Abiora Azunika. Barriers, team critical buffs and follow-up attacks driven by her new <b>Full Throttle</b> stacks.</li>
+      <li><b>Story event: Our Little Trip to Mars</b>, 18 Dec to 4 Jan. 15 battles, an event trader and the 5★ crys <b>Stardust Simulacrum</b>.</li>
+      <li><b>Link Raid: Great Hunt</b>, 18 to 31 Dec: three seasons (Box Witch, Rose Garden Witch, Uwasa of the Commoner's Horse), each with its own season buffs and a shared hunt goal with rewards.</li>
+      <li><b>Mirror Layers 126–130</b> added.</li>
+      <li><b>Witch Tower event</b> from 21 Dec, <b>2025 Christmas Kioku Showcase</b> and <b>One More Fate Weave</b>, Magia Exedraw, Welcome Back login bonus and main-quest boosts from 29 Dec.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Link Raid: Great Hunt</h2><span class="chip r">18–31 Dec</span></div>
+    <p>Work together with other players and rack up Great Hunt points. Each season has its own boss, its own season buffs and a shared point goal; rewards unlock at ten steps along the way, from 10 <b>5★ Kioku Guaranteed Magia Key Shards</b> and 1,000 Magica Stones up to 5 <b>Crystule (Guaranteed S)</b> at the last step. Up to 10 plays a day.</p>
+    <div class="hunt" aria-label="The three Great Hunt seasons from 18 to 31 December">
+      <div class="lane" id="lane"></div>
+      <div class="axis"><span>18 Dec</span><span>22 Dec</span><span>26 Dec</span><span>31 Dec</span></div>
+    </div>
+    <div class="seasons" id="seasons"></div>
+    <p class="tip">Every season boosts DMG on elemental weakness by 50% and break gauge depletion by 50%, so bring kioku that hit the boss's weakness. On the top levels you get 3 rounds instead of 5.</p>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Quantum Collapse</h2><span class="chip r">5★ Flame Defender</span><span class="chip">from 18 Dec</span></div>
+    <p>Akina Abiora Azunika's first kioku. She shields the team, feeds it critical buffs and turns every enemy hit on the party into progress toward a free follow-up attack.</p>
+    <div class="item"><h3>Battle skill: Steam 'n Crush (1 SP)</h3>
+      <p>150% flame DMG to all enemies. All allies get +15% critical rate (2 turns) and a barrier of 64% of her DEF +405 (3 turns). She gains 2 Full Throttle and 1 Crafting Cluster. At 4 Crafting Clusters the skill costs 0 SP and uses up the 4 clusters (they don't build up on that use).</p>
+    </div>
+    <div class="item"><h3>Special attack: Quantum Collapse</h3>
+      <p>300% flame DMG to all enemies, +10% SPD and +25% critical DMG for all allies (2 turns), 1 Crafting Cluster, then a follow-up attack.</p>
+    </div>
+    <div class="item"><h3>Passive: Guard Chase</h3>
+      <ul>
+        <li>At battle start: Crafting Clusters set to 0 (max 4) and a follow-up attack.</li>
+        <li>When she or an ally lands a critical hit: all allies +3% DEF (max 5 stacks). If that critical hit deals flame DMG: all allies +2% critical DMG (max 5 stacks) and she gains 5 MP. Basic attacks, battle skills and special attacks only.</li>
+        <li>When she or an ally is attacked (once per attack): +1 Full Throttle, as long as she already has Full Throttle.</li>
+        <li><b>Full Throttle</b> (max 15): +20% SPD. At 15 stacks it is removed and she makes a follow-up attack.</li>
+        <li><b>Follow-up attack</b>: 60% flame DMG to all enemies, a barrier of 21% of her DEF +135 on all allies (3 turns), +1 SP and +1 Full Throttle.</li>
+      </ul>
+    </div>
+    <div class="item"><h3>Support and gear</h3>
+      <ul>
+        <li>Support passive <b>Guard Haste</b> (equipped to a Defender): +15% SPD, +10% DEF, and +5% critical rate for all allies with a barrier.</li>
+        <li>EX crys <b>A Little Detour Never Hurt Anybody</b>: all allies take 10% less all-target DMG and deal 15% more DMG.</li>
+        <li>Her own 4★ crys <b>Diving into Year's First Light</b>: +5% DEF, and +5% SPD on Akina.</li>
+      </ul>
+    </div>
+    <p class="tip">Teambuilding: her barriers and DEF stacks suit long fights against bosses that hit often, and crit-heavy flame teams get the most from Guard Chase.</p>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Our Little Trip to Mars</h2><span class="chip">18 Dec – 4 Jan</span></div>
+    <p>“I think I met her at the end of 2224. Oh, that's how I made a contract with Kyubey! Oh, oh! Then we went on a tour of Mars, and rang in the year with the first sunrise!”</p>
+    <ul>
+      <li>15 event battles and 8 story chapters with rewards. Unlocks after the main quest Dessert Witch (Standard).</li>
+      <li>Event trader and a Random Walk Die trader (until 5 Jan).</li>
+      <li>The crys <b>Stardust Simulacrum</b> (5★): +12.5% DEF; on a Defender also +7.5% max HP.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Dates</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>What</th><th>From</th><th>Until (JST)</th></tr></thead>
+      <tbody id="dates"></tbody>
+    </table></div>
+    <p class="note">Magia Exedraw: tickets come from their own login bonus (24 Dec – 14 Jan); prizes run from 300 up to 30,000 Magica Stones plus Special Login Bonus Tickets, which feed the Magia Exedraw Special Login Bonus from 15 Jan.</p>
+  </section>
+
+  <section class="card">
+    <h2>Also new</h2>
+    <ul>
+      <li><b>Kioku Training Rewards</b> now has its rewards: 20 milestones, 5 Magica Stones each.</li>
+      <li>Dollhouse: name and friends added; Bebe is now permanently in the Camera feature.</li>
+      <li>No balance changes to existing kioku or crys.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Simulator</h2>
+    <p>The damage calc already has the new data. Quantum Collapse, the 15 event battles, Mirror Layers 126–130 and the three Great Hunt bosses all run in the battle simulator without errors. The simulator already knows the new data's “two or more allies crit in one attack” and “total damage dealt” conditions.</p>
+  </section>
+
+  <footer>Made from the game's own data on 18 Dec 2026. Names are the in-game ones; numbers are from the skill data.</footer>
+</div>
+
+<script>
+{
+const S=[
+ {n:'Box Witch',from:'18 Dec 12:00',to:'22 Dec 11:59',a:0,b:4,c:'#2f7d3a',buffs:'Forest and flame kioku: +20% DMG and +20% break gauge depletion.',goal:'18,000,000'},
+ {n:'Rose Garden Witch',from:'22 Dec 12:00',to:'26 Dec 11:59',a:4,b:8,c:'#2b5fa8',buffs:'Aqua and dark kioku: +20% DMG and +20% break gauge depletion. All units: debuffs +30% (not action delay) and +20% SPD.',goal:'20,000,000'},
+ {n:"Uwasa of the Commoner's Horse",from:'26 Dec 12:00',to:'31 Dec 11:59',a:8,b:13,c:'#8a5a00',buffs:'Light and void kioku: +20% DMG and +20% break gauge depletion. All units: +50% DEF and +20% SPD, +20% HP recovery and +20% SPD.',goal:'25,000,000'}];
+const T=13;
+document.getElementById('lane').innerHTML=S.map(s=>`<div class="seg" style="left:${s.a/T*100}%;width:${(s.b-s.a)/T*100}%;background:${s.c}">${s.n}</div>`).join('');
+document.getElementById('seasons').innerHTML=S.map(s=>`<div class="season" style="border-color:${s.c}"><b>${s.n}</b><span class="when">${s.from} – ${s.to} · goal ${s.goal} pts</span><span>${s.buffs}</span></div>`).join('');
+const D=[
+ ['Quantum Collapse Fate Weave, debut packs','18 Dec 12:00','31 Dec 23:59'],
+ ['Akina Abiora Azunika Featured Fate Weave Trader','18 Dec 12:00','5 Jan 11:59'],
+ ['Our Little Trip to Mars (story event)','18 Dec 12:00','4 Jan 11:59'],
+ ['Link Raid: Great Hunt','18 Dec 12:00','31 Dec 11:59'],
+ ['2025 Christmas Kioku Showcase Fate Weave (first 30 draws free, pick one of four 5★ in the bonus draw)','17 Dec 21:30','29 Dec 21:29'],
+ ['One More Fate Weave (one free draw a day, up to 10)','17 Dec 21:30','31 Dec 23:59'],
+ ['Witch Tower event','21 Dec 12:00','28 Dec 11:59'],
+ ['Magia Exedraw Ticket Login Bonus','24 Dec 12:00','14 Jan 11:59'],
+ ['Welcome Back Login Bonus (3,000 Magica Stones over 10 logins)','29 Dec 20:00','20 Feb 11:59'],
+ ['Main quests: +50% DMG and +50% break gauge depletion','29 Dec 20:00','31 Jan 11:59']];
+document.getElementById('dates').innerHTML=D.map(r=>`<tr><td>${r[0]}</td><td class="d">${r[1]}</td><td class="d">${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
