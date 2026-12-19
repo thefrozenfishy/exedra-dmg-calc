@@ -11,6 +11,7 @@ import { buildSlotKioku } from "../utils/pvpExport"
 import { PvPKioku as PvPKiokuClass } from "../models/PvPKioku"
 import { scoreTeam, type TeamScore, type TeamScoreScenario } from "../battle/EngineTeamScore"
 import type { KiokuArgs } from "../types/KiokuTypes"
+import { runLinkRaid, type LinkRaidRunContext, type LinkRaidSeedResult } from "../battle/EngineLinkRaidRun"
 
 export interface MaxDamageRequest {
     id: number
@@ -180,7 +181,27 @@ function variantBatch(msg: VariantBatch) {
     self.postMessage({ kind: "variant", batch: msg.batch, scores } satisfies VariantReply)
 }
 
-self.onmessage = (e: MessageEvent<MaxDamageRequest | TeamScoreBatch | LoadoutScoreBatch | VariantBatch>) => {
+// ---- PvE Simulator "Find ideal config" (models/LinkRaidConfigSearch): one config's team played on full auto on a Link
+// Raid stage with each of the seeds (battle/EngineLinkRaidRun). Same worker file for the same reason as above.
+
+export interface RaidRunBatch { kind: "raid", batch: number, context?: LinkRaidRunContext, jobs: { id: number, slots: TeamSlot[], seeds: number[] }[] }
+export type RaidRunReply = { kind: "raid", batch: number, results: { id: number, seeds?: LinkRaidSeedResult[], error?: string }[] }
+
+let raidContext: LinkRaidRunContext | undefined
+
+function raidBatch(msg: RaidRunBatch) {
+    if (msg.context) { raidContext = msg.context; loadoutKiokus.clear() }
+    const results = msg.jobs.map(({ id, slots, seeds }) => {
+        try {
+            const allies = slots.map(loadoutKioku)
+            return { id, seeds: seeds.map(seed => runLinkRaid(allies, raidContext!, seed)) }
+        } catch (e) { return { id, error: String((e as Error)?.message ?? e) } }
+    })
+    self.postMessage({ kind: "raid", batch: msg.batch, results } satisfies RaidRunReply)
+}
+
+self.onmessage = (e: MessageEvent<MaxDamageRequest | TeamScoreBatch | LoadoutScoreBatch | VariantBatch | RaidRunBatch>) => {
+    if ((e.data as RaidRunBatch).kind === "raid") return raidBatch(e.data as RaidRunBatch)
     if ((e.data as TeamScoreBatch).kind === "teams") return scoreBatch(e.data as TeamScoreBatch)
     if ((e.data as LoadoutScoreBatch).kind === "loadout") return loadoutBatch(e.data as LoadoutScoreBatch)
     if ((e.data as VariantBatch).kind === "variant") return variantBatch(e.data as VariantBatch)

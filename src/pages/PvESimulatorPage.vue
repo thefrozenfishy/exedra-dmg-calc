@@ -582,6 +582,9 @@
                 </div>
             </div>
 
+            <LinkRaidConfigSearch v-if="linkRaid && canRun" :slots="configSearchSlots" :stage-id="stageId" :boss-hp="linkRaidStartHp"
+                :enemy-buffs="configSearchBuffs" :characters="characterStore.characters" @apply="applyConfig" />
+
             <div class="run-sim-row">
                 <button class="btn btn-accent" @click="runSimulation" :disabled="!canRun">Run Simulation</button>
             </div>
@@ -697,6 +700,7 @@ import type { MaxDamageMessage, MaxDamageRequest } from '../workers/maxDamageWor
 import { newMaxDamageWorker } from '../workers/newMaxDamageWorker'
 import type { PvPKioku } from '../models/PvPKioku'
 import AttackerOptimizer from '../components/AttackerOptimizer.vue'
+import LinkRaidConfigSearch from '../components/LinkRaidConfigSearch.vue'
 import { useCharacterStore } from '../store/characterStore'
 import { EngineLoadoutPool, findBestAttackerLoadoutEngine, loadoutSearch, mainWithLoadout, slotsWithLoadout, type AttackerLoadoutRow, type LoadoutMode } from '../models/EngineAttackerLoadout'
 import type { LoadoutContext, VariantContext } from '../workers/maxDamageWorker'
@@ -1574,6 +1578,27 @@ const linkRaidFullHp = computed(() => linkRaid.value ? EngineBattle.multiRaidBos
 const linkRaidBossHp = ref<number | ''>('')
 watch(stageId, () => { linkRaidBossHp.value = '' })
 watch(linkRaidBossHp, () => { if (hasRun()) runSimulation(); else buildBattle() })
+const linkRaidStartHp = computed(() => linkRaidBossHp.value && linkRaidBossHp.value > 0 ? Math.min(linkRaidBossHp.value, linkRaidFullHp.value) : undefined)
+// "Find ideal config" (components/LinkRaidConfigSearch): the team as plain slots, the battle's enemy buff settings
+const configSearchSlots = computed(() => JSON.parse(JSON.stringify(filledSlots.value.map(([s]) => s))) as TeamSlot[])
+const configSearchBuffs = computed(() => se.battleBuffOpts())
+// "Use": the config's members in the team's filled positions (each with its own portrait / crystalis / support and
+// slot settings); the damage dealer star follows its kioku.
+function applyConfig(slots: TeamSlot[]) {
+    const positions = filledSlots.value.map(([, i]) => i)
+    if (positions.length !== slots.length) return
+    const dealer = team.slots[attackerIndex.value]?.main?.name
+    slots.forEach((s, p) => {
+        const idx = positions[p]
+        team.setMain(idx, s.main)
+        team.setSupport(idx, s.support)
+        Object.assign(team.slots[idx], { buffMultReduction: s.buffMultReduction, debuffMultReduction: s.debuffMultReduction,
+            portraitLocked: s.portraitLocked, supportLocked: s.supportLocked })
+    })
+    const at = slots.findIndex(s => s.main?.name === dealer)
+    if (at >= 0) attackerIndex.value = positions[at]
+    toast.success('Config put on the team', { position: toast.POSITION.TOP_RIGHT, icon: false })
+}
 const linkRaidBonuses = computed(() => (linkRaid.value?.bonusPassiveIds ?? []).map(id => {
     const p = (passiveMstJson as any[]).find(x => x.passiveSkillMstId === id)
     return p ? String(p.description).replace(/<br>/g, ' ') : `#${id}`
@@ -1627,8 +1652,7 @@ function newBattle(): EngineBattle {
         enemyBuffs: se.battleBuffOpts(),
     }
     if (linkRaid.value) {
-        const bossHp = linkRaidBossHp.value && linkRaidBossHp.value > 0 ? Math.min(linkRaidBossHp.value, linkRaidFullHp.value) : undefined
-        return markRaw(new EngineBattle({ kind: 'multiRaid', allies, stageId: stageId.value, bossHp }, opts))
+        return markRaw(new EngineBattle({ kind: 'multiRaid', allies, stageId: stageId.value, bossHp: linkRaidStartHp.value }, opts))
     }
     return markRaw(isSoloRaidStage(stageId.value)
         ? new EngineBattle({ kind: 'soloRaid', allies, stageId: stageId.value, partyBuffId: partyBuffId.value || undefined, carry }, opts)
