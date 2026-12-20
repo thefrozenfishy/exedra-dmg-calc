@@ -126,7 +126,6 @@ const group3Paths = [
     '/pvp-how-to',
     '/gacha-rate',
     '/link-raid',
-    '/crys-reroll',
     '/tier-list-maker',
     '/about',
 ].filter(Boolean)

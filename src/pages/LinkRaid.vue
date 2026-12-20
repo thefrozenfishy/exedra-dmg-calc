@@ -1,8 +1,10 @@
 <template>
     <div class="add-user">
         <h2>Link Raid Automation</h2>
-        <p>This tool helps automate Link Raid battles. Download it <a
-                href="https://github.com/thefrozenfishy/exedra-link-raid-automation">here</a></p>
+        <p>One app, three tools: it plays Link Raid for you (and farms crys), reads your crystalis for
+            the <router-link to="/character-crys">Toolbox</router-link>, and rerolls crys boost effects
+            until your targets are in. For Windows and Android. Download it <a
+                href="https://github.com/thefrozenfishy/exedra-link-raid-automation/releases/latest">here</a>.</p>
         <p>If you wish to add yourself to the community priority list add yourself to the list here</p>
         <form @submit.prevent="submitUsername" class="form">
             <input v-model="username" placeholder="Enter your username" required />
@@ -10,6 +12,12 @@
         </form>
 
         <p v-if="message" :class="status">{{ message }}</p>
+    </div>
+    <div class="shots">
+        <figure v-for="s in shots" :key="s.file">
+            <img :src="`${base}link-raid/${s.file}`" :alt="s.caption" loading="lazy" />
+            <figcaption>{{ s.caption }}</figcaption>
+        </figure>
     </div>
 </template>
 
@@ -20,6 +28,13 @@ const username = ref("");
 const message = ref("");
 const status = ref("");
 const loading = ref(false);
+
+const base = import.meta.env.BASE_URL;
+const shots = [
+    { file: "lr-player.webp", caption: "LR player" },
+    { file: "crys-reader.webp", caption: "Read crys" },
+    { file: "crys-reroller.webp", caption: "Reroll crys" },
+];
 
 async function submitUsername() {
     message.value = "";
@@ -77,6 +92,34 @@ input {
 
 button {
     padding: 0.5em 1em;
+}
+
+.shots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5em;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 1.5em auto;
+    max-width: 1100px;
+}
+
+.shots figure {
+    margin: 0;
+    text-align: center;
+}
+
+.shots img {
+    display: block;
+    max-width: 100%;
+    height: 360px;
+    width: auto;
+}
+
+.shots figcaption {
+    margin-top: 0.4em;
+    font-size: 0.9em;
+    opacity: 0.8;
 }
 
 .success {
