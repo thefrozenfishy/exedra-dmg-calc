@@ -190,7 +190,7 @@
                         <div class="cfg-rank">{{ i + 1 }}</div>
                         <div class="cfg-team">
                             <div v-for="t in tiles(r)" :key="t.mi" class="cfg-tile" :class="{ moved: t.moved }"
-                                :title="t.moved ? `${t.name} (moved from position ${t.mi + 1})` : t.name">
+                                :title="t.moved ? `${t.name} (another position than on the team now)` : t.name">
                                 <div class="cfg-tile-imgs">
                                     <img :src="kiokuImage(t.id)" :alt="t.name" class="cfg-kioku" @error="hideImg" />
                                     <img v-if="t.supportId" :src="kiokuImage(t.supportId)" :alt="t.support ?? ''" :title="`Support: ${t.support}`"
@@ -223,7 +223,7 @@
                         </div>
                         <div class="cfg-act">
                             <span v-if="r === baseline" class="cfg-now">current</span>
-                            <button v-else type="button" class="btn btn-sm" :disabled="running" title="Put this config on the team above" @click="apply(r)">Use</button>
+                            <button v-else type="button" class="btn btn-sm" title="Put this config on the team above" @click="apply(r)">Use</button>
                         </div>
                     </div>
                 </div>
@@ -517,8 +517,20 @@ async function continueWithChanges() {
     cancelled = true
     pool?.close()
     await currentPlay
-    replay({ slots: plain(props.slots), members: plain(members.value), orders: plain(uniqueOrders.value), picks: plain(currentPicks.value) },
-        [...seeds.value], old, meta.slots, meta.seeds)
+    // the run's own team (its levels and gear; "Use" may have changed the page's team since): the options are matched to
+    // its members by name. A team with other members starts over from the page's team.
+    const x = ran.value
+    const runNames = x?.slots.map(s => s.main!.name) ?? []
+    const sameMembers = !!x && runNames.length === members.value.length && runNames.every(n => members.value.some(m => m.name === n))
+    if (!sameMembers) {
+        replay({ slots: plain(props.slots), members: plain(members.value), orders: plain(uniqueOrders.value), picks: plain(currentPicks.value) },
+            [...seeds.value], old, meta.slots, meta.seeds)
+        return
+    }
+    const nowToRun = members.value.map(m => runNames.indexOf(m.name))
+    const choices = plain(runNames.map(n => members.value.find(m => m.name === n)!))
+    const runOrders = plain(uniqueOrders.value).map(o => o.map(mi => nowToRun[mi]))
+    replay({ ...x!, members: choices, orders: runOrders }, [...seeds.value], old, meta.slots, meta.seeds)
 }
 
 // a search that stopped before the end (cancelled, or the page was closed / reloaded): play the rest
@@ -662,11 +674,17 @@ const sorted = computed(() => [...results.value].sort((a, b) => b[sortKey.value]
 const shownRows = computed(() => showAll.value ? sorted.value : sorted.value.slice(0, 100))
 const isCurrentPick = (p: MemberPick, now: MemberPick, spdNow?: number) =>
     p.portrait === now.portrait && p.support === now.support && sameCrys(p.crys, now.crys) && (p.spd === undefined || p.spd === spdNow)
+// the team on the page now, by member name: its position, its pick and its SPD sub total. Compared live, so after "Use"
+// that row becomes the current one and the others show what differs from it.
+const live = computed(() => new Map(props.slots.map((s, pos) => {
+    const pick = currentPicks.value[pos]
+    return [s.main!.name, { pos, pick, spd: currentSpdTotal(s.main!, pick.crys) }] as const
+})))
 const baseline = computed(() => {
     const r = ran.value
     if (!r) return undefined
-    return results.value.find(x => isIdentity(x.config.order)
-        && x.config.picks.every((p, i) => isCurrentPick(p, r.picks[i], currentSpdTotal(r.slots[i].main!, r.picks[i].crys))))
+    return results.value.find(x => x.config.order.every((mi, pos) => live.value.get(r.members[mi].name)?.pos === pos)
+        && x.config.picks.every((p, mi) => { const n = live.value.get(r.members[mi].name); return !!n && isCurrentPick(p, n.pick, n.spd) }))
 })
 
 // result rows: the team in the config's order; what differs from the current config is outlined
@@ -681,14 +699,15 @@ function tiles(r: ConfigResult): Tile[] {
     const x = ran.value
     if (!x) return []
     return r.config.order.map((mi, pos) => {
-        const p = r.config.picks[mi], now = x.picks[mi], main = x.slots[mi].main!, m = x.members[mi]
+        const p = r.config.picks[mi], main = x.slots[mi].main!, m = x.members[mi]
+        const n = live.value.get(main.name), now = n?.pick ?? x.picks[mi]
         const supportId = p.support ? (p.support === x.slots[mi].support?.name ? x.slots[mi].support!.id : charByName.value.get(p.support)?.id) : undefined
         return {
-            mi, id: main.id, name: main.name, moved: pos !== mi,
+            mi, id: main.id, name: main.name, moved: pos !== (n?.pos ?? mi),
             portrait: p.portrait, portraitChanged: p.portrait !== now.portrait,
             support: p.support, supportId, supportChanged: p.support !== now.support,
             crys: p.crys.map(id => ({ id, changed: !now.crys.includes(id), locked: m.lockedCrys.includes(id) })),
-            spd: p.spd, spdChanged: p.spd !== undefined && p.spd !== currentSpdTotal(main, now.crys), spdCapped: !!p.spdCapped,
+            spd: p.spd, spdChanged: p.spd !== undefined && p.spd !== (n?.spd ?? currentSpdTotal(main, now.crys)), spdCapped: !!p.spdCapped,
         }
     })
 }
