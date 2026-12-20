@@ -34,7 +34,8 @@
 
                     <div class="cfg-group">
                         <span class="field-label">Crystalis <span class="muted">· {{ setCount(m) }} set{{ setCount(m) === 1 ? '' : 's' }}</span></span>
-                        <div v-for="id in crysShown(m)" :key="id" class="cfg-opt crys-opt" :class="{ locked: m.lockedCrys.includes(id) }" :title="crysDesc(id)">
+                        <template v-for="id in crysShown(m)" :key="id">
+                        <div class="cfg-opt crys-opt" :class="{ locked: m.lockedCrys.includes(id) }" :title="crysDesc(id)">
                             <LockToggle :locked="m.lockedCrys.includes(id)" lock-title="Guaranteed: in every set (only the other slots are searched)"
                                 unlock-title="Not guaranteed" @toggle="toggleLock(m, id)" />
                             <img v-if="crystalises[id]" :src="crysImage(id)" alt="" class="cfg-opt-img" @error="hideImg" />
@@ -43,6 +44,15 @@
                             <span v-if="currentPicks[mi]?.crys.includes(id)" class="cfg-now">now</span>
                             <button type="button" class="cfg-x" title="Remove" @click="removeCrys(m, id)">×</button>
                         </div>
+                        <!-- SPD subs on, a crystalis with stats but no SPD sub: which of its subs is tested as SPD -->
+                        <div v-if="m.spd.on && needsSpdPick(mi, id)" class="cfg-spd-pick"
+                            :class="{ missing: spdSlotOf(mains[mi], m, id) < 0 }">
+                            <span class="cfg-spd-pick-label">SPD in:</span>
+                            <button v-for="(sub, si) in subsOf(mains[mi], id)" :key="si" type="button" class="cfg-sub-pill"
+                                :class="{ on: m.spdSlot[id] === si }" :title="`Test SPD in place of ${subName(sub)} on ${crysName(id)}`"
+                                @click="pickSpdSlot(m, id, si)">{{ subName(sub) }}</button>
+                        </div>
+                        </template>
                         <CrysSelector :model-value="0" :character-id="mains[mi].id" :character-element="mains[mi].element" include-low-rarity
                             placeholder="+ crystalis…" @update:model-value="(id: number) => { if (id && !m.crys.includes(id)) m.crys.push(id) }" />
                         <span v-if="m.lockedCrys.length > 3" class="row-hint warn">At most 3 can be guaranteed</span>
@@ -62,7 +72,7 @@
                     </div>
 
                     <div class="cfg-group">
-                        <label class="cfg-check" :title="'Each crystalis\' SPD sub slot (the one holding an SPD sub, or the default subs\' SPD +4 for a crystalis without its own subs) at 0-4; SPD totals in the range are tried. SPD decides who acts first.'">
+                        <label class="cfg-check" :title="'Each crystalis\' SPD slot at 0-4 (its SPD sub; the first sub when its subs are not filled in; for one with other stats, the sub you pick under it); SPD totals in the range are tried. SPD decides who acts first.'">
                             <input v-model="m.spd.on" type="checkbox" /> Try SPD subs
                         </label>
                         <div v-if="m.spd.on" class="cfg-spd">
@@ -70,6 +80,10 @@
                             <label>to <input v-model.number="m.spd.max" type="number" min="0" max="12" /></label>
                             <span class="row-hint">now {{ nowSpd(mi) }}</span>
                         </div>
+                        <p v-if="m.spd.on && shortfall(mi).sets" class="row-hint warn cfg-spd-warn">
+                            ⚠ {{ shortfall(mi).sets }} of {{ shortfall(mi).total }} crystalis set{{ shortfall(mi).total === 1 ? '' : 's' }} can't reach SPD
+                            {{ m.spd.max }} (4 per SPD sub){{ shortfall(mi).noSlot.length ? `: pick an "SPD in" sub on ${shortfall(mi).noSlot.map(crysName).join(', ')}`
+                                : ''}}. Those sets are tested at their maximum.</p>
                     </div>
                 </div>
             </div>
@@ -113,6 +127,13 @@
                     <input v-model.number="firstSeed" type="number" min="0" /></label>
                 <span class="row-hint">{{ fmt(configCount) }} config{{ configCount === 1 ? '' : 's' }} × {{ seeds.length }} seeds =
                     <b :class="{ warn: battleCount > WARN_BATTLES }">{{ fmt(battleCount) }} battles</b><template v-if="estimate"> · ~{{ estimate }}</template></span>
+                <span class="cfg-cpu" :title="`Worker threads playing battles at once (each uses one CPU core; this computer has ${maxWorkers + 1}). Can be changed while it runs: fewer workers take effect as each finishes its config.`">
+                    <span class="field-label">CPU</span>
+                    <input v-model.number="workers" type="range" min="1" :max="maxWorkers" step="1" />
+                    <span class="row-hint">{{ workers }} / {{ maxWorkers + 1 }} cores</span>
+                </span>
+                <button v-if="running" type="button" class="btn" :title="paused ? 'Continue the search' : 'Stop starting new configs (the ones being played finish); the CPU is free until you continue'"
+                    @click="togglePause">{{ paused ? '▶ Continue' : '⏸ Pause' }}</button>
                 <button v-if="!running" type="button" class="btn btn-accent" :disabled="!configCount || configCount > MAX_CONFIGS" @click="run">Find ideal config</button>
                 <button v-else type="button" class="btn" @click="cancel">Cancel</button>
             </div>
@@ -176,7 +197,8 @@
                                     <img v-for="c in t.crys" :key="c.id" :src="crysImage(c.id)" :alt="crysName(c.id)" :title="crysDesc(c.id)"
                                         class="cfg-crys-icon" :class="{ changed: c.changed, locked: c.locked }" @error="hideImg" />
                                 </div>
-                                <div v-if="t.spd !== undefined" class="cfg-spd-badge" :class="{ changed: t.spdChanged }" title="SPD from the SPD sub crystalis">SPD +{{ t.spd }}</div>
+                                <div v-if="t.spd !== undefined" class="cfg-spd-badge" :class="{ changed: t.spdChanged, capped: t.spdCapped }"
+                                    :title="t.spdCapped ? `SPD from the SPD subs: capped at +${t.spd}, this crystalis set can't reach your range` : 'SPD from the SPD subs'">SPD +{{ t.spd }}<template v-if="t.spdCapped"> ⚠</template></div>
                             </div>
                         </div>
                         <div class="cfg-score">
@@ -208,7 +230,7 @@
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import type { TeamSlot } from '../types/BestTeamTypes'
 import type { Character } from '../types/KiokuTypes'
-import { getPortraitDescription } from '../types/KiokuTypes'
+import { getPortraitDescription, getSubCrystalises } from '../types/KiokuTypes'
 import { crystalises, portraits } from '../utils/helpers'
 import PortraitSelector from './PortraitSelector.vue'
 import CrysSelector from './CrysSelector.vue'
@@ -218,8 +240,8 @@ import { useSetting } from '../store/settingsStore'
 import { toast } from 'vue3-toastify'
 import type { EnemyBuffSettings } from '../battle/EngineEnemyBuffs'
 import {
-    LinkRaidSearchPool, allowedOrders, configSlots, currentPick, currentSpdTotal, enumerateConfigs, sameCrys, searchSize, summarize,
-    crysSets, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
+    LinkRaidSearchPool, maxPoolSize, allowedOrders, configSlots, currentPick, currentSpdTotal, enumerateConfigs, sameCrys, searchSize, summarize,
+    crysSets, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
 } from '../models/LinkRaidConfigSearch'
 
 const props = defineProps<{
@@ -236,6 +258,10 @@ const emit = defineEmits<{ apply: [slots: TeamSlot[]] }>()
 const MAX_CONFIGS = 20_000
 const WARN_BATTLES = 5_000
 const open = useSetting('pveConfigSearchOpen', false)
+// CPU: worker threads (one core each); half the cores by default so the computer stays usable
+const maxWorkers = maxPoolSize()
+const workers = useSetting('pveConfigSearchWorkers', Math.max(1, Math.floor((maxWorkers + 1) / 2)))
+const paused = ref(false)
 const seedCount = useSetting('pveConfigSearchSeeds', 10)
 const firstSeed = useSetting('pveConfigSearchFirstSeed', 1)
 
@@ -251,7 +277,7 @@ const identity = computed(() => props.slots.map((_, i) => i))
 
 // ---- options ----
 const initChoices = (slot: TeamSlot, p: MemberPick): MemberChoices => ({
-    name: slot.main!.name, portraits: [p.portrait], supports: [p.support], crys: [...p.crys], lockedCrys: [], positions: [], spd: { on: false, min: 0, max: 12 },
+    name: slot.main!.name, portraits: [p.portrait], supports: [p.support], crys: [...p.crys], lockedCrys: [], positions: [], spd: { on: false, min: 0, max: 12 }, spdSlot: {},
 })
 const members = ref<MemberChoices[]>([])
 const orders = ref<number[][]>([])
@@ -292,6 +318,18 @@ const togglePos = (m: MemberChoices, pos: number) => {
     m.positions = next.length === members.value.length ? [] : next
 }
 const allowed = computed(() => allowedOrders(members.value))
+
+// ---- SPD slots ----
+const subNames = new Map(getSubCrystalises().map(c => [c.selectionAbilityMstId, c.description]))
+const subName = (id: number) => id ? subNames.get(id) ?? `#${id}` : 'empty'
+// stats on its subs but no SPD sub: the user picks the sub to test as SPD
+const needsSpdPick = (mi: number, id: number) => !blankSubs(mains.value[mi], id) && !subsOf(mains.value[mi], id).some(x => x >= 4031 && x <= 4034)
+const pickSpdSlot = (m: MemberChoices, id: number, si: number) => {
+    const next = { ...m.spdSlot }
+    if (next[id] === si) delete next[id]; else next[id] = si
+    m.spdSlot = next
+}
+const shortfall = (mi: number) => spdShortfall(mains.value[mi], members.value[mi])
 // why there are no configs: members whose only portrait / support is the same, or whose only support is a team member
 const clashes = computed(() => {
     const out: string[] = []
@@ -347,7 +385,7 @@ const running = ref(false)
 const done = ref(0)
 const total = ref(0)
 const results = shallowRef<ConfigResult[]>([])
-const msPerBattle = ref<number | undefined>(undefined)  // wall time per battle over the whole pool (last run)
+const msPerBattle = ref<number | undefined>(undefined)  // core time per battle (last run): wall time x workers
 const eta = ref('')
 const sortKey = ref<'mean' | 'median' | 'min' | 'max'>('mean')
 const showAll = ref(false)
@@ -357,7 +395,7 @@ let cancelled = false
 const ran = shallowRef<{ slots: TeamSlot[], members: MemberChoices[], orders: number[][], picks: MemberPick[] } | null>(null)
 
 const duration = (ms: number) => ms < 60_000 ? `${Math.max(1, Math.round(ms / 1000))} s` : ms < 3_600_000 ? `${Math.round(ms / 60_000)} min` : `${(ms / 3_600_000).toFixed(1)} h`
-const estimate = computed(() => msPerBattle.value ? duration(msPerBattle.value * battleCount.value) : '')
+const estimate = computed(() => msPerBattle.value ? duration(msPerBattle.value * battleCount.value / Math.max(1, Math.min(maxWorkers, workers.value || 1))) : '')
 
 const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 
@@ -410,9 +448,12 @@ async function play(inputs: RunInputs, configs: SearchConfig[], label: string) {
     total.value = configs.length
     running.value = true
     cancelled = false
+    paused.value = false
     const p = pool = new LinkRaidSearchPool({ stageId: props.stageId, bossHp: props.bossHp, enemyBuffs: props.enemyBuffs ? plain(props.enemyBuffs) : undefined },
-        undefined, err => console.warn('Link Raid config failed', err))
+        Math.max(1, Math.min(maxWorkers, workers.value || 1)), err => console.warn('Link Raid config failed', err))
     const t0 = performance.now()
+    let pausedMs = 0, pauseStart = 0, workerTime = 0
+    const stopPauseWatch = watch(paused, v => { if (v) pauseStart = performance.now(); else pausedMs += performance.now() - pauseStart })
     const out: ConfigResult[] = []
     let lastFlush = 0
     try {
@@ -421,12 +462,18 @@ async function play(inputs: RunInputs, configs: SearchConfig[], label: string) {
             if (cancelled || !r) return
             out.push(summarize(index, cfg, r))
             done.value++
-            const el = performance.now() - t0
-            msPerBattle.value = el / (done.value * seedList.length)
-            eta.value = duration(el / done.value * (total.value - done.value))
+            // time per config at the current worker count (the estimate follows the CPU slider)
+            const el = performance.now() - t0 - pausedMs
+            // left: the remaining configs at the average config time, scaled to the workers now vs the run's average
+            workerTime += p.size
+            msPerBattle.value = el * (workerTime / done.value) / (done.value * seedList.length)
+            const perConfig = el / done.value * (workerTime / done.value) / Math.max(1, p.size)
+            eta.value = duration(perConfig * (total.value - done.value))
             if (el - lastFlush > 400 || done.value === total.value) { lastFlush = el; results.value = [...out] }
         }))
     } finally {
+        stopPauseWatch()
+        paused.value = false
         results.value = [...out]
         p.close()
         if (pool === p) pool = null
@@ -473,6 +520,11 @@ function addSelectedAsOptions() {
     toast.success(`${rows.length} config${rows.length === 1 ? '' : 's'} added to the options above`, { position: toast.POSITION.TOP_RIGHT, icon: false })
 }
 
+watch(workers, n => pool?.resize(Math.max(1, Math.min(maxWorkers, n || 1))))
+function togglePause() {
+    paused.value = !paused.value
+    pool?.setPaused(paused.value)
+}
 function cancel() { cancelled = true; pool?.close() }
 onBeforeUnmount(() => pool?.close())
 
@@ -494,7 +546,7 @@ interface Tile {
     portrait: string, portraitChanged: boolean
     support: string | null, supportId?: number, supportChanged: boolean
     crys: { id: number, changed: boolean, locked: boolean }[]
-    spd?: number, spdChanged: boolean
+    spd?: number, spdChanged: boolean, spdCapped: boolean
 }
 function tiles(r: ConfigResult): Tile[] {
     const x = ran.value
@@ -507,7 +559,7 @@ function tiles(r: ConfigResult): Tile[] {
             portrait: p.portrait, portraitChanged: p.portrait !== now.portrait,
             support: p.support, supportId, supportChanged: p.support !== now.support,
             crys: p.crys.map(id => ({ id, changed: !now.crys.includes(id), locked: m.lockedCrys.includes(id) })),
-            spd: p.spd, spdChanged: p.spd !== undefined && p.spd !== currentSpdTotal(main, now.crys),
+            spd: p.spd, spdChanged: p.spd !== undefined && p.spd !== currentSpdTotal(main, now.crys), spdCapped: !!p.spdCapped,
         }
     })
 }
@@ -784,6 +836,17 @@ function apply(r: ConfigResult) {
     margin-top: 0.8rem;
 }
 
+.cfg-cpu {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.4rem;
+}
+
+.cfg-cpu input[type="range"] {
+    accent-color: var(--accent);
+    width: 110px;
+}
+
 .field-inline {
     align-items: center;
     display: inline-flex;
@@ -968,6 +1031,52 @@ function apply(r: ConfigResult) {
 .changed {
     border-color: var(--accent) !important;
     box-shadow: 0 0 0 1px var(--accent);
+}
+
+.cfg-spd-pick {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    margin: -0.1rem 0 0.15rem 1.4rem;
+}
+
+.cfg-spd-pick.missing .cfg-spd-pick-label {
+    color: var(--warning);
+}
+
+.cfg-spd-pick-label {
+    color: var(--muted);
+    font-size: 0.66rem;
+}
+
+.cfg-sub-pill {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.64rem;
+    padding: 0.05rem 0.3rem;
+}
+
+.cfg-sub-pill:hover {
+    border-color: var(--border-strong);
+}
+
+.cfg-sub-pill.on {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.cfg-spd-warn {
+    margin: 0.2rem 0 0;
+}
+
+.cfg-spd-badge.capped {
+    border-color: var(--warning);
+    color: var(--warning);
 }
 
 .cfg-spd-badge {
