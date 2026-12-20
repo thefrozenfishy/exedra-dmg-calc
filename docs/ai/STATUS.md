@@ -25,6 +25,11 @@ _Last updated: 2026-12-19: PvE Simulator "Find ideal config" for Link Raid stage
 - CPU: a slider for the number of workers (setting pveConfigSearchWorkers, default half the cores, at most cores - 1), live
   during a run (`LinkRaidSearchPool.resize`: busy workers leave after their config), and Pause / Continue (`setPaused`). The
   estimate and time left scale with the worker count.
+- Pause, change the options, "Continue with changes": the list is rebuilt from the options, finished configs (same team +
+  seeds, matched by order + picks) are kept and only the new ones played (`replay`). "Resume" plays the rest of a search
+  that stopped early (cancelled, or the page was reloaded).
+- Saved in localStorage (`pveConfigSearchState`, one entry): options, last run inputs, results, for the same stage + set of
+  members (`teamKey`); restored on load, options remapped to the members' order. Too big: only the options are kept.
 - Cost (VM probe, max-level team): ~150 ms per 3-round battle, ~20-40 ms when the team falls in round 1. Cap 20,000 configs.
 - Checks: checkFixturesEngine 16/16, app vue-tsc 220 (same as before), eslint clean. Not tried in a browser (VM).
 

@@ -133,7 +133,12 @@
                     <span class="row-hint">{{ workers }} / {{ maxWorkers + 1 }} cores</span>
                 </span>
                 <button v-if="running" type="button" class="btn" :title="paused ? 'Continue the search' : 'Stop starting new configs (the ones being played finish); the CPU is free until you continue'"
-                    @click="togglePause">{{ paused ? '▶ Continue' : '⏸ Pause' }}</button>
+                    @click="togglePause">{{ !paused ? '⏸ Pause' : optionsChanged ? '▶ Continue with changes' : '▶ Continue' }}</button>
+                <span v-if="paused && optionsChanged" class="row-hint">options changed: continuing keeps the finished configs
+                    that are still in the options and plays only the new ones</span>
+                <button v-if="canResume" type="button" class="btn"
+                    :title="`The last search stopped after ${results.length} of ${lastRun?.total} configs: play the rest (same seeds, its own options)`"
+                    @click="resume">▶ Resume ({{ results.length }} / {{ lastRun?.total }})</button>
                 <button v-if="!running" type="button" class="btn btn-accent" :disabled="!configCount || configCount > MAX_CONFIGS" @click="run">Find ideal config</button>
                 <button v-else type="button" class="btn" @click="cancel">Cancel</button>
             </div>
@@ -293,13 +298,22 @@ function reset() {
 // and orders follow their members; a changed loadout: its current pick is added to the options
 watch(() => props.slots.map(s => s.main?.name ?? ''), (names, old) => {
     const prev = members.value
-    if (!old || names.length !== prev.length || [...names].sort().join('|') !== prev.map(m => m.name).sort().join('|')) return reset()
+    if (!old) return // first run: at the end of setup (restore needs the run state declared below)
+    if (names.length !== prev.length || [...names].sort().join('|') !== prev.map(m => m.name).sort().join('|')) return reset()
     const newIndex = new Map(names.map((n, i) => [n, i]))
     const oldToNew = prev.map(m => newIndex.get(m.name)!)
     members.value = names.map(n => prev.find(m => m.name === n)!)
     // an order lists member indices by position: rename them to the new indices
     orders.value = orders.value.map(o => o.map(mi => oldToNew[mi]))
 }, { immediate: true })
+// another stage: this team's saved state for it, else the options stay and the results go (they were for the old stage)
+watch(() => props.stageId, () => {
+    if (running.value || restore()) return
+    ran.value = null
+    results.value = []
+    lastRun.value = null
+    done.value = total.value = 0
+})
 watch(currentPicks, picks => picks.forEach((p, i) => {
     const m = members.value[i]
     if (!m) return
@@ -307,6 +321,49 @@ watch(currentPicks, picks => picks.forEach((p, i) => {
     if (!m.supports.includes(p.support)) m.supports.unshift(p.support)
     for (const id of p.crys) if (!m.crys.includes(id)) m.crys.push(id)
 }))
+
+// ---- saved between visits (localStorage): the options, the last run and its results, for the same team on the same stage
+const STORE_KEY = 'pveConfigSearchState'
+const teamKey = () => `${props.stageId}|${props.slots.map(s => s.main?.name ?? '').sort().join('|')}`
+interface SavedState {
+    v: 1, team: string, members: MemberChoices[], orders: number[][]
+    ran?: RunInputs | null, results?: ConfigResult[], runLabel?: string, runMaxHp?: number, lastRun?: { search: boolean, seeds: number[], total: number } | null
+}
+/** The saved state of this team, if any: options mapped to the members' order now. */
+function restore(): boolean {
+    let st: SavedState | undefined
+    try { st = JSON.parse(localStorage.getItem(STORE_KEY) ?? 'null') ?? undefined } catch { st = undefined }
+    if (!st || st.v !== 1 || st.team !== teamKey()) return false
+    const names = props.slots.map(s => s.main?.name ?? '')
+    const byName = new Map(st.members.map(m => [m.name, m]))
+    if (names.some(n => !byName.has(n))) return false
+    // (fields added later default for a state saved before them)
+    members.value = names.map(n => { const m = byName.get(n)!; return { ...m, lockedCrys: m.lockedCrys ?? [], positions: m.positions ?? [], spdSlot: m.spdSlot ?? {} } })
+    const toNow = st.members.map(m => names.indexOf(m.name))
+    orders.value = st.orders.map(o => o.map(mi => toNow[mi]))
+    if (st.ran && st.results) {
+        ran.value = st.ran
+        results.value = st.results
+        runLabel.value = st.runLabel ?? ''
+        runMaxHp.value = st.runMaxHp
+        lastRun.value = st.lastRun ?? null
+        done.value = st.results.length
+        total.value = st.lastRun?.total ?? st.results.length
+    }
+    return true
+}
+let saveTimer: ReturnType<typeof setTimeout> | undefined
+function save() {
+    clearTimeout(saveTimer)
+    saveTimer = setTimeout(() => {
+        const st: SavedState = { v: 1, team: teamKey(), members: members.value, orders: orders.value, ran: ran.value, results: results.value,
+            runLabel: runLabel.value, runMaxHp: runMaxHp.value, lastRun: lastRun.value }
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(st)) } catch {
+            // too big for localStorage: keep the options at least
+            try { localStorage.setItem(STORE_KEY, JSON.stringify({ ...st, ran: null, results: [], lastRun: null })) } catch { /* full */ }
+        }
+    }, 600)
+}
 
 const isCurrent = (mi: number, key: 'portrait' | 'support', v: string | null) => currentPicks.value[mi]?.[key] === v
 const isIdentity = (o: number[]) => o.every((x, i) => x === i)
@@ -404,6 +461,8 @@ const estimate = computed(() => msPerBattle.value ? duration(msPerBattle.value *
 const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 
 type RunInputs = NonNullable<typeof ran.value>
+// the last play: a search from the options or a re-run, its seeds and how many configs it had (saved, for "Resume")
+const lastRun = shallowRef<{ search: boolean, seeds: number[], total: number } | null>(null)
 // earlier result lists (a re-run of selected rows keeps the list it came from, for "Back")
 const history = shallowRef<{ results: ConfigResult[], ran: RunInputs, label: string }[]>([])
 const runLabel = ref('')
@@ -423,7 +482,52 @@ function run() {
     if (!configs.length) return
     history.value = []
     play({ slots: base, members: choices, orders: plain(uniqueOrders.value), picks: plain(currentPicks.value) }, configs,
-        `${configs.length} configs`)
+        `${configs.length} configs`, { search: true })
+}
+
+// ---- continue a paused search with changed options: keep what is done, play only what is new ----
+const cfgKey = (c: SearchConfig) => `${c.order.join()}|${JSON.stringify(c.picks)}`
+const optionsKey = () => JSON.stringify({ members: members.value, orders: uniqueOrders.value })
+/** The running play: whether it is a search from the options (not a re-run of selected rows), and what it was built from. */
+const playMeta = shallowRef<{ search: boolean, options: string, seeds: string, slots: string } | null>(null)
+let currentPlay: Promise<void> | null = null
+let currentOut: ConfigResult[] = []
+const optionsChanged = computed(() => {
+    const m = playMeta.value
+    // (members / orders are deep: JSON.stringify reads every field, so this follows any edit)
+    return !!m?.search && running.value && optionsKey() !== m.options
+})
+
+/** Play `inputs`' configs, keeping the ones in `old` that were played on the same team (`oldSlots`) and seeds. */
+function replay(inputs: RunInputs, seedList: number[], old: ConfigResult[], oldSlots: string, oldSeeds: string) {
+    const configs = enumerateConfigs(inputs.slots.map(s => s.main!), { members: inputs.members, orders: inputs.orders }, MAX_CONFIGS)
+    const reuse = JSON.stringify(inputs.slots) === oldSlots && JSON.stringify(seedList) === oldSeeds
+    const doneByKey = new Map(reuse ? old.map(r => [cfgKey(r.config), r]) : [])
+    const prior = configs.map(c => doneByKey.get(cfgKey(c))).filter((r): r is ConfigResult => !!r)
+    const todo = configs.filter(c => !doneByKey.has(cfgKey(c)))
+    if (!reuse && old.length) toast.info('The team or the seeds changed: every config is played again', { position: toast.POSITION.TOP_RIGHT, icon: false })
+    play(inputs, todo, `${configs.length} configs`, { search: true, prior, seeds: seedList })
+}
+
+/** Paused, options changed: stop, rebuild the list from the options now, keep the finished configs. */
+async function continueWithChanges() {
+    const meta = playMeta.value
+    if (!meta) return
+    const old = [...currentOut]
+    cancelled = true
+    pool?.close()
+    await currentPlay
+    replay({ slots: plain(props.slots), members: plain(members.value), orders: plain(uniqueOrders.value), picks: plain(currentPicks.value) },
+        [...seeds.value], old, meta.slots, meta.seeds)
+}
+
+// a search that stopped before the end (cancelled, or the page was closed / reloaded): play the rest
+const canResume = computed(() => !running.value && !!lastRun.value?.search && !!ran.value && results.value.length < lastRun.value.total)
+function resume() {
+    const x = ran.value, last = lastRun.value
+    if (!x || !last || running.value) return
+    history.value = []
+    replay(x, last.seeds, results.value, JSON.stringify(x.slots), JSON.stringify(last.seeds))
 }
 
 /** The selected rows again (with the current config for comparison) with the seeds set above. */
@@ -445,18 +549,29 @@ function back() {
     selected.value = new Set()
 }
 
-async function play(inputs: RunInputs, configs: SearchConfig[], label: string) {
+type PlayOpts = { search?: boolean, prior?: ConfigResult[], seeds?: number[] }
+function play(inputs: RunInputs, configs: SearchConfig[], label: string, opts: PlayOpts = {}) {
+    const p = currentPlay = playConfigs(inputs, configs, label, opts)
+    return p
+}
+
+async function playConfigs(inputs: RunInputs, configs: SearchConfig[], label: string, opts: PlayOpts) {
     const base = inputs.slots
     const supports = new Map(props.characters.map(c => [c.name, plain(c)]))
-    const seedList = [...seeds.value]
+    const seedList = opts.seeds ?? [...seeds.value]
     ran.value = inputs
     runMaxHp.value = props.bossMaxHp || undefined
     runLabel.value = `${label} · seeds ${seedList[0]}–${seedList[seedList.length - 1]}`
-    results.value = []
+    // results kept from before (continue with changed options) are renumbered first, the new configs after them
+    const prior = (opts.prior ?? []).map((r, i) => ({ ...r, index: i }))
+    playMeta.value = { search: !!opts.search, options: JSON.stringify({ members: inputs.members, orders: inputs.orders }),
+        seeds: JSON.stringify(seedList), slots: JSON.stringify(base) }
+    results.value = prior
     selected.value = new Set()
     showAll.value = false
-    done.value = 0
-    total.value = configs.length
+    done.value = prior.length
+    total.value = prior.length + configs.length
+    lastRun.value = { search: !!opts.search, seeds: seedList, total: total.value }
     running.value = true
     cancelled = false
     paused.value = false
@@ -465,20 +580,21 @@ async function play(inputs: RunInputs, configs: SearchConfig[], label: string) {
     const t0 = performance.now()
     let pausedMs = 0, pauseStart = 0, workerTime = 0
     const stopPauseWatch = watch(paused, v => { if (v) pauseStart = performance.now(); else pausedMs += performance.now() - pauseStart })
-    const out: ConfigResult[] = []
-    let lastFlush = 0
+    const out: ConfigResult[] = currentOut = [...prior]
+    let lastFlush = 0, played = 0
     try {
         await Promise.all(configs.map(async (cfg, index) => {
             const r = await p.run(configSlots(base, cfg, supports), seedList)
             if (cancelled || !r) return
-            out.push(summarize(index, cfg, r))
+            out.push(summarize(prior.length + index, cfg, r))
             done.value++
+            played++
             // time per config at the current worker count (the estimate follows the CPU slider)
             const el = performance.now() - t0 - pausedMs
             // left: the remaining configs at the average config time, scaled to the workers now vs the run's average
             workerTime += p.size
-            msPerBattle.value = el * (workerTime / done.value) / (done.value * seedList.length)
-            const perConfig = el / done.value * (workerTime / done.value) / Math.max(1, p.size)
+            msPerBattle.value = el * (workerTime / played) / (played * seedList.length)
+            const perConfig = el / played * (workerTime / played) / Math.max(1, p.size)
             eta.value = duration(perConfig * (total.value - done.value))
             if (el - lastFlush > 400 || done.value === total.value) { lastFlush = el; results.value = [...out] }
         }))
@@ -533,6 +649,8 @@ function addSelectedAsOptions() {
 
 watch(workers, n => pool?.resize(Math.max(1, Math.min(maxWorkers, n || 1))))
 function togglePause() {
+    // continuing after the options changed: rebuild the list, keep the finished configs
+    if (paused.value && optionsChanged.value) { continueWithChanges(); return }
     paused.value = !paused.value
     pool?.setPaused(paused.value)
 }
@@ -592,6 +710,11 @@ function apply(r: ConfigResult) {
     if (!x) return
     emit('apply', configSlots(x.slots, r.config, new Map(props.characters.map(c => [c.name, c]))))
 }
+
+// first state: this team's saved search, else the options from the team now; then keep it saved
+if (!restore()) reset()
+watch([members, orders], save, { deep: true })
+watch([results, ran, lastRun], save)
 </script>
 
 <style scoped>
