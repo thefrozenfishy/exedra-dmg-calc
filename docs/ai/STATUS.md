@@ -7,7 +7,10 @@ _Last updated: 2026-12-19: PvE Simulator "Find ideal config" for Link Raid stage
 - Panel in the Battle Simulator card on Link Raid stages (`components/LinkRaidConfigSearch.vue`, `models/LinkRaidConfigSearch.ts`).
   Per member: portraits / supports / crystalis picked with the usual selectors (PortraitSelector, CharacterSelector with its
   filters, CrysSelector); crystalis can be locked (guaranteed in every set, the other slots try every pick from the rest);
-  optional SPD subs: each equipped crystalis' SPD sub slot at 0-4, as distinct totals in a range (`withSpdTotal`, 0 = empty sub).
+  optional SPD subs: each crystalis' SPD slot at 0-4, as distinct totals in a range (`withSpdTotal`, 0 = empty sub). SPD slot
+  (`spdSlotOf`): its SPD sub; slot 0 when its subs were never filled in ([0,0,0] or none saved); for one with stats but no
+  SPD, the sub the user picks ("SPD in:" pills, `MemberChoices.spdSlot`). A set whose slots can't reach the range is tested at
+  its maximum, the card warns (`spdShortfall`) and the result's SPD badge is marked capped.
   Orders: a manual list (arrows), or "All allowed orders" = permutations where each member stands at one of its allowed
   positions (e.g. a healer on 1 and 5). Configs with a support that is a member, or a support or portrait shared by two members, are skipped.
 - Each config plays seeds firstSeed..firstSeed+N-1 (default 10, the same for every config) on full auto, RNG = seed, with the
@@ -19,6 +22,9 @@ _Last updated: 2026-12-19: PvE Simulator "Find ideal config" for Link Raid stage
 - Rows can be selected (checkbox, "Select top N"): "Re-run selected" plays them (plus the current config) again with the
   Seeds / First seed fields (e.g. more seeds on the top 5), "Back" returns to the list they came from; "Add as options" merges
   their portraits / supports / crystalis / SPD totals / orders into the options (members matched by name).
+- CPU: a slider for the number of workers (setting pveConfigSearchWorkers, default half the cores, at most cores - 1), live
+  during a run (`LinkRaidSearchPool.resize`: busy workers leave after their config), and Pause / Continue (`setPaused`). The
+  estimate and time left scale with the worker count.
 - Cost (VM probe, max-level team): ~150 ms per 3-round battle, ~20-40 ms when the team falls in round 1. Cap 20,000 configs.
 - Checks: checkFixturesEngine 16/16, app vue-tsc 220 (same as before), eslint clean. Not tried in a browser (VM).
 

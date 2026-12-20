@@ -31,6 +31,9 @@ export interface MemberChoices {
     positions: number[]
     /** Try the SPD sub crystalis: each crystalis' SPD sub slot at 0-4, as distinct SPD totals in [min, max]. */
     spd: { on: boolean, min: number, max: number }
+    /** By crystalis: the sub slot (0-2) to use as its SPD slot, for a crystalis whose subs have stats but no SPD
+     *  (the user picks which sub gives way). See spdSlotOf. */
+    spdSlot: Record<number, number>
 }
 
 export interface ConfigSearchSpec {
@@ -45,6 +48,10 @@ export interface MemberPick {
     crys: number[]
     /** Total SPD from the SPD sub crystalis (undefined = as the crystalis have them). */
     spd?: number
+    /** With `spd`: each crystalis' SPD slot (sub index); a crystalis without one keeps its subs. */
+    spdSlots?: Record<number, number>
+    /** With `spd`: the set's SPD slots could not reach the member's range (`spd` is the set's maximum). */
+    spdCapped?: boolean
 }
 
 export interface SearchConfig {
@@ -82,15 +89,45 @@ export const subsOf = (main: Character, id: number): number[] => {
     return s?.length === 3 ? [...s] : [...DEFAULT_SUB_CRYS]
 }
 
-/** How many of the set's crystalis carry an SPD sub (the slots the SPD option varies). */
-export const spdSlots = (main: Character, crys: number[]) => crys.filter(id => subsOf(main, id).some(x => SPD_VALUE.has(x) && x !== 0)).length
+const isSpd = (x: number) => SPD_VALUE.has(x) && x !== 0
+/** Subs never filled in: nothing saved (the default set is used, SPD in slot 0) or all empty. */
+export const blankSubs = (main: Character, id: number) => {
+    const s = main.crysOptions?.[id]?.subCrys
+    return !s || s.length !== 3 || s.every(x => !x)
+}
 
-/** The SPD totals to try for one crystalis set (undefined = leave the subs alone). */
-function spdTotals(main: Character, m: MemberChoices, crys: number[]): (number | undefined)[] {
-    const k = spdSlots(main, crys)
-    if (!m.spd.on || !k) return [undefined]
-    const lo = Math.max(0, Math.min(m.spd.min, 4 * k)), hi = Math.max(lo, Math.min(m.spd.max, 4 * k))
-    return [...Array(hi - lo + 1).keys()].map(i => lo + i)
+/** The sub slot the SPD option varies on crystalis `id`: the slot the user picked, else its SPD sub, else slot 0 when its
+ *  subs were never filled in; -1 = none (stats but no SPD, and no slot picked: the user is asked to pick one). */
+export function spdSlotOf(main: Character, m: Pick<MemberChoices, "spdSlot">, id: number): number {
+    const picked = m.spdSlot?.[id]
+    if (picked !== undefined && picked >= 0 && picked < 3) return picked
+    const subs = subsOf(main, id)
+    const at = subs.findIndex(isSpd)
+    if (at >= 0) return at
+    return blankSubs(main, id) ? 0 : -1
+}
+
+/** How many of the set's crystalis have an SPD slot (the slots the SPD option varies). */
+export const spdSlots = (main: Character, m: Pick<MemberChoices, "spdSlot">, crys: number[]) => crys.filter(id => spdSlotOf(main, m, id) >= 0).length
+
+/** The SPD totals to try for one crystalis set, capped at what its SPD slots can hold (4 each). */
+function spdTotals(main: Character, m: MemberChoices, crys: number[]): Pick<MemberPick, "spd" | "spdSlots" | "spdCapped">[] {
+    if (!m.spd.on) return [{}]
+    const slots: Record<number, number> = {}
+    for (const id of crys) { const at = spdSlotOf(main, m, id); if (at >= 0) slots[id] = at }
+    const cap = 4 * Object.keys(slots).length
+    const lo = Math.max(0, Math.min(m.spd.min, cap)), hi = Math.max(lo, Math.min(m.spd.max, cap))
+    return [...Array(hi - lo + 1).keys()].map(i => ({ spd: lo + i, spdSlots: slots, spdCapped: m.spd.max > cap || undefined }))
+}
+
+/** With SPD subs on: the member's crystalis sets that cannot reach the top of its range, and the crystalis in them with
+ *  stats but no SPD slot (a pick would fix it). */
+export function spdShortfall(main: Character, m: MemberChoices): { sets: number, total: number, noSlot: number[] } {
+    if (!m.spd.on) return { sets: 0, total: 0, noSlot: [] }
+    const sets = crysSets(m)
+    const short = sets.filter(c => 4 * spdSlots(main, m, c) < m.spd.max)
+    const noSlot = [...new Set(short.flat())].filter(id => spdSlotOf(main, m, id) < 0)
+    return { sets: short.length, total: sets.length, noSlot }
 }
 
 /** The crystalis sets of `m`: the guaranteed ones plus every choice of the free slots from the rest of the pool (none
@@ -108,7 +145,7 @@ function memberPicks(main: Character, m: MemberChoices): MemberPick[] {
     for (const support of m.supports.length ? m.supports : [null])
         for (const portrait of m.portraits.length ? m.portraits : [''])
             for (const crys of crysSets(m))
-                for (const spd of spdTotals(main, m, crys)) out.push({ portrait, support, crys, spd })
+                for (const sp of spdTotals(main, m, crys)) out.push({ portrait, support, crys, ...sp })
     return out
 }
 
@@ -141,14 +178,16 @@ export function enumerateConfigs(mains: Character[], spec: ConfigSearchSpec, lim
     return out
 }
 
-/** `main` with the SPD sub crystalis of its equipped set summing to `total` (4s first, the rest in the next slot). */
-export function withSpdTotal(main: Character, total: number): Character {
+/** `main` with the SPD subs of its equipped set summing to `total` (4s first, the rest in the next slot). `slots`: each
+ *  crystalis' SPD slot (sub index); without it, the slot holding an SPD sub. A crystalis with no slot keeps its subs. */
+export function withSpdTotal(main: Character, total: number, slots?: Record<number, number>): Character {
     const equipped = Object.entries(main.crysOptions ?? {}).filter(([, o]) => o.useIndex > 0).sort(([, a], [, b]) => a.useIndex - b.useIndex)
     let left = total
     const crysOptions: Character["crysOptions"] = { ...main.crysOptions }
     for (const [id, o] of equipped) {
         const subs = [...(o.subCrys ?? [])]
-        const at = subs.findIndex(x => SPD_VALUE.has(x) && x !== 0)
+        while (subs.length < 3) subs.push(0)
+        const at = slots ? slots[Number(id)] ?? -1 : subs.findIndex(isSpd)
         if (at < 0) continue
         const v = Math.min(4, left)
         left -= v
@@ -164,7 +203,7 @@ export function configSlots(base: TeamSlot[], cfg: SearchConfig, supports: Map<s
         const slot = base[mi], p = cfg.picks[mi]
         let main = mainWithLoadout(slot.main!, { portrait: p.portrait, crysIds: p.crys })
         // a crystalis the member had no subs for keeps the default (mainWithLoadout); one it had keeps its own
-        if (p.spd !== undefined) main = withSpdTotal(main, p.spd)
+        if (p.spd !== undefined) main = withSpdTotal(main, p.spd, p.spdSlots)
         const support = p.support === null ? undefined : p.support === slot.support?.name ? slot.support : supports.get(p.support)
         return { ...slot, main, support }
     })
@@ -217,13 +256,22 @@ export function summarize(index: number, config: SearchConfig, seeds: LinkRaidSe
 interface Job { id: number, slots: TeamSlot[], seeds: number[], resolve: (r: LinkRaidSeedResult[] | undefined) => void }
 
 /** Browser: a pool of engine workers playing Link Raid battles against one context (workers/maxDamageWorker.ts). */
+type PoolWorker = { w: Worker, busy: boolean, hasContext: boolean, batch: number, retire: boolean }
+
+/** The most workers the search may use: every logical core but one for the page. */
+export const maxPoolSize = () => Math.max(1, (typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 2 : 2) - 1)
+
+/** Browser: a pool of engine workers playing Link Raid battles against one context (workers/maxDamageWorker.ts). The
+ *  number of workers (= CPU cores used) can change while it runs (`resize`: a busy worker leaves after its config), and
+ *  it can be paused (the configs being played finish, no new ones start). */
 export class LinkRaidSearchPool {
-    private readonly workers: { w: Worker, busy: boolean, hasContext: boolean, batch: number }[] = []
+    private readonly workers: PoolWorker[] = []
     private readonly queue: Job[] = []
     private readonly inFlight = new Map<number, Job[]>()
     private nextId = 0
     private nextBatch = 0
     private closed = false
+    private paused = false
 
     private readonly context: LinkRaidRunContext
     private readonly onError?: (e: unknown) => void
@@ -231,35 +279,66 @@ export class LinkRaidSearchPool {
     constructor(context: LinkRaidRunContext, size = defaultPoolSize(), onError?: (e: unknown) => void) {
         this.context = context
         this.onError = onError
-        for (let i = 0; i < size; i++) {
-            const w = newMaxDamageWorker()
-            const slot = { w, busy: false, hasContext: false, batch: -1 }
-            w.onmessage = (e: MessageEvent<RaidRunReply>) => {
-                if (e.data?.kind !== "raid") return
-                const jobs = this.inFlight.get(e.data.batch) ?? []
-                this.inFlight.delete(e.data.batch)
-                const byId = new Map(e.data.results.map(s => [s.id, s]))
-                for (const j of jobs) {
-                    const r = byId.get(j.id)
-                    if (r?.error) this.onError?.(r.error)
-                    j.resolve(r?.seeds)
-                }
-                slot.busy = false
-                this.pump()
-            }
-            w.onerror = (e) => {
-                this.onError?.(e.message)
-                // the batch it was on gets no reply: settle it so the search goes on
-                for (const j of this.inFlight.get(slot.batch) ?? []) j.resolve(undefined)
-                this.inFlight.delete(slot.batch)
-                slot.busy = false
-                this.pump()
-            }
-            this.workers.push(slot)
-        }
+        this.resize(size)
     }
 
-    get size() { return this.workers.length }
+    /** Workers that will keep taking configs. */
+    get size() { return this.workers.filter(s => !s.retire).length }
+
+    resize(size: number) {
+        if (this.closed) return
+        const want = Math.max(1, Math.min(maxPoolSize(), Math.round(size) || 1))
+        const active = this.workers.filter(s => !s.retire)
+        // fewer: idle ones go now, busy ones after the config they are on
+        for (const slot of active.slice(want)) {
+            slot.retire = true
+            if (!slot.busy) this.drop(slot)
+        }
+        for (let i = active.length; i < want; i++) this.spawn()
+        this.pump()
+    }
+
+    setPaused(paused: boolean) {
+        this.paused = paused
+        this.pump()
+    }
+
+    private spawn() {
+        const w = newMaxDamageWorker()
+        const slot: PoolWorker = { w, busy: false, hasContext: false, batch: -1, retire: false }
+        w.onmessage = (e: MessageEvent<RaidRunReply>) => {
+            if (e.data?.kind !== "raid") return
+            const jobs = this.inFlight.get(e.data.batch) ?? []
+            this.inFlight.delete(e.data.batch)
+            const byId = new Map(e.data.results.map(s => [s.id, s]))
+            for (const j of jobs) {
+                const r = byId.get(j.id)
+                if (r?.error) this.onError?.(r.error)
+                j.resolve(r?.seeds)
+            }
+            this.settle(slot)
+        }
+        w.onerror = (e) => {
+            this.onError?.(e.message)
+            // the batch it was on gets no reply: settle it so the search goes on
+            for (const j of this.inFlight.get(slot.batch) ?? []) j.resolve(undefined)
+            this.inFlight.delete(slot.batch)
+            this.settle(slot)
+        }
+        this.workers.push(slot)
+    }
+
+    private settle(slot: PoolWorker) {
+        slot.busy = false
+        if (slot.retire) this.drop(slot)
+        this.pump()
+    }
+
+    private drop(slot: PoolWorker) {
+        slot.w.terminate()
+        const i = this.workers.indexOf(slot)
+        if (i >= 0) this.workers.splice(i, 1)
+    }
 
     run(slots: TeamSlot[], seeds: number[]): Promise<LinkRaidSeedResult[] | undefined> {
         if (this.closed) return Promise.resolve(undefined)
@@ -270,9 +349,9 @@ export class LinkRaidSearchPool {
     }
 
     private pump() {
-        if (this.closed) return
+        if (this.closed || this.paused) return
         for (const slot of this.workers) {
-            if (slot.busy || !this.queue.length) continue
+            if (slot.busy || slot.retire || !this.queue.length) continue
             // one config (all its seeds) per message: a battle is ~20-200 ms, so a message is long enough
             const jobs = this.queue.splice(0, 1)
             const batch = this.nextBatch++
@@ -288,6 +367,7 @@ export class LinkRaidSearchPool {
     close() {
         this.closed = true
         for (const s of this.workers) s.w.terminate()
+        this.workers.length = 0
         for (const j of this.queue.splice(0)) j.resolve(undefined)
         for (const jobs of this.inFlight.values()) for (const j of jobs) j.resolve(undefined)
         this.inFlight.clear()
