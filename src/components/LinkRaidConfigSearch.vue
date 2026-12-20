@@ -202,7 +202,9 @@
                             </div>
                         </div>
                         <div class="cfg-score">
-                            <div class="cfg-mean">{{ fmt(r[sortKey]) }}<span v-if="baseline && r !== baseline" class="delta"
+                            <div class="cfg-mean">{{ fmt(r[sortKey]) }}<span v-if="runMaxHp" class="cfg-hp-pct"
+                                    :title="`${fmt(r[sortKey])} of the boss's ${fmt(runMaxHp)} max HP`">{{ hpPct(r[sortKey]) }} of boss HP</span><span
+                                    v-if="baseline && r !== baseline" class="delta"
                                     :class="r[sortKey] >= baseline[sortKey] ? 'up' : 'down'">{{ pct(r[sortKey], baseline[sortKey]) }}</span></div>
                             <div class="cfg-range" :title="seedTitle(r)">
                                 <span class="cfg-range-bar" :style="rangeStyle(r)" />
@@ -211,7 +213,7 @@
                                     :style="{ left: barPos(s.damage) }" />
                             </div>
                             <div class="cfg-score-sub">{{ sortKey === 'mean' ? 'avg' : sortKey === 'median' ? 'median' : sortKey === 'min' ? 'worst' : 'best' }}
-                                · {{ fmtShort(r.min) }} – {{ fmtShort(r.max) }}<span v-if="r.wins" class="cfg-wins"> · {{ r.wins }}/{{ r.seeds.length }} clears</span><span
+                                · {{ fmtShort(r.min) }} – {{ fmtShort(r.max) }}<template v-if="runMaxHp"> ({{ hpPct(r.min) }} – {{ hpPct(r.max) }})</template><span v-if="r.wins" class="cfg-wins"> · {{ r.wins }}/{{ r.seeds.length }} clears</span><span
                                     v-if="r.errors" class="warn" :title="errorTitle(r)"> · ⚠ {{ r.errors }}</span></div>
                         </div>
                         <div class="cfg-act">
@@ -249,6 +251,8 @@ const props = defineProps<{
     slots: TeamSlot[]
     stageId: number
     bossHp?: number
+    /** The boss's max HP (the raid's full HP): results show their damage as a share of it. */
+    bossMaxHp?: number
     enemyBuffs?: EnemyBuffSettings
     /** The roster (support candidates; a support plays at its roster levels). */
     characters: Character[]
@@ -403,6 +407,12 @@ type RunInputs = NonNullable<typeof ran.value>
 // earlier result lists (a re-run of selected rows keeps the list it came from, for "Back")
 const history = shallowRef<{ results: ConfigResult[], ran: RunInputs, label: string }[]>([])
 const runLabel = ref('')
+// the boss max HP of the run the results belong to
+const runMaxHp = ref<number | undefined>(undefined)
+const hpPct = (v: number) => {
+    const p = runMaxHp.value ? (v / runMaxHp.value) * 100 : 0
+    return `${p >= 10 ? p.toFixed(1) : p.toFixed(2)}%`
+}
 
 /** A new search from the options above. */
 function run() {
@@ -440,6 +450,7 @@ async function play(inputs: RunInputs, configs: SearchConfig[], label: string) {
     const supports = new Map(props.characters.map(c => [c.name, plain(c)]))
     const seedList = [...seeds.value]
     ran.value = inputs
+    runMaxHp.value = props.bossMaxHp || undefined
     runLabel.value = `${label} · seeds ${seedList[0]}–${seedList[seedList.length - 1]}`
     results.value = []
     selected.value = new Set()
@@ -1103,6 +1114,13 @@ function apply(r: ConfigResult) {
 
 .cfg-row.top .cfg-mean {
     color: var(--accent);
+}
+
+.cfg-hp-pct {
+    color: var(--info);
+    font-size: 0.74rem;
+    font-weight: 600;
+    margin-left: 0.4rem;
 }
 
 .cfg-range {
