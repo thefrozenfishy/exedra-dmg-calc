@@ -1586,7 +1586,10 @@ const configSearchBuffs = computed(() => se.battleBuffOpts())
 // slot settings); the damage dealer star follows its kioku.
 function applyConfig(slots: TeamSlot[]) {
     const positions = filledSlots.value.map(([, i]) => i)
-    if (positions.length !== slots.length) return
+    if (positions.length !== slots.length) {
+        toast.warning('The team has a different number of members than this config', { position: toast.POSITION.TOP_RIGHT, icon: false })
+        return
+    }
     const dealer = team.slots[attackerIndex.value]?.main?.name
     slots.forEach((s, p) => {
         const idx = positions[p]
