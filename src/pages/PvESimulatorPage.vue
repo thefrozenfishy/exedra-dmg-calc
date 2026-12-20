@@ -582,7 +582,7 @@
                 </div>
             </div>
 
-            <LinkRaidConfigSearch v-if="linkRaid && canRun" :slots="configSearchSlots" :stage-id="stageId" :boss-hp="linkRaidStartHp"
+            <LinkRaidConfigSearch v-if="linkRaid && canRun" :slots="configSearchSlots" :stage-id="stageId" :boss-hp="linkRaidStartHp" :boss-max-hp="linkRaidFullHp"
                 :enemy-buffs="configSearchBuffs" :characters="characterStore.characters" @apply="applyConfig" />
 
             <div class="run-sim-row">
