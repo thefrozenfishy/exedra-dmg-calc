@@ -18,7 +18,8 @@ const routes = [
     { path: '/kioku-sheet', name: 'Sheet', component: () => import('../pages/KiokuGridPage.vue'), props: { view: 'sheet' }, meta: { version: 1 } },
     { path: '/heartphial', name: 'Heartphial', component: () => import('../pages/HeartphialPage.vue'), meta: { version: 1 } },
     { path: '/link-raid', name: 'Link Raid Tool', component: () => import('../pages/LinkRaid.vue'), meta: { version: 0 } },
-    { path: '/crys-reroll', name: 'Crystalis Reroller', component: () => import('../pages/CrysReroll.vue'), meta: { version: 0 } },
+    // the reroller is part of the Link Raid tool now: old links land there
+    { path: '/crys-reroll', redirect: '/link-raid' },
     { path: '/character-crys', name: 'Crystalis', component: () => import('../pages/CharacterCrysPage.vue'), meta: { version: 2 } },
     { path: '/character-crys-edit', name: 'Crystalis Edit', component: () => import('../pages/CharacterCrysEditPage.vue'), meta: { version: 1 } },
     { path: '/tier-lists', name: 'Tier Lists', component: () => import('../pages/TierLists.vue'), meta: { version: 0 } },
