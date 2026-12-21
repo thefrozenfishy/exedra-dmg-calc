@@ -86,7 +86,10 @@ Read the line for `GameAssembly.unpack.dll`:
 - **CODE CHANGED**: first `python3 scripts/ai/verdiff.py runs $HOME/mnt/unpackedExedra/$OLD $HOME/mnt/unpackedExedra/$NEW`
   lists every changed byte run with the (old) method containing it. When the section sizes match nothing moved, so
   the names are exact. 3.19.11: 12 runs, all in 3 lottery methods (`lotteryNumberUpperLimit` int -> long), battle
-  code identical, every RVA still valid. Only if a run lands in battle code (or the layout moved) do step 2;
+  code identical, every RVA still valid. 3.27.1: 8 runs, all in one menu method, no dump
+  made. Names come from `<old>/dump/script.json`; if OLD has no dump because its battle code was identical, pass the
+  last version's script.json that has one as 4th argument (3.27.1 -> 3.27.0/dump), and use it for `verdiff.py funcs`
+  too. Only if a run lands in battle code (or the layout moved) do step 2;
   otherwise Il2CppDumper is optional (names on record only).
 `MadokaExedra.unpack.exe` / `baselib.unpack.dll` (launcher, Unity runtime) normally differ only in `_RDATA`/`.rsrc`
 (protector data, icons); ignore them unless their `.text` changed.
