@@ -235,6 +235,8 @@ export interface ConfigResult {
     max: number
     wins: number
     errors: number
+    /** Dropped by the racing after this many seeds (clearly behind the leader); its numbers are over those seeds only. */
+    pruned?: number
 }
 
 export function summarize(index: number, config: SearchConfig, seeds: LinkRaidSeedResult[]): ConfigResult {
@@ -249,6 +251,78 @@ export function summarize(index: number, config: SearchConfig, seeds: LinkRaidSe
         wins: ok.filter(s => s.end === "win").length,
         errors: seeds.length - ok.length,
     }
+}
+
+// ---- racing: drop configs that are clearly behind before playing all their seeds ----
+// Every config plays the first few seeds; after each round, a config whose damage is clearly below the round's leader on
+// the SAME seeds (paired differences: both teams saw the same seeds, so seed luck mostly cancels) is dropped; the rest
+// play the next round (3 -> 6 -> 12 -> ... -> all seeds). "Clearly" = a one-sided t-test on the per-seed differences.
+
+export type PruneMode = "off" | "careful" | "fast"
+
+/** Seed counts after which configs are compared (the last one is all seeds). */
+export function raceRounds(n: number, mode: PruneMode): number[] {
+    if (mode === "off" || n <= 3) return [n]
+    const out: number[] = []
+    for (let t = 3; t < n; t *= 2) out.push(t)
+    out.push(n)
+    return out
+}
+
+// one-sided Student t quantiles by degrees of freedom: careful = 99%, fast = 95%
+const T99: [number, number][] = [[1, 31.82], [2, 6.96], [3, 4.54], [4, 3.75], [5, 3.36], [7, 3.0], [10, 2.76], [15, 2.6], [20, 2.53], [30, 2.46], [Infinity, 2.33]]
+const T95: [number, number][] = [[1, 6.31], [2, 2.92], [3, 2.35], [4, 2.13], [5, 2.02], [7, 1.89], [10, 1.81], [15, 1.75], [20, 1.72], [30, 1.70], [Infinity, 1.645]]
+const tQuantile = (df: number, mode: PruneMode) => (mode === "fast" ? T95 : T99).find(([d]) => df <= d)![1]
+
+export interface RaceEntry { index: number, config: SearchConfig, seeds: LinkRaidSeedResult[], pruned?: number, keep?: boolean }
+
+const meanOf = (xs: number[]) => xs.reduce((t, x) => t + x, 0) / Math.max(1, xs.length)
+
+/** After every live entry has `t` seeds: mark the ones clearly behind the leader (`keep` entries never go). */
+export function pruneBehind(entries: RaceEntry[], t: number, mode: PruneMode) {
+    if (mode === "off") return
+    const live = entries.filter(e => !e.pruned && e.seeds.length >= t)
+    const dmg = (e: RaceEntry) => e.seeds.slice(0, t)
+    const leader = live.reduce<RaceEntry | undefined>((b, e) => !b || meanOf(dmg(e).filter(s => !s.error).map(s => s.damage))
+        > meanOf(dmg(b).filter(s => !s.error).map(s => s.damage)) ? e : b, undefined)
+    if (!leader) return
+    const lead = dmg(leader)
+    for (const e of live) {
+        if (e === leader || e.keep) continue
+        const d: number[] = []
+        dmg(e).forEach((s, i) => { if (!s.error && !lead[i]?.error) d.push(s.damage - lead[i].damage) })
+        if (d.length < 2) continue
+        const m = meanOf(d)
+        const sd = Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / (d.length - 1))
+        // behind with confidence: even the optimistic end of the difference stays below 0
+        if (m + tQuantile(d.length - 1, mode) * sd / Math.sqrt(d.length) < 0) e.pruned = t
+    }
+}
+
+// ---- best guesses first: an additive model of the options ----
+/** The options a config is made of, as keys (one per member choice and the order). */
+function features(c: SearchConfig): string[] {
+    const out = [`o:${c.order.join()}`]
+    c.picks.forEach((p, mi) => {
+        out.push(`p${mi}:${p.portrait}`, `s${mi}:${p.support}`, `v${mi}:${p.spd ?? ""}`)
+        for (const id of p.crys) out.push(`c${mi}:${id}`)
+    })
+    return out
+}
+
+/** `todo` sorted by predicted damage: each option's average effect over the configs played so far (`played`, with their
+ *  mean damage), summed. Options not seen yet count as average. */
+export function predictOrder(played: { config: SearchConfig, mean: number }[], todo: SearchConfig[]): SearchConfig[] {
+    if (!played.length) return todo
+    const overall = meanOf(played.map(x => x.mean))
+    const sum = new Map<string, [number, number]>()
+    for (const x of played) for (const f of features(x.config)) {
+        const a = sum.get(f) ?? [0, 0]
+        sum.set(f, [a[0] + x.mean, a[1] + 1])
+    }
+    const effect = (f: string) => { const a = sum.get(f); return a ? a[0] / a[1] - overall : 0 }
+    const score = new Map(todo.map(c => [c, features(c).reduce((t, f) => t + effect(f), 0)]))
+    return [...todo].sort((a, b) => score.get(b)! - score.get(a)!)
 }
 
 // ---- worker pool ----
