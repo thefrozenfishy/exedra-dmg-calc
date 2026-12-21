@@ -34,6 +34,7 @@ export interface SocialProfile {
     profile_icon?: number
     isFriend?: boolean
     isUnionMember?: boolean
+    isSelf?: boolean
     isActive?: boolean
     power?: PowerScores
     kioku_count?: { lim: number, limAs: number, perm: number, permAs: number }
