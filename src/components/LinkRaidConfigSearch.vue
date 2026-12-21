@@ -130,6 +130,12 @@
                     <input v-model.number="firstSeed" type="number" min="0" /></label>
                 <span class="row-hint">{{ fmt(configCount) }} config{{ configCount === 1 ? '' : 's' }} × {{ seeds.length }} seeds =
                     <b :class="{ warn: battleCount > WARN_BATTLES }">{{ fmt(battleCount) }} battles</b><template v-if="estimate"> · ~{{ estimate }}</template></span>
+                <label class="field-inline" :title="PRUNE_TITLE"><span class="field-label">Drop weak configs</span>
+                    <select v-model="pruneMode" class="cfg-select">
+                        <option value="careful">Careful</option>
+                        <option value="fast">Fast</option>
+                        <option value="off">Off (every seed)</option>
+                    </select></label>
                 <span class="cfg-cpu" :title="`Worker threads playing battles at once (each uses one CPU core; this computer has ${maxWorkers + 1}). Can be changed while it runs: fewer workers take effect as each finishes its config.`">
                     <span class="field-label">CPU</span>
                     <input v-model.number="workers" type="range" min="1" :max="maxWorkers" step="1" />
@@ -153,7 +159,8 @@
 
             <div v-if="running || results.length" class="cfg-progress">
                 <progress :value="done" :max="total" />
-                <span class="row-hint">{{ done }} / {{ total }} configs<template v-if="running && eta"> · {{ eta }} left</template></span>
+                <span class="row-hint">{{ fmt(done) }} / {{ fmt(total) }} battles<template v-if="prunedCount"> · {{ prunedCount }} of {{ results.length }} configs dropped early</template><template
+                        v-if="running && eta"> · {{ eta }} left</template></span>
             </div>
 
             <div v-if="results.length" class="cfg-results">
@@ -187,7 +194,7 @@
                 </div>
                 <div class="cfg-rows">
                     <div v-for="(r, i) in shownRows" :key="r.index" class="cfg-row"
-                        :class="{ current: r === baseline, top: i === 0, picked: selected.has(r.index) }">
+                        :class="{ current: r === baseline, top: i === 0 && !r.pruned, picked: selected.has(r.index), pruned: !!r.pruned }">
                         <input type="checkbox" class="cfg-pick" :checked="selected.has(r.index)" title="Select (re-run or use as options)"
                             @change="toggleSelect(r)" />
                         <div class="cfg-rank">{{ i + 1 }}</div>
@@ -222,7 +229,9 @@
                             </div>
                             <div class="cfg-score-sub">{{ sortKey === 'mean' ? 'avg' : sortKey === 'median' ? 'median' : sortKey === 'min' ? 'worst' : 'best' }}
                                 · {{ fmtShort(r.min) }} – {{ fmtShort(r.max) }}<template v-if="runMaxHp"> ({{ hpPct(r.min) }} – {{ hpPct(r.max) }})</template><span v-if="r.wins" class="cfg-wins"> · {{ r.wins }}/{{ r.seeds.length }} clears</span><span
-                                    v-if="r.errors" class="warn" :title="errorTitle(r)"> · ⚠ {{ r.errors }}</span></div>
+                                    v-if="r.errors" class="warn" :title="errorTitle(r)"> · ⚠ {{ r.errors }}</span><span v-if="r.pruned" class="cfg-pruned-tag"
+                                    title="Clearly behind the best config on the same seeds: not played further"> · dropped after {{ r.pruned }} seeds</span><span
+                                    v-else-if="ran && lastRun && r.seeds.length < lastRun.seeds.length" class="row-hint"> · {{ r.seeds.length }}/{{ lastRun.seeds.length }} seeds so far</span></div>
                         </div>
                         <div class="cfg-act">
                             <span v-if="r === baseline" class="cfg-now">current</span>
@@ -249,9 +258,10 @@ import LockToggle from './LockToggle.vue'
 import { useSetting } from '../store/settingsStore'
 import { toast } from 'vue3-toastify'
 import type { EnemyBuffSettings } from '../battle/EngineEnemyBuffs'
+import type { LinkRaidSeedResult } from '../battle/EngineLinkRaidRun'
 import {
     LinkRaidSearchPool, maxPoolSize, allowedOrders, configSlots, currentPick, currentSpdTotal, enumerateConfigs, sameCrys, searchSize, summarize,
-    crysSets, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
+    crysSets, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
 } from '../models/LinkRaidConfigSearch'
 
 const props = defineProps<{
@@ -274,6 +284,9 @@ const open = useSetting('pveConfigSearchOpen', false)
 const maxWorkers = maxPoolSize()
 const workers = useSetting('pveConfigSearchWorkers', Math.max(1, Math.floor((maxWorkers + 1) / 2)))
 const paused = ref(false)
+// racing: drop configs that are clearly behind the leader after 3, 6, 12, ... seeds
+const pruneMode = useSetting<PruneMode>('pveConfigSearchPrune', 'careful')
+const PRUNE_TITLE = 'Every config first plays 3 seeds; one that is clearly behind the best on the same seeds (a statistical test on the per-seed differences) is dropped, the rest play 6, 12, ... then all seeds. Careful: 99% sure before dropping; Fast: 95%. The current config always plays every seed.'
 const seedCount = useSetting('pveConfigSearchSeeds', 10)
 const firstSeed = useSetting('pveConfigSearchFirstSeed', 1)
 
@@ -451,6 +464,7 @@ const total = ref(0)
 const results = shallowRef<ConfigResult[]>([])
 const msPerBattle = ref<number | undefined>(undefined)  // core time per battle (last run): wall time x workers
 const eta = ref('')
+const prunedCount = computed(() => results.value.filter(r => r.pruned).length)
 const sortKey = ref<'mean' | 'median' | 'min' | 'max'>('mean')
 const showAll = ref(false)
 let pool: LinkRaidSearchPool | null = null
@@ -537,7 +551,8 @@ async function continueWithChanges() {
 }
 
 // a search that stopped before the end (cancelled, or the page was closed / reloaded): play the rest
-const canResume = computed(() => !running.value && !!lastRun.value?.search && !!ran.value && results.value.length < lastRun.value.total)
+const canResume = computed(() => !running.value && !!lastRun.value?.search && !!ran.value && (results.value.length < lastRun.value.total
+    || results.value.some(r => !r.pruned && r.seeds.length < lastRun.value!.seeds.length)))
 function resume() {
     const x = ran.value, last = lastRun.value
     if (!x || !last || running.value) return
@@ -574,49 +589,89 @@ async function playConfigs(inputs: RunInputs, configs: SearchConfig[], label: st
     const base = inputs.slots
     const supports = new Map(props.characters.map(c => [c.name, plain(c)]))
     const seedList = opts.seeds ?? [...seeds.value]
+    const N = seedList.length
+    // a search from the options races (re-runs of selected rows play every seed)
+    const mode: PruneMode = opts.search ? pruneMode.value : 'off'
     ran.value = inputs
     runMaxHp.value = props.bossMaxHp || undefined
-    runLabel.value = `${label} · seeds ${seedList[0]}–${seedList[seedList.length - 1]}`
-    // results kept from before (continue with changed options) are renumbered first, the new configs after them
-    const prior = (opts.prior ?? []).map((r, i) => ({ ...r, index: i }))
+    runLabel.value = `${label} · seeds ${seedList[0]}–${seedList[N - 1]}`
     playMeta.value = { search: !!opts.search, options: JSON.stringify({ members: inputs.members, orders: inputs.orders }),
         seeds: JSON.stringify(seedList), slots: JSON.stringify(base) }
-    results.value = prior
+    // every config of the run: the ones kept from before (continue / resume: done, part done or dropped) first, renumbered
+    const isNow = (c: SearchConfig) => isIdentity(c.order) && c.picks.every((p, i) => isCurrentPick(p, inputs.picks[i], currentSpdTotal(base[i].main!, inputs.picks[i].crys)))
+    const entries: RaceEntry[] = [
+        ...(opts.prior ?? []).map((r, i) => ({ index: i, config: r.config, seeds: [...r.seeds], pruned: r.pruned })),
+        ...configs.map((c, i) => ({ index: (opts.prior?.length ?? 0) + i, config: c, seeds: [] as LinkRaidSeedResult[] })),
+    ]
+    for (const e of entries) if (isNow(e.config)) e.keep = true // the current config always plays every seed (the comparison)
+    const toResult = (e: RaceEntry): ConfigResult => ({ ...summarize(e.index, e.config, e.seeds), pruned: e.pruned })
+    const publish = () => { results.value = entries.filter(e => e.seeds.length).map(toResult); currentOut = results.value }
+    const battlesDone = () => entries.reduce((t, e) => t + e.seeds.length, 0)
+    const battlesTotal = () => entries.reduce((t, e) => t + (e.pruned ? e.seeds.length : N), 0)
+    publish()
     selected.value = new Set()
     showAll.value = false
-    done.value = prior.length
-    total.value = prior.length + configs.length
-    lastRun.value = { search: !!opts.search, seeds: seedList, total: total.value }
+    done.value = battlesDone()
+    total.value = battlesTotal()
+    lastRun.value = { search: !!opts.search, seeds: seedList, total: entries.length }
     running.value = true
     cancelled = false
     paused.value = false
     const p = pool = new LinkRaidSearchPool({ stageId: props.stageId, bossHp: props.bossHp, enemyBuffs: props.enemyBuffs ? plain(props.enemyBuffs) : undefined },
         Math.max(1, Math.min(maxWorkers, workers.value || 1)), err => console.warn('Link Raid config failed', err))
     const t0 = performance.now()
-    let pausedMs = 0, pauseStart = 0, workerTime = 0
+    let pausedMs = 0, pauseStart = 0, workerTime = 0, played = 0, lastFlush = 0
     const stopPauseWatch = watch(paused, v => { if (v) pauseStart = performance.now(); else pausedMs += performance.now() - pauseStart })
-    const out: ConfigResult[] = currentOut = [...prior]
-    let lastFlush = 0, played = 0
+
+    // one entry up to `t` seeds
+    const playTo = async (e: RaceEntry, t: number) => {
+        const todo = seedList.slice(e.seeds.length, t)
+        if (!todo.length) return
+        const r = await p.run(configSlots(base, e.config, supports), todo)
+        if (cancelled || !r) return
+        e.seeds.push(...r)
+        played += r.length
+        done.value = battlesDone()
+        const el = performance.now() - t0 - pausedMs
+        // core time per battle (follows the CPU slider): wall time x the average workers so far
+        workerTime += p.size * r.length
+        msPerBattle.value = el * (workerTime / played) / played
+        eta.value = duration(msPerBattle.value * Math.max(0, total.value - done.value) / Math.max(1, p.size))
+        if (el - lastFlush > 400) { lastFlush = el; publish() }
+    }
+    const mean = (e: RaceEntry) => { const d = e.seeds.filter(x => !x.error); return d.length ? d.reduce((a, x) => a + x.damage, 0) / d.length : 0 }
+
     try {
-        await Promise.all(configs.map(async (cfg, index) => {
-            const r = await p.run(configSlots(base, cfg, supports), seedList)
-            if (cancelled || !r) return
-            out.push(summarize(prior.length + index, cfg, r))
-            done.value++
-            played++
-            // time per config at the current worker count (the estimate follows the CPU slider)
-            const el = performance.now() - t0 - pausedMs
-            // left: the remaining configs at the average config time, scaled to the workers now vs the run's average
-            workerTime += p.size
-            msPerBattle.value = el * (workerTime / played) / (played * seedList.length)
-            const perConfig = el / played * (workerTime / played) / Math.max(1, p.size)
-            eta.value = duration(perConfig * (total.value - done.value))
-            if (el - lastFlush > 400 || done.value === total.value) { lastFlush = el; results.value = [...out] }
-        }))
+        const rounds = raceRounds(N, mode)
+        for (const [ri, t] of rounds.entries()) {
+            const live = entries.filter(e => !e.pruned && e.seeds.length < t)
+            if (ri === 0 && live.length > 40) {
+                // best guesses first: the current config and a random sample, then the rest by the options' effects
+                const shuffled = [...live].sort(() => Math.random() - 0.5)
+                const sample = [...live.filter(e => e.keep), ...shuffled.filter(e => !e.keep).slice(0, Math.max(30, Math.round(live.length * 0.1)))]
+                await Promise.all(sample.map(e => playTo(e, t)))
+                if (cancelled) break
+                const rest = live.filter(e => !sample.includes(e))
+                const order = predictOrder(entries.filter(e => e.seeds.length).map(e => ({ config: e.config, mean: mean(e) })), rest.map(e => e.config))
+                const byCfg = new Map(rest.map(e => [e.config, e]))
+                await Promise.all(order.map(c => playTo(byCfg.get(c)!, t)))
+            } else {
+                // later rounds: the strongest so far first
+                await Promise.all(live.sort((a, b) => mean(b) - mean(a)).map(e => playTo(e, t)))
+            }
+            if (cancelled) break
+            if (t < N) {
+                pruneBehind(entries, t, mode)
+                total.value = battlesTotal()
+                publish()
+            }
+        }
     } finally {
         stopPauseWatch()
         paused.value = false
-        results.value = [...out]
+        publish()
+        done.value = battlesDone()
+        total.value = battlesTotal()
         p.close()
         if (pool === p) pool = null
         running.value = false
@@ -673,7 +728,7 @@ function cancel() { cancelled = true; pool?.close() }
 onBeforeUnmount(() => pool?.close())
 
 // ---- results ----
-const sorted = computed(() => [...results.value].sort((a, b) => b[sortKey.value] - a[sortKey.value] || b.mean - a.mean))
+const sorted = computed(() => [...results.value].sort((a, b) => (a.pruned ? 1 : 0) - (b.pruned ? 1 : 0) || b[sortKey.value] - a[sortKey.value] || b.mean - a.mean))
 const shownRows = computed(() => showAll.value ? sorted.value : sorted.value.slice(0, 100))
 const isCurrentPick = (p: MemberPick, now: MemberPick, spdNow?: number) =>
     p.portrait === now.portrait && p.support === now.support && sameCrys(p.crys, now.crys) && (p.spd === undefined || p.spd === spdNow)
@@ -868,6 +923,7 @@ watch([results, ran, lastRun], save)
     color: var(--danger);
 }
 
+.cfg-select,
 .cfg-results-head select {
     background: var(--panel-strong);
     border: 1px solid var(--border);
@@ -1069,6 +1125,14 @@ watch([results, ran, lastRun], save)
     flex-wrap: wrap;
     gap: 0.4rem;
     margin-left: auto;
+}
+
+.cfg-row.pruned {
+    opacity: 0.5;
+}
+
+.cfg-pruned-tag {
+    color: var(--warning);
 }
 
 .cfg-row.picked {

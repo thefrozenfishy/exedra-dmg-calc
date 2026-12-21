@@ -44,6 +44,11 @@ _Last updated: 2026-12-21: game 3.27.1 (one header-countdown fix, battle code by
   that stopped early (cancelled, or the page was reloaded).
 - Saved in localStorage (`pveConfigSearchState`, one entry): options, last run inputs, results, for the same stage + set of
   members (`teamKey`); restored on load, options remapped to the members' order. Too big: only the options are kept.
+- Racing (setting pveConfigSearchPrune: careful / fast / off): a search from the options plays 3 seeds per config, then
+  drops configs clearly behind the round's leader (`pruneBehind`: one-sided t-test on the paired per-seed differences, 99% /
+  95%), survivors play 6, 12, ... then all seeds (`raceRounds`); the current config is never dropped. Dropped rows sort last,
+  dimmed, "dropped after N seeds". Round 1 plays the current config + a random sample (10%, at least 30) first, then the rest
+  by an additive model of the options' effects (`predictOrder`), so strong configs show up early. Progress is in battles.
 - Cost (VM probe, max-level team): ~150 ms per 3-round battle, ~20-40 ms when the team falls in round 1. Cap 20,000 configs.
 - Checks: checkFixturesEngine 16/16, app vue-tsc 220 (same as before), eslint clean. Not tried in a browser (VM).
 
