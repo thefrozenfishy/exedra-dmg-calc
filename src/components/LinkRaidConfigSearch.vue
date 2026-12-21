@@ -67,8 +67,11 @@
                             <span v-if="isCurrent(mi, 'support', sp)" class="cfg-now">now</span>
                             <button type="button" class="cfg-x" title="Remove" @click="m.supports.splice(i, 1)">×</button>
                         </div>
-                        <CharacterSelector :selected="undefined" :main="mains[mi]" :filter="supportFilter(m)"
-                            @select="(c: Character | undefined) => { if (c && !m.supports.includes(c.name)) m.supports.push(c.name) }" />
+                        <!-- CharacterSelector puts its two filter checkboxes 1.5rem above its search box: room for them -->
+                        <div class="cfg-supp-picker">
+                            <CharacterSelector :selected="undefined" :main="mains[mi]" :filter="supportFilter(m)"
+                                @select="(c: Character | undefined) => { if (c && !m.supports.includes(c.name)) m.supports.push(c.name) }" />
+                        </div>
                     </div>
 
                     <div class="cfg-group">
@@ -1184,6 +1187,10 @@ watch([results, ran, lastRun], save)
 .changed {
     border-color: var(--accent) !important;
     box-shadow: 0 0 0 1px var(--accent);
+}
+
+.cfg-supp-picker {
+    padding-top: 1.6rem;
 }
 
 .cfg-spd-pick {
