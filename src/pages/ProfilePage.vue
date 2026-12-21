@@ -382,8 +382,8 @@
                     </p>
                     <div class="friend-list">
                         <div v-for="friend in sortedFriends" :key="friend.friend_id" class="friend-card"
-                            :class="{ 'union-member': friend.isUnionMember, 'stale-profile': friend.isActive === false }"
-                            :title="friend.isActive ? '' : 'Account is inactive, it will become active once they make any changes to their account'">
+                            :class="{ 'union-member': friend.isUnionMember, 'stale-profile': friend.isActive === false, 'self-row': friend.isSelf }"
+                            :title="friend.isSelf ? 'This is you' : friend.isActive ? '' : 'Account is inactive, it will become active once they make any changes to their account'">
                             <div class="friend-left">
                                 <div class="friend-avatar-wrapper">
                                     <img class="profile-avatar" :src="avatarUrl(friend)" />
@@ -526,7 +526,10 @@
                                 </div>
                             </div>
 
-                            <div class="friend-actions">
+                            <!-- Empty on your own row, only keeps the stat columns lined up with the other rows -->
+                            <div v-if="friend.isSelf" class="friend-actions self-row-spacer" aria-hidden="true"></div>
+
+                            <div v-else class="friend-actions">
                                 <router-link v-slot="{ href }" :to="{
                                     path: '/my-kioku',
                                     query: {
@@ -845,8 +848,25 @@ const loadFriendsForScope = async (scope: 'mine' | 'all') => {
 
 watch(listScope, (scope) => loadFriendsForScope(scope))
 
+// Your own row in the friends list, built from the same live values as the profile card.
+// Kept out of store.friends so that the graph, CSV export and similarity queue don't see it.
+const selfRow = computed<SocialProfile>(() => ({
+    friend_id: store.friendCode,
+    display_name: store.displayName?.trim() || 'Unnamed',
+    union_name: store.unionName,
+    profile_icon: store.profile_icon,
+    isSelf: true,
+    isUnionMember: !!store.unionName?.trim(),
+    isActive: true,
+    power: myPower.value,
+    kioku_count: myChars.value,
+    accountSimilarity: 100,
+    rank: store.myRank?.rank,
+    totalPlayers: store.myRank?.totalPlayers,
+}))
+
 const sortedFriends = computed(() => {
-    const arr = [...store.friends]
+    const arr = [...store.friends, selfRow.value]
 
     arr.sort((a, b) => {
         if (sortMode.value === 'default') {
@@ -941,7 +961,7 @@ const sortedFriends = computed(() => {
 })
 
 watch(
-    () => sortedFriends.value.map(f => f.friend_id),
+    () => sortedFriends.value.filter(f => !f.isSelf).map(f => f.friend_id),
     (ids) => {
         if (listScope.value === 'all' && ids.length) {
             store.runSimilarityQueue(ids)
@@ -1768,6 +1788,12 @@ a.link {
     border: 1px solid rgba(246, 214, 130, 0.4);
 }
 
+.friend-card.self-row {
+    border: 2px solid #ff5c7a;
+    background: linear-gradient(90deg, rgba(255, 92, 122, 0.14), rgba(255, 92, 122, 0.04)), var(--panel);
+    box-shadow: 0 0 12px rgba(255, 92, 122, 0.3);
+}
+
 .self-card {
     border: 1px solid rgba(246, 214, 130, 0.45);
     background:
@@ -2536,6 +2562,10 @@ img.lim-icon {
     .friend-actions {
         width: 100%;
         flex-direction: row;
+    }
+
+    .self-row-spacer {
+        display: none;
     }
 
     .friend-actions a,
