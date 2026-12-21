@@ -527,7 +527,10 @@ def main():
     if cmd == "bin":
         print_bin(bin_diff(sys.argv[2], sys.argv[3]))
     elif cmd == "runs":
-        sj = sys.argv[4] if len(sys.argv) > 4 else os.path.join(MNT, "Il2CppDumper", "script.json")
+        # names must come from the OLD version's dump; Il2CppDumper/script.json is 3.19.0 (wrong names since 3.21.0)
+        sj = os.path.join(sys.argv[2], "dump", "script.json")
+        if len(sys.argv) > 4: sj = sys.argv[4]
+        elif not os.path.exists(sj): sj = os.path.join(MNT, "Il2CppDumper", "script.json")
         for r in code_runs(sys.argv[2], sys.argv[3], sj):
             out(f"{r['section']:7} {r['rva']:>10} {r['len']:5} B  {r['method'] or ''}" + ("  (section moved/resized: names approximate)" if r["layout_moved"] else ""))
     elif cmd == "meta":
