@@ -21,10 +21,10 @@ for f in GameAssembly.dll MadokaExedra_Data/globalgamemanagers; do
 done
 VER=$(python3 -c "import re,sys; d=open(sys.argv[1],'rb').read(); m=[x.decode() for x in re.findall(rb'(?<![0-9.])([0-9]{1,2}\.[0-9]{1,3}\.[0-9]{1,3})(?![0-9.])', d) if not x.startswith(b'20')]; print(m[0] if m else '')" "$STEAM/MadokaExedra_Data/globalgamemanagers")
 [ -n "$VER" ] || { echo "could not read the version from globalgamemanagers"; exit 1; }
-BIN=/tmp/senbei-linux
-cp "$UNP/tools/senbei-linux" "$BIN" && chmod +x "$BIN"
 TMP=$(mktemp -d /tmp/exedra_unpack.XXXXXX)
 trap 'rm -rf "$TMP"' EXIT   # ~140 MB of unpacked dlls per run; the VM session disk is small and shared
+BIN="$TMP/senbei-linux"   # not a fixed /tmp name: a copy left by another session's user can't be overwritten (3.27.1)
+cp "$UNP/tools/senbei-linux" "$BIN" && chmod +x "$BIN"
 LOG="$TMP/senbei-$(date +%Y%m%d-%H%M%S).log"
 for f in GameAssembly.dll baselib.dll MadokaExedra.exe; do
   "$BIN" "$STEAM/$f" --out "$TMP" --no-log --no-pause -q >> "$LOG" 2>&1 || true
