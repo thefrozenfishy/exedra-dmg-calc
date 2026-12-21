@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exedra 3.27.1 Dispatch</title>
+<meta name="claude:search" content="A short player newsletter for Madoka Exedra version 3.27.1: one fix to the QP and LP recovery countdown in the header, no battle changes and no new game data. Shows the countdown before and after the fix, the current Link Raid: Great Hunt dates and the simulator status. Also: patch notes, update summary.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#171513,#f1ede7);--mute:light-dark(#5b554e,#b5ada3);--panel:light-dark(#fff,#23201d);--line:light-dark(#cdc7be,#3b3631);--red:light-dark(#b8321a,#ff8a6d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:44px 20px 64px;display:grid;gap:40px}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin-bottom:10px}
+h3{font-size:17px}
+p{max-width:66ch}.mute{color:var(--mute)}
+header{display:grid;gap:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.box{background:var(--panel);border:1px solid var(--line);padding:18px;display:grid;gap:12px;align-content:start}
+.tick{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px;font-variant-numeric:tabular-nums}
+.tick b{font-size:20px}.bad b{color:var(--red)}
+dl{border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.pair,dl div{grid-template-columns:minmax(0,1fr)}dl div{gap:2px}}
+</style></head><body><main>
+<header>
+<p class="mute">Madoka Exedra, patch notes from the files, 21 Dec 2026</p>
+<h1>Version 3.27.1 fixes one countdown. Battles are unchanged.</h1>
+<p>This is a one-fix update. Damage, buffs, break, conditions and auto-battle work exactly as in 3.27.0, so your teams and rotations need no rethink.</p>
+</header>
+<section>
+<h2>The QP / LP recovery countdown</h2>
+<p>The header at the top of the screen shows your QP on quest screens and your LP on Link Raid screens, with the time to the next point. When the header switched from one to the other, the old countdown could keep running in the background. Both then wrote to the same spot, so the number and timer could jump between QP and LP. The old countdown is now stopped first.</p>
+<div class="pair" role="group" aria-label="Example of the header before and after the fix">
+<div class="box bad"><h3>3.27.0, on a Link Raid screen</h3><div class="tick"><span>LP</span><b>3:12</b></div><div class="tick"><span>QP</span><b>1:47</b></div><div class="tick"><span>LP</span><b>3:11</b></div></div>
+<div class="box"><h3>3.27.1, on a Link Raid screen</h3><div class="tick"><span>LP</span><b>3:12</b></div><div class="tick"><span>LP</span><b>3:11</b></div><div class="tick"><span>LP</span><b>3:10</b></div></div>
+</div>
+<p class="mute" style="margin-top:10px;font-size:14px">Times are made up to show the effect. It was a display problem: how QP and LP recover is unchanged.</p>
+</section>
+<section>
+<h2>Still running</h2>
+<p style="margin-bottom:14px">No new game data came with this version. Link Raid: Great Hunt from the 18 December data continues (all times JST):</p>
+<dl>
+<div><dt>Box Witch</dt><dd>until 22 Dec, 11:59</dd></div>
+<div><dt>Rose Garden Witch</dt><dd>22 Dec, 12:00 to 26 Dec, 11:59</dd></div>
+<div><dt>Uwasa of the Commoner's Horse</dt><dd>26 Dec, 12:00 to 31 Dec, 11:59</dd></div>
+</dl>
+</section>
+<section>
+<h2>Simulator status</h2>
+<p>exedra-dmg-calc matches 3.27.1. The battle code did not change, so every result is the same as on 3.27.0.</p>
+</section>
+<footer>Read from the 3.27.1 game files on 21 Dec 2026.</footer>
+</main></body></html>
