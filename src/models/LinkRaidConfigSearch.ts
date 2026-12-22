@@ -250,6 +250,10 @@ export interface ConfigSpace {
     total: number, at(n: number): SearchConfig | undefined, places: MemberPick[][], orders: number[][]
     /** Like `at`, with why a number gives no config: past a kioku's own lists ("unused", not a real combination) or a clash. */
     explain(n: number): { config?: SearchConfig, why?: Clash | "unused" }
+    /** The share of the numbers (any stretch of them: the kioku digits change fastest) that are real combinations of
+     *  options still alive: not past a kioku's own lists, not a dead team (`deadTeam`, the kioku names by place) and not a
+     *  dead option (`deadOption`, scoutGroups' option keys). Clashes are not counted out. */
+    liveFraction(deadTeam: (team: string) => boolean, deadOption: (key: string) => boolean): number
 }
 interface CandidateDims { kioku?: string, supports: (string | null)[], portraits: string[], gear: Pick<MemberPick, "crys" | "subs" | "spd" | "spdSlots" | "spdCapped">[] }
 function candidateDims(main: Character, m: MemberChoices, kioku?: string): CandidateDims {
@@ -300,7 +304,32 @@ export function configSpace(mains: Character[], spec: ConfigSearchSpec, mainOf?:
         const why = clashOf(spec, picks)
         return why ? { why } : { config: { order: orders[rest], picks } }
     }
-    return { total, places, orders, explain, at: (n: number) => explain(n).config }
+    const kSize = cands.map(cs => cs.length)
+    const sMax = cands.map((_, i) => longest(i, c => c.supports.length))
+    const pMax = cands.map((_, i) => longest(i, c => c.portraits.length))
+    const gMax = cands.map((_, i) => longest(i, c => c.gear.length))
+    const nameOf = (i: number, c: CandidateDims) => c.kioku ?? spec.members[i].name
+    const teams = kSize.reduce((t, k) => t * k, 1)
+    const liveFraction = (deadTeam: (team: string) => boolean, deadOption: (key: string) => boolean) => {
+        // by place and kioku: the share of its support / portrait / gear digits that is alive
+        const f = cands.map((cs, i) => cs.map(c => {
+            const name = nameOf(i, c)
+            const sup = c.supports.filter(x => !deadOption(`s${i}:${name}:${x}`)).length
+            const por = c.portraits.filter(x => !deadOption(`p${i}:${name}:${x}`)).length
+            return (sup / sMax[i]) * (por / pMax[i]) * (c.gear.length / gMax[i])
+        }))
+        // every team (one kioku per place), unless there are too many to go through: then teams are not counted out
+        if (teams > 50_000) return f.reduce((t, xs) => t * xs.reduce((a, x) => a + x, 0) / xs.length, 1)
+        let sum = 0
+        const rec = (i: number, names: string[], prod: number) => {
+            if (prod === 0) return
+            if (i === cands.length) { if (!deadTeam(names.join("|"))) sum += prod; return }
+            cands[i].forEach((c, k) => rec(i + 1, [...names, nameOf(i, c)], prod * f[i][k]))
+        }
+        rec(0, [], 1)
+        return sum / teams
+    }
+    return { total, places, orders, explain, liveFraction, at: (n: number) => explain(n).config }
 }
 
 /** Whether `c` is one of the configs of `space` (its order and every pick are among the options). */
@@ -478,16 +507,20 @@ export class ScoutStats {
             this.g.set(k, x)
         }
     }
+    /** A team (scoutGroups' team key) far behind the leader's mean `lead`. */
+    teamDead(team: string, lead: number): boolean {
+        const t = this.g.get(team)
+        return lead > 0 && !!t && t.n >= SCOUT.team.min && t.best < SCOUT.team.ratio * lead
+    }
+    /** An option (scoutGroups' option key) far behind the leader's mean `lead`. */
+    optionDead(key: string, lead: number): boolean {
+        const o = this.g.get(key)
+        return lead > 0 && !!o && o.n >= SCOUT.option.min && o.best < SCOUT.option.ratio * lead
+    }
     /** Why a config with these groups need not be played (the leader's mean `lead`), if so. */
     skip(groups: { team: string, options: string[] }, lead: number): ScoutSkip | undefined {
-        if (!(lead > 0)) return undefined
-        const t = this.g.get(groups.team)
-        if (t && t.n >= SCOUT.team.min && t.best < SCOUT.team.ratio * lead) return "weakTeam"
-        for (const k of groups.options) {
-            const o = this.g.get(k)
-            if (o && o.n >= SCOUT.option.min && o.best < SCOUT.option.ratio * lead) return "weakOption"
-        }
-        return undefined
+        if (this.teamDead(groups.team, lead)) return "weakTeam"
+        return groups.options.some(k => this.optionDead(k, lead)) ? "weakOption" : undefined
     }
 }
 

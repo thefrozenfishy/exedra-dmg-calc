@@ -205,7 +205,7 @@
                 <span class="row-hint"><template v-if="lastRun?.stream && !running && lastRun.stream.cursor >= lastRun.stream.total">Done: all {{
                         fmt(lastRun.stream.playable ?? lastRun.stream.tested) }} playable configs tested<template v-if="skippedText(lastRun.stream)"> (skipped: {{
                         skippedText(lastRun.stream) }})</template></template><template v-else-if="lastRun?.stream">{{ fmt(lastRun.stream.tested) }}
-                        configs tested ({{ Math.floor(100 * lastRun.stream.cursor / Math.max(1, lastRun.stream.total)) }}% of the search)<template v-if="lastRun.stream.dropped"> · {{ fmt(lastRun.stream.dropped) }} dropped early</template> · best {{ fmt(results.length) }}
+                        configs tested ({{ Math.floor(100 * (lastRun.stream.progress ?? 0)) }}% of the search)<template v-if="lastRun.stream.dropped"> · {{ fmt(lastRun.stream.dropped) }} dropped early</template> · best {{ fmt(results.length) }}
                         kept</template><template v-else>{{ fmt(done) }} / {{ fmt(total) }} battles<template v-if="prunedCount"> · {{ prunedCount }} of {{
                             results.length }} configs dropped early</template></template><template
                         v-if="running && eta"> · {{ eta }} left</template></span>
@@ -467,8 +467,9 @@ function showRestored(rs: ConfigResult[]) {
     results.value = rs
     const st = lastRun.value?.stream
     const { doneB, totalB } = battleProgress(rs, lastRun.value)
-    done.value = st ? st.cursor : doneB
-    total.value = st ? st.total : totalB
+    // a streamed search: its share of the live work done (saved with it)
+    done.value = st ? (st.cursor >= st.total ? 1 : st.progress ?? st.cursor / Math.max(1, st.total)) : doneB
+    total.value = st ? 1 : totalB
 }
 /** The saved state of this team, if any: options mapped to the members' order now (the results follow from IndexedDB). */
 function restore(): boolean {
@@ -672,6 +673,8 @@ interface StreamPos {
     cursor: number, blockDone: number[], tested: number, dropped: number, v?: number
     /** Over the numbers scanned so far: playable configs, and the combinations skipped by why (configSpace.explain). */
     playable?: number, skipped?: Partial<Record<Clash | ScoutSkip, number>>
+    /** Done share of the live work (0-1), for the text next to the bar. */
+    progress?: number
 }
 // the config numbering (configSpace): 2 = kioku digits fastest, then supports, portraits, crystalis, order (a cursor saved
 // with another numbering points at other configs, so it can't be resumed)
@@ -731,14 +734,33 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
         currentOut = results.value
         streamPos.value = { ...state, blockDone: [...state.blockDone] }
         lastRun.value = { ...lastRun.value!, stream: streamPos.value }
-        // the bar: the numbers gone through, skipped ones (clashes, unused) included, so a finished search is at 100%; inside a
-        // block, its share by the configs of the block done so far
+        // the bar: the work still alive. Numbers gone through count as done (inside a block, by the share of its configs
+        // done); of the numbers left, only the live share is work (liveFraction: real combinations whose team and options
+        // scout has not ruled out, and the kioku digits change fastest so every stretch has the same mix). A team ruled out
+        // takes its share of everything left off at once. Finished = 100%.
         const inBlock = blockLen ? Math.min(1, state.blockDone.length / blockLen) : 0
-        done.value = state.cursor + (blockEnd - state.cursor) * inBlock
-        total.value = space.total
+        const scanned = state.cursor + (blockEnd - state.cursor) * inBlock
+        const lead = leadMean()
+        const liveNow = mode === 'scout' && lead > 0
+            ? space.liveFraction(t => scout.teamDead(t, lead), k => scout.optionDead(k, lead)) : live0
+        const left = state.cursor >= space.total ? 0 : Math.max(0, space.total - scanned) * liveNow
+        total.value = space.total * live0
+        done.value = Math.max(0, total.value - left)
+        state.progress = total.value ? done.value / total.value : 1
+        // time left: the live work left at this run's pace (work done per ms since it started)
+        const el = performance.now() - t0 - pausedMs
+        const rate = (done.value - doneAtStart) / Math.max(1, el)
+        if (running.value && rate > 0) eta.value = duration(left / rate)
     }
     let blockEnd = state.cursor, blockLen = 0
+    // the live share of the numbers with nothing ruled out yet (past a kioku's own lists = not real combinations)
+    const live0 = Math.max(1e-12, space.liveFraction(() => false, () => false))
+    const leadMean = () => kept.length ? kept.reduce((b, r) => r.mean > b.mean ? r : b).mean : 0
+    let doneAtStart = 0
+    const t0 = performance.now()
+    let pausedMs = 0
     publish()
+    doneAtStart = done.value
     selected.value = new Set()
     showAll.value = false
     running.value = true
@@ -746,8 +768,7 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
     paused.value = false
     const p = pool = new LinkRaidSearchPool({ stageId: props.stageId, bossHp: props.bossHp, enemyBuffs: props.enemyBuffs ? plain(props.enemyBuffs) : undefined },
         Math.max(1, Math.min(maxWorkers, workers.value || 1)), err => console.warn('Link Raid config failed', err))
-    const t0 = performance.now()
-    let pausedMs = 0, pauseStart = 0, workerTime = 0, played = 0, lastFlush = 0, testedHere = 0
+    let pauseStart = 0, workerTime = 0, played = 0, lastFlush = 0, testedHere = 0
     const stopPauseWatch = watch(paused, v => { if (v) pauseStart = performance.now(); else pausedMs += performance.now() - pauseStart })
     Object.assign(streamStatus, { phase: '', scanned: 0, valid: 0, inFlight: 0, hasLeader: kept.length > 0 })
     const meanOf = (xs: LinkRaidSeedResult[]) => { const d = xs.filter(x => !x.error); return d.length ? d.reduce((a, x) => a + x.damage, 0) / d.length : 0 }
@@ -763,7 +784,7 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
         // scout: a team or an option far behind the leader is not played (decided now: the stats grow while a block plays)
         const groups = mode === 'scout' ? scoutGroups(inputs, config) : undefined
         if (groups && !keep) {
-            const why = scout.skip(groups, kept.length ? kept.reduce((b, r) => r.mean > b.mean ? r : b).mean : 0)
+            const why = scout.skip(groups, leadMean())
             if (why) {
                 (state.skipped ??= {})[why] = (state.skipped[why] ?? 0) + 1
                 state.blockDone.push(n)
@@ -812,8 +833,7 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
         if (testedKeys.size < MAX_TESTED_KEYS) testedKeys.add(cfgKey(config))
         const el = performance.now() - t0 - pausedMs
         msPerBattle.value = played ? el * (workerTime / played) / played : msPerBattle.value
-        // time left: the configs left (an upper bound: clashes are skipped) at this run's time per config
-        eta.value = duration(el / testedHere * Math.max(0, space.total - state.cursor - state.blockDone.length))
+        void testedHere // (time left: publish, from the live work left)
         if (el - lastFlush > 500) { lastFlush = el; publish() }
     }
 
@@ -826,12 +846,16 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
             const doneSet = new Set(state.blockDone)
             const block: { n: number, config: SearchConfig }[] = []
             let end = state.cursor, scanned = 0
+            const scanLead = leadMean()
             while (block.length < BLOCK && end < space.total) {
                 if (!doneSet.has(end)) {
                     const { config: c, why } = space.explain(end)
                     if (c) {
                         state.playable = (state.playable ?? 0) + 1
-                        if (!testedKeys.has(cfgKey(c))) block.push({ n: end, config: c })
+                        // scout: a team / option already ruled out is skipped here, so a block fills with live configs
+                        const why = mode === 'scout' && scanLead > 0 && !isNow(c) ? scout.skip(scoutGroups(inputs, c), scanLead) : undefined
+                        if (why) (state.skipped ??= {})[why] = (state.skipped[why] ?? 0) + 1
+                        else if (!testedKeys.has(cfgKey(c))) block.push({ n: end, config: c })
                     } else if (why && why !== 'unused') (state.skipped ??= {})[why] = (state.skipped[why] ?? 0) + 1
                 }
                 end++
