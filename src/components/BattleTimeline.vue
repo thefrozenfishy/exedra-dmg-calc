@@ -8,7 +8,9 @@
                 </div>
                 <div v-else-if="idx > 0" class="ten-separator" :class="state.lastTeamIsTeam1 ? 'ally' : 'enemy'">
                     <span class="turn">Action {{ actionNumber(idx) }}<template v-if="state.round"> · R{{ state.round
-                            }}</template></span>
+                            }}</template><span v-if="showAv && state.round && state.elapsed !== undefined" class="round-av"
+                            :title="`AV spent in round ${state.round} / the round's length · ${state.elapsed.toFixed(1)} AV since the battle started`"> · {{
+                                roundAvText(state.round, state.elapsed) }}</span></span>
                     <span class="actor">{{ state.lastActor }}</span>
                     <span class="action"> {{ skillTranslate[state.lastTargetType as keyof typeof skillTranslate] }}
                     </span>
@@ -36,7 +38,7 @@
                     }}</template>
             </div>
 
-            <div v-if="state.linkHp || state.countdown || state.vanguard" class="raid-status">
+            <div v-if="state.linkHp || state.countdown || state.vanguard || (showTotalAv && state.elapsed !== undefined)" class="raid-status">
                 <span v-if="state.vanguard">Vanguard: <b>{{ state.vanguard.active ? `ACTIVE
                         (${fmt(state.vanguard.gauge)} left)`
                     :
@@ -52,7 +54,8 @@
                     <b>{{
                         state.countdown.value }}</b>
                     · cancel damage {{ fmt(state.countdown.cancelTotal) }} / {{ fmt(state.countdown.cancelMax) }}</span>
-                <span v-if="state.elapsed !== undefined" title="Turn-gauge time spent so far / current turn (round)"> · <b>{{
+                <span v-if="state.elapsed !== undefined" title="Turn-gauge time spent so far / current turn (round)"><template
+                        v-if="state.linkHp || state.countdown || state.vanguard"> · </template><b>{{
                     state.elapsed.toFixed(1) }} AV</b> / {{ state.round }} Turn</span>
                 <span v-if="crisis && state.elapsed !== undefined" class="crisis-score" :title="crisisTitle(state.elapsed)"> · Clear now:
                     <b>{{ fmt(crisisAt(state.elapsed).total) }}</b> pts</span>
@@ -215,16 +218,18 @@
 // One entry per executed action (turn actions, ultimates, extra actions, combo steps, follow-ups),
 // shared by the PvP and single battle pages.
 import { type BattleSnapshot, TargetType, type TeamSnapshot } from '../types/KiokuTypes'
-import { crisisScore } from '../models/PvE'
+import { crisisScore, roundAvText } from '../models/PvE'
 
 import type { RngEvent, RngKind } from '../models/BattleRng'
 
 // rngEditable: Manual RNG mode - rolls get a checkbox / dropdown and emit `decide` when changed.
 // Manual targeting picks (userPick) are always changeable.
 // crisis: Crisis (Solo Raid) stage -> each entry shows the final score if the boss died at that AV (models/PvE.crisisScore).
+// showAv: AV spent in the current round next to the round number. showTotalAv: the elapsed AV line on every entry, also
+// without a linked HP pool / countdown / Vanguard to show (Link Raid).
 const props = withDefaults(defineProps<{
     states: BattleSnapshot[], showSp?: boolean, rngEditable?: boolean,
-    crisis?: { difficulty: number, battleCount: number, avBefore: number }
+    crisis?: { difficulty: number, battleCount: number, avBefore: number }, showAv?: boolean, showTotalAv?: boolean
 }>(), { showSp: true, rngEditable: false })
 const emit = defineEmits<{ decide: [event: RngEvent, value: boolean | number] }>()
 
