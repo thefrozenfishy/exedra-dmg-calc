@@ -234,23 +234,59 @@ export function validPicks(spec: Pick<ConfigSearchSpec, "members">, picks: Membe
     return new Set(por).size === por.length
 }
 
-/** Every config of the options without building the list: config `n` (0 <= n < total) is worked out from n (the order
- *  is the slowest digit, the last place the fastest). `at` gives undefined for a clash (validPicks). */
+/** Every config of the options without building the list: config `n` (0 <= n < total) is worked out from n as a number
+ *  with one digit per choice. The most impactful choices change fastest, so the first configs of a search already try
+ *  them (with the current gear: every option list starts with what the team has now): the kioku of each place, then the
+ *  supports, the portraits, the crystalis (set + SPD), and the order last. A place's kioku have their own option lists, so a
+ *  digit runs to the longest one; past a kioku's own list `at` gives undefined, as for a clash (validPicks). */
 export interface ConfigSpace { total: number, at(n: number): SearchConfig | undefined, places: MemberPick[][], orders: number[][] }
+interface CandidateDims { kioku?: string, supports: (string | null)[], portraits: string[], gear: Pick<MemberPick, "crys" | "subs" | "spd" | "spdSlots" | "spdCapped">[] }
+function candidateDims(main: Character, m: MemberChoices, kioku?: string): CandidateDims {
+    const gear: CandidateDims["gear"] = []
+    for (const crys of crysSets(m))
+        for (const sp of spdTotals(main, m, crys)) gear.push({ crys, ...(hasSubsAll(m) ? { subs: [...m.subsAll!] } : {}), ...sp })
+    return { kioku, supports: m.supports.length ? m.supports : [null], portraits: m.portraits.length ? m.portraits : [''], gear }
+}
 export function configSpace(mains: Character[], spec: ConfigSearchSpec, mainOf?: MainOf): ConfigSpace {
-    const places = spec.members.map((m, i) => placePicks(mains, m, i, mainOf))
     const orders = spec.orders.length ? spec.orders : [[...spec.members.keys()]]
-    const total = places.reduce((t, p) => t * p.length, orders.length)
+    // by place: its kioku (the member, then the alternatives found in the roster), each with its option lists
+    const cands: CandidateDims[][] = spec.members.map((m, i) => {
+        const out = [candidateDims(mains[i], m)]
+        for (const a of m.alts ?? []) { const main = mainOf?.(a.name); if (main) out.push(candidateDims(main, a, a.name)) }
+        return out
+    })
+    const longest = (i: number, f: (c: CandidateDims) => number) => Math.max(1, ...cands[i].map(f))
+    // the digits, fastest first: [place, what, size]
+    type Dim = "k" | "s" | "p" | "g"
+    const digits: [number, Dim, number][] = []
+    for (const [d, f] of [["k", () => 0], ["s", (c: CandidateDims) => c.supports.length], ["p", (c: CandidateDims) => c.portraits.length],
+        ["g", (c: CandidateDims) => c.gear.length]] as [Dim, (c: CandidateDims) => number][])
+        cands.forEach((cs, i) => {
+            const size = d === "k" ? cs.length : longest(i, f)
+            if (size > 1) digits.push([i, d, size])
+        })
+    const total = digits.reduce((t, [, , size]) => t * size, orders.length)
+    // the flat pick lists (for inSpace)
+    const places = spec.members.map((m, i) => placePicks(mains, m, i, mainOf))
     return {
         total, places, orders,
         at(n: number) {
-            if (n < 0 || n >= total) return undefined
-            const picks: MemberPick[] = new Array(places.length)
+            if (n < 0 || n >= total || !Number.isFinite(n)) return undefined
+            const pick = cands.map(() => ({ k: 0, s: 0, p: 0, g: 0 }))
             let rest = n
-            for (let i = places.length - 1; i >= 0; i--) {
-                const len = places[i].length
-                picks[i] = places[i][rest % len]
-                rest = Math.floor(rest / len)
+            for (const [i, d, size] of digits) {
+                pick[i][d] = rest % size
+                rest = Math.floor(rest / size)
+            }
+            const picks: MemberPick[] = new Array(cands.length)
+            for (let i = 0; i < cands.length; i++) {
+                const c = cands[i][pick[i].k], q = pick[i]
+                // past this kioku's own lists
+                if (q.s >= c.supports.length || q.p >= c.portraits.length || q.g >= c.gear.length) return undefined
+                const g = c.gear[q.g]
+                // (the same fields in the same order as memberPicks: picks are compared as JSON)
+                picks[i] = { ...(c.kioku ? { kioku: c.kioku } : {}), portrait: c.portraits[q.p], support: c.supports[q.s], crys: g.crys,
+                    ...(g.subs ? { subs: g.subs } : {}), ...(g.spd !== undefined ? { spd: g.spd, spdSlots: g.spdSlots, spdCapped: g.spdCapped } : {}) }
             }
             return validPicks(spec, picks) ? { order: orders[rest], picks } : undefined
         },

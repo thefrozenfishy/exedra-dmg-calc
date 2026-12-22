@@ -662,7 +662,10 @@ const keepTop = useSetting('pveConfigSearchKeep', 1000)
 const streamStatus = reactive({ phase: '' as '' | 'scanning' | 'playing', scanned: 0, valid: 0, inFlight: 0, hasLeader: false })
 const BLOCK = 2000
 /** Where a streamed search is: configs before `cursor` are done, plus `blockDone` (config numbers) of the block after it. */
-interface StreamPos { cursor: number, blockDone: number[], tested: number, dropped: number }
+interface StreamPos { cursor: number, blockDone: number[], tested: number, dropped: number, v?: number }
+// the config numbering (configSpace): 2 = kioku digits fastest, then supports, portraits, crystalis, order (a cursor saved
+// with another numbering points at other configs, so it can't be resumed)
+const STREAM_V = 2
 const streamPos = shallowRef<(StreamPos & { total: number }) | null>(null)
 // configs tested in this page session (a "continue with changes" skips them; not saved: the space can be huge)
 let testedKeys = new Set<string>()
@@ -702,7 +705,7 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
     let kept: ConfigResult[] = prior.filter(r => !r.pruned && r.seeds.length >= N)
     const model = new OptionModel()
     for (const r of kept) model.add(r.config, r.mean)
-    const state: StreamPos & { total: number } = { ...pos, blockDone: [...pos.blockDone], total: space.total }
+    const state: StreamPos & { total: number } = { ...pos, blockDone: [...pos.blockDone], total: space.total, v: STREAM_V }
     streamPos.value = { ...state }
     lastRun.value = { search: true, seeds: seedList, total: space.total, runId: Date.now(), stream: { ...state } }
     const publish = () => {
@@ -865,7 +868,7 @@ async function continueWithChanges() {
 
 // a search that stopped before the end (cancelled, or the page was closed / reloaded): go on from where it was
 const canResume = computed(() => !running.value && !!lastRun.value?.search && !!ran.value && !!lastRun.value.stream
-    && lastRun.value.stream.cursor < lastRun.value.stream.total)
+    && lastRun.value.stream.v === STREAM_V && lastRun.value.stream.cursor < lastRun.value.stream.total)
 function resume() {
     const x = ran.value, last = lastRun.value
     if (!x || !last?.stream || running.value) return
