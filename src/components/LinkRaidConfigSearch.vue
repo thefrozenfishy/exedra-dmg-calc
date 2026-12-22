@@ -201,8 +201,10 @@
             </div>
             <div v-if="running || results.length" class="cfg-progress">
                 <progress :value="done" :max="total" />
-                <span class="row-hint"><template v-if="lastRun?.stream">{{ fmt(lastRun.stream.tested) }} of up to {{ fmt(lastRun.stream.total) }} configs
-                        tested<template v-if="lastRun.stream.dropped"> · {{ fmt(lastRun.stream.dropped) }} dropped early</template> · best {{ fmt(results.length) }}
+                <span class="row-hint"><template v-if="lastRun?.stream && !running && lastRun.stream.cursor >= lastRun.stream.total">Done: all {{
+                        fmt(lastRun.stream.playable ?? lastRun.stream.tested) }} playable configs tested<template v-if="skippedText(lastRun.stream)"> (skipped as not
+                        playable: {{ skippedText(lastRun.stream) }})</template></template><template v-else-if="lastRun?.stream">{{ fmt(lastRun.stream.tested) }}
+                        configs tested ({{ Math.floor(100 * lastRun.stream.cursor / Math.max(1, lastRun.stream.total)) }}% of the search)<template v-if="lastRun.stream.dropped"> · {{ fmt(lastRun.stream.dropped) }} dropped early</template> · best {{ fmt(results.length) }}
                         kept</template><template v-else>{{ fmt(done) }} / {{ fmt(total) }} battles<template v-if="prunedCount"> · {{ prunedCount }} of {{
                             results.length }} configs dropped early</template></template><template
                         v-if="running && eta"> · {{ eta }} left</template></span>
@@ -308,7 +310,7 @@ import type { EnemyBuffSettings } from '../battle/EngineEnemyBuffs'
 import type { LinkRaidSeedResult } from '../battle/EngineLinkRaidRun'
 import {
     LinkRaidSearchPool, maxPoolSize, allowedOrders, configSlots, currentPick, currentSpdTotal, enumerateConfigs, sameCrys, searchSize, summarize,
-    crysSets, configSpace, inSpace, clearlyBehind, OptionModel, candidatesOf, hasSubsAll, DEFAULT_SUB_CRYS, type MainOf, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
+    crysSets, type Clash, configSpace, inSpace, clearlyBehind, OptionModel, candidatesOf, hasSubsAll, DEFAULT_SUB_CRYS, type MainOf, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
 } from '../models/LinkRaidConfigSearch'
 
 const props = defineProps<{
@@ -464,7 +466,7 @@ function showRestored(rs: ConfigResult[]) {
     results.value = rs
     const st = lastRun.value?.stream
     const { doneB, totalB } = battleProgress(rs, lastRun.value)
-    done.value = st ? st.tested : doneB
+    done.value = st ? st.cursor : doneB
     total.value = st ? st.total : totalB
 }
 /** The saved state of this team, if any: options mapped to the members' order now (the results follow from IndexedDB). */
@@ -665,7 +667,11 @@ const keepTop = useSetting('pveConfigSearchKeep', 1000)
 const streamStatus = reactive({ phase: '' as '' | 'scanning' | 'playing', scanned: 0, valid: 0, inFlight: 0, hasLeader: false })
 const BLOCK = 2000
 /** Where a streamed search is: configs before `cursor` are done, plus `blockDone` (config numbers) of the block after it. */
-interface StreamPos { cursor: number, blockDone: number[], tested: number, dropped: number, v?: number }
+interface StreamPos {
+    cursor: number, blockDone: number[], tested: number, dropped: number, v?: number
+    /** Over the numbers scanned so far: playable configs, and the combinations skipped by why (configSpace.explain). */
+    playable?: number, skipped?: Partial<Record<Clash, number>>
+}
 // the config numbering (configSpace): 2 = kioku digits fastest, then supports, portraits, crystalis, order (a cursor saved
 // with another numbering points at other configs, so it can't be resumed)
 const STREAM_V = 2
@@ -674,6 +680,8 @@ const streamPos = shallowRef<(StreamPos & { total: number }) | null>(null)
 let testedKeys = new Set<string>()
 const MAX_TESTED_KEYS = 2_000_000
 
+const CLASH_TEXT: Record<Clash, string> = { kioku: 'a kioku twice', support: 'a support on two members', supportPlays: 'a support that is also on the team', portrait: 'a portrait on two members' }
+const skippedText = (st: StreamPos) => Object.entries(st.skipped ?? {}).filter(([, n]) => n).map(([k, n]) => `${fmt(n!)} with ${CLASH_TEXT[k as Clash]}`).join(', ')
 const cfgKey = (c: SearchConfig) => `${c.order.join()}|${JSON.stringify(c.picks)}`
 const optionsKey = () => JSON.stringify({ members: members.value, orders: uniqueOrders.value })
 /** The running play: whether it is a search from the options (not a re-run of selected rows), and what it was built from. */
@@ -700,7 +708,7 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
     const space = configSpace(base.map(s => s.main!), { members: inputs.members, orders: inputs.orders }, n => roster.get(n))
     ran.value = inputs
     runMaxHp.value = props.bossMaxHp || undefined
-    runLabel.value = `up to ${fmt(space.total)} configs · seeds ${seedList[0]}–${seedList[N - 1]}`
+    runLabel.value = `up to ${fmt(space.places.reduce((t, p) => t * p.length, space.orders.length))} configs · seeds ${seedList[0]}–${seedList[N - 1]}`
     playMeta.value = { search: true, options: JSON.stringify({ members: inputs.members, orders: inputs.orders }),
         seeds: JSON.stringify(seedList), slots: JSON.stringify(base) }
     const isNow = (c: SearchConfig) => isIdentity(c.order) && c.picks.every((p, i) => !p.kioku && isCurrentPick(p, inputs.picks[i], currentSpdTotal(base[i].main!, inputs.picks[i].crys)))
@@ -717,9 +725,13 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
         currentOut = results.value
         streamPos.value = { ...state, blockDone: [...state.blockDone] }
         lastRun.value = { ...lastRun.value!, stream: streamPos.value }
-        done.value = state.tested
+        // the bar: the numbers gone through, skipped ones (clashes, unused) included, so a finished search is at 100%; inside a
+        // block, its share by the configs of the block done so far
+        const inBlock = blockLen ? Math.min(1, state.blockDone.length / blockLen) : 0
+        done.value = state.cursor + (blockEnd - state.cursor) * inBlock
         total.value = space.total
     }
+    let blockEnd = state.cursor, blockLen = 0
     publish()
     selected.value = new Set()
     showAll.value = false
@@ -796,8 +808,11 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
             let end = state.cursor, scanned = 0
             while (block.length < BLOCK && end < space.total) {
                 if (!doneSet.has(end)) {
-                    const c = space.at(end)
-                    if (c && !testedKeys.has(cfgKey(c))) block.push({ n: end, config: c })
+                    const { config: c, why } = space.explain(end)
+                    if (c) {
+                        state.playable = (state.playable ?? 0) + 1
+                        if (!testedKeys.has(cfgKey(c))) block.push({ n: end, config: c })
+                    } else if (why && why !== 'unused') (state.skipped ??= {})[why] = (state.skipped[why] ?? 0) + 1
                 }
                 end++
                 // a long run of clashes: let the page breathe (and show how far the scan is)
@@ -809,6 +824,8 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
                 }
             }
             streamStatus.phase = 'playing'
+            blockEnd = end
+            blockLen = block.length + doneSet.size
             // best guesses first: the current config, then by the options' effects so far
             block.sort((a, b) => (isNow(b.config) ? 1 : 0) - (isNow(a.config) ? 1 : 0) || model.score(b.config) - model.score(a.config))
             // a few configs at a time (2 per worker), each raced through its rounds: the first ones finish within seconds and

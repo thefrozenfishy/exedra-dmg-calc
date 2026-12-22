@@ -226,12 +226,19 @@ export function enumerateConfigs(mains: Character[], spec: ConfigSearchSpec, lim
 /** Whether one pick per place makes a valid team: no kioku twice, no support or portrait twice, no support that is one of
  *  the config's kioku. */
 export function validPicks(spec: Pick<ConfigSearchSpec, "members">, picks: MemberPick[]): boolean {
+    return !clashOf(spec, picks)
+}
+
+/** Why one pick per place is not a valid team (undefined = valid). */
+export type Clash = "kioku" | "support" | "supportPlays" | "portrait"
+export function clashOf(spec: Pick<ConfigSearchSpec, "members">, picks: MemberPick[]): Clash | undefined {
     const names = picks.map((p, i) => pickName(spec, i, p))
-    if (new Set(names).size !== names.length) return false
+    if (new Set(names).size !== names.length) return "kioku"
     const sup = picks.map(p => p.support).filter((x): x is string => !!x)
-    if (new Set(sup).size !== sup.length || sup.some(x => names.includes(x))) return false
+    if (sup.some(x => names.includes(x))) return "supportPlays"
+    if (new Set(sup).size !== sup.length) return "support"
     const por = picks.map(p => p.portrait).filter(Boolean)
-    return new Set(por).size === por.length
+    return new Set(por).size === por.length ? undefined : "portrait"
 }
 
 /** Every config of the options without building the list: config `n` (0 <= n < total) is worked out from n as a number
@@ -239,7 +246,11 @@ export function validPicks(spec: Pick<ConfigSearchSpec, "members">, picks: Membe
  *  them (with the current gear: every option list starts with what the team has now): the kioku of each place, then the
  *  supports, the portraits, the crystalis (set + SPD), and the order last. A place's kioku have their own option lists, so a
  *  digit runs to the longest one; past a kioku's own list `at` gives undefined, as for a clash (validPicks). */
-export interface ConfigSpace { total: number, at(n: number): SearchConfig | undefined, places: MemberPick[][], orders: number[][] }
+export interface ConfigSpace {
+    total: number, at(n: number): SearchConfig | undefined, places: MemberPick[][], orders: number[][]
+    /** Like `at`, with why a number gives no config: past a kioku's own lists ("unused", not a real combination) or a clash. */
+    explain(n: number): { config?: SearchConfig, why?: Clash | "unused" }
+}
 interface CandidateDims { kioku?: string, supports: (string | null)[], portraits: string[], gear: Pick<MemberPick, "crys" | "subs" | "spd" | "spdSlots" | "spdCapped">[] }
 function candidateDims(main: Character, m: MemberChoices, kioku?: string): CandidateDims {
     const gear: CandidateDims["gear"] = []
@@ -268,29 +279,28 @@ export function configSpace(mains: Character[], spec: ConfigSearchSpec, mainOf?:
     const total = digits.reduce((t, [, , size]) => t * size, orders.length)
     // the flat pick lists (for inSpace)
     const places = spec.members.map((m, i) => placePicks(mains, m, i, mainOf))
-    return {
-        total, places, orders,
-        at(n: number) {
-            if (n < 0 || n >= total || !Number.isFinite(n)) return undefined
-            const pick = cands.map(() => ({ k: 0, s: 0, p: 0, g: 0 }))
-            let rest = n
-            for (const [i, d, size] of digits) {
-                pick[i][d] = rest % size
-                rest = Math.floor(rest / size)
-            }
-            const picks: MemberPick[] = new Array(cands.length)
-            for (let i = 0; i < cands.length; i++) {
-                const c = cands[i][pick[i].k], q = pick[i]
-                // past this kioku's own lists
-                if (q.s >= c.supports.length || q.p >= c.portraits.length || q.g >= c.gear.length) return undefined
-                const g = c.gear[q.g]
-                // (the same fields in the same order as memberPicks: picks are compared as JSON)
-                picks[i] = { ...(c.kioku ? { kioku: c.kioku } : {}), portrait: c.portraits[q.p], support: c.supports[q.s], crys: g.crys,
-                    ...(g.subs ? { subs: g.subs } : {}), ...(g.spd !== undefined ? { spd: g.spd, spdSlots: g.spdSlots, spdCapped: g.spdCapped } : {}) }
-            }
-            return validPicks(spec, picks) ? { order: orders[rest], picks } : undefined
-        },
+    const explain = (n: number): { config?: SearchConfig, why?: Clash | "unused" } => {
+        if (n < 0 || n >= total || !Number.isFinite(n)) return { why: "unused" }
+        const pick = cands.map(() => ({ k: 0, s: 0, p: 0, g: 0 }))
+        let rest = n
+        for (const [i, d, size] of digits) {
+            pick[i][d] = rest % size
+            rest = Math.floor(rest / size)
+        }
+        const picks: MemberPick[] = new Array(cands.length)
+        for (let i = 0; i < cands.length; i++) {
+            const c = cands[i][pick[i].k], q = pick[i]
+            // past this kioku's own lists
+            if (q.s >= c.supports.length || q.p >= c.portraits.length || q.g >= c.gear.length) return { why: "unused" }
+            const g = c.gear[q.g]
+            // (the same fields in the same order as memberPicks: picks are compared as JSON)
+            picks[i] = { ...(c.kioku ? { kioku: c.kioku } : {}), portrait: c.portraits[q.p], support: c.supports[q.s], crys: g.crys,
+                ...(g.subs ? { subs: g.subs } : {}), ...(g.spd !== undefined ? { spd: g.spd, spdSlots: g.spdSlots, spdCapped: g.spdCapped } : {}) }
+        }
+        const why = clashOf(spec, picks)
+        return why ? { why } : { config: { order: orders[rest], picks } }
     }
+    return { total, places, orders, explain, at: (n: number) => explain(n).config }
 }
 
 /** Whether `c` is one of the configs of `space` (its order and every pick are among the options). */
