@@ -595,7 +595,10 @@ const crysDesc = (id: number) => crystalises[id] ? `${crystalises[id].name}\n${S
 const charByName = computed(() => new Map(props.characters.map(c => [c.name, c])))
 const supportDesc = (n: string | null) => n ? `${n}\n${charByName.value.get(n)?.supportDescription ?? ''}` : 'No support'
 // the selector lists the whole roster: not team members nor supports already listed
-const supportFilter = (m: MemberChoices) => (c: Character) => !props.slots.some(s => s.main?.name === c.name) && !m.supports.includes(c.name)
+// a kioku that is in every config (a place with no alternatives) can't be a support; one in a place with alternatives can:
+// the configs where it plays are skipped (enumerateConfigs / validPicks), the others use it as a support
+const supportFilter = (m: MemberChoices) => (c: Character) => c.name !== m.name && !m.supports.includes(c.name)
+    && !members.value.some(x => !x.alts?.length && x.name === c.name)
 
 // unique orders only
 const uniqueOrders = computed(() => {
