@@ -13,81 +13,111 @@
             <div class="cfg-members">
                 <div v-for="(m, mi) in members" :key="m.name" class="cfg-member">
                     <div class="cfg-member-head">
-                        <img :src="kiokuImage(mains[mi].id)" alt="" class="cfg-thumb" @error="hideImg" />
+                        <!-- the kioku tried in this place: buttons to switch whose options are shown once there are several -->
+                        <div class="cfg-cands">
+                            <span v-for="(cd, ci) in candidatesOf(m)" :key="cd.name" class="cfg-cand"
+                                :class="{ on: activeIdx(mi) === ci, multi: !!m.alts?.length }" :title="ci === 0 ? `${cd.name} (on the team)` : `${cd.name}: try in ${m.name}'s place`"
+                                @click="active[mi] = ci">
+                                <img :src="kiokuImage(candMainOf(mi, ci)?.id ?? 0)" alt="" class="cfg-thumb" @error="hideImg" />
+                                <button v-if="ci > 0" type="button" class="cfg-cand-x" title="Stop trying this kioku here" @click.stop="removeAlt(mi, ci)">×</button>
+                            </span>
+                            <button type="button" class="cfg-cand-add" :class="{ on: adding === mi }" :title="`Also try another kioku in ${m.name}'s place`"
+                                @click="adding = adding === mi ? null : mi">+</button>
+                        </div>
                         <div>
-                            <div class="cfg-name">{{ m.name }}</div>
-                            <div class="row-hint">{{ perMember[mi] ?? 0 }} option{{ perMember[mi] === 1 ? '' : 's' }}</div>
+                            <div class="cfg-name">{{ activeOf(mi).name }}</div>
+                            <div class="row-hint">{{ perMember[mi] ?? 0 }} option{{ perMember[mi] === 1 ? '' : 's' }}<template v-if="m.alts?.length">
+                                    with {{ m.alts.length + 1 }} kioku</template></div>
                         </div>
+                    </div>
+                    <div v-if="adding === mi" class="cfg-alt-picker">
+                        <span class="field-label">Also try in {{ m.name }}'s place:</span>
+                        <CharacterSelector :selected="undefined" :filter="altFilter(mi)" @select="(ch: Character | undefined) => addAlt(mi, ch)" />
                     </div>
 
-                    <div class="cfg-group">
-                        <span class="field-label">Portraits</span>
-                        <div v-for="(p, i) in m.portraits" :key="p" class="cfg-opt" :title="portraitDesc(p)">
-                            <img v-if="p && portraits[p]" :src="portraitImage(p)" alt="" class="cfg-opt-img" @error="hideImg" />
-                            <span class="cfg-opt-name">{{ p || 'No portrait' }}</span>
-                            <span v-if="isCurrent(mi, 'portrait', p)" class="cfg-now">now</span>
-                            <button type="button" class="cfg-x" title="Remove" @click="m.portraits.splice(i, 1)">×</button>
+                    <template v-for="c in [activeOf(mi)]" :key="c.name">
+                        <div class="cfg-group">
+                            <span class="field-label">Portraits</span>
+                            <div v-for="(p, i) in c.portraits" :key="p" class="cfg-opt" :title="portraitDesc(p)">
+                                <img v-if="p && portraits[p]" :src="portraitImage(p)" alt="" class="cfg-opt-img" @error="hideImg" />
+                                <span class="cfg-opt-name">{{ p || 'No portrait' }}</span>
+                                <span v-if="isCurrent(mi, 'portrait', p)" class="cfg-now">now</span>
+                                <button type="button" class="cfg-x" title="Remove" @click="c.portraits.splice(i, 1)">×</button>
+                            </div>
+                            <PortraitSelector :model-value="''" :element="candMain(mi).element"
+                                @update:model-value="(v: string) => { if (v && !c.portraits.includes(v)) c.portraits.push(v) }" />
                         </div>
-                        <PortraitSelector :model-value="''" :element="mains[mi].element"
-                            @update:model-value="(v: string) => { if (v && !m.portraits.includes(v)) m.portraits.push(v) }" />
-                    </div>
 
-                    <div class="cfg-group">
-                        <span class="field-label">Crystalis <span class="muted">· {{ setCount(m) }} set{{ setCount(m) === 1 ? '' : 's' }}</span></span>
-                        <template v-for="id in crysShown(m)" :key="id">
-                        <div class="cfg-opt crys-opt" :class="{ locked: m.lockedCrys.includes(id) }" :title="crysDesc(id)">
-                            <LockToggle :locked="m.lockedCrys.includes(id)" lock-title="Guaranteed: in every set (only the other slots are searched)"
-                                unlock-title="Not guaranteed" @toggle="toggleLock(m, id)" />
-                            <img v-if="crystalises[id]" :src="crysImage(id)" alt="" class="cfg-opt-img" @error="hideImg" />
-                            <span class="cfg-opt-name">{{ crysName(id) }}</span>
-                            <span v-if="m.lockedCrys.includes(id)" class="cfg-lock-tag">guaranteed</span>
-                            <span v-if="currentPicks[mi]?.crys.includes(id)" class="cfg-now">now</span>
-                            <button type="button" class="cfg-x" title="Remove" @click="removeCrys(m, id)">×</button>
+                        <div class="cfg-group">
+                            <span class="field-label">Crystalis <span class="muted">· {{ setCount(c) }} set{{ setCount(c) === 1 ? '' : 's' }}</span></span>
+                            <template v-for="id in crysShown(c)" :key="id">
+                            <div class="cfg-opt crys-opt" :class="{ locked: c.lockedCrys.includes(id) }" :title="crysDesc(id)">
+                                <LockToggle :locked="c.lockedCrys.includes(id)" lock-title="Guaranteed: in every set (only the other slots are searched)"
+                                    unlock-title="Not guaranteed" @toggle="toggleLock(c, id)" />
+                                <img v-if="crystalises[id]" :src="crysImage(id)" alt="" class="cfg-opt-img" @error="hideImg" />
+                                <span class="cfg-opt-name">{{ crysName(id) }}</span>
+                                <span v-if="c.lockedCrys.includes(id)" class="cfg-lock-tag">guaranteed</span>
+                                <span v-if="isPrimary(mi) && currentPicks[mi]?.crys.includes(id)" class="cfg-now">now</span>
+                                <button type="button" class="cfg-x" title="Remove" @click="removeCrys(c, id)">×</button>
+                            </div>
+                            <!-- SPD subs on, a crystalis with stats but no SPD sub: which of its subs is tested as SPD -->
+                            <div v-if="c.spd.on && needsSpdPick(mi, id)" class="cfg-spd-pick"
+                                :class="{ missing: spdSlotOf(candMain(mi), c, id) < 0 }">
+                                <span class="cfg-spd-pick-label">SPD in:</span>
+                                <button v-for="(sub, si) in subsOf(candMain(mi), id)" :key="si" type="button" class="cfg-sub-pill"
+                                    :class="{ on: c.spdSlot[id] === si }" :title="`Test SPD in place of ${subName(sub)} on ${crysName(id)}`"
+                                    @click="pickSpdSlot(c, id, si)">{{ subName(sub) }}</button>
+                            </div>
+                            </template>
+                            <CrysSelector :model-value="0" :character-id="candMain(mi).id" :character-element="candMain(mi).element" include-low-rarity
+                                placeholder="+ crystalis…" @update:model-value="(id: number) => { if (id && !c.crys.includes(id)) c.crys.push(id) }" />
+                            <span v-if="c.lockedCrys.length > 3" class="row-hint warn">At most 3 can be guaranteed</span>
+                            <span v-else class="row-hint cfg-crys-plan">Locked crys are guaranteed in all searches</span>
+                            <label class="cfg-check" title="Test every crystalis above with these 3 sub crystalis instead of its own (e.g. HP / DEF / SPD on all of them); Try SPD subs then varies their SPD sub">
+                                <input type="checkbox" :checked="hasSubsAll(c)" @change="toggleSubsAll(mi, c)" /> Same subs on every crystalis
+                            </label>
+                            <template v-if="hasSubsAll(c)">
+                                <SubCrysBar :sub-crys="c.subsAll!" :grouped-sub-crys="groupedSubCrys" @update="(v: number[]) => { c.subsAll = v }" />
+                                <div v-if="c.spd.on && !c.subsAll!.some(isSpdSub) && !c.subsAll!.every(x => !x)" class="cfg-spd-pick"
+                                    :class="{ missing: c.spdSlot[0] === undefined }">
+                                    <span class="cfg-spd-pick-label">SPD in:</span>
+                                    <button v-for="(sub, si) in c.subsAll!" :key="si" type="button" class="cfg-sub-pill"
+                                        :class="{ on: c.spdSlot[0] === si }" :title="`Test SPD in place of ${subName(sub)} on every crystalis`"
+                                        @click="pickSpdSlot(c, 0, si)">{{ subName(sub) }}</button>
+                                </div>
+                            </template>
                         </div>
-                        <!-- SPD subs on, a crystalis with stats but no SPD sub: which of its subs is tested as SPD -->
-                        <div v-if="m.spd.on && needsSpdPick(mi, id)" class="cfg-spd-pick"
-                            :class="{ missing: spdSlotOf(mains[mi], m, id) < 0 }">
-                            <span class="cfg-spd-pick-label">SPD in:</span>
-                            <button v-for="(sub, si) in subsOf(mains[mi], id)" :key="si" type="button" class="cfg-sub-pill"
-                                :class="{ on: m.spdSlot[id] === si }" :title="`Test SPD in place of ${subName(sub)} on ${crysName(id)}`"
-                                @click="pickSpdSlot(m, id, si)">{{ subName(sub) }}</button>
-                        </div>
-                        </template>
-                        <CrysSelector :model-value="0" :character-id="mains[mi].id" :character-element="mains[mi].element" include-low-rarity
-                            placeholder="+ crystalis…" @update:model-value="(id: number) => { if (id && !m.crys.includes(id)) m.crys.push(id) }" />
-                        <span v-if="m.lockedCrys.length > 3" class="row-hint warn">At most 3 can be guaranteed</span>
-                        <span v-else class="row-hint cfg-crys-plan">Locked crys are guaranteed in all searches</span>
-                    </div>
 
-                    <div class="cfg-group">
-                        <span class="field-label">Supports</span>
-                        <div v-for="(sp, i) in m.supports" :key="sp ?? '-'" class="cfg-opt" :title="supportDesc(sp)">
-                            <img v-if="sp && charByName.get(sp)" :src="kiokuImage(charByName.get(sp)!.id)" alt="" class="cfg-opt-img" @error="hideImg" />
-                            <span class="cfg-opt-name">{{ sp ?? 'No support' }}</span>
-                            <span v-if="isCurrent(mi, 'support', sp)" class="cfg-now">now</span>
-                            <button type="button" class="cfg-x" title="Remove" @click="m.supports.splice(i, 1)">×</button>
+                        <div class="cfg-group">
+                            <span class="field-label">Supports</span>
+                            <div v-for="(sp, i) in c.supports" :key="sp ?? '-'" class="cfg-opt" :title="supportDesc(sp)">
+                                <img v-if="sp && charByName.get(sp)" :src="kiokuImage(charByName.get(sp)!.id)" alt="" class="cfg-opt-img" @error="hideImg" />
+                                <span class="cfg-opt-name">{{ sp ?? 'No support' }}</span>
+                                <span v-if="isCurrent(mi, 'support', sp)" class="cfg-now">now</span>
+                                <button type="button" class="cfg-x" title="Remove" @click="c.supports.splice(i, 1)">×</button>
+                            </div>
+                            <!-- CharacterSelector puts its two filter checkboxes 1.5rem above its search box: room for them -->
+                            <div class="cfg-supp-picker">
+                                <CharacterSelector :selected="undefined" :main="candMain(mi)" :filter="supportFilter(c)"
+                                    @select="(ch: Character | undefined) => { if (ch && !c.supports.includes(ch.name)) c.supports.push(ch.name) }" />
+                            </div>
                         </div>
-                        <!-- CharacterSelector puts its two filter checkboxes 1.5rem above its search box: room for them -->
-                        <div class="cfg-supp-picker">
-                            <CharacterSelector :selected="undefined" :main="mains[mi]" :filter="supportFilter(m)"
-                                @select="(c: Character | undefined) => { if (c && !m.supports.includes(c.name)) m.supports.push(c.name) }" />
-                        </div>
-                    </div>
 
-                    <div class="cfg-group">
-                        <label class="cfg-check" :title="'Each crystalis\' SPD slot at 0-4 (its SPD sub; the first sub when its subs are not filled in; for one with other stats, the sub you pick under it); SPD totals in the range are tried. SPD decides who acts first.'">
-                            <input v-model="m.spd.on" type="checkbox" /> Try SPD subs
-                        </label>
-                        <div v-if="m.spd.on" class="cfg-spd">
-                            <label>total <input v-model.number="m.spd.min" type="number" min="0" max="12" /></label>
-                            <label>to <input v-model.number="m.spd.max" type="number" min="0" max="12" /></label>
-                            <span class="row-hint">now {{ nowSpd(mi) }}</span>
+                        <div class="cfg-group">
+                            <label class="cfg-check" :title="'Each crystalis\' SPD slot at 0-4 (its SPD sub; the first sub when its subs are not filled in; for one with other stats, the sub you pick under it); SPD totals in the range are tried. SPD decides who acts first.'">
+                                <input v-model="c.spd.on" type="checkbox" /> Try SPD subs
+                            </label>
+                            <div v-if="c.spd.on" class="cfg-spd">
+                                <label>total <input v-model.number="c.spd.min" type="number" min="0" max="12" /></label>
+                                <label>to <input v-model.number="c.spd.max" type="number" min="0" max="12" /></label>
+                                <span class="row-hint">now {{ nowSpd(mi) }}</span>
+                            </div>
+                            <p v-if="c.spd.on && shortfall(mi).sets" class="row-hint warn cfg-spd-warn">
+                                ⚠ {{ shortfall(mi).sets }} of {{ shortfall(mi).total }} crystalis set{{ shortfall(mi).total === 1 ? '' : 's' }} can't reach SPD
+                                {{ c.spd.max }} (4 per SPD sub){{ shortfall(mi).noSlot.length ? (hasSubsAll(c) ? ': pick an "SPD in" sub under the shared subs' : `: pick an "SPD in" sub on ${shortfall(mi).noSlot.map(crysName).join(', ')}`)
+                                    : ''}}. Those sets are tested at their maximum.</p>
                         </div>
-                        <p v-if="m.spd.on && shortfall(mi).sets" class="row-hint warn cfg-spd-warn">
-                            ⚠ {{ shortfall(mi).sets }} of {{ shortfall(mi).total }} crystalis set{{ shortfall(mi).total === 1 ? '' : 's' }} can't reach SPD
-                            {{ m.spd.max }} (4 per SPD sub){{ shortfall(mi).noSlot.length ? `: pick an "SPD in" sub on ${shortfall(mi).noSlot.map(crysName).join(', ')}`
-                                : ''}}. Those sets are tested at their maximum.</p>
-                    </div>
+                    </template>
                 </div>
             </div>
 
@@ -255,13 +285,14 @@ import PortraitSelector from './PortraitSelector.vue'
 import CrysSelector from './CrysSelector.vue'
 import CharacterSelector from './CharacterSelector.vue'
 import LockToggle from './LockToggle.vue'
+import SubCrysBar from './SubCrysBar.vue'
 import { useSetting } from '../store/settingsStore'
 import { toast } from 'vue3-toastify'
 import type { EnemyBuffSettings } from '../battle/EngineEnemyBuffs'
 import type { LinkRaidSeedResult } from '../battle/EngineLinkRaidRun'
 import {
     LinkRaidSearchPool, maxPoolSize, allowedOrders, configSlots, currentPick, currentSpdTotal, enumerateConfigs, sameCrys, searchSize, summarize,
-    crysSets, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
+    crysSets, candidatesOf, hasSubsAll, DEFAULT_SUB_CRYS, type MainOf, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
 } from '../models/LinkRaidConfigSearch'
 
 const props = defineProps<{
@@ -306,21 +337,74 @@ const initChoices = (slot: TeamSlot, p: MemberPick): MemberChoices => ({
 })
 const members = ref<MemberChoices[]>([])
 const orders = ref<number[][]>([])
+
+// ---- several kioku per place: the member and its alternatives (MemberChoices.alts) ----
+const active = ref<number[]>([])          // by place: whose options the card shows (0 = the team member)
+const adding = ref<number | null>(null)   // the place whose "try another kioku" picker is open
+const activeIdx = (mi: number) => Math.min(active.value[mi] ?? 0, candidatesOf(members.value[mi]).length - 1)
+const activeOf = (mi: number) => candidatesOf(members.value[mi])[activeIdx(mi)]
+const isPrimary = (mi: number) => activeIdx(mi) === 0
+/** A kioku from the roster (the alternatives play with their roster levels and gear). */
+const mainOf: MainOf = name => charByName.value.get(name)
+const candMainOf = (mi: number, ci: number) => ci === 0 ? mains.value[mi] : mainOf(candidatesOf(members.value[mi])[ci]?.name ?? '')
+const candMain = (mi: number) => candMainOf(mi, activeIdx(mi)) ?? mains.value[mi]
+/** Options for a kioku from the roster: its own portrait and equipped crystalis, the place's support. */
+function newChoices(main: Character, support: string | null): MemberChoices {
+    const crys = Object.entries(main.crysOptions ?? {}).filter(([, o]) => o.useIndex > 0).sort(([, a], [, b]) => a.useIndex - b.useIndex).map(([id]) => Number(id))
+    return { name: main.name, portraits: [main.portrait ?? ''], supports: [support === main.name ? null : support], crys, lockedCrys: [], positions: [],
+        spd: { on: false, min: 0, max: 12 }, spdSlot: {} }
+}
+// not already tried in this place, not on the team
+const altFilter = (mi: number) => (c: Character) => !candidatesOf(members.value[mi]).some(x => x.name === c.name) && !props.slots.some(s => s.main?.name === c.name)
+function addAlt(mi: number, ch: Character | undefined) {
+    const main = ch && (charByName.value.get(ch.name) ?? ch)
+    if (!main) return
+    const m = members.value[mi]
+    m.alts = [...(m.alts ?? []), newChoices(main, props.slots[mi]?.support?.name ?? null)]
+    const next = [...active.value]
+    next[mi] = m.alts.length
+    active.value = next
+    adding.value = null
+}
+function removeAlt(mi: number, ci: number) {
+    const m = members.value[mi]
+    m.alts = (m.alts ?? []).filter((_, i) => i !== ci - 1)
+    const next = [...active.value]
+    next[mi] = 0
+    active.value = next
+}
 function reset() {
     members.value = props.slots.map((s, i) => initChoices(s, currentPicks.value[i]))
     orders.value = [identity.value]
 }
-// a new team (members added or removed): start over; the same members in another order (e.g. after "Use"): the options
-// and orders follow their members; a changed loadout: its current pick is added to the options
-watch(() => props.slots.map(s => s.main?.name ?? ''), (names, old) => {
-    const prev = members.value
-    if (!old) return // first run: at the end of setup (restore needs the run state declared below)
-    if (names.length !== prev.length || [...names].sort().join('|') !== prev.map(m => m.name).sort().join('|')) return reset()
-    const newIndex = new Map(names.map((n, i) => [n, i]))
-    const oldToNew = prev.map(m => newIndex.get(m.name)!)
-    members.value = names.map(n => prev.find(m => m.name === n)!)
+// (fields added later default for options saved before them)
+const normalized = (m: MemberChoices): MemberChoices => ({ ...m, lockedCrys: m.lockedCrys ?? [], positions: m.positions ?? [], spdSlot: m.spdSlot ?? {},
+    alts: m.alts?.map(a => ({ ...normalized(a), alts: undefined })) })
+/** `prev`'s places matched to the team `names` (in team order): each name is the member or one of the alternatives of one
+ *  place, and that kioku becomes the place's own (e.g. after "Use" put an alternative on the team). null = another team. */
+function regroup(prev: MemberChoices[], prevOrders: number[][], names: string[]): { members: MemberChoices[], orders: number[][] } | null {
+    if (names.length !== prev.length) return null
+    const place = names.map(n => prev.findIndex(m => candidatesOf(m).some(c => c.name === n)))
+    if (place.some(i => i < 0) || new Set(place).size !== place.length) return null
+    const next = names.map((n, i) => {
+        const old = normalized(prev[place[i]])
+        const cands = candidatesOf(old).map(c => ({ ...c, alts: undefined }))
+        const own = cands.find(c => c.name === n)!
+        return { ...own, positions: old.positions, alts: cands.filter(c => c !== own) }
+    })
     // an order lists member indices by position: rename them to the new indices
-    orders.value = orders.value.map(o => o.map(mi => oldToNew[mi]))
+    const oldToNew = prev.map((_, oi) => place.indexOf(oi))
+    return { members: next, orders: prevOrders.map(o => o.map(mi => oldToNew[mi])) }
+}
+// a new team (members added or removed): start over; the same places in another order or with an alternative now on the
+// team (e.g. after "Use"): the options and orders follow; a changed loadout: its current pick is added to the options
+watch(() => props.slots.map(s => s.main?.name ?? ''), (names, old) => {
+    if (!old) return // first run: at the end of setup (restore needs the run state declared below)
+    const g = regroup(members.value, orders.value, names)
+    if (!g) return reset()
+    members.value = g.members
+    orders.value = g.orders
+    active.value = []
 }, { immediate: true })
 // another stage: this team's saved state for it, else the options stay and the results go (they were for the old stage)
 watch(() => props.stageId, () => {
@@ -340,7 +424,8 @@ watch(currentPicks, picks => picks.forEach((p, i) => {
 
 // ---- saved between visits (localStorage): the options, the last run and its results, for the same team on the same stage
 const STORE_KEY = 'pveConfigSearchState'
-const teamKey = () => `${props.stageId}|${props.slots.map(s => s.main?.name ?? '').sort().join('|')}`
+// one saved search per stage; restored when this team fits its places (regroup)
+const teamKey = () => `${props.stageId}`
 interface SavedState {
     v: 1, team: string, members: MemberChoices[], orders: number[][]
     ran?: RunInputs | null, results?: ConfigResult[], runLabel?: string, runMaxHp?: number, lastRun?: { search: boolean, seeds: number[], total: number } | null
@@ -349,14 +434,13 @@ interface SavedState {
 function restore(): boolean {
     let st: SavedState | undefined
     try { st = JSON.parse(localStorage.getItem(STORE_KEY) ?? 'null') ?? undefined } catch { st = undefined }
-    if (!st || st.v !== 1 || st.team !== teamKey()) return false
-    const names = props.slots.map(s => s.main?.name ?? '')
-    const byName = new Map(st.members.map(m => [m.name, m]))
-    if (names.some(n => !byName.has(n))) return false
-    // (fields added later default for a state saved before them)
-    members.value = names.map(n => { const m = byName.get(n)!; return { ...m, lockedCrys: m.lockedCrys ?? [], positions: m.positions ?? [], spdSlot: m.spdSlot ?? {} } })
-    const toNow = st.members.map(m => names.indexOf(m.name))
-    orders.value = st.orders.map(o => o.map(mi => toNow[mi]))
+    // (states saved before v1.1 keyed the team as "stage|names")
+    if (!st || st.v !== 1 || st.team.split('|')[0] !== teamKey()) return false
+    const g = regroup(st.members, st.orders, props.slots.map(s => s.main?.name ?? ''))
+    if (!g) return false
+    members.value = g.members
+    orders.value = g.orders
+    active.value = []
     if (st.ran && st.results) {
         ran.value = st.ran
         results.value = st.results
@@ -381,12 +465,12 @@ function save() {
     }, 600)
 }
 
-const isCurrent = (mi: number, key: 'portrait' | 'support', v: string | null) => currentPicks.value[mi]?.[key] === v
+const isCurrent = (mi: number, key: 'portrait' | 'support', v: string | null) => isPrimary(mi) && currentPicks.value[mi]?.[key] === v
 const isIdentity = (o: number[]) => o.every((x, i) => x === i)
 const duplicateOrder = (oi: number) => orders.value.findIndex(o => o.join() === orders.value[oi].join()) !== oi
 const swap = (o: number[], a: number, b: number) => { [o[a], o[b]] = [o[b], o[a]] }
 const setCount = (m: MemberChoices) => crysSets(m).length
-const nowSpd = (mi: number) => currentSpdTotal(mains.value[mi], currentPicks.value[mi].crys)
+const nowSpd = (mi: number) => currentSpdTotal(candMain(mi), isPrimary(mi) ? currentPicks.value[mi].crys : activeOf(mi).crys.slice(0, 3))
 // allowed positions: none listed = any
 const posAllowed = (m: MemberChoices, pos: number) => !m.positions.length || m.positions.includes(pos)
 const togglePos = (m: MemberChoices, pos: number) => {
@@ -400,17 +484,40 @@ const allowed = computed(() => allowedOrders(members.value))
 const subNames = new Map(getSubCrystalises().map(c => [c.selectionAbilityMstId, c.description]))
 const subName = (id: number) => id ? subNames.get(id) ?? `#${id}` : 'empty'
 // stats on its subs but no SPD sub: the user picks the sub to test as SPD
-const needsSpdPick = (mi: number, id: number) => !blankSubs(mains.value[mi], id) && !subsOf(mains.value[mi], id).some(x => x >= 4031 && x <= 4034)
+const isSpdSub = (x: number) => x >= 4031 && x <= 4034
+// (with the same subs on every crystalis, the pick is made once, under those subs)
+const needsSpdPick = (mi: number, id: number) => !hasSubsAll(activeOf(mi)) && !blankSubs(candMain(mi), id) && !subsOf(candMain(mi), id).some(isSpdSub)
+const subCrysFlat = getSubCrystalises()
+const groupedSubCrys = (() => {
+    // the team editor's grouping (CharacterEditor): one entry per stat, its rarest sub as the name
+    const groups: Record<string, { id: number, key: number, name: string, subs: typeof subCrysFlat }> = {}
+    for (const sc of subCrysFlat) {
+        const key = sc.selectionAbilityEffectId
+        if (!groups[key]) groups[key] = { id: key, key: 0, name: '', subs: [] }
+        groups[key].subs.push(sc)
+        if (sc.rarity === 10) { groups[key].name = sc.description; groups[key].key = sc.selectionAbilityMstId }
+    }
+    return Object.values(groups)
+})()
+function toggleSubsAll(mi: number, c: MemberChoices) {
+    if (hasSubsAll(c)) { c.subsAll = undefined; return }
+    // start from the subs of the first crystalis (the default set when it has none)
+    const first = c.crys[0]
+    c.subsAll = first ? subsOf(candMain(mi), first) : [...DEFAULT_SUB_CRYS]
+    c.spdSlot = { ...c.spdSlot }
+    delete c.spdSlot[0]
+}
 const pickSpdSlot = (m: MemberChoices, id: number, si: number) => {
     const next = { ...m.spdSlot }
     if (next[id] === si) delete next[id]; else next[id] = si
     m.spdSlot = next
 }
-const shortfall = (mi: number) => spdShortfall(mains.value[mi], members.value[mi])
+const shortfall = (mi: number) => spdShortfall(candMain(mi), activeOf(mi))
 // why there are no configs: members whose only portrait / support is the same, or whose only support is a team member
 const clashes = computed(() => {
     const out: string[] = []
-    const ms = members.value
+    // places with alternatives are left out (another kioku there can avoid the clash)
+    const ms = members.value.filter(m => !m.alts?.length)
     const only = (xs: (string | null)[]) => xs.length === 1 ? xs[0] : undefined
     ms.forEach((a, i) => ms.slice(i + 1).forEach(b => {
         const pa = only(a.portraits), sa = only(a.supports)
@@ -449,11 +556,11 @@ const uniqueOrders = computed(() => {
     return orders.value.filter(o => { const k = o.join(); if (seen.has(k)) return false; seen.add(k); return true })
 })
 const spec = computed(() => ({ members: members.value, orders: uniqueOrders.value }))
-const size = computed(() => searchSize(mains.value, spec.value))
+const size = computed(() => searchSize(mains.value, spec.value, mainOf))
 const perMember = computed(() => size.value.perMember)
 // the exact count (clashing supports / portraits dropped) while enumerating is cheap, else the product
 const configCount = computed(() => size.value.total <= 50_000
-    ? enumerateConfigs(mains.value, spec.value, MAX_CONFIGS + 1).length : size.value.total)
+    ? enumerateConfigs(mains.value, spec.value, MAX_CONFIGS + 1, mainOf).length : size.value.total)
 const seeds = computed(() => [...Array(Math.max(1, Math.min(200, seedCount.value || 1))).keys()].map(i => (firstSeed.value || 0) + i))
 const battleCount = computed(() => configCount.value * seeds.value.length)
 
@@ -495,7 +602,7 @@ function run() {
     if (running.value) return
     const base = plain(props.slots)
     const choices = plain(members.value)
-    const configs = enumerateConfigs(base.map(s => s.main!), { members: choices, orders: plain(uniqueOrders.value) }, MAX_CONFIGS)
+    const configs = enumerateConfigs(base.map(s => s.main!), { members: choices, orders: plain(uniqueOrders.value) }, MAX_CONFIGS, mainOf)
     if (!configs.length) return
     history.value = []
     play({ slots: base, members: choices, orders: plain(uniqueOrders.value), picks: plain(currentPicks.value) }, configs,
@@ -517,7 +624,7 @@ const optionsChanged = computed(() => {
 
 /** Play `inputs`' configs, keeping the ones in `old` that were played on the same team (`oldSlots`) and seeds. */
 function replay(inputs: RunInputs, seedList: number[], old: ConfigResult[], oldSlots: string, oldSeeds: string) {
-    const configs = enumerateConfigs(inputs.slots.map(s => s.main!), { members: inputs.members, orders: inputs.orders }, MAX_CONFIGS)
+    const configs = enumerateConfigs(inputs.slots.map(s => s.main!), { members: inputs.members, orders: inputs.orders }, MAX_CONFIGS, mainOf)
     const reuse = JSON.stringify(inputs.slots) === oldSlots && JSON.stringify(seedList) === oldSeeds
     const doneByKey = new Map(reuse ? old.map(r => [cfgKey(r.config), r]) : [])
     const prior = configs.map(c => doneByKey.get(cfgKey(c))).filter((r): r is ConfigResult => !!r)
@@ -537,17 +644,13 @@ async function continueWithChanges() {
     // the run's own team (its levels and gear; "Use" may have changed the page's team since): the options are matched to
     // its members by name. A team with other members starts over from the page's team.
     const x = ran.value
-    const runNames = x?.slots.map(s => s.main!.name) ?? []
-    const sameMembers = !!x && runNames.length === members.value.length && runNames.every(n => members.value.some(m => m.name === n))
-    if (!sameMembers) {
+    const g = x && regroup(plain(members.value), plain(uniqueOrders.value), x.slots.map(s => s.main!.name))
+    if (!x || !g) {
         replay({ slots: plain(props.slots), members: plain(members.value), orders: plain(uniqueOrders.value), picks: plain(currentPicks.value) },
             [...seeds.value], old, meta.slots, meta.seeds)
         return
     }
-    const nowToRun = members.value.map(m => runNames.indexOf(m.name))
-    const choices = plain(runNames.map(n => members.value.find(m => m.name === n)!))
-    const runOrders = plain(uniqueOrders.value).map(o => o.map(mi => nowToRun[mi]))
-    replay({ ...x!, members: choices, orders: runOrders }, [...seeds.value], old, meta.slots, meta.seeds)
+    replay({ ...x, members: g.members, orders: g.orders }, [...seeds.value], old, meta.slots, meta.seeds)
 }
 
 // a search that stopped before the end (cancelled, or the page was closed / reloaded): play the rest
@@ -598,7 +701,7 @@ async function playConfigs(inputs: RunInputs, configs: SearchConfig[], label: st
     playMeta.value = { search: !!opts.search, options: JSON.stringify({ members: inputs.members, orders: inputs.orders }),
         seeds: JSON.stringify(seedList), slots: JSON.stringify(base) }
     // every config of the run: the ones kept from before (continue / resume: done, part done or dropped) first, renumbered
-    const isNow = (c: SearchConfig) => isIdentity(c.order) && c.picks.every((p, i) => isCurrentPick(p, inputs.picks[i], currentSpdTotal(base[i].main!, inputs.picks[i].crys)))
+    const isNow = (c: SearchConfig) => isIdentity(c.order) && c.picks.every((p, i) => !p.kioku && isCurrentPick(p, inputs.picks[i], currentSpdTotal(base[i].main!, inputs.picks[i].crys)))
     const entries: RaceEntry[] = [
         ...(opts.prior ?? []).map((r, i) => ({ index: i, config: r.config, seeds: [...r.seeds], pruned: r.pruned })),
         ...configs.map((c, i) => ({ index: (opts.prior?.length ?? 0) + i, config: c, seeds: [] as LinkRaidSeedResult[] })),
@@ -627,7 +730,7 @@ async function playConfigs(inputs: RunInputs, configs: SearchConfig[], label: st
     const playTo = async (e: RaceEntry, t: number) => {
         const todo = seedList.slice(e.seeds.length, t)
         if (!todo.length) return
-        const r = await p.run(configSlots(base, e.config, supports), todo)
+        const r = await p.run(configSlots(base, e.config, supports, n => supports.get(n)), todo)
         if (cancelled || !r) return
         e.seeds.push(...r)
         played += r.length
@@ -692,8 +795,8 @@ const selectTop = () => { selected.value = new Set(sorted.value.slice(0, Math.ma
 function addSelectedAsOptions() {
     const x = ran.value
     if (!x) return
-    const byName = new Map(members.value.map((m, i) => [m.name, i]))
-    const toNow = x.members.map(m => byName.get(m.name))
+    // the run's places to the places now (a place is matched by any of its kioku)
+    const toNow = x.members.map(m => { const i = members.value.findIndex(n => candidatesOf(n).some(c => c.name === m.name)); return i < 0 ? undefined : i })
     if (toNow.some(i => i === undefined)) {
         toast.warning('The team changed since this run: these configs no longer fit the options', { position: toast.POSITION.TOP_RIGHT, icon: false })
         return
@@ -701,7 +804,16 @@ function addSelectedAsOptions() {
     const rows = results.value.filter(r => selected.value.has(r.index))
     for (const r of rows) {
         r.config.picks.forEach((p, mi) => {
-            const m = members.value[toNow[mi]!]
+            const place = members.value[toNow[mi]!]
+            const name = p.kioku ?? x.members[mi].name
+            let m = candidatesOf(place).find(c => c.name === name)
+            if (!m) {
+                // an alternative the options no longer have: added back
+                const main = mainOf(name)
+                if (!main) return
+                place.alts = [...(place.alts ?? []), m = newChoices(main, p.support)]
+                m = place.alts[place.alts.length - 1]
+            }
             if (!m.portraits.includes(p.portrait)) m.portraits.push(p.portrait)
             if (!m.supports.includes(p.support)) m.supports.push(p.support)
             for (const id of p.crys) if (!m.crys.includes(id)) m.crys.push(id)
@@ -741,8 +853,9 @@ const live = computed(() => new Map(props.slots.map((s, pos) => {
 const baseline = computed(() => {
     const r = ran.value
     if (!r) return undefined
-    return results.value.find(x => x.config.order.every((mi, pos) => live.value.get(r.members[mi].name)?.pos === pos)
-        && x.config.picks.every((p, mi) => { const n = live.value.get(r.members[mi].name); return !!n && isCurrentPick(p, n.pick, n.spd) }))
+    const nameAt = (c: SearchConfig, mi: number) => c.picks[mi].kioku ?? r.members[mi].name
+    return results.value.find(x => x.config.order.every((mi, pos) => live.value.get(nameAt(x.config, mi))?.pos === pos)
+        && x.config.picks.every((p, mi) => { const n = live.value.get(nameAt(x.config, mi)); return !!n && isCurrentPick(p, n.pick, n.spd) }))
 })
 
 // result rows: the team in the config's order; what differs from the current config is outlined
@@ -757,9 +870,12 @@ function tiles(r: ConfigResult): Tile[] {
     const x = ran.value
     if (!x) return []
     return r.config.order.map((mi, pos) => {
-        const p = r.config.picks[mi], main = x.slots[mi].main!, m = x.members[mi]
+        const p = r.config.picks[mi]
+        // an alternative kioku in this place: its roster entry and its own options
+        const main = (p.kioku ? charByName.value.get(p.kioku) : undefined) ?? x.slots[mi].main!
+        const m = (p.kioku ? x.members[mi].alts?.find(a => a.name === p.kioku) : undefined) ?? x.members[mi]
         const n = live.value.get(main.name), now = n?.pick ?? x.picks[mi]
-        const supportId = p.support ? (p.support === x.slots[mi].support?.name ? x.slots[mi].support!.id : charByName.value.get(p.support)?.id) : undefined
+        const supportId = p.support ? charByName.value.get(p.support)?.id ?? (p.support === x.slots[mi].support?.name ? x.slots[mi].support!.id : undefined) : undefined
         return {
             mi, id: main.id, name: main.name, moved: pos !== (n?.pos ?? mi),
             portrait: p.portrait, portraitChanged: p.portrait !== now.portrait,
@@ -785,7 +901,8 @@ const errorTitle = (r: ConfigResult) => r.seeds.filter(s => s.error).map(s => `s
 function apply(r: ConfigResult) {
     const x = ran.value
     if (!x) return
-    emit('apply', configSlots(x.slots, r.config, new Map(props.characters.map(c => [c.name, c]))))
+    const roster = new Map(props.characters.map(c => [c.name, c]))
+    emit('apply', configSlots(x.slots, r.config, roster, n => roster.get(n)))
 }
 
 // first state: this team's saved search, else the options from the team now; then keep it saved
@@ -1251,6 +1368,78 @@ watch([results, ran, lastRun], save)
 .changed {
     border-color: var(--accent) !important;
     box-shadow: 0 0 0 1px var(--accent);
+}
+
+.cfg-cands {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.cfg-cand {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    display: inline-flex;
+    padding: 1px;
+    position: relative;
+}
+
+.cfg-cand.multi {
+    cursor: pointer;
+    opacity: 0.55;
+}
+
+.cfg-cand.multi.on {
+    border-color: var(--accent);
+    opacity: 1;
+}
+
+.cfg-cand-x {
+    background: var(--panel-strong);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.7rem;
+    height: 1rem;
+    line-height: 1;
+    padding: 0;
+    position: absolute;
+    right: -5px;
+    top: -5px;
+    width: 1rem;
+}
+
+.cfg-cand-x:hover {
+    color: var(--danger);
+}
+
+.cfg-cand-add {
+    background: none;
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1rem;
+    height: 40px;
+    width: 30px;
+}
+
+.cfg-cand-add:hover,
+.cfg-cand-add.on {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.cfg-member-head {
+    flex-wrap: wrap;
+}
+
+.cfg-alt-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
 }
 
 .cfg-supp-picker {

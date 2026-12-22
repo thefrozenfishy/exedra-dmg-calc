@@ -34,7 +34,22 @@ export interface MemberChoices {
     /** By crystalis: the sub slot (0-2) to use as its SPD slot, for a crystalis whose subs have stats but no SPD
      *  (the user picks which sub gives way). See spdSlotOf. */
     spdSlot: Record<number, number>
+    /** Other kioku tried in this member's place (only on a team member's own entry), each with its own options. Configs
+     *  pick one kioku per place: the member itself or one of these (MemberPick.kioku). */
+    alts?: MemberChoices[]
+    /** Test every crystalis with these 3 sub crystalis instead of its own (0 = empty sub); the SPD option then varies
+     *  their SPD sub (or the sub picked in `spdSlot`). Unset = each crystalis' own subs. */
+    subsAll?: number[]
 }
+
+/** Whether `m` tests every crystalis with the same subs. */
+export const hasSubsAll = (m: Pick<MemberChoices, "subsAll">) => m.subsAll?.length === 3
+
+/** The kioku that can stand in member `m`'s place: the member itself, then its alternatives. */
+export const candidatesOf = (m: MemberChoices): MemberChoices[] => [m, ...(m.alts ?? [])]
+
+/** A kioku by name (the roster), for the alternatives; the team members' own mains come from the team. */
+export type MainOf = (name: string) => Character | undefined
 
 export interface ConfigSearchSpec {
     members: MemberChoices[]
@@ -43,11 +58,15 @@ export interface ConfigSearchSpec {
 }
 
 export interface MemberPick {
+    /** An alternative kioku in this member's place (MemberChoices.alts); undefined = the team member itself. */
+    kioku?: string
     portrait: string
     support: string | null
     crys: number[]
     /** Total SPD from the SPD sub crystalis (undefined = as the crystalis have them). */
     spd?: number
+    /** The subs every crystalis gets (MemberChoices.subsAll), before the SPD option. */
+    subs?: number[]
     /** With `spd`: each crystalis' SPD slot (sub index); a crystalis without one keeps its subs. */
     spdSlots?: Record<number, number>
     /** With `spd`: the set's SPD slots could not reach the member's range (`spd` is the set's maximum). */
@@ -96,19 +115,24 @@ export const blankSubs = (main: Character, id: number) => {
     return !s || s.length !== 3 || s.every(x => !x)
 }
 
+type SubsChoice = Pick<MemberChoices, "spdSlot" | "subsAll">
+/** The subs crystalis `id` is tested with: the member's "same subs on every crystalis", else its own. */
+export const testSubsOf = (main: Character, m: Pick<MemberChoices, "subsAll">, id: number): number[] => hasSubsAll(m) ? [...m.subsAll!] : subsOf(main, id)
+
 /** The sub slot the SPD option varies on crystalis `id`: the slot the user picked, else its SPD sub, else slot 0 when its
- *  subs were never filled in; -1 = none (stats but no SPD, and no slot picked: the user is asked to pick one). */
-export function spdSlotOf(main: Character, m: Pick<MemberChoices, "spdSlot">, id: number): number {
-    const picked = m.spdSlot?.[id]
+ *  subs were never filled in; -1 = none (stats but no SPD, and no slot picked: the user is asked to pick one). With the
+ *  same subs on every crystalis, one pick (key 0 in spdSlot) holds for all of them. */
+export function spdSlotOf(main: Character, m: SubsChoice, id: number): number {
+    const picked = m.spdSlot?.[hasSubsAll(m) ? 0 : id]
     if (picked !== undefined && picked >= 0 && picked < 3) return picked
-    const subs = subsOf(main, id)
+    const subs = testSubsOf(main, m, id)
     const at = subs.findIndex(isSpd)
     if (at >= 0) return at
-    return blankSubs(main, id) ? 0 : -1
+    return (hasSubsAll(m) ? subs.every(x => !x) : blankSubs(main, id)) ? 0 : -1
 }
 
 /** How many of the set's crystalis have an SPD slot (the slots the SPD option varies). */
-export const spdSlots = (main: Character, m: Pick<MemberChoices, "spdSlot">, crys: number[]) => crys.filter(id => spdSlotOf(main, m, id) >= 0).length
+export const spdSlots = (main: Character, m: SubsChoice, crys: number[]) => crys.filter(id => spdSlotOf(main, m, id) >= 0).length
 
 /** The SPD totals to try for one crystalis set, capped at what its SPD slots can hold (4 each). */
 function spdTotals(main: Character, m: MemberChoices, crys: number[]): Pick<MemberPick, "spd" | "spdSlots" | "spdCapped">[] {
@@ -140,38 +164,59 @@ export function crysSets(m: MemberChoices): number[][] {
     return combinations(rest, 3 - locked.length).map(c => [...locked, ...c])
 }
 
-function memberPicks(main: Character, m: MemberChoices): MemberPick[] {
+/** The picks of one kioku's options (`kioku`: set for an alternative). */
+export function memberPicks(main: Character, m: MemberChoices, kioku?: string): MemberPick[] {
     const out: MemberPick[] = []
     for (const support of m.supports.length ? m.supports : [null])
         for (const portrait of m.portraits.length ? m.portraits : [''])
             for (const crys of crysSets(m))
-                for (const sp of spdTotals(main, m, crys)) out.push({ portrait, support, crys, ...sp })
+                for (const sp of spdTotals(main, m, crys))
+                    out.push({ ...(kioku ? { kioku } : {}), portrait, support, crys, ...(hasSubsAll(m) ? { subs: [...m.subsAll!] } : {}), ...sp })
     return out
 }
 
-/** Picks per member and the number of configs (before support / portrait clashes are dropped). */
-export function searchSize(mains: Character[], spec: ConfigSearchSpec): { perMember: number[], total: number } {
-    const perMember = spec.members.map((m, i) => memberPicks(mains[i], m).length)
+/** Every pick of member place `i`: the member's own options, then each alternative kioku's (an alternative missing from
+ *  the roster is left out). */
+function placePicks(mains: Character[], m: MemberChoices, i: number, mainOf?: MainOf): MemberPick[] {
+    const out = memberPicks(mains[i], m)
+    for (const a of m.alts ?? []) {
+        const main = mainOf?.(a.name)
+        if (main) out.push(...memberPicks(main, a, a.name))
+    }
+    return out
+}
+
+/** The kioku a pick puts in member place `i`. */
+export const pickName = (spec: Pick<ConfigSearchSpec, "members">, i: number, p: MemberPick) => p.kioku ?? spec.members[i].name
+
+/** Picks per member place and the number of configs (before support / portrait / kioku clashes are dropped). */
+export function searchSize(mains: Character[], spec: ConfigSearchSpec, mainOf?: MainOf): { perMember: number[], total: number } {
+    const perMember = spec.members.map((m, i) => placePicks(mains, m, i, mainOf).length)
     return { perMember, total: perMember.reduce((t, n) => t * n, Math.max(1, spec.orders.length)) }
 }
 
-/** Every config: orders x member picks, without the ones where a support is a team member or two members share a
- *  support or a portrait. */
-export function enumerateConfigs(mains: Character[], spec: ConfigSearchSpec, limit = 200_000): SearchConfig[] {
-    const picks = spec.members.map((m, i) => memberPicks(mains[i], m))
-    const names = new Set(spec.members.map(m => m.name))
+/** Every config: orders x member picks, without the ones where a kioku stands in two places, a support is one of the
+ *  config's kioku, or two places share a support or a portrait. */
+export function enumerateConfigs(mains: Character[], spec: ConfigSearchSpec, limit = 200_000, mainOf?: MainOf): SearchConfig[] {
+    const picks = spec.members.map((m, i) => placePicks(mains, m, i, mainOf))
     const combos: MemberPick[][] = []
-    const rec = (i: number, cur: MemberPick[]) => {
+    const rec = (i: number, cur: MemberPick[], names: string[]) => {
         if (combos.length >= limit) return
-        if (i === picks.length) { combos.push(cur); return }
+        if (i === picks.length) {
+            // a support that is one of this config's kioku (known only once every place is picked)
+            if (!cur.some(c => c.support && names.includes(c.support))) combos.push(cur)
+            return
+        }
         for (const p of picks[i]) {
-            // one of each: a support that is a member, or a support / portrait another member already has, is skipped
-            if (p.support && (names.has(p.support) || cur.some(c => c.support === p.support))) continue
+            const name = pickName(spec, i, p)
+            // one of each: a kioku, a support or a portrait another place already has
+            if (names.includes(name) || (p.support && (p.support === name || names.includes(p.support)))) continue
+            if (p.support && cur.some(c => c.support === p.support)) continue
             if (p.portrait && cur.some(c => c.portrait === p.portrait)) continue
-            rec(i + 1, [...cur, p])
+            rec(i + 1, [...cur, p], [...names, name])
         }
     }
-    rec(0, [])
+    rec(0, [], [])
     const orders = spec.orders.length ? spec.orders : [[...spec.members.keys()]]
     const out: SearchConfig[] = []
     for (const order of orders) for (const c of combos) { if (out.length >= limit) break; out.push({ order, picks: c }) }
@@ -197,11 +242,17 @@ export function withSpdTotal(main: Character, total: number, slots?: Record<numb
     return { ...main, crysOptions }
 }
 
-/** The team slots of `cfg` (in team order). `base`: the page's filled slots by member index; `supports`: by name. */
-export function configSlots(base: TeamSlot[], cfg: SearchConfig, supports: Map<string, Character>): TeamSlot[] {
+/** The team slots of `cfg` (in team order). `base`: the page's filled slots by member index; `supports`: by name;
+ *  `mainOf`: an alternative kioku (the roster). An alternative keeps the place's slot settings. */
+export function configSlots(base: TeamSlot[], cfg: SearchConfig, supports: Map<string, Character>, mainOf?: MainOf): TeamSlot[] {
     return cfg.order.map(mi => {
         const slot = base[mi], p = cfg.picks[mi]
-        let main = mainWithLoadout(slot.main!, { portrait: p.portrait, crysIds: p.crys })
+        const own = p.kioku ? mainOf?.(p.kioku) : slot.main
+        if (!own) throw new Error(`${p.kioku} is not in the roster`)
+        let main = mainWithLoadout(own, { portrait: p.portrait, crysIds: p.crys })
+        // the same subs on every crystalis of the set (MemberChoices.subsAll)
+        if (p.subs?.length === 3) main = { ...main, crysOptions: Object.fromEntries(Object.entries(main.crysOptions)
+            .map(([id, o]) => [id, o.useIndex > 0 ? { ...o, subCrys: [...p.subs!] } : o])) }
         // a crystalis the member had no subs for keeps the default (mainWithLoadout); one it had keeps its own
         if (p.spd !== undefined) main = withSpdTotal(main, p.spd, p.spdSlots)
         const support = p.support === null ? undefined : p.support === slot.support?.name ? slot.support : supports.get(p.support)
@@ -304,8 +355,10 @@ export function pruneBehind(entries: RaceEntry[], t: number, mode: PruneMode) {
 function features(c: SearchConfig): string[] {
     const out = [`o:${c.order.join()}`]
     c.picks.forEach((p, mi) => {
-        out.push(`p${mi}:${p.portrait}`, `s${mi}:${p.support}`, `v${mi}:${p.spd ?? ""}`)
-        for (const id of p.crys) out.push(`c${mi}:${id}`)
+        // an alternative kioku's options are its own (keyed with it)
+        const k = `${mi}:${p.kioku ?? ""}`
+        out.push(`k${k}`, `p${k}:${p.portrait}`, `s${k}:${p.support}`, `v${k}:${p.spd ?? ""}`)
+        for (const id of p.crys) out.push(`c${k}:${id}`)
     })
     return out
 }
