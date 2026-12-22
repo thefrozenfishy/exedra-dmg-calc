@@ -396,7 +396,9 @@ export function summarize(index: number, config: SearchConfig, seeds: LinkRaidSe
 // the SAME seeds (paired differences: both teams saw the same seeds, so seed luck mostly cancels) is dropped; the rest
 // play the next round (3 -> 6 -> 12 -> ... -> all seeds). "Clearly" = a one-sided t-test on the per-seed differences.
 
-export type PruneMode = "off" | "careful" | "fast"
+/** off: every seed; careful / fast: drop configs clearly behind the leader (99% / 95% sure); scout: fast + skip whole teams
+ *  and options that are far behind (scoutSkip), to scout a huge search for what to look into later. */
+export type PruneMode = "off" | "careful" | "fast" | "scout"
 
 /** Seed counts after which configs are compared (the last one is all seeds). */
 export function raceRounds(n: number, mode: PruneMode): number[] {
@@ -410,7 +412,7 @@ export function raceRounds(n: number, mode: PruneMode): number[] {
 // one-sided Student t quantiles by degrees of freedom: careful = 99%, fast = 95%
 const T99: [number, number][] = [[1, 31.82], [2, 6.96], [3, 4.54], [4, 3.75], [5, 3.36], [7, 3.0], [10, 2.76], [15, 2.6], [20, 2.53], [30, 2.46], [Infinity, 2.33]]
 const T95: [number, number][] = [[1, 6.31], [2, 2.92], [3, 2.35], [4, 2.13], [5, 2.02], [7, 1.89], [10, 1.81], [15, 1.75], [20, 1.72], [30, 1.70], [Infinity, 1.645]]
-const tQuantile = (df: number, mode: PruneMode) => (mode === "fast" ? T95 : T99).find(([d]) => df <= d)![1]
+const tQuantile = (df: number, mode: PruneMode) => (mode === "careful" ? T99 : T95).find(([d]) => df <= d)![1]
 
 export interface RaceEntry { index: number, config: SearchConfig, seeds: LinkRaidSeedResult[], pruned?: number, keep?: boolean }
 
@@ -447,6 +449,46 @@ export function clearlyBehind(seeds: LinkRaidSeedResult[], lead: LinkRaidSeedRes
     const m = meanOf(d)
     const sd = Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / (d.length - 1))
     return m + tQuantile(d.length - 1, mode) * sd / Math.sqrt(d.length) < 0
+}
+
+// ---- scout: skip whole groups that are far behind ----
+// A team (the kioku in each place) or one option of one kioku in one place (its support, its portrait) whose best config is
+// far below the leader after a few configs is not played further: gear rarely makes up a gap that big. Gear can still
+// move a team a lot (SPD thresholds: x2.4 seen), hence the wide margins.
+export const SCOUT = { team: { min: 3, ratio: 0.4 }, option: { min: 5, ratio: 0.6 } }
+export type ScoutSkip = "weakTeam" | "weakOption"
+
+/** The groups a config belongs to: its team, and each place's support and portrait (with that place's kioku). */
+export function scoutGroups(spec: Pick<ConfigSearchSpec, "members">, c: SearchConfig): { team: string, options: string[] } {
+    const names = c.picks.map((p, i) => pickName(spec, i, p))
+    return {
+        team: names.join("|"),
+        options: c.picks.flatMap((p, i) => [`s${i}:${names[i]}:${p.support}`, `p${i}:${names[i]}:${p.portrait}`]),
+    }
+}
+
+/** Best mean and count per group, over the configs finished (played or dropped) so far. */
+export class ScoutStats {
+    private readonly g = new Map<string, { n: number, best: number }>()
+    add(groups: { team: string, options: string[] }, mean: number) {
+        for (const k of [groups.team, ...groups.options]) {
+            const x = this.g.get(k) ?? { n: 0, best: -Infinity }
+            x.n++
+            x.best = Math.max(x.best, mean)
+            this.g.set(k, x)
+        }
+    }
+    /** Why a config with these groups need not be played (the leader's mean `lead`), if so. */
+    skip(groups: { team: string, options: string[] }, lead: number): ScoutSkip | undefined {
+        if (!(lead > 0)) return undefined
+        const t = this.g.get(groups.team)
+        if (t && t.n >= SCOUT.team.min && t.best < SCOUT.team.ratio * lead) return "weakTeam"
+        for (const k of groups.options) {
+            const o = this.g.get(k)
+            if (o && o.n >= SCOUT.option.min && o.best < SCOUT.option.ratio * lead) return "weakOption"
+        }
+        return undefined
+    }
 }
 
 // ---- best guesses first: an additive model of the options ----

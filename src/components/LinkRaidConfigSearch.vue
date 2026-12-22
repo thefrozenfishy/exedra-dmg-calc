@@ -165,6 +165,7 @@
                     <select v-model="pruneMode" class="cfg-select">
                         <option value="careful">Careful</option>
                         <option value="fast">Fast</option>
+                        <option value="scout" :title="SCOUT_TITLE">Scout (skip weak teams)</option>
                         <option value="off">Off (every seed)</option>
                     </select></label>
                 <label class="field-inline" title="Only the best this many configs are kept (with every seed played); the rest are forgotten as the search goes, so a search can be as big as you like"><span
@@ -202,8 +203,8 @@
             <div v-if="running || results.length" class="cfg-progress">
                 <progress :value="done" :max="total" />
                 <span class="row-hint"><template v-if="lastRun?.stream && !running && lastRun.stream.cursor >= lastRun.stream.total">Done: all {{
-                        fmt(lastRun.stream.playable ?? lastRun.stream.tested) }} playable configs tested<template v-if="skippedText(lastRun.stream)"> (skipped as not
-                        playable: {{ skippedText(lastRun.stream) }})</template></template><template v-else-if="lastRun?.stream">{{ fmt(lastRun.stream.tested) }}
+                        fmt(lastRun.stream.playable ?? lastRun.stream.tested) }} playable configs tested<template v-if="skippedText(lastRun.stream)"> (skipped: {{
+                        skippedText(lastRun.stream) }})</template></template><template v-else-if="lastRun?.stream">{{ fmt(lastRun.stream.tested) }}
                         configs tested ({{ Math.floor(100 * lastRun.stream.cursor / Math.max(1, lastRun.stream.total)) }}% of the search)<template v-if="lastRun.stream.dropped"> · {{ fmt(lastRun.stream.dropped) }} dropped early</template> · best {{ fmt(results.length) }}
                         kept</template><template v-else>{{ fmt(done) }} / {{ fmt(total) }} battles<template v-if="prunedCount"> · {{ prunedCount }} of {{
                             results.length }} configs dropped early</template></template><template
@@ -310,7 +311,7 @@ import type { EnemyBuffSettings } from '../battle/EngineEnemyBuffs'
 import type { LinkRaidSeedResult } from '../battle/EngineLinkRaidRun'
 import {
     LinkRaidSearchPool, maxPoolSize, allowedOrders, configSlots, currentPick, currentSpdTotal, enumerateConfigs, sameCrys, searchSize, summarize,
-    crysSets, type Clash, configSpace, inSpace, clearlyBehind, OptionModel, candidatesOf, hasSubsAll, DEFAULT_SUB_CRYS, type MainOf, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
+    crysSets, type Clash, type ScoutSkip, SCOUT, ScoutStats, scoutGroups, configSpace, inSpace, clearlyBehind, OptionModel, candidatesOf, hasSubsAll, DEFAULT_SUB_CRYS, type MainOf, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
 } from '../models/LinkRaidConfigSearch'
 
 const props = defineProps<{
@@ -670,7 +671,7 @@ const BLOCK = 2000
 interface StreamPos {
     cursor: number, blockDone: number[], tested: number, dropped: number, v?: number
     /** Over the numbers scanned so far: playable configs, and the combinations skipped by why (configSpace.explain). */
-    playable?: number, skipped?: Partial<Record<Clash, number>>
+    playable?: number, skipped?: Partial<Record<Clash | ScoutSkip, number>>
 }
 // the config numbering (configSpace): 2 = kioku digits fastest, then supports, portraits, crystalis, order (a cursor saved
 // with another numbering points at other configs, so it can't be resumed)
@@ -680,8 +681,12 @@ const streamPos = shallowRef<(StreamPos & { total: number }) | null>(null)
 let testedKeys = new Set<string>()
 const MAX_TESTED_KEYS = 2_000_000
 
-const CLASH_TEXT: Record<Clash, string> = { kioku: 'a kioku twice', support: 'a support on two members', supportPlays: 'a support that is also on the team', portrait: 'a portrait on two members' }
-const skippedText = (st: StreamPos) => Object.entries(st.skipped ?? {}).filter(([, n]) => n).map(([k, n]) => `${fmt(n!)} with ${CLASH_TEXT[k as Clash]}`).join(', ')
+const CLASH_TEXT: Record<Clash | ScoutSkip, string> = { kioku: 'a kioku twice', support: 'a support on two members', supportPlays: 'a support that is also on the team',
+    portrait: 'a portrait on two members',
+    weakTeam: `a team whose best was under ${SCOUT.team.ratio * 100}% of the leader (scout)`,
+    weakOption: `a support or portrait whose best was under ${SCOUT.option.ratio * 100}% of the leader (scout)` }
+const skippedText = (st: StreamPos) => Object.entries(st.skipped ?? {}).filter(([, n]) => n).map(([k, n]) => `${fmt(n!)} with ${CLASH_TEXT[k as Clash | ScoutSkip]}`).join(', ')
+const SCOUT_TITLE = `For huge searches, to find what to look into later: as Fast, and a team (the kioku in each place) whose best config is under ${SCOUT.team.ratio * 100}% of the leader after ${SCOUT.team.min} configs is skipped, as is a support or portrait of one kioku whose best is under ${SCOUT.option.ratio * 100}% after ${SCOUT.option.min}. Re-run the best ones with Careful afterwards.`
 const cfgKey = (c: SearchConfig) => `${c.order.join()}|${JSON.stringify(c.picks)}`
 const optionsKey = () => JSON.stringify({ members: members.value, orders: uniqueOrders.value })
 /** The running play: whether it is a search from the options (not a re-run of selected rows), and what it was built from. */
@@ -715,7 +720,8 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
     // the kept configs (all seeds played), best first by mean; the current config is always kept (the comparison)
     let kept: ConfigResult[] = prior.filter(r => !r.pruned && r.seeds.length >= N)
     const model = new OptionModel()
-    for (const r of kept) model.add(r.config, r.mean)
+    const scout = new ScoutStats()
+    for (const r of kept) { model.add(r.config, r.mean); if (mode === 'scout') scout.add(scoutGroups(inputs, r.config), r.mean) }
     const state: StreamPos & { total: number } = { ...pos, blockDone: [...pos.blockDone], total: space.total, v: STREAM_V }
     streamPos.value = { ...state }
     lastRun.value = { search: true, seeds: seedList, total: space.total, runId: Date.now(), stream: { ...state } }
@@ -754,6 +760,19 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
     }
     const raceInner = async (n: number, config: SearchConfig) => {
         const keep = isNow(config)
+        // scout: a team or an option far behind the leader is not played (decided now: the stats grow while a block plays)
+        const groups = mode === 'scout' ? scoutGroups(inputs, config) : undefined
+        if (groups && !keep) {
+            const why = scout.skip(groups, kept.length ? kept.reduce((b, r) => r.mean > b.mean ? r : b).mean : 0)
+            if (why) {
+                (state.skipped ??= {})[why] = (state.skipped[why] ?? 0) + 1
+                state.blockDone.push(n)
+                // the bar moves for skipped configs too
+                const el = performance.now() - t0 - pausedMs
+                if (el - lastFlush > 500) { lastFlush = el; publish() }
+                return
+            }
+        }
         const got: LinkRaidSeedResult[] = []
         for (const t of rounds) {
             const todo = seedList.slice(got.length, t)
@@ -789,6 +808,7 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
         testedHere++
         state.blockDone.push(n)
         model.add(config, mean)
+        if (mode === 'scout') scout.add(scoutGroups(inputs, config), mean)
         if (testedKeys.size < MAX_TESTED_KEYS) testedKeys.add(cfgKey(config))
         const el = performance.now() - t0 - pausedMs
         msPerBattle.value = played ? el * (workerTime / played) / played : msPerBattle.value
