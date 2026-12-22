@@ -252,6 +252,8 @@ nav a.nav-new.router-link-active {
     align-items: center;
     justify-content: center;
     gap: 1rem;
+    /* Clears the fixed profile buttons in the top right corner (CloudSyncWidget). */
+    margin-top: 40px;
     margin-bottom: 1rem;
 }
 
@@ -284,10 +286,6 @@ nav a.nav-new.router-link-active {
 
     .title-row h1 {
         font-size: 1.5em;
-    }
-
-    .title-row {
-        margin-top: 40px;
     }
 
     nav a {
