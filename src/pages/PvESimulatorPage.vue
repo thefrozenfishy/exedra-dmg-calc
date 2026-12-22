@@ -615,6 +615,10 @@
                 <span v-if="!pending && battleResult && linkRaid && battle" class="row-hint"
                     title="MultiRaidGameDirector.TotalDamage: every damage value dealt to the boss (overkill included), what the game reports as this battle's damage">{{
                         fmt(battle.raidTotalDamage ?? 0) }} damage to the boss</span>
+                <span v-if="!pending && battleResult && linkRaid && battle" class="row-hint"
+                    title="The round of the last action and the AV spent in it, then the AV since the battle started">R{{
+                        battle.currentRound }} of {{ linkRaid.limitRoundCount }} · {{ roundAvText(battle.currentRound, battle.elapsed)
+                    }} ({{ battle.elapsed.toFixed(1) }} AV total)</span>
                 <span v-if="!pending && battleResult && raid && battle" class="row-hint"
                     title="Approximation: 20 points per AV of elapsed time (the game computes the real score on the server)">{{
                         battle.teamPointsUsed.toLocaleString() }} team points used ({{ Math.round(battle.elapsed) }}
@@ -622,7 +626,7 @@
             </div>
 
             <BattleTimeline :states="battleOutput" :show-sp="false" :rng-editable="rngMode === 'manual'"
-                :crisis="crisisTimeline" @decide="onDecide" />
+                :crisis="crisisTimeline" show-av :show-total-av="!!linkRaid" @decide="onDecide" />
             <div v-if="pending" ref="pickPanel" class="pick-panel">
                 <div class="pick-head">{{ pending.kind === 'target' ? 'Pick a target' :
                     pending.label.startsWith('Between') ?
@@ -682,7 +686,7 @@ import { useSavedTeams } from '../store/savedTeams'
 import { PendingDecision, type RngDecision, type RngEvent, type RngMode } from '../models/BattleRng'
 import { toast } from 'vue3-toastify'
 import { TargetType, skillDetailId, type BattleSnapshot, type SkillDetail } from '../types/KiokuTypes'
-import { stageWaves, summonTemplates, questStages, soloRaidInfo, isSoloRaidStage, multiRaidInfo } from '../models/PvE'
+import { stageWaves, summonTemplates, questStages, soloRaidInfo, isSoloRaidStage, multiRaidInfo, roundAvText } from '../models/PvE'
 import { stageBattleType } from '../models/PvEBattle'
 import passiveMstJson from '../assets/base_data/getPassiveSkillMstList.json'
 import { getScoreAttackStage, scoreAttackStageScore, scoreAttackScoreParts, type ScoreAttackScoreInputs } from '../models/PvEScore'
@@ -1546,7 +1550,7 @@ const actionSteps = computed<ActionStep[]>(() => {
         out.push({
             n, kind: t === TargetType.specialId ? 'ult' : t === TargetType.skillId ? 'skill' : 'basic',
             text: t === TargetType.specialId ? `Ult ${s.lastActor}${targetText}` : `${s.lastActor} ${what}${targetText}${extra}`,
-            title: `Action ${n} · round ${s.round ?? round}${s.actionLabel ? ` · ${s.actionLabel}` : ''}`,
+            title: `Action ${n} · round ${s.round ?? round}${s.round && s.elapsed !== undefined ? ` (${roundAvText(s.round, s.elapsed)})` : ''}${s.actionLabel ? ` · ${s.actionLabel}` : ''}`,
         })
     }
     if (out.length && out[out.length - 1].divider) out.pop()

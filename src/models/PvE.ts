@@ -165,6 +165,18 @@ export interface SoloRaidSeasonBuff {
     buffPointChargePassiveSkillMstId: number, maxBuffPoint: number, maxBuffPointOnEnhanced: number, enhancedSkillTurnGaugeValue: number
 }
 export interface SoloRaidPartyBuff { soloRaidPartyBuffMstId: number, groupId: number, passiveSkillMstId: number, buffPointChargePassiveSkillMstId: number }
+/** How far into its round the battle is: AV spent in the round / the round's length. Round 1 lasts 150 AV, every later
+ *  one 100. [CONFIRMED 3.19] TurnReferee.CalculateCurrentRound (0x16633A0). */
+export function roundAv(round: number, elapsed: number): { used: number, length: number } {
+    const start = round <= 1 ? 0 : 150 + 100 * (round - 2)
+    return { used: Math.max(0, elapsed - start), length: round <= 1 ? 150 : 100 }
+}
+/** "99.4/100 AV"; cut to one decimal, not rounded, so a round never reads as full before the next one starts. */
+export function roundAvText(round: number, elapsed: number): string {
+    const { used, length } = roundAv(round, elapsed)
+    return `${(Math.floor(used * 10) / 10).toFixed(1)}/${length} AV`
+}
+
 export interface SoloRaidInfo { soloRaidMstId: number, difficulty: number, limitRoundCount: number, season?: SoloRaidSeasonBuff, partyBuffs: SoloRaidPartyBuff[] }
 // "Vanguard Base Points" passive (SoloRaidBuffReferee commonCharge): sent by the server, not in a master table.
 export const SOLO_RAID_COMMON_CHARGE_PASSIVE = 1600000
