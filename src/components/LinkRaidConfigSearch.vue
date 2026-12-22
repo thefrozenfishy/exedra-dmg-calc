@@ -191,6 +191,14 @@
             <p class="row-hint">Full auto, seeded RNG, the boss HP at start, enemy buff and season / EX bonus settings as on this page. A
                 support that is a team member, or two members with the same support or portrait, are skipped.</p>
 
+            <div v-if="running && streamStatus.phase" class="cfg-progress row-hint">
+                <span class="cfg-spinner" />
+                <template v-if="streamStatus.phase === 'scanning'">Finding the next configs to play (most combinations can clash: a kioku, support or
+                    portrait twice){{ streamStatus.scanned ? ` · ${fmt(streamStatus.scanned)} checked, ${fmt(streamStatus.valid)} playable so far` : '' }}…</template>
+                <template v-else-if="!streamStatus.hasLeader">Playing the first {{ fmt(streamStatus.inFlight) }} configs with every seed: weak configs are
+                    dropped after 3 seeds once one has finished and leads…</template>
+                <template v-else>{{ fmt(streamStatus.inFlight) }} configs in play{{ paused ? ' (paused: those finish, no new ones start)' : '' }}</template>
+            </div>
             <div v-if="running || results.length" class="cfg-progress">
                 <progress :value="done" :max="total" />
                 <span class="row-hint"><template v-if="lastRun?.stream">{{ fmt(lastRun.stream.tested) }} of up to {{ fmt(lastRun.stream.total) }} configs
@@ -283,7 +291,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
 import type { TeamSlot } from '../types/BestTeamTypes'
 import type { Character } from '../types/KiokuTypes'
 import { getPortraitDescription, getSubCrystalises } from '../types/KiokuTypes'
@@ -650,6 +658,8 @@ function run() {
 // ---- the streamed search: configs are worked out one by one from the options (configSpace), raced, and only the best
 // `keepTop` are kept; a cursor (and the configs done in the block being played) is all it needs to go on later ----
 const keepTop = useSetting('pveConfigSearchKeep', 1000)
+// what a running streamed search is doing right now (shown under the progress bar)
+const streamStatus = reactive({ phase: '' as '' | 'scanning' | 'playing', scanned: 0, valid: 0, inFlight: 0, hasLeader: false })
 const BLOCK = 2000
 /** Where a streamed search is: configs before `cursor` are done, plus `blockDone` (config numbers) of the block after it. */
 interface StreamPos { cursor: number, blockDone: number[], tested: number, dropped: number }
@@ -715,11 +725,16 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
     const t0 = performance.now()
     let pausedMs = 0, pauseStart = 0, workerTime = 0, played = 0, lastFlush = 0, testedHere = 0
     const stopPauseWatch = watch(paused, v => { if (v) pauseStart = performance.now(); else pausedMs += performance.now() - pauseStart })
+    Object.assign(streamStatus, { phase: '', scanned: 0, valid: 0, inFlight: 0, hasLeader: kept.length > 0 })
     const meanOf = (xs: LinkRaidSeedResult[]) => { const d = xs.filter(x => !x.error); return d.length ? d.reduce((a, x) => a + x.damage, 0) / d.length : 0 }
     const leaderSeeds = () => kept.length ? kept.reduce((b, r) => r.mean > b.mean ? r : b).seeds : undefined
 
     /** One config: race it through the rounds; kept when it played every seed and is in the top K. */
     const raceOne = async (n: number, config: SearchConfig) => {
+        streamStatus.inFlight++
+        try { await raceInner(n, config) } finally { streamStatus.inFlight-- }
+    }
+    const raceInner = async (n: number, config: SearchConfig) => {
         const keep = isNow(config)
         const got: LinkRaidSeedResult[] = []
         for (const t of rounds) {
@@ -742,6 +757,8 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
         }
         const res = summarize(n, config, got)
         kept.push(res)
+        // the first kept config is the leader the others are raced against: show it at once
+        if (!streamStatus.hasLeader) { streamStatus.hasLeader = true; lastFlush = -Infinity }
         if (kept.length > K + 1) {
             // drop the weakest (never the current config)
             kept.sort((a, b) => b.mean - a.mean)
@@ -764,6 +781,9 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
 
     try {
         while (state.cursor < space.total && !cancelled) {
+            streamStatus.phase = 'scanning'
+            streamStatus.scanned = 0
+            streamStatus.valid = 0
             // the next block: configs not done yet (a resumed block skips its done ones), not tested earlier this session
             const doneSet = new Set(state.blockDone)
             const block: { n: number, config: SearchConfig }[] = []
@@ -774,18 +794,39 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
                     if (c && !testedKeys.has(cfgKey(c))) block.push({ n: end, config: c })
                 }
                 end++
-                // a long run of clashes: let the page breathe
-                if (++scanned % 20000 === 0) await new Promise(r => setTimeout(r, 0))
+                // a long run of clashes: let the page breathe (and show how far the scan is)
+                if (++scanned % 20000 === 0) {
+                    streamStatus.scanned = scanned
+                    streamStatus.valid = block.length
+                    await new Promise(r => setTimeout(r, 0))
+                    if (cancelled) break
+                }
             }
+            streamStatus.phase = 'playing'
             // best guesses first: the current config, then by the options' effects so far
             block.sort((a, b) => (isNow(b.config) ? 1 : 0) - (isNow(a.config) ? 1 : 0) || model.score(b.config) - model.score(a.config))
-            await Promise.all(block.map(b => raceOne(b.n, b.config)))
+            // a few configs at a time (2 per worker), each raced through its rounds: the first ones finish within seconds and
+            // become the leader the rest are dropped against. (Queueing the whole block at once played every config's 3
+            // seeds before any config could finish, so nothing was dropped in the first block.)
+            await new Promise<void>(resolve => {
+                let next = 0, active = 0
+                const pump = () => {
+                    while (!cancelled && active < Math.max(2, p.size * 2) && next < block.length) {
+                        const b = block[next++]
+                        active++
+                        raceOne(b.n, b.config).finally(() => { active--; pump() })
+                    }
+                    if (!active && (cancelled || next >= block.length)) resolve()
+                }
+                pump()
+            })
             if (cancelled) break
             state.cursor = end
             state.blockDone = []
             publish()
         }
     } finally {
+        streamStatus.phase = ''
         stopPauseWatch()
         paused.value = false
         publish()
@@ -1256,6 +1297,22 @@ watch([results, ran, lastRun, running], save)
 .cfg-order,
 .cfg-run,
 .cfg-results-head,
+.cfg-spinner {
+    animation: cfg-spin 0.9s linear infinite;
+    border: 2px solid var(--border-strong);
+    border-radius: 50%;
+    border-top-color: var(--accent);
+    display: inline-block;
+    height: 0.8rem;
+    width: 0.8rem;
+}
+
+@keyframes cfg-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 .cfg-progress {
     align-items: center;
     display: flex;
