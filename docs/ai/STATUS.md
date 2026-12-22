@@ -55,6 +55,10 @@ _Last updated: 2026-12-21: game 3.27.1 (one header-countdown fix, battle code by
   regroup around it (`regroup`, also used by restore and continue-with-changes); the saved state is per stage.
 - "Same subs on every crystalis" (MemberChoices.subsAll, SubCrysBar): every crystalis of the set is tested with those 3 subs;
   the SPD option varies their SPD sub (or one "SPD in" pick for all, spdSlot key 0).
+- Big searches: no 20k cap any more (300k max: the config list is ~300 bytes a config; above 100k the search asks first
+  with the estimate). The count shown is exact up to 3k configs, else the product ("up to"). Teams are built when a worker
+  takes the job (`LinkRaidSearchPool.run` takes a function), not for every config up front. Results are saved in IndexedDB
+  (`utils/idbStore`, tagged with the run id; options and run inputs stay in localStorage), every 5 s while running.
 - Cost (VM probe, max-level team): ~150 ms per 3-round battle, ~20-40 ms when the team falls in round 1. Cap 20,000 configs.
 - Checks: checkFixturesEngine 16/16, app vue-tsc 220 (same as before), eslint clean. Not tried in a browser (VM).
 

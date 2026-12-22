@@ -158,7 +158,8 @@
                     <input v-model.number="seedCount" type="number" min="1" max="200" /></label>
                 <label class="field-inline" title="The seeds are this one and the next ones; every config plays the same seeds"><span class="field-label">First seed</span>
                     <input v-model.number="firstSeed" type="number" min="0" /></label>
-                <span class="row-hint">{{ fmt(configCount) }} config{{ configCount === 1 ? '' : 's' }} × {{ seeds.length }} seeds =
+                <span class="row-hint" :title="countApprox ? 'Before configs that put a kioku, support or portrait twice are left out (counted exactly when you start)' : ''">{{
+                    countApprox ? 'up to ' : '' }}{{ fmt(configCount) }} config{{ configCount === 1 ? '' : 's' }} × {{ seeds.length }} seeds =
                     <b :class="{ warn: battleCount > WARN_BATTLES }">{{ fmt(battleCount) }} battles</b><template v-if="estimate"> · ~{{ estimate }}</template></span>
                 <label class="field-inline" :title="PRUNE_TITLE"><span class="field-label">Drop weak configs</span>
                     <select v-model="pruneMode" class="cfg-select">
@@ -178,12 +179,14 @@
                 <button v-if="canResume" type="button" class="btn"
                     :title="`The last search stopped after ${results.length} of ${lastRun?.total} configs: play the rest (same seeds, its own options)`"
                     @click="resume">▶ Resume ({{ results.length }} / {{ lastRun?.total }})</button>
-                <button v-if="!running" type="button" class="btn btn-accent" :disabled="!configCount || configCount > MAX_CONFIGS" @click="run">Find ideal config</button>
+                <button v-if="!running" type="button" class="btn btn-accent" :disabled="!configCount" @click="run">Find ideal config</button>
                 <button v-else type="button" class="btn" @click="cancel">Cancel</button>
             </div>
             <p v-if="!configCount && clashes.length" class="row-hint warn">Nothing to run: {{ clashes.join('; ') }}. Each portrait and
                 support can only be on one member, so give one of them another option.</p>
-            <p v-if="configCount > MAX_CONFIGS" class="row-hint warn">Too many configs (at most {{ fmt(MAX_CONFIGS) }}): remove some options.</p>
+            <p v-if="configCount > MAX_CONFIGS" class="row-hint warn">More than {{ fmt(MAX_CONFIGS) }} configs: only the first {{ fmt(MAX_CONFIGS) }} are
+                played. Lock some crystalis or remove options.</p>
+            <p v-else-if="configCount > WARN_CONFIGS" class="row-hint warn">Big search: {{ bigSearchText }}.</p>
             <p class="row-hint">Full auto, seeded RNG, the boss HP at start, enemy buff and season / EX bonus settings as on this page. A
                 support that is a team member, or two members with the same support or portrait, are skipped.</p>
 
@@ -287,6 +290,7 @@ import CharacterSelector from './CharacterSelector.vue'
 import LockToggle from './LockToggle.vue'
 import SubCrysBar from './SubCrysBar.vue'
 import { useSetting } from '../store/settingsStore'
+import { idbGet, idbSet } from '../utils/idbStore'
 import { toast } from 'vue3-toastify'
 import type { EnemyBuffSettings } from '../battle/EngineEnemyBuffs'
 import type { LinkRaidSeedResult } from '../battle/EngineLinkRaidRun'
@@ -308,7 +312,12 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ apply: [slots: TeamSlot[]] }>()
 
-const MAX_CONFIGS = 20_000
+// the config list itself takes memory (~300 bytes a config, plus its results): at most this many; above WARN_CONFIGS the
+// search asks first
+const MAX_CONFIGS = 300_000
+const WARN_CONFIGS = 100_000
+// the config count is exact (clashing kioku / supports / portraits dropped) up to this many, else the product of the options
+const EXACT_COUNT = 3_000
 const WARN_BATTLES = 5_000
 const open = useSetting('pveConfigSearchOpen', false)
 // CPU: worker threads (one core each); half the cores by default so the computer stays usable
@@ -422,15 +431,32 @@ watch(currentPicks, picks => picks.forEach((p, i) => {
     for (const id of p.crys) if (!m.crys.includes(id)) m.crys.push(id)
 }))
 
-// ---- saved between visits (localStorage): the options, the last run and its results, for the same team on the same stage
+// ---- saved between visits: the options and the last run in localStorage, its results (too big for localStorage on a big
+// search) in IndexedDB (utils/idbStore), tagged with the run's id
 const STORE_KEY = 'pveConfigSearchState'
 // one saved search per stage; restored when this team fits its places (regroup)
 const teamKey = () => `${props.stageId}`
+type LastRun = { search: boolean, seeds: number[], total: number, runId?: number }
 interface SavedState {
     v: 1, team: string, members: MemberChoices[], orders: number[][]
-    ran?: RunInputs | null, results?: ConfigResult[], runLabel?: string, runMaxHp?: number, lastRun?: { search: boolean, seeds: number[], total: number } | null
+    ran?: RunInputs | null, runLabel?: string, runMaxHp?: number, lastRun?: LastRun | null
+    results?: ConfigResult[] // only in states saved before the results moved to IndexedDB
 }
-/** The saved state of this team, if any: options mapped to the members' order now. */
+interface SavedResults { team: string, runId: number, results: ConfigResult[] }
+/** The progress of `rs` in battles: done, and the most it can still come to. */
+function battleProgress(rs: ConfigResult[], last: LastRun | null) {
+    const n = last?.seeds.length ?? 0
+    const doneB = rs.reduce((t, r) => t + r.seeds.length, 0)
+    const totalB = rs.reduce((t, r) => t + (r.pruned ? r.seeds.length : n), 0) + Math.max(0, (last?.total ?? 0) - rs.length) * n
+    return { doneB, totalB }
+}
+function showRestored(rs: ConfigResult[]) {
+    results.value = rs
+    const { doneB, totalB } = battleProgress(rs, lastRun.value)
+    done.value = doneB
+    total.value = totalB
+}
+/** The saved state of this team, if any: options mapped to the members' order now (the results follow from IndexedDB). */
 function restore(): boolean {
     let st: SavedState | undefined
     try { st = JSON.parse(localStorage.getItem(STORE_KEY) ?? 'null') ?? undefined } catch { st = undefined }
@@ -441,26 +467,36 @@ function restore(): boolean {
     members.value = g.members
     orders.value = g.orders
     active.value = []
-    if (st.ran && st.results) {
+    if (st.ran) {
         ran.value = st.ran
-        results.value = st.results
         runLabel.value = st.runLabel ?? ''
         runMaxHp.value = st.runMaxHp
         lastRun.value = st.lastRun ?? null
-        done.value = st.results.length
-        total.value = st.lastRun?.total ?? st.results.length
+        if (st.results) showRestored(st.results)
+        const runId = st.lastRun?.runId
+        if (runId) idbGet<SavedResults>(STORE_KEY).then(rec => {
+            // still the same run on the page (nothing started meanwhile)
+            if (rec && rec.team === teamKey() && rec.runId === runId && lastRun.value?.runId === runId && !running.value) showRestored(rec.results)
+        })
     }
     return true
 }
 let saveTimer: ReturnType<typeof setTimeout> | undefined
+let lastResultsSave = 0
 function save() {
     clearTimeout(saveTimer)
     saveTimer = setTimeout(() => {
-        const st: SavedState = { v: 1, team: teamKey(), members: members.value, orders: orders.value, ran: ran.value, results: results.value,
+        const st: SavedState = { v: 1, team: teamKey(), members: members.value, orders: orders.value, ran: ran.value,
             runLabel: runLabel.value, runMaxHp: runMaxHp.value, lastRun: lastRun.value }
         try { localStorage.setItem(STORE_KEY, JSON.stringify(st)) } catch {
-            // too big for localStorage: keep the options at least
-            try { localStorage.setItem(STORE_KEY, JSON.stringify({ ...st, ran: null, results: [], lastRun: null })) } catch { /* full */ }
+            try { localStorage.setItem(STORE_KEY, JSON.stringify({ ...st, ran: null, lastRun: null })) } catch { /* full */ }
+        }
+        // the results: at most every 5 s while a search runs (a big list takes a moment to store), always when it is not
+        const runId = lastRun.value?.runId
+        if (runId && (!running.value || Date.now() - lastResultsSave > 5000)) {
+            lastResultsSave = Date.now()
+            const rec: SavedResults = { team: teamKey(), runId, results: results.value }
+            idbSet(STORE_KEY, rec).then(ok => { if (!ok) idbSet(STORE_KEY, JSON.parse(JSON.stringify(rec))) })
         }
     }, 600)
 }
@@ -558,9 +594,8 @@ const uniqueOrders = computed(() => {
 const spec = computed(() => ({ members: members.value, orders: uniqueOrders.value }))
 const size = computed(() => searchSize(mains.value, spec.value, mainOf))
 const perMember = computed(() => size.value.perMember)
-// the exact count (clashing supports / portraits dropped) while enumerating is cheap, else the product
-const configCount = computed(() => size.value.total <= 50_000
-    ? enumerateConfigs(mains.value, spec.value, MAX_CONFIGS + 1, mainOf).length : size.value.total)
+const countApprox = computed(() => size.value.total > EXACT_COUNT)
+const configCount = computed(() => countApprox.value ? size.value.total : enumerateConfigs(mains.value, spec.value, EXACT_COUNT + 1, mainOf).length)
 const seeds = computed(() => [...Array(Math.max(1, Math.min(200, seedCount.value || 1))).keys()].map(i => (firstSeed.value || 0) + i))
 const battleCount = computed(() => configCount.value * seeds.value.length)
 
@@ -580,13 +615,15 @@ let cancelled = false
 const ran = shallowRef<{ slots: TeamSlot[], members: MemberChoices[], orders: number[][], picks: MemberPick[] } | null>(null)
 
 const duration = (ms: number) => ms < 60_000 ? `${Math.max(1, Math.round(ms / 1000))} s` : ms < 3_600_000 ? `${Math.round(ms / 60_000)} min` : `${(ms / 3_600_000).toFixed(1)} h`
+const bigSearchText = computed(() => `up to ${fmt(battleCount.value)} battles${estimate.value ? `, about ${estimate.value} if every config played every seed`
+    : ''}${pruneMode.value === 'off' ? '' : ` (dropping weak configs usually cuts that a lot)`}`)
 const estimate = computed(() => msPerBattle.value ? duration(msPerBattle.value * battleCount.value / Math.max(1, Math.min(maxWorkers, workers.value || 1))) : '')
 
 const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 
 type RunInputs = NonNullable<typeof ran.value>
 // the last play: a search from the options or a re-run, its seeds and how many configs it had (saved, for "Resume")
-const lastRun = shallowRef<{ search: boolean, seeds: number[], total: number } | null>(null)
+const lastRun = shallowRef<{ search: boolean, seeds: number[], total: number, runId?: number } | null>(null)
 // earlier result lists (a re-run of selected rows keeps the list it came from, for "Back")
 const history = shallowRef<{ results: ConfigResult[], ran: RunInputs, label: string }[]>([])
 const runLabel = ref('')
@@ -600,6 +637,7 @@ const hpPct = (v: number) => {
 /** A new search from the options above. */
 function run() {
     if (running.value) return
+    if (configCount.value > WARN_CONFIGS && !window.confirm(`Start a big search? ${bigSearchText.value}.`)) return
     const base = plain(props.slots)
     const choices = plain(members.value)
     const configs = enumerateConfigs(base.map(s => s.main!), { members: choices, orders: plain(uniqueOrders.value) }, MAX_CONFIGS, mainOf)
@@ -716,7 +754,7 @@ async function playConfigs(inputs: RunInputs, configs: SearchConfig[], label: st
     showAll.value = false
     done.value = battlesDone()
     total.value = battlesTotal()
-    lastRun.value = { search: !!opts.search, seeds: seedList, total: entries.length }
+    lastRun.value = { search: !!opts.search, seeds: seedList, total: entries.length, runId: Date.now() }
     running.value = true
     cancelled = false
     paused.value = false
@@ -730,7 +768,8 @@ async function playConfigs(inputs: RunInputs, configs: SearchConfig[], label: st
     const playTo = async (e: RaceEntry, t: number) => {
         const todo = seedList.slice(e.seeds.length, t)
         if (!todo.length) return
-        const r = await p.run(configSlots(base, e.config, supports, n => supports.get(n)), todo)
+        // the team is built when a worker takes the job (a big search queues every config at once)
+        const r = await p.run(() => configSlots(base, e.config, supports, n => supports.get(n)), todo)
         if (cancelled || !r) return
         e.seeds.push(...r)
         played += r.length
@@ -908,7 +947,7 @@ function apply(r: ConfigResult) {
 // first state: this team's saved search, else the options from the team now; then keep it saved
 if (!restore()) reset()
 watch([members, orders], save, { deep: true })
-watch([results, ran, lastRun], save)
+watch([results, ran, lastRun, running], save)
 </script>
 
 <style scoped>

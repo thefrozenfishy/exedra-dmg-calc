@@ -380,7 +380,9 @@ export function predictOrder(played: { config: SearchConfig, mean: number }[], t
 
 // ---- worker pool ----
 
-interface Job { id: number, slots: TeamSlot[], seeds: number[], resolve: (r: LinkRaidSeedResult[] | undefined) => void }
+/** `slots` may be a function: the team is then built only when a worker takes the job (a big search queues every config
+ *  at once, and a built team is tens of KB). */
+interface Job { id: number, slots: TeamSlot[] | (() => TeamSlot[]), seeds: number[], resolve: (r: LinkRaidSeedResult[] | undefined) => void }
 
 /** Browser: a pool of engine workers playing Link Raid battles against one context (workers/maxDamageWorker.ts). */
 type PoolWorker = { w: Worker, busy: boolean, hasContext: boolean, batch: number, retire: boolean }
@@ -467,7 +469,7 @@ export class LinkRaidSearchPool {
         if (i >= 0) this.workers.splice(i, 1)
     }
 
-    run(slots: TeamSlot[], seeds: number[]): Promise<LinkRaidSeedResult[] | undefined> {
+    run(slots: TeamSlot[] | (() => TeamSlot[]), seeds: number[]): Promise<LinkRaidSeedResult[] | undefined> {
         if (this.closed) return Promise.resolve(undefined)
         return new Promise(resolve => {
             this.queue.push({ id: this.nextId++, slots, seeds, resolve })
@@ -481,11 +483,17 @@ export class LinkRaidSearchPool {
             if (slot.busy || slot.retire || !this.queue.length) continue
             // one config (all its seeds) per message: a battle is ~20-200 ms, so a message is long enough
             const jobs = this.queue.splice(0, 1)
+            let built: TeamSlot[]
+            try { built = typeof jobs[0].slots === "function" ? jobs[0].slots() : jobs[0].slots } catch (e) {
+                this.onError?.(e)
+                jobs[0].resolve(undefined)
+                continue
+            }
             const batch = this.nextBatch++
             this.inFlight.set(batch, jobs)
             slot.busy = true
             slot.batch = batch
-            const msg: RaidRunBatch = { kind: "raid", batch, jobs: jobs.map(j => ({ id: j.id, slots: j.slots, seeds: j.seeds })) }
+            const msg: RaidRunBatch = { kind: "raid", batch, jobs: [{ id: jobs[0].id, slots: built, seeds: jobs[0].seeds }] }
             if (!slot.hasContext) { msg.context = this.context; slot.hasContext = true }
             slot.w.postMessage(msg)
         }
