@@ -1297,12 +1297,20 @@ watch([results, ran, lastRun, running], save)
 .cfg-order,
 .cfg-run,
 .cfg-results-head,
+.cfg-progress {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
 .cfg-spinner {
     animation: cfg-spin 0.9s linear infinite;
     border: 2px solid var(--border-strong);
     border-radius: 50%;
     border-top-color: var(--accent);
     display: inline-block;
+    flex: none;
     height: 0.8rem;
     width: 0.8rem;
 }
@@ -1311,13 +1319,6 @@ watch([results, ran, lastRun, running], save)
     to {
         transform: rotate(360deg);
     }
-}
-
-.cfg-progress {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
 }
 
 .cfg-positions {
