@@ -59,6 +59,12 @@ _Last updated: 2026-12-21: game 3.27.1 (one header-countdown fix, battle code by
   with the estimate). The count shown is exact up to 3k configs, else the product ("up to"). Teams are built when a worker
   takes the job (`LinkRaidSearchPool.run` takes a function), not for every config up front. Results are saved in IndexedDB
   (`utils/idbStore`, tagged with the run id; options and run inputs stay in localStorage), every 5 s while running.
+- Streamed search (replaces the 300k cap): configs are worked out from their number (`configSpace`: mixed radix over the
+  orders and each place's picks, clashes skipped by `validPicks`), in blocks of 2000 ordered by an incremental options
+  model (`OptionModel`). Each config races alone against the best kept config (`clearlyBehind`, same t-test); only the best
+  `keepTop` (setting pveConfigSearchKeep, default 1000) + the current config are kept. Resume = the cursor + the configs
+  done in the open block (saved in lastRun.stream). Continue-with-changes keeps the kept configs still in the options
+  (`inSpace`) and skips configs tested this page session (keys in memory, up to 2M). Re-run selected still plays every seed.
 - Cost (VM probe, max-level team): ~150 ms per 3-round battle, ~20-40 ms when the team falls in round 1. Cap 20,000 configs.
 - Checks: checkFixturesEngine 16/16, app vue-tsc 220 (same as before), eslint clean. Not tried in a browser (VM).
 

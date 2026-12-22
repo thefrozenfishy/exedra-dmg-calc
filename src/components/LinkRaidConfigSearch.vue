@@ -167,6 +167,9 @@
                         <option value="fast">Fast</option>
                         <option value="off">Off (every seed)</option>
                     </select></label>
+                <label class="field-inline" title="Only the best this many configs are kept (with every seed played); the rest are forgotten as the search goes, so a search can be as big as you like"><span
+                        class="field-label">Keep best</span>
+                    <input v-model.number="keepTop" type="number" min="10" max="100000" step="100" /></label>
                 <span class="cfg-cpu" :title="`Worker threads playing battles at once (each uses one CPU core; this computer has ${maxWorkers + 1}). Can be changed while it runs: fewer workers take effect as each finishes its config.`">
                     <span class="field-label">CPU</span>
                     <input v-model.number="workers" type="range" min="1" :max="maxWorkers" step="1" />
@@ -184,15 +187,16 @@
             </div>
             <p v-if="!configCount && clashes.length" class="row-hint warn">Nothing to run: {{ clashes.join('; ') }}. Each portrait and
                 support can only be on one member, so give one of them another option.</p>
-            <p v-if="configCount > MAX_CONFIGS" class="row-hint warn">More than {{ fmt(MAX_CONFIGS) }} configs: only the first {{ fmt(MAX_CONFIGS) }} are
-                played. Lock some crystalis or remove options.</p>
-            <p v-else-if="configCount > WARN_CONFIGS" class="row-hint warn">Big search: {{ bigSearchText }}.</p>
+            <p v-if="configCount > WARN_CONFIGS" class="row-hint warn">Big search: {{ bigSearchText }}.</p>
             <p class="row-hint">Full auto, seeded RNG, the boss HP at start, enemy buff and season / EX bonus settings as on this page. A
                 support that is a team member, or two members with the same support or portrait, are skipped.</p>
 
             <div v-if="running || results.length" class="cfg-progress">
                 <progress :value="done" :max="total" />
-                <span class="row-hint">{{ fmt(done) }} / {{ fmt(total) }} battles<template v-if="prunedCount"> · {{ prunedCount }} of {{ results.length }} configs dropped early</template><template
+                <span class="row-hint"><template v-if="lastRun?.stream">{{ fmt(lastRun.stream.tested) }} of up to {{ fmt(lastRun.stream.total) }} configs
+                        tested<template v-if="lastRun.stream.dropped"> · {{ fmt(lastRun.stream.dropped) }} dropped early</template> · best {{ fmt(results.length) }}
+                        kept</template><template v-else>{{ fmt(done) }} / {{ fmt(total) }} battles<template v-if="prunedCount"> · {{ prunedCount }} of {{
+                            results.length }} configs dropped early</template></template><template
                         v-if="running && eta"> · {{ eta }} left</template></span>
             </div>
 
@@ -296,7 +300,7 @@ import type { EnemyBuffSettings } from '../battle/EngineEnemyBuffs'
 import type { LinkRaidSeedResult } from '../battle/EngineLinkRaidRun'
 import {
     LinkRaidSearchPool, maxPoolSize, allowedOrders, configSlots, currentPick, currentSpdTotal, enumerateConfigs, sameCrys, searchSize, summarize,
-    crysSets, candidatesOf, hasSubsAll, DEFAULT_SUB_CRYS, type MainOf, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
+    crysSets, configSpace, inSpace, clearlyBehind, OptionModel, candidatesOf, hasSubsAll, DEFAULT_SUB_CRYS, type MainOf, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
 } from '../models/LinkRaidConfigSearch'
 
 const props = defineProps<{
@@ -312,9 +316,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ apply: [slots: TeamSlot[]] }>()
 
-// the config list itself takes memory (~300 bytes a config, plus its results): at most this many; above WARN_CONFIGS the
-// search asks first
-const MAX_CONFIGS = 300_000
+// a search streams its configs (no list) and keeps the best `keepTop`: no size limit; above WARN_CONFIGS it asks first
 const WARN_CONFIGS = 100_000
 // the config count is exact (clashing kioku / supports / portraits dropped) up to this many, else the product of the options
 const EXACT_COUNT = 3_000
@@ -326,7 +328,7 @@ const workers = useSetting('pveConfigSearchWorkers', Math.max(1, Math.floor((max
 const paused = ref(false)
 // racing: drop configs that are clearly behind the leader after 3, 6, 12, ... seeds
 const pruneMode = useSetting<PruneMode>('pveConfigSearchPrune', 'careful')
-const PRUNE_TITLE = 'Every config first plays 3 seeds; one that is clearly behind the best on the same seeds (a statistical test on the per-seed differences) is dropped, the rest play 6, 12, ... then all seeds. Careful: 99% sure before dropping; Fast: 95%. The current config always plays every seed.'
+const PRUNE_TITLE = 'Every config first plays 3 seeds; one that is clearly behind the best config found so far on the same seeds (a statistical test on the per-seed differences) is dropped, the rest play 6, 12, ... then all seeds. Careful: 99% sure before dropping; Fast: 95%. The current config always plays every seed.'
 const seedCount = useSetting('pveConfigSearchSeeds', 10)
 const firstSeed = useSetting('pveConfigSearchFirstSeed', 1)
 
@@ -436,7 +438,7 @@ watch(currentPicks, picks => picks.forEach((p, i) => {
 const STORE_KEY = 'pveConfigSearchState'
 // one saved search per stage; restored when this team fits its places (regroup)
 const teamKey = () => `${props.stageId}`
-type LastRun = { search: boolean, seeds: number[], total: number, runId?: number }
+type LastRun = { search: boolean, seeds: number[], total: number, runId?: number, stream?: StreamPos & { total: number } }
 interface SavedState {
     v: 1, team: string, members: MemberChoices[], orders: number[][]
     ran?: RunInputs | null, runLabel?: string, runMaxHp?: number, lastRun?: LastRun | null
@@ -452,9 +454,10 @@ function battleProgress(rs: ConfigResult[], last: LastRun | null) {
 }
 function showRestored(rs: ConfigResult[]) {
     results.value = rs
+    const st = lastRun.value?.stream
     const { doneB, totalB } = battleProgress(rs, lastRun.value)
-    done.value = doneB
-    total.value = totalB
+    done.value = st ? st.tested : doneB
+    total.value = st ? st.total : totalB
 }
 /** The saved state of this team, if any: options mapped to the members' order now (the results follow from IndexedDB). */
 function restore(): boolean {
@@ -623,7 +626,7 @@ const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 
 type RunInputs = NonNullable<typeof ran.value>
 // the last play: a search from the options or a re-run, its seeds and how many configs it had (saved, for "Resume")
-const lastRun = shallowRef<{ search: boolean, seeds: number[], total: number, runId?: number } | null>(null)
+const lastRun = shallowRef<{ search: boolean, seeds: number[], total: number, runId?: number, stream?: StreamPos & { total: number } } | null>(null)
 // earlier result lists (a re-run of selected rows keeps the list it came from, for "Back")
 const history = shallowRef<{ results: ConfigResult[], ran: RunInputs, label: string }[]>([])
 const runLabel = ref('')
@@ -638,16 +641,23 @@ const hpPct = (v: number) => {
 function run() {
     if (running.value) return
     if (configCount.value > WARN_CONFIGS && !window.confirm(`Start a big search? ${bigSearchText.value}.`)) return
-    const base = plain(props.slots)
-    const choices = plain(members.value)
-    const configs = enumerateConfigs(base.map(s => s.main!), { members: choices, orders: plain(uniqueOrders.value) }, MAX_CONFIGS, mainOf)
-    if (!configs.length) return
     history.value = []
-    play({ slots: base, members: choices, orders: plain(uniqueOrders.value), picks: plain(currentPicks.value) }, configs,
-        `${configs.length} configs`, { search: true })
+    testedKeys = new Set()
+    const inputs = { slots: plain(props.slots), members: plain(members.value), orders: plain(uniqueOrders.value), picks: plain(currentPicks.value) }
+    startStream(inputs, [...seeds.value], { cursor: 0, blockDone: [], tested: 0, dropped: 0 }, [])
 }
 
-// ---- continue a paused search with changed options: keep what is done, play only what is new ----
+// ---- the streamed search: configs are worked out one by one from the options (configSpace), raced, and only the best
+// `keepTop` are kept; a cursor (and the configs done in the block being played) is all it needs to go on later ----
+const keepTop = useSetting('pveConfigSearchKeep', 1000)
+const BLOCK = 2000
+/** Where a streamed search is: configs before `cursor` are done, plus `blockDone` (config numbers) of the block after it. */
+interface StreamPos { cursor: number, blockDone: number[], tested: number, dropped: number }
+const streamPos = shallowRef<(StreamPos & { total: number }) | null>(null)
+// configs tested in this page session (a "continue with changes" skips them; not saved: the space can be huge)
+let testedKeys = new Set<string>()
+const MAX_TESTED_KEYS = 2_000_000
+
 const cfgKey = (c: SearchConfig) => `${c.order.join()}|${JSON.stringify(c.picks)}`
 const optionsKey = () => JSON.stringify({ members: members.value, orders: uniqueOrders.value })
 /** The running play: whether it is a search from the options (not a re-run of selected rows), and what it was built from. */
@@ -660,18 +670,132 @@ const optionsChanged = computed(() => {
     return !!m?.search && running.value && optionsKey() !== m.options
 })
 
-/** Play `inputs`' configs, keeping the ones in `old` that were played on the same team (`oldSlots`) and seeds. */
-function replay(inputs: RunInputs, seedList: number[], old: ConfigResult[], oldSlots: string, oldSeeds: string) {
-    const configs = enumerateConfigs(inputs.slots.map(s => s.main!), { members: inputs.members, orders: inputs.orders }, MAX_CONFIGS, mainOf)
-    const reuse = JSON.stringify(inputs.slots) === oldSlots && JSON.stringify(seedList) === oldSeeds
-    const doneByKey = new Map(reuse ? old.map(r => [cfgKey(r.config), r]) : [])
-    const prior = configs.map(c => doneByKey.get(cfgKey(c))).filter((r): r is ConfigResult => !!r)
-    const todo = configs.filter(c => !doneByKey.has(cfgKey(c)))
-    if (!reuse && old.length) toast.info('The team or the seeds changed: every config is played again', { position: toast.POSITION.TOP_RIGHT, icon: false })
-    play(inputs, todo, `${configs.length} configs`, { search: true, prior, seeds: seedList })
+function startStream(inputs: RunInputs, seedList: number[], pos: StreamPos, prior: ConfigResult[]) {
+    currentPlay = streamSearch(inputs, seedList, pos, prior)
 }
 
-/** Paused, options changed: stop, rebuild the list from the options now, keep the finished configs. */
+async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPos, prior: ConfigResult[]) {
+    const base = inputs.slots
+    const roster = new Map(props.characters.map(c => [c.name, plain(c)]))
+    const N = seedList.length
+    const mode = pruneMode.value
+    const rounds = raceRounds(N, mode)
+    const K = Math.max(10, keepTop.value || 1000)
+    const space = configSpace(base.map(s => s.main!), { members: inputs.members, orders: inputs.orders }, n => roster.get(n))
+    ran.value = inputs
+    runMaxHp.value = props.bossMaxHp || undefined
+    runLabel.value = `up to ${fmt(space.total)} configs · seeds ${seedList[0]}–${seedList[N - 1]}`
+    playMeta.value = { search: true, options: JSON.stringify({ members: inputs.members, orders: inputs.orders }),
+        seeds: JSON.stringify(seedList), slots: JSON.stringify(base) }
+    const isNow = (c: SearchConfig) => isIdentity(c.order) && c.picks.every((p, i) => !p.kioku && isCurrentPick(p, inputs.picks[i], currentSpdTotal(base[i].main!, inputs.picks[i].crys)))
+    // the kept configs (all seeds played), best first by mean; the current config is always kept (the comparison)
+    let kept: ConfigResult[] = prior.filter(r => !r.pruned && r.seeds.length >= N)
+    const model = new OptionModel()
+    for (const r of kept) model.add(r.config, r.mean)
+    const state: StreamPos & { total: number } = { ...pos, blockDone: [...pos.blockDone], total: space.total }
+    streamPos.value = { ...state }
+    lastRun.value = { search: true, seeds: seedList, total: space.total, runId: Date.now(), stream: { ...state } }
+    const publish = () => {
+        kept.sort((a, b) => b.mean - a.mean)
+        results.value = [...kept]
+        currentOut = results.value
+        streamPos.value = { ...state, blockDone: [...state.blockDone] }
+        lastRun.value = { ...lastRun.value!, stream: streamPos.value }
+        done.value = state.tested
+        total.value = space.total
+    }
+    publish()
+    selected.value = new Set()
+    showAll.value = false
+    running.value = true
+    cancelled = false
+    paused.value = false
+    const p = pool = new LinkRaidSearchPool({ stageId: props.stageId, bossHp: props.bossHp, enemyBuffs: props.enemyBuffs ? plain(props.enemyBuffs) : undefined },
+        Math.max(1, Math.min(maxWorkers, workers.value || 1)), err => console.warn('Link Raid config failed', err))
+    const t0 = performance.now()
+    let pausedMs = 0, pauseStart = 0, workerTime = 0, played = 0, lastFlush = 0, testedHere = 0
+    const stopPauseWatch = watch(paused, v => { if (v) pauseStart = performance.now(); else pausedMs += performance.now() - pauseStart })
+    const meanOf = (xs: LinkRaidSeedResult[]) => { const d = xs.filter(x => !x.error); return d.length ? d.reduce((a, x) => a + x.damage, 0) / d.length : 0 }
+    const leaderSeeds = () => kept.length ? kept.reduce((b, r) => r.mean > b.mean ? r : b).seeds : undefined
+
+    /** One config: race it through the rounds; kept when it played every seed and is in the top K. */
+    const raceOne = async (n: number, config: SearchConfig) => {
+        const keep = isNow(config)
+        const got: LinkRaidSeedResult[] = []
+        for (const t of rounds) {
+            const todo = seedList.slice(got.length, t)
+            if (todo.length) {
+                const r = await p.run(() => configSlots(base, config, roster, nm => roster.get(nm)), todo)
+                if (cancelled || !r) return
+                got.push(...r)
+                played += r.length
+                workerTime += p.size * r.length
+            }
+            if (t < N && !keep) {
+                const lead = leaderSeeds()
+                if (lead && clearlyBehind(got, lead, t, mode)) {
+                    state.dropped++
+                    finish(n, config, meanOf(got))
+                    return
+                }
+            }
+        }
+        const res = summarize(n, config, got)
+        kept.push(res)
+        if (kept.length > K + 1) {
+            // drop the weakest (never the current config)
+            kept.sort((a, b) => b.mean - a.mean)
+            for (let i = kept.length - 1; i >= 0; i--) if (!isNow(kept[i].config)) { kept.splice(i, 1); break }
+        }
+        finish(n, config, res.mean)
+    }
+    const finish = (n: number, config: SearchConfig, mean: number) => {
+        state.tested++
+        testedHere++
+        state.blockDone.push(n)
+        model.add(config, mean)
+        if (testedKeys.size < MAX_TESTED_KEYS) testedKeys.add(cfgKey(config))
+        const el = performance.now() - t0 - pausedMs
+        msPerBattle.value = played ? el * (workerTime / played) / played : msPerBattle.value
+        // time left: the configs left (an upper bound: clashes are skipped) at this run's time per config
+        eta.value = duration(el / testedHere * Math.max(0, space.total - state.cursor - state.blockDone.length))
+        if (el - lastFlush > 500) { lastFlush = el; publish() }
+    }
+
+    try {
+        while (state.cursor < space.total && !cancelled) {
+            // the next block: configs not done yet (a resumed block skips its done ones), not tested earlier this session
+            const doneSet = new Set(state.blockDone)
+            const block: { n: number, config: SearchConfig }[] = []
+            let end = state.cursor, scanned = 0
+            while (block.length < BLOCK && end < space.total) {
+                if (!doneSet.has(end)) {
+                    const c = space.at(end)
+                    if (c && !testedKeys.has(cfgKey(c))) block.push({ n: end, config: c })
+                }
+                end++
+                // a long run of clashes: let the page breathe
+                if (++scanned % 20000 === 0) await new Promise(r => setTimeout(r, 0))
+            }
+            // best guesses first: the current config, then by the options' effects so far
+            block.sort((a, b) => (isNow(b.config) ? 1 : 0) - (isNow(a.config) ? 1 : 0) || model.score(b.config) - model.score(a.config))
+            await Promise.all(block.map(b => raceOne(b.n, b.config)))
+            if (cancelled) break
+            state.cursor = end
+            state.blockDone = []
+            publish()
+        }
+    } finally {
+        stopPauseWatch()
+        paused.value = false
+        publish()
+        p.close()
+        if (pool === p) pool = null
+        running.value = false
+    }
+}
+
+/** Paused, options changed: stop, go on over the options now, keep the kept configs that are still among them. */
 async function continueWithChanges() {
     const meta = playMeta.value
     if (!meta) return
@@ -680,25 +804,32 @@ async function continueWithChanges() {
     pool?.close()
     await currentPlay
     // the run's own team (its levels and gear; "Use" may have changed the page's team since): the options are matched to
-    // its members by name. A team with other members starts over from the page's team.
+    // its places (regroup). A team with other members starts over from the page's team.
     const x = ran.value
     const g = x && regroup(plain(members.value), plain(uniqueOrders.value), x.slots.map(s => s.main!.name))
-    if (!x || !g) {
-        replay({ slots: plain(props.slots), members: plain(members.value), orders: plain(uniqueOrders.value), picks: plain(currentPicks.value) },
-            [...seeds.value], old, meta.slots, meta.seeds)
-        return
+    const inputs: RunInputs = x && g ? { ...x, members: g.members, orders: g.orders }
+        : { slots: plain(props.slots), members: plain(members.value), orders: plain(uniqueOrders.value), picks: plain(currentPicks.value) }
+    const seedList = [...seeds.value]
+    const reuse = JSON.stringify(inputs.slots) === meta.slots && JSON.stringify(seedList) === meta.seeds
+    if (!reuse) {
+        testedKeys = new Set()
+        if (old.length) toast.info('The team or the seeds changed: every config is played again', { position: toast.POSITION.TOP_RIGHT, icon: false })
     }
-    replay({ ...x, members: g.members, orders: g.orders }, [...seeds.value], old, meta.slots, meta.seeds)
+    const roster = new Map(props.characters.map(c => [c.name, c]))
+    const space = configSpace(inputs.slots.map(s => s.main!), { members: inputs.members, orders: inputs.orders }, n => roster.get(n))
+    // the kept ones still among the options carry over; configs tested this session are skipped (testedKeys)
+    const prior = reuse ? old.filter(r => inSpace(space, r.config)) : []
+    startStream(inputs, seedList, { cursor: 0, blockDone: [], tested: prior.length, dropped: 0 }, prior)
 }
 
-// a search that stopped before the end (cancelled, or the page was closed / reloaded): play the rest
-const canResume = computed(() => !running.value && !!lastRun.value?.search && !!ran.value && (results.value.length < lastRun.value.total
-    || results.value.some(r => !r.pruned && r.seeds.length < lastRun.value!.seeds.length)))
+// a search that stopped before the end (cancelled, or the page was closed / reloaded): go on from where it was
+const canResume = computed(() => !running.value && !!lastRun.value?.search && !!ran.value && !!lastRun.value.stream
+    && lastRun.value.stream.cursor < lastRun.value.stream.total)
 function resume() {
     const x = ran.value, last = lastRun.value
-    if (!x || !last || running.value) return
+    if (!x || !last?.stream || running.value) return
     history.value = []
-    replay(x, last.seeds, results.value, JSON.stringify(x.slots), JSON.stringify(last.seeds))
+    startStream(x, last.seeds, last.stream, results.value)
 }
 
 /** The selected rows again (with the current config for comparison) with the seeds set above. */

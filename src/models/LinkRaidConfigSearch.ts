@@ -223,6 +223,47 @@ export function enumerateConfigs(mains: Character[], spec: ConfigSearchSpec, lim
     return out
 }
 
+/** Whether one pick per place makes a valid team: no kioku twice, no support or portrait twice, no support that is one of
+ *  the config's kioku. */
+export function validPicks(spec: Pick<ConfigSearchSpec, "members">, picks: MemberPick[]): boolean {
+    const names = picks.map((p, i) => pickName(spec, i, p))
+    if (new Set(names).size !== names.length) return false
+    const sup = picks.map(p => p.support).filter((x): x is string => !!x)
+    if (new Set(sup).size !== sup.length || sup.some(x => names.includes(x))) return false
+    const por = picks.map(p => p.portrait).filter(Boolean)
+    return new Set(por).size === por.length
+}
+
+/** Every config of the options without building the list: config `n` (0 <= n < total) is worked out from n (the order
+ *  is the slowest digit, the last place the fastest). `at` gives undefined for a clash (validPicks). */
+export interface ConfigSpace { total: number, at(n: number): SearchConfig | undefined, places: MemberPick[][], orders: number[][] }
+export function configSpace(mains: Character[], spec: ConfigSearchSpec, mainOf?: MainOf): ConfigSpace {
+    const places = spec.members.map((m, i) => placePicks(mains, m, i, mainOf))
+    const orders = spec.orders.length ? spec.orders : [[...spec.members.keys()]]
+    const total = places.reduce((t, p) => t * p.length, orders.length)
+    return {
+        total, places, orders,
+        at(n: number) {
+            if (n < 0 || n >= total) return undefined
+            const picks: MemberPick[] = new Array(places.length)
+            let rest = n
+            for (let i = places.length - 1; i >= 0; i--) {
+                const len = places[i].length
+                picks[i] = places[i][rest % len]
+                rest = Math.floor(rest / len)
+            }
+            return validPicks(spec, picks) ? { order: orders[rest], picks } : undefined
+        },
+    }
+}
+
+/** Whether `c` is one of the configs of `space` (its order and every pick are among the options). */
+export function inSpace(space: ConfigSpace, c: SearchConfig): boolean {
+    const key = (p: MemberPick) => JSON.stringify(p)
+    return space.orders.some(o => o.join() === c.order.join()) && c.picks.length === space.places.length
+        && c.picks.every((p, i) => space.places[i].some(q => key(q) === key(p)))
+}
+
 /** `main` with the SPD subs of its equipped set summing to `total` (4s first, the rest in the next slot). `slots`: each
  *  crystalis' SPD slot (sub index); without it, the slot holding an SPD sub. A crystalis with no slot keeps its subs. */
 export function withSpdTotal(main: Character, total: number, slots?: Record<number, number>): Character {
@@ -350,6 +391,18 @@ export function pruneBehind(entries: RaceEntry[], t: number, mode: PruneMode) {
     }
 }
 
+/** Whether `seeds` (first `t`) are clearly behind `lead` on the same seeds: a one-sided t-test on the per-seed
+ *  differences (careful 99%, fast 95%). */
+export function clearlyBehind(seeds: LinkRaidSeedResult[], lead: LinkRaidSeedResult[], t: number, mode: PruneMode): boolean {
+    if (mode === "off") return false
+    const d: number[] = []
+    seeds.slice(0, t).forEach((s, i) => { if (!s.error && lead[i] && !lead[i].error) d.push(s.damage - lead[i].damage) })
+    if (d.length < 2) return false
+    const m = meanOf(d)
+    const sd = Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / (d.length - 1))
+    return m + tQuantile(d.length - 1, mode) * sd / Math.sqrt(d.length) < 0
+}
+
 // ---- best guesses first: an additive model of the options ----
 /** The options a config is made of, as keys (one per member choice and the order). */
 function features(c: SearchConfig): string[] {
@@ -376,6 +429,29 @@ export function predictOrder(played: { config: SearchConfig, mean: number }[], t
     const effect = (f: string) => { const a = sum.get(f); return a ? a[0] / a[1] - overall : 0 }
     const score = new Map(todo.map(c => [c, features(c).reduce((t, f) => t + effect(f), 0)]))
     return [...todo].sort((a, b) => score.get(b)! - score.get(a)!)
+}
+
+/** The same model, kept up to date as configs finish (for a streamed search: only running sums, no list of configs). */
+export class OptionModel {
+    private readonly sum = new Map<string, [number, number]>()
+    private total = 0
+    private count = 0
+    add(c: SearchConfig, mean: number) {
+        this.total += mean
+        this.count++
+        for (const f of features(c)) {
+            const a = this.sum.get(f) ?? [0, 0]
+            a[0] += mean
+            a[1]++
+            this.sum.set(f, a)
+        }
+    }
+    /** Predicted damage above (or below) the average so far. */
+    score(c: SearchConfig): number {
+        if (!this.count) return 0
+        const overall = this.total / this.count
+        return features(c).reduce((t, f) => { const a = this.sum.get(f); return t + (a ? a[0] / a[1] - overall : 0) }, 0)
+    }
 }
 
 // ---- worker pool ----
