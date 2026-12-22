@@ -49,6 +49,12 @@ _Last updated: 2026-12-21: game 3.27.1 (one header-countdown fix, battle code by
   95%), survivors play 6, 12, ... then all seeds (`raceRounds`); the current config is never dropped. Dropped rows sort last,
   dimmed, "dropped after N seeds". Round 1 plays the current config + a random sample (10%, at least 30) first, then the rest
   by an additive model of the options' effects (`predictOrder`), so strong configs show up early. Progress is in battles.
+- Several kioku per place: "+" on a member card adds an alternative (MemberChoices.alts, roster levels / gear, own options);
+  the card's kioku icons switch whose options are shown. Picks carry `kioku` (undefined = the team member); configs never
+  have a kioku twice or a support that is one of the config's kioku. After "Use" put an alternative on the team, the options
+  regroup around it (`regroup`, also used by restore and continue-with-changes); the saved state is per stage.
+- "Same subs on every crystalis" (MemberChoices.subsAll, SubCrysBar): every crystalis of the set is tested with those 3 subs;
+  the SPD option varies their SPD sub (or one "SPD in" pick for all, spdSlot key 0).
 - Cost (VM probe, max-level team): ~150 ms per 3-round battle, ~20-40 ms when the team falls in round 1. Cap 20,000 configs.
 - Checks: checkFixturesEngine 16/16, app vue-tsc 220 (same as before), eslint clean. Not tried in a browser (VM).
 
