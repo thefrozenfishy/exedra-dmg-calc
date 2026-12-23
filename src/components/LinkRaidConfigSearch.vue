@@ -273,7 +273,8 @@
                                 <span class="cfg-range-bar" :style="rangeStyle(r)" />
                                 <span class="cfg-range-mean" :style="{ left: barPos(r.mean) }" />
                                 <span v-for="s in r.seeds" :key="s.seed" class="cfg-range-seed" :class="{ win: s.end === 'win' }"
-                                    :style="{ left: barPos(s.damage) }" />
+                                    :style="{ left: barPos(s.damage) }" :title="`${seedLine(s)}\nClick: put this config on the team and replay this seed in the simulator`"
+                                    @click.stop="replay(r, s.seed)" />
                             </div>
                             <div class="cfg-score-sub">{{ sortKey === 'mean' ? 'avg' : sortKey === 'median' ? 'median' : sortKey === 'min' ? 'worst' : 'best' }}
                                 · {{ fmtShort(r.min) }} – {{ fmtShort(r.max) }}<template v-if="runMaxHp"> ({{ hpPct(r.min) }} – {{ hpPct(r.max) }})</template><span v-if="r.wins" class="cfg-wins"> · {{ r.wins }}/{{ r.seeds.length }} clears</span><span
@@ -325,7 +326,7 @@ const props = defineProps<{
     /** The roster (support candidates; a support plays at its roster levels). */
     characters: Character[]
 }>()
-const emit = defineEmits<{ apply: [slots: TeamSlot[]] }>()
+const emit = defineEmits<{ apply: [slots: TeamSlot[]], replay: [slots: TeamSlot[], seed: number] }>()
 
 // a search streams its configs (no list) and keeps the best `keepTop`: no size limit; above WARN_CONFIGS it asks first
 const WARN_CONFIGS = 100_000
@@ -1182,6 +1183,14 @@ function apply(r: ConfigResult) {
     const roster = new Map(props.characters.map(c => [c.name, c]))
     emit('apply', configSlots(x.slots, r.config, roster, n => roster.get(n)))
 }
+/** A seed's dot: the page puts the config on the team and plays that seed (full auto, seeded RNG) in the simulator. */
+function replay(r: ConfigResult, seed: number) {
+    const x = ran.value
+    if (!x) return
+    const roster = new Map(props.characters.map(c => [c.name, c]))
+    emit('replay', configSlots(x.slots, r.config, roster, n => roster.get(n)), seed)
+}
+const seedLine = (s: LinkRaidSeedResult) => `seed ${s.seed}: ${s.error ? 'error' : `${fmt(s.damage)}${s.end === 'win' ? ` (cleared in round ${s.rounds})` : s.end === 'defeat' ? ' (defeated)' : ''}`}`
 
 // first state: this team's saved search, else the options from the team now; then keep it saved
 if (!restore()) reset()
@@ -1837,11 +1846,26 @@ watch([results, ran, lastRun, running], save)
 .cfg-range-seed {
     background: var(--muted);
     border-radius: 50%;
+    cursor: pointer;
     height: 4px;
     position: absolute;
     top: 3px;
     transform: translateX(-50%);
     width: 4px;
+    z-index: 1;
+}
+
+/* a bigger click target than the dot */
+.cfg-range-seed::before {
+    content: '';
+    inset: -5px;
+    position: absolute;
+}
+
+.cfg-range-seed:hover {
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow-strong);
+    transform: translateX(-50%) scale(1.8);
 }
 
 .cfg-range-seed.win {

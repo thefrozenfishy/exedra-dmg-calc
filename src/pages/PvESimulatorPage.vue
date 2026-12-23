@@ -583,7 +583,7 @@
             </div>
 
             <LinkRaidConfigSearch v-if="linkRaid && canRun" :slots="configSearchSlots" :stage-id="stageId" :boss-hp="linkRaidStartHp" :boss-max-hp="linkRaidFullHp"
-                :enemy-buffs="configSearchBuffs" :characters="characterStore.characters" @apply="applyConfig" />
+                :enemy-buffs="configSearchBuffs" :characters="characterStore.characters" @apply="applyConfig" @replay="replaySeed" />
 
             <div class="run-sim-row">
                 <button class="btn btn-accent" @click="runSimulation" :disabled="!canRun">Run Simulation</button>
@@ -1605,6 +1605,20 @@ function applyConfig(slots: TeamSlot[]) {
     const at = slots.findIndex(s => s.main?.name === dealer)
     if (at >= 0) attackerIndex.value = positions[at]
     toast.success('Config put on the team', { position: toast.POSITION.TOP_RIGHT, icon: false })
+}
+// "Find ideal config" seed dot: that config on the team, then that seed played here on full auto with seeded RNG (the
+// search's own settings), and the battle in view
+function replaySeed(slots: TeamSlot[], s: number) {
+    applyConfig(slots)
+    targetMode.value = 'auto'
+    rngMode.value = 'seed'
+    seed.value = s
+    // after the team / mode watchers (they rebuild the battle and clear the decisions)
+    nextTick(() => {
+        decisions.value = new Map()
+        runSimulation()
+        document.querySelector('.battle-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
 }
 const linkRaidBonuses = computed(() => (linkRaid.value?.bonusPassiveIds ?? []).map(id => {
     const p = (passiveMstJson as any[]).find(x => x.passiveSkillMstId === id)
