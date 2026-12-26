@@ -61,7 +61,7 @@
                     <b>{{ fmt(crisisAt(state.elapsed).total) }}</b> pts</span>
             </div>
 
-            <ul v-if="idx > 0 && state.events?.length" class="battle-log">
+            <ul v-if="idx > 0 && (state.events?.length || appliedIn(idx).length)" class="battle-log">
                 <li v-for="(ev, evIdx) in state.events" :key="evIdx"
                     :class="['log-' + ev.kind, ev.sourceIsTeam1 ? 'ally' : 'enemy']">
                     <template v-if="ev.kind === 'summon' && ev.formChange">
@@ -86,6 +86,11 @@
                         <span v-if="ev.breakRateUp" class="break-text"> · broken dmg +{{ ev.breakRateUp }}%</span>
                     </template>
                 </li>
+                <!-- the buffs / debuffs / ailments this action put on units (new since the entry before) -->
+                <li v-for="(a, aIdx) in appliedIn(idx).slice(0, 14)" :key="'a' + aIdx" class="log-effect" :class="a.kind">
+                    {{ a.kind === 'buff' ? '+' : '−' }} {{ a.target }}: <span class="effect-line">{{ a.line }}</span>
+                </li>
+                <li v-if="appliedIn(idx).length > 14" class="log-effect muted">… and {{ appliedIn(idx).length - 14 }} more</li>
             </ul>
 
             <details v-if="state.rngEvents?.length" class="rng-log"
@@ -188,8 +193,9 @@
                             BP
                             <progress :value="char.bp" :max="char.maxBp">BP</progress>
                         </div>
-                        <div v-else-if="char.maxMp > 0" class="progress-bar" :title="char.mp + ' / ' + char.maxMp">
-                            MP
+                        <div v-else-if="char.maxMp > 0" class="progress-bar" :class="{ sealed: char.sealed }"
+                            :title="char.sealed ? `Magic Seal: no ultimate (${sealText(char.sealed)} left) · ${char.mp} / ${char.maxMp}` : char.mp + ' / ' + char.maxMp">
+                            MP<template v-if="char.sealed"> · sealed {{ sealText(char.sealed) }}</template>
                             <progress :value="char.mp" :max="char.maxMp">MP</progress>
                         </div>
                         <div v-if="char.maxBreakGauge > 0" class="progress-bar"
@@ -307,6 +313,31 @@ function eventsFor(state: BattleSnapshot, isAllies: boolean, pos: number, name: 
     return (state.events ?? []).filter(e => e.targetIsTeam1 === isAllies && (e.targetPos !== undefined ? e.targetPos === pos : e.target === name))
 }
 // the damage the unit took: a hit that KOed it counts whole (dealt), not only the HP it had left
+// ---- effects an action applied: the state lines (buffs, debuffs, ailments) a unit has now and did not have in the entry
+// before, matched without their turns left (a refresh to more turns is not new). By team + slot.
+const withoutTurns = (line: string) => line.replace(/ \((\d+|Infinity) turns?\)/, '')
+interface Applied { target: string, kind: 'buff' | 'debuff', line: string }
+const appliedCache = new WeakMap<BattleSnapshot, Applied[]>()
+function appliedIn(idx: number): Applied[] {
+    const now = props.states[idx], before = props.states[idx - 1]
+    if (!now || !before) return []
+    const hit = appliedCache.get(now)
+    if (hit) return hit
+    const out: Applied[] = []
+    for (const side of ['allies', 'enemies'] as const) {
+        now[side].team.forEach((u, pos) => {
+            const prev = before[side].team[pos]
+            if (!u || u.isDead || !prev || prev.name !== u.name) return
+            const had = new Set([...prev.buffs, ...prev.debuffs, ...(prev.ailments ?? [])].map(withoutTurns))
+            for (const line of u.buffs) if (!had.has(withoutTurns(line))) out.push({ target: u.name, kind: 'buff', line })
+            for (const line of [...u.debuffs, ...(u.ailments ?? [])]) if (!had.has(withoutTurns(line))) out.push({ target: u.name, kind: 'debuff', line })
+        })
+    }
+    appliedCache.set(now, out)
+    return out
+}
+const sealText = (turns: number) => turns === Infinity ? 'for good' : `${turns} turn${turns === 1 ? '' : 's'}`
+
 function damageTo(state: BattleSnapshot, isAllies: boolean, pos: number, name: string) {
     return eventsFor(state, isAllies, pos, name).filter(e => e.kind !== 'heal').reduce((s, e) => s + (e.dealt ?? e.amount), 0)
 }
@@ -319,6 +350,28 @@ function healTo(state: BattleSnapshot, isAllies: boolean, pos: number, name: str
 </script>
 
 <style scoped>
+.log-effect {
+    font-size: 0.9em;
+    opacity: 0.85;
+}
+
+.log-effect.debuff .effect-line {
+    color: var(--danger);
+}
+
+.log-effect.buff .effect-line {
+    color: var(--success);
+}
+
+/* Magic Seal: the MP bar turns red (the ultimate can't be used) */
+.progress-bar.sealed {
+    color: var(--danger);
+}
+
+.progress-bar.sealed progress {
+    accent-color: #e0504a;
+}
+
 .overkill-text {
     color: var(--danger);
     font-size: 0.85em;

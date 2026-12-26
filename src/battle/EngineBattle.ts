@@ -3,6 +3,7 @@
 //
 // The engine is driven like the game client drives it (ClientDriver.runBattleLikeClient): TimeForward requests, and
 // TimeForward / EndWave / BeginWave between waves. Every engine call runs with this battle's EngineRandom installed.
+import { effectName } from "../utils/effectText"
 import { TargetType, type BattleEvent, type BattleSnapshot, type TeamSnapshot } from "../types/KiokuTypes"
 import { BattleRng, type RngDecision, type RngMode } from "../models/BattleRng"
 import { enemyName, multiRaidInfo, questCampaign, skillName, soloRaidInfo, SOLO_RAID_COMMON_CHARGE_PASSIVE, type QuestEnemyAppearance } from "../models/PvE"
@@ -317,22 +318,29 @@ export class EngineBattle {
 
     // ---- snapshots
 
-    private stateLines(unit: any): { buffs: string[], debuffs: string[], ailments: string[], shields: number, spd: [number, string, string?][] } {
+    private stateLines(unit: any): { buffs: string[], debuffs: string[], ailments: string[], shields: number, spd: [number, string, string?][], sealed?: number } {
         const buffs: string[] = [], debuffs: string[] = [], ailments: string[] = [], spd: [number, string, string?][] = []
         let shields = 0
+        let sealed: number | undefined
         for (const s of unit._Condition._StateList) {
             if (s._EffectOrigin === 2 && s.IsPermanent) continue // permanent passive-skill states: always on, not listed (as before)
             const user = this.director.battleUnitBundle.dic.get(s._UserUnitId)
             const applier = user ? this.info(user).name : ""
-            const desc = detailDescription(s._MstId)
+            // a state whose row has no description shows its effect type: by its name (e.g. Magic Seal)
+            const raw = detailDescription(s._MstId)
+            const desc = raw === s._EffectType ? effectName(raw) : raw
             const turns = s.IsPermanent ? "" : ` (${s._RemainingTurn} turn${s._RemainingTurn === 1 ? "" : "s"})`
             if (s._EffectType === "SHIELD") shields++
             if (/SPD/.test(s._EffectType ?? "")) spd.push([0, desc, applier])
+            // Magic Seal (LOCK_SPECIAL_ATTACK): no ultimate while it lasts ([CONFIRMED 3.19.1] UnitCondition.Refresh 0x15c9b00)
+            if (s instanceof E.LockSpecialAttackUnitState) sealed = s.IsPermanent ? Infinity : s._RemainingTurn
             if (s instanceof E.AbnormalUnitStateBase) ailments.push(`${s._EffectType}${turns} - ${applier}${desc ? ` - ${desc}` : ""}`)
-            else if (s.Direction === 0) buffs.push(`${applier} - ${desc}`)
-            else if (s.Direction === 1) debuffs.push(`${applier} - ${desc}`)
+            else if (s.Direction === 0) buffs.push(`${applier} - ${desc}${turns}`)
+            else if (s.Direction === 1) debuffs.push(`${applier} - ${desc}${turns}`)
+            // neutral states (DirectionType 2: Magic Seal, turn order locks, ...): a debuff when the other team gave it
+            else if (s.Direction === 2) (user && user._Team !== unit._Team ? debuffs : buffs).push(`${applier} - ${desc}${turns}`)
         }
-        return { buffs, debuffs, ailments, shields, spd }
+        return { buffs, debuffs, ailments, shields, spd, sealed }
     }
 
     private unitSnapshot(unit: any): TeamSnapshot {
@@ -348,6 +356,7 @@ export class EngineBattle {
             buffs: lines.buffs,
             debuffs: lines.debuffs,
             ailments: lines.ailments,
+            sealed: lines.sealed,
             magicStacks: c._ChargePoint,
             maxMagicStacks: c._MaxChargePoint,
             baseSpd: info.isEnemyUnit ? speed : (this.allyOrEnemyKioku(unit)?.data?.minSpd ?? speed),

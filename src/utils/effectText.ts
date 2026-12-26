@@ -5,6 +5,7 @@ import { elementMap, roleMap } from "../types/enums"
 import { STATE_ADD_FILTER } from "../models/StateAddFilter"
 
 const NAMES: Record<string, string> = {
+    LOCK_SPECIAL_ATTACK: "Magic Seal (no ultimates)",
     // Damage
     UP_GIV_DMG_RATIO: "DMG dealt up",
     UP_GIV_DMG_ACCUM_RATIO: "DMG dealt up",

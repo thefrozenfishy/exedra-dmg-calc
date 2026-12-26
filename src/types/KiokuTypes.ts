@@ -252,6 +252,7 @@ export interface TeamSnapshot {
     buffs: string[]
     debuffs: string[]
     ailments?: string[]      // burn / curse / poison / stun / vortex / weakness / wound (not in debuffs)
+    sealed?: number          // Magic Seal (LOCK_SPECIAL_ATTACK): turns left (Infinity = permanent); no ultimate meanwhile
     magicStacks: number
     maxMagicStacks: number
     secondsLeft: number
