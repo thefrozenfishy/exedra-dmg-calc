@@ -94,6 +94,9 @@ export class EngineBattle {
     private breakBefore = new Map<any, number>()
     /** HP before the running request: a hit's `amount` is the HP actually lost (overkill not counted), as before. */
     private hpBefore = new Map<any, number>()
+    /** HP left after the hits already turned into events in the running request (several hits on one target in one
+     *  request: each takes what the earlier ones left). */
+    private hpLeft = new Map<any, number>()
     private manual: boolean
     private readonly beforeDecision?: (unit: any, battle: EngineBattle) => void
     /** Manual control: "Continue" closes the between-actions ultimate prompt until the next turn act. */
@@ -450,12 +453,17 @@ export class EngineBattle {
             const base = { target: t.name, targetIsTeam1: t.isTeam1, targetPos: this.posOf(target) }
             const damages = [...(n.Damages ?? [])]
             const dealt = damages.filter((x: any) => !x._IsBarrierDamage).reduce((s: number, x: any) => s + x._DamageValue, 0)
-            const hp = Math.min(dealt, this.hpBefore.get(target) ?? dealt)
+            const left = this.hpLeft.get(target) ?? this.hpBefore.get(target) ?? dealt
+            const hp = Math.min(dealt, left)
+            if (damages.length) this.hpLeft.set(target, left - hp)
+            // a hit past 0 HP: the whole damage and the part past 0 (the timeline shows how short the unit was)
+            const over = damages.length && dealt > left ? dealt - left : 0
             const barrier = [...(n.BarrierDamages ?? [])].reduce((s: number, x: any) => s + x._DamageValue, 0)
             if (damages.length || barrier) {
                 const slip = !isSkill && (n._ReceivedSlipDamageEffectTypeList?.length ?? 0) > 0
                 out.push({
                     ...base, kind: slip ? "dot" : "hit", amount: hp, barrierAbsorbed: barrier || undefined,
+                    ...(over > 0 ? { dealt, overkill: over } : {}),
                     isCritical: damages.some((x: any) => x._IsCritical) || undefined,
                     source: actor ? this.info(actor).name : undefined, sourceIsTeam1: actor ? actor._Team === 0 : undefined, sourcePos: actor ? this.posOf(actor) : undefined,
                     // notices carry no break amount (BreakDamage is the "broke" marker): the gauge's drop over this request
@@ -465,6 +473,8 @@ export class EngineBattle {
                 })
             }
             if (n._IsReceivedRecovery && n._RecoveryValue > 0) {
+                const left = this.hpLeft.get(target)
+                if (left !== undefined) this.hpLeft.set(target, left + n._RecoveryValue)
                 out.push({ ...base, kind: "heal", amount: n._RecoveryValue, source: actor ? this.info(actor).name : undefined, sourceIsTeam1: actor ? actor._Team === 0 : undefined, sourcePos: actor ? this.posOf(actor) : undefined })
             }
             if (n._IsSummoned) out.push({ ...base, kind: "summon", amount: 0, source: actor ? this.info(actor).name : undefined })
@@ -500,6 +510,7 @@ export class EngineBattle {
         const out: BattleSnapshot[] = []
         this.breakBefore = new Map([...d.battleUnitBundle.dic.values()].map((u: any) => [u, u._BreakPoint._PointValue]))
         this.hpBefore = new Map([...d.battleUnitBundle.dic.values()].map((u: any) => [u, u._HP]))
+        this.hpLeft = new Map()
         this.random.run(() => { fn(); d.FlushCommands() })
         const commands = this.consumeCommands()
         const act = d.turnActSystem.actReferee.currentAct

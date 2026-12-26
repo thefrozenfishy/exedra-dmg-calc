@@ -75,7 +75,9 @@
                     </template>
                     <template v-else>
                         {{ ev.source ?? '?' }} {{ ev.kind === 'dot' ? 'DOT on' : '→' }} {{ ev.target }}
-                        <b class="dmg-text">{{ fmt(ev.amount) }}</b>
+                        <b class="dmg-text">{{ fmt(ev.dealt ?? ev.amount) }}</b>
+                        <span v-if="ev.overkill" class="overkill-text" :title="`${fmt(ev.amount)} HP was left: ${fmt(ev.overkill)} more than needed to KO`"> (overkill
+                            {{ fmt(ev.overkill) }})</span>
                         <span v-if="ev.isCritical" class="crit-tag">crit</span>
                         <span v-if="ev.barrierAbsorbed" class="barrier-text"> ({{ fmt(ev.barrierAbsorbed) }} into
                             barrier)</span>
@@ -158,6 +160,9 @@
                                 <span v-if="damageTo(state, sideIdx === 0, charIdx, char.name)" class="dmg-text">−{{
                                     fmt(damageTo(state,
                                     sideIdx === 0, charIdx, char.name)) }}</span>
+                                <span v-if="overkillTo(state, sideIdx === 0, charIdx, char.name)" class="overkill-text"
+                                    :title="'Damage past 0 HP: how much more HP (or less damage) it would have taken to survive'">overkill {{
+                                    fmt(overkillTo(state, sideIdx === 0, charIdx, char.name)) }}</span>
                                 <span v-if="healTo(state, sideIdx === 0, charIdx, char.name)" class="heal-text">+{{
                                     fmt(healTo(state,
                                     sideIdx === 0, charIdx, char.name)) }}</span>
@@ -301,8 +306,12 @@ function isActor(state: BattleSnapshot, isAllies: boolean, charIdx: number) {
 function eventsFor(state: BattleSnapshot, isAllies: boolean, pos: number, name: string) {
     return (state.events ?? []).filter(e => e.targetIsTeam1 === isAllies && (e.targetPos !== undefined ? e.targetPos === pos : e.target === name))
 }
+// the damage the unit took: a hit that KOed it counts whole (dealt), not only the HP it had left
 function damageTo(state: BattleSnapshot, isAllies: boolean, pos: number, name: string) {
-    return eventsFor(state, isAllies, pos, name).filter(e => e.kind !== 'heal').reduce((s, e) => s + e.amount, 0)
+    return eventsFor(state, isAllies, pos, name).filter(e => e.kind !== 'heal').reduce((s, e) => s + (e.dealt ?? e.amount), 0)
+}
+function overkillTo(state: BattleSnapshot, isAllies: boolean, pos: number, name: string) {
+    return eventsFor(state, isAllies, pos, name).reduce((s, e) => s + (e.overkill ?? 0), 0)
 }
 function healTo(state: BattleSnapshot, isAllies: boolean, pos: number, name: string) {
     return eventsFor(state, isAllies, pos, name).filter(e => e.kind === 'heal').reduce((s, e) => s + e.amount, 0)
@@ -310,6 +319,18 @@ function healTo(state: BattleSnapshot, isAllies: boolean, pos: number, name: str
 </script>
 
 <style scoped>
+.overkill-text {
+    color: var(--danger);
+    font-size: 0.85em;
+    opacity: 0.85;
+}
+
+/* under the damage number in a unit's card */
+.status-row .overkill-text {
+    flex-basis: 100%;
+    text-align: center;
+}
+
 .battle-output {
     display: flex;
     flex-direction: column;

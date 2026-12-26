@@ -283,6 +283,8 @@ export interface BattleEvent {
     source?: string          // unit name (attacker / DOT applier / healer)
     target: string
     amount: number           // HP actually lost (hit/dot) or gained (heal)
+    dealt?: number           // hit/dot that took the target to 0 HP: the whole damage (amount + overkill)
+    overkill?: number        // ...and how much of it went past 0 HP
     barrierAbsorbed?: number
     isCritical?: boolean
     sourceIsTeam1?: boolean
