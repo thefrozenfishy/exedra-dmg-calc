@@ -1238,9 +1238,12 @@ watch([results, ran, lastRun, running], save)
 }
 
 .cfg-member-head {
+    /* kioku icons on one row, the name and option count on their own row under them, all centred like the groups below */
     align-items: center;
     display: flex;
-    gap: 0.5rem;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: center;
 }
 
 .cfg-thumb {
@@ -1681,6 +1684,7 @@ watch([results, ran, lastRun, running], save)
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
+    justify-content: center;
 }
 
 .cfg-cand {
@@ -1736,10 +1740,6 @@ watch([results, ran, lastRun, running], save)
 .cfg-cand-add.on {
     border-color: var(--accent);
     color: var(--accent);
-}
-
-.cfg-member-head {
-    flex-wrap: wrap;
 }
 
 .cfg-alt-picker {
