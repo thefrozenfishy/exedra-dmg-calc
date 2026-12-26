@@ -160,7 +160,7 @@
                     <input v-model.number="firstSeed" type="number" min="0" /></label>
                 <span class="row-hint" :title="countApprox ? 'Before configs that put a kioku, support or portrait twice are left out (counted exactly when you start)' : ''">{{
                     countApprox ? 'up to ' : '' }}{{ fmt(configCount) }} config{{ configCount === 1 ? '' : 's' }} × {{ seeds.length }} seeds =
-                    <b :class="{ warn: battleCount > WARN_BATTLES }">{{ fmt(battleCount) }} battles</b><template v-if="estimate"> · ~{{ estimate }}</template></span>
+                    <b :class="{ warn: battleCount > WARN_BATTLES }">{{ fmt(battleCount) }} battles</b><span v-if="estimate && !running" title="If every config played every seed (nothing dropped or skipped), at the last run's speed per battle"> · worst case ~{{ estimate }}</span></span>
                 <label class="field-inline" :title="PRUNE_TITLE"><span class="field-label">Drop weak configs</span>
                     <select v-model="pruneMode" class="cfg-select">
                         <option value="careful">Careful</option>
@@ -188,7 +188,7 @@
             </div>
             <p v-if="!configCount && clashes.length" class="row-hint warn">Nothing to run: {{ clashes.join('; ') }}. Each portrait and
                 support can only be on one member, so give one of them another option.</p>
-            <p v-if="configCount > WARN_CONFIGS" class="row-hint warn">Big search: {{ bigSearchText }}.</p>
+            <p v-if="configCount > WARN_CONFIGS && !running" class="row-hint warn">Big search: {{ bigSearchText }}.</p>
             <p class="row-hint">Full auto, seeded RNG, the boss HP at start, enemy buff and season / EX bonus settings as on this page. A
                 support that is a team member, or two members with the same support or portrait, are skipped.</p>
 
@@ -748,20 +748,22 @@ async function streamSearch(inputs: RunInputs, seedList: number[], pos: StreamPo
         total.value = space.total * live0
         done.value = Math.max(0, total.value - left)
         state.progress = total.value ? done.value / total.value : 1
-        // time left: the live work left at this run's pace (work done per ms since it started)
+        // time left: the live work left at the pace of the work actually gone through (each stretch of numbers scanned since
+        // the last update, at the live share it had then), not counting what scout ruled out (those jumps would make the
+        // pace look huge and the time left tiny)
+        if (scanned > lastScanned) { liveWorked += (scanned - lastScanned) * liveNow; lastScanned = scanned }
         const el = performance.now() - t0 - pausedMs
-        const rate = (done.value - doneAtStart) / Math.max(1, el)
-        if (running.value && rate > 0) eta.value = duration(left / rate)
+        const rate = liveWorked / Math.max(1, el)
+        if (running.value && rate > 0 && el > 3000) eta.value = duration(left / rate)
     }
     let blockEnd = state.cursor, blockLen = 0
     // the live share of the numbers with nothing ruled out yet (past a kioku's own lists = not real combinations)
     const live0 = Math.max(1e-12, space.liveFraction(() => false, () => false))
     const leadMean = () => kept.length ? kept.reduce((b, r) => r.mean > b.mean ? r : b).mean : 0
-    let doneAtStart = 0
+    let liveWorked = 0, lastScanned = state.cursor
     const t0 = performance.now()
     let pausedMs = 0
     publish()
-    doneAtStart = done.value
     selected.value = new Set()
     showAll.value = false
     running.value = true
