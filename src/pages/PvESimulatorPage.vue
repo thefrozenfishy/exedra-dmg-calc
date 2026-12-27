@@ -189,7 +189,8 @@
                     <button type="button" class="link-btn" @click="cancelLoadoutSearch">Cancel</button>
                 </div>
                         <CharacterEditor :index="index" :slot="slot" :setMain="team.setMain"
-                            :setSupport="team.setSupport" />
+                            :setSupport="team.setSupport" keep-overrides
+                            :extraData="slotStats(index)" />
             </div>
         </div>
 
@@ -808,6 +809,12 @@ const teamKiokus = computed<PvPKioku[]>(() => {
         return []
     }
 })
+// a member's battle stats at the start (SPD, initial AV, base ATK, ...) for the team editor, from the battle's first state
+const slotStats = (index: number) => {
+    const pos = filledSlots.value.findIndex(([, i]) => i === index)
+    const u = pos >= 0 ? battleOutput.value[0]?.allies.team[pos] : undefined
+    return u && u.name === team.slots[index]?.main?.name ? u : undefined
+}
 const dealerPos = computed(() => Math.max(0, filledSlots.value.findIndex(([, i]) => i === attackerIndex.value)))
 const memberId = (pos: number) => filledSlots.value[pos]?.[0].main?.id
 

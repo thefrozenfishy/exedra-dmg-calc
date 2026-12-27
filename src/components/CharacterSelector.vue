@@ -21,8 +21,8 @@
             <a :href="`https://exedra.wiki/wiki/${selected.name}`" target="_blank">
                 <img :src="`/exedra-dmg-calc/kioku_images/${selected.id}_thumbnail.png`" :alt="selected.name" />
             </a>
-            <span>{{ selected.name }}</span>
-            <button @click="clear">✖</button>
+            <span class="selected-name">{{ selected.name }}</span>
+            <button type="button" class="selected-x" :title="`Remove ${selected.name}`" @click="clear">×</button>
         </div>
 
         <div v-else class="character-options">
@@ -162,9 +162,41 @@ function clear() {
 }
 
 .selected-character {
-    display: flex;
     align-items: center;
-    gap: 0.2rem;
+    background: var(--accent-glow);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.2rem 0.35rem;
+    text-align: left;
+}
+
+.selected-name {
+    flex: 1;
+    font-weight: 600;
+    line-height: 1.2;
+    min-width: 0;
+}
+
+/* a small remove button (not the page's big button style) */
+.selected-x {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--muted);
+    cursor: pointer;
+    flex: none;
+    font-size: 1.1rem;
+    line-height: 1;
+    margin: 0 !important;
+    min-width: 0 !important;
+    padding: 0 0.2rem !important;
+    width: auto !important;
+}
+
+.selected-x:hover {
+    color: var(--danger);
 }
 
 .selected-character img {
