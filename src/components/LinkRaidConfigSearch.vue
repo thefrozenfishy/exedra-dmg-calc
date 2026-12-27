@@ -356,7 +356,7 @@ const crysName = (id: number) => crystalises[id]?.name ?? `#${id}`
 // EX, the six elemental ones (same effect for their element) are Elem
 const CRYS_SHORT: Record<string, string> = {
     'Vitality': 'VI', 'Rigorous Offense': 'RO', 'Rigorous Bulwark': 'RB', 'Towering Offense': 'TO', 'Towering Bulwark': 'TB',
-    'Quickstep': 'QS', 'Direct Hit': 'DH', 'Mighty Hit': 'MH', 'Crushing Blow': 'CB', 'Healing': 'HE', 'Mana Infusion': 'MI',
+    'Quickstep': 'QS', 'Direct Hit': 'DH', 'Mighty Hit': 'MH', 'Crushing Blow': 'CB', 'Healing': 'HE', 'Mana Infusion': 'MP',
     'Precise Impairment': 'PI', 'Perseverance': 'PE', 'Inferno': 'Elem', 'Torrent': 'Elem', 'Verdure': 'Elem', 'Radiance': 'Elem',
     'Chaos': 'Elem', 'Nullity': 'Elem', 'Precise Malady': 'PM', 'Onslaught': 'ON', 'Intensification': 'IT', 'Dominant Blow': 'DB',
     'Indomitable Guard': 'IG', 'Focused Guard': 'FG', 'Indomitable Endurance': 'IE', 'Focused Endurance': 'FE', 'Heroic Grace': 'HG',
