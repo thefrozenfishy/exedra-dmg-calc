@@ -112,6 +112,8 @@
                                     <input class="cfg-spd-list" :value="c.spd.values ?? spdRangeText(c)" type="text" placeholder="0-12"
                                         @change="e => setSpdList(c, (e.target as HTMLInputElement).value)" /></label>
                                 <span v-if="c.spd.values && !parseSpdList(c.spd.values)" class="row-hint warn">not readable</span>
+                                <span class="row-hint cfg-spd-help">Totals from 0 to 12, separated by commas; a dash for a range: <code>1-4,8,12</code> tests
+                                    1, 2, 3, 4, 8 and 12</span>
                                 <span class="row-hint">now {{ nowSpd(mi) }}</span>
                             </div>
                             <p v-if="c.spd.on && shortfall(mi).sets" class="row-hint warn cfg-spd-warn">
@@ -1801,6 +1803,15 @@ watch([results, ran, lastRun, running], save)
 
 .cfg-supp-picker {
     padding-top: 1.6rem;
+}
+
+.cfg-spd-help {
+    flex-basis: 100%;
+    font-size: 0.7rem;
+}
+
+.cfg-spd-help code {
+    color: var(--accent);
 }
 
 .cfg-spd-list {
