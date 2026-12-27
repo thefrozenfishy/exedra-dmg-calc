@@ -108,11 +108,10 @@
                                 <input v-model="c.spd.on" type="checkbox" /> Try SPD subs
                             </label>
                             <div v-if="c.spd.on" class="cfg-spd">
-                                <label>total <input v-model.number="c.spd.min" type="number" min="0" max="12" /></label>
-                                <label>to <input v-model.number="c.spd.max" type="number" min="0" max="12" /></label>
-                                <label title="Test every this many SPD from the lowest: 4 = whole SPD +4 subs (0, 4, 8, 12), 1 = every value">step <input
-                                        :value="c.spd.step ?? 1" type="number" min="1" max="12"
-                                        @input="e => { c.spd = { ...c.spd, step: Math.max(1, Number((e.target as HTMLInputElement).value) || 1) } }" /></label>
+                                <label title="The SPD totals to test: numbers and ranges, e.g. 1-4,8,12 (= 1 2 3 4 8 12), 0,4,8,12 for whole SPD +4 subs, 0-12 for every value">totals
+                                    <input class="cfg-spd-list" :value="c.spd.values ?? spdRangeText(c)" type="text" placeholder="0-12"
+                                        @change="e => setSpdList(c, (e.target as HTMLInputElement).value)" /></label>
+                                <span v-if="c.spd.values && !parseSpdList(c.spd.values)" class="row-hint warn">not readable</span>
                                 <span class="row-hint">now {{ nowSpd(mi) }}</span>
                             </div>
                             <p v-if="c.spd.on && shortfall(mi).sets" class="row-hint warn cfg-spd-warn">
@@ -318,7 +317,7 @@ import type { EnemyBuffSettings } from '../battle/EngineEnemyBuffs'
 import type { LinkRaidSeedResult } from '../battle/EngineLinkRaidRun'
 import {
     LinkRaidSearchPool, maxPoolSize, allowedOrders, configSlots, currentPick, currentSpdTotal, enumerateConfigs, sameCrys, searchSize, summarize,
-    crysSets, type Clash, type ScoutSkip, SCOUT, ScoutStats, scoutGroups, configSpace, inSpace, clearlyBehind, OptionModel, candidatesOf, hasSubsAll, DEFAULT_SUB_CRYS, type MainOf, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
+    crysSets, parseSpdList, type Clash, type ScoutSkip, SCOUT, ScoutStats, scoutGroups, configSpace, inSpace, clearlyBehind, OptionModel, candidatesOf, hasSubsAll, DEFAULT_SUB_CRYS, type MainOf, raceRounds, pruneBehind, predictOrder, type PruneMode, type RaceEntry, spdSlotOf, subsOf, blankSubs, spdShortfall, type ConfigResult, type SearchConfig, type MemberChoices, type MemberPick,
 } from '../models/LinkRaidConfigSearch'
 
 const props = defineProps<{
@@ -605,6 +604,12 @@ const clashes = computed(() => {
     }
     return out
 })
+// SPD totals as a list ("1-4,8,12"): min / max follow it (for options saved before the list, min-max is its text)
+const spdRangeText = (m: MemberChoices) => { const st = Math.max(1, m.spd.step ?? 1); return st > 1 ? Array.from({ length: Math.floor((m.spd.max - m.spd.min) / st) + 1 }, (_, i) => m.spd.min + i * st).join(',') : `${m.spd.min}-${m.spd.max}` }
+function setSpdList(m: MemberChoices, text: string) {
+    const vals = parseSpdList(text)
+    m.spd = { ...m.spd, values: text.trim(), ...(vals ? { min: vals[0], max: vals[vals.length - 1] } : {}) }
+}
 const toggleLock = (m: MemberChoices, id: number) => {
     const i = m.lockedCrys.indexOf(id)
     if (i >= 0) m.lockedCrys.splice(i, 1); else m.lockedCrys.push(id)
@@ -1122,8 +1127,10 @@ function addSelectedAsOptions() {
             if (!m.supports.includes(p.support)) m.supports.push(p.support)
             for (const id of p.crys) if (!m.crys.includes(id)) m.crys.push(id)
             if (p.spd !== undefined) {
-                if (!m.spd.on) m.spd = { on: true, min: p.spd, max: p.spd }
-                else m.spd = { on: true, min: Math.min(m.spd.min, p.spd), max: Math.max(m.spd.max, p.spd) }
+                // the total goes into the member's list of SPD totals
+                const now = m.spd.on ? parseSpdList(m.spd.values ?? spdRangeText(m)) ?? [] : []
+                setSpdList(m, [...new Set([...now, p.spd])].sort((a, b) => a - b).join(','))
+                m.spd = { ...m.spd, on: true }
             }
         })
         // an order lists member indices of the run: to the indices of the options now
@@ -1794,6 +1801,10 @@ watch([results, ran, lastRun, running], save)
 
 .cfg-supp-picker {
     padding-top: 1.6rem;
+}
+
+.cfg-spd-list {
+    width: 7rem !important;
 }
 
 .cfg-spd-pick {

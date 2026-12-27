@@ -30,7 +30,8 @@ export interface MemberChoices {
     /** Positions (0-based, left to right) this member may stand at when orders are generated (empty = any). */
     positions: number[]
     /** Try the SPD sub crystalis: each crystalis' SPD sub slot at 0-4, as distinct SPD totals in [min, max]. */
-    spd: { on: boolean, min: number, max: number, step?: number }
+    /** `values`: the totals to try as a list ("1-4,8,12"); without it min..max (every `step`). */
+    spd: { on: boolean, min: number, max: number, step?: number, values?: string }
     /** By crystalis: the sub slot (0-2) to use as its SPD slot, for a crystalis whose subs have stats but no SPD
      *  (the user picks which sub gives way). See spdSlotOf. */
     spdSlot: Record<number, number>
@@ -141,6 +142,12 @@ function spdTotals(main: Character, m: MemberChoices, crys: number[]): Pick<Memb
     for (const id of crys) { const at = spdSlotOf(main, m, id); if (at >= 0) slots[id] = at }
     const cap = 4 * Object.keys(slots).length
     const lo = Math.max(0, Math.min(m.spd.min, cap)), hi = Math.max(lo, Math.min(m.spd.max, cap))
+    const listed = parseSpdList(m.spd.values)
+    if (listed) {
+        // the listed totals; one the set can't reach is tried at its maximum (once)
+        const totals = [...new Set(listed.map(v => Math.min(v, cap)))]
+        return totals.map(spd => ({ spd, spdSlots: slots, spdCapped: listed.some(v => v > cap) || undefined }))
+    }
     // every `step` from the lowest (step 4: whole SPD +4 subs, e.g. 0 / 4 / 8 / 12)
     const step = Math.max(1, Math.round(m.spd.step ?? 1) || 1)
     const totals: number[] = []
@@ -148,12 +155,32 @@ function spdTotals(main: Character, m: MemberChoices, crys: number[]): Pick<Memb
     return totals.map(spd => ({ spd, spdSlots: slots, spdCapped: m.spd.max > cap || undefined }))
 }
 
+/** SPD totals written as a list: numbers and ranges, e.g. "1-4,8,12" -> 1 2 3 4 8 12 (0-12, sorted, no repeats).
+ *  undefined when empty or nothing readable (then min..max is used). */
+export function parseSpdList(text?: string): number[] | undefined {
+    if (!text?.trim()) return undefined
+    const out = new Set<number>()
+    for (const part of text.replace(/\s*-\s*/g, "-").split(/[,;\s]+/)) {
+        const r = part.match(/^(\d+)\s*-\s*(\d+)$/)
+        if (r) {
+            const a = Number(r[1]), b = Number(r[2])
+            for (let v = Math.min(a, b); v <= Math.max(a, b); v++) out.add(v)
+        } else if (/^\d+$/.test(part)) out.add(Number(part))
+    }
+    const vals = [...out].filter(v => v >= 0 && v <= 12).sort((a, b) => a - b)
+    return vals.length ? vals : undefined
+}
+
+/** The highest SPD total the member's SPD option asks for. */
+export const spdMaxWanted = (m: Pick<MemberChoices, "spd">) => { const l = parseSpdList(m.spd.values); return l ? l[l.length - 1] : m.spd.max }
+
+
 /** With SPD subs on: the member's crystalis sets that cannot reach the top of its range, and the crystalis in them with
  *  stats but no SPD slot (a pick would fix it). */
 export function spdShortfall(main: Character, m: MemberChoices): { sets: number, total: number, noSlot: number[] } {
     if (!m.spd.on) return { sets: 0, total: 0, noSlot: [] }
     const sets = crysSets(m)
-    const short = sets.filter(c => 4 * spdSlots(main, m, c) < m.spd.max)
+    const short = sets.filter(c => 4 * spdSlots(main, m, c) < spdMaxWanted(m))
     const noSlot = [...new Set(short.flat())].filter(id => spdSlotOf(main, m, id) < 0)
     return { sets: short.length, total: sets.length, noSlot }
 }
