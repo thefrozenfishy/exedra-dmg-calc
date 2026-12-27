@@ -582,6 +582,21 @@
                 </div>
             </div>
 
+            <!-- after "Use" / a seed dot in Find ideal config: the team as it was before, to go back to -->
+            <div v-if="linkRaid && actualChanges.length" class="actual-setup">
+                <div class="actual-head">
+                    <span class="filters-heading">Your own setup</span>
+                    <span class="row-hint">the team was changed by "Use" in Find ideal config; your setup before that:</span>
+                </div>
+                <ul class="actual-list">
+                    <li v-for="(line, i) in actualChanges" :key="i">{{ line }}</li>
+                </ul>
+                <div class="actual-actions">
+                    <button class="btn btn-accent btn-sm" title="Put the team back as it was before the first Use" @click="restoreActual">↩ Restore my setup</button>
+                    <button class="btn btn-sm" title="Keep the team as it is now and forget the saved setup" @click="actualTeam = null">Keep this</button>
+                </div>
+            </div>
+
             <LinkRaidConfigSearch v-if="linkRaid && canRun" :slots="configSearchSlots" :stage-id="stageId" :boss-hp="linkRaidStartHp" :boss-max-hp="linkRaidFullHp"
                 :enemy-buffs="configSearchBuffs" :characters="characterStore.characters" @apply="applyConfig" @replay="replaySeed" />
 
@@ -1588,7 +1603,50 @@ const configSearchSlots = computed(() => JSON.parse(JSON.stringify(filledSlots.v
 const configSearchBuffs = computed(() => se.battleBuffOpts())
 // "Use": the config's members in the team's filled positions (each with its own portrait / crystalis / support and
 // slot settings); the damage dealer star follows its kioku.
+// the team before the first "Use" (Find ideal config), kept until restored or forgotten: searches should start from what
+// the player really has, not from a setup a search put on the team
+const actualTeam = useSetting<{ slots: TeamSlot[], attackerIndex: number } | null>('pveConfigActualTeam', null)
+const equippedCrys = (m?: TeamSlot['main']) => Object.entries(m?.crysOptions ?? {}).filter(([, o]) => o.useIndex > 0)
+    .sort(([, a], [, b]) => a.useIndex - b.useIndex).map(([id, o]) => ({ id: Number(id), subs: (o.subCrys ?? []).join(',') }))
+/** What differs between the saved setup and the team now, as lines ("Aqua Tempest: portrait A → B"). */
+const actualChanges = computed<string[]>(() => {
+    const was = actualTeam.value?.slots
+    if (!was) return []
+    const out: string[] = []
+    const crysName = (id: number) => crystalises[id]?.name ?? `#${id}`
+    team.slots.forEach((now, i) => {
+        const old = was[i]
+        const o = old?.main, n = now.main
+        if (!o && !n) return
+        if (o?.name !== n?.name) { out.push(`Slot ${i + 1}: ${o?.name ?? 'empty'} → ${n?.name ?? 'empty'}`); return }
+        const who = n!.name
+        if ((o!.portrait ?? '') !== (n!.portrait ?? '')) out.push(`${who}: portrait ${o!.portrait || 'none'} → ${n!.portrait || 'none'}`)
+        if ((old.support?.name ?? '') !== (now.support?.name ?? '')) out.push(`${who}: support ${old.support?.name ?? 'none'} → ${now.support?.name ?? 'none'}`)
+        const oc = equippedCrys(o), nc = equippedCrys(n)
+        if (oc.map(c => c.id).join() !== nc.map(c => c.id).join()) out.push(`${who}: crystalis ${oc.map(c => crysName(c.id)).join(', ')} → ${nc.map(c => crysName(c.id)).join(', ')}`)
+        else if (oc.map(c => c.subs).join('|') !== nc.map(c => c.subs).join('|')) out.push(`${who}: sub crystalis changed (e.g. SPD subs)`)
+    })
+    if (out.length && actualTeam.value!.attackerIndex !== attackerIndex.value) out.push('Damage dealer star moved')
+    return out
+})
+function restoreActual() {
+    const was = actualTeam.value
+    if (!was) return
+    was.slots.forEach((s, i) => {
+        if (!team.slots[i]) return
+        team.setMain(i, s.main)
+        team.setSupport(i, s.support)
+        Object.assign(team.slots[i], { buffMultReduction: s.buffMultReduction, debuffMultReduction: s.debuffMultReduction,
+            portraitLocked: s.portraitLocked, supportLocked: s.supportLocked })
+    })
+    attackerIndex.value = was.attackerIndex
+    actualTeam.value = null
+    toast.success('Your own setup is back on the team', { position: toast.POSITION.TOP_RIGHT, icon: false })
+}
+
 function applyConfig(slots: TeamSlot[]) {
+    // the first "Use": remember the team as it is (the player's own setup)
+    if (!actualTeam.value) actualTeam.value = { slots: JSON.parse(JSON.stringify(team.slots)), attackerIndex: attackerIndex.value }
     const positions = filledSlots.value.map(([, i]) => i)
     if (positions.length !== slots.length) {
         toast.warning('The team has a different number of members than this config', { position: toast.POSITION.TOP_RIGHT, icon: false })
@@ -1983,6 +2041,28 @@ watch(() => saved.currentTeam.value?.id ?? '', (id, old) => {
 </script>
 
 <style scoped>
+.actual-setup {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    margin: 0 auto 0.75rem;
+    padding: 0.5rem 0.8rem;
+}
+
+.actual-head,
+.actual-actions {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.actual-list {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin: 0.35rem 0;
+    padding-left: 1.2rem;
+}
+
 /* ── Page (same look as the Single Battle Calculator and PvP Simulator) ── */
 .team-page {
     max-width: 1200px;
