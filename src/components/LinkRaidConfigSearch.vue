@@ -257,8 +257,11 @@
                                         :title="portraitDesc(t.portrait)" class="cfg-sub-img cfg-port" :class="{ changed: t.portraitChanged }" @error="hideImg" />
                                 </div>
                                 <div class="cfg-tile-crys">
-                                    <img v-for="c in t.crys" :key="c.id" :src="crysImage(c.id)" :alt="crysName(c.id)" :title="crysDesc(c.id)"
-                                        class="cfg-crys-icon" :class="{ changed: c.changed, locked: c.locked }" @error="hideImg" />
+                                    <span v-for="c in t.crys" :key="c.id" class="cfg-crys-cell" :title="crysDesc(c.id)">
+                                        <img :src="crysImage(c.id)" :alt="crysName(c.id)" class="cfg-crys-icon"
+                                            :class="{ changed: c.changed, locked: c.locked }" @error="hideImg" />
+                                        <span class="cfg-crys-short" :class="{ changed: c.changed }">{{ crysShort(c.id) }}</span>
+                                    </span>
                                 </div>
                                 <div v-if="t.spd !== undefined" class="cfg-spd-badge" :class="{ changed: t.spdChanged, capped: t.spdCapped }"
                                     :title="t.spdCapped ? `SPD from the SPD subs: capped at +${t.spd}, this crystalis set can't reach your range` : 'SPD from the SPD subs'">SPD +{{ t.spd }}<template v-if="t.spdCapped"> ⚠</template></div>
@@ -349,6 +352,23 @@ const pct = (a: number, b: number) => b ? `${a >= b ? '+' : ''}${((a / b - 1) * 
 const kiokuImage = (id: number) => `/exedra-dmg-calc/kioku_images/${id}_thumbnail.png`
 const hideImg = (ev: Event) => { (ev.target as HTMLImageElement).style.visibility = 'hidden' }
 const crysName = (id: number) => crystalises[id]?.name ?? `#${id}`
+// short names under the crystalis icons in the results (by the name without its "+" rarity marks); every kioku's own is
+// EX, the six elemental ones (same effect for their element) are Elem
+const CRYS_SHORT: Record<string, string> = {
+    'Vitality': 'VI', 'Rigorous Offense': 'RO', 'Rigorous Bulwark': 'RB', 'Towering Offense': 'TO', 'Towering Bulwark': 'TB',
+    'Quickstep': 'QS', 'Direct Hit': 'DH', 'Mighty Hit': 'MH', 'Crushing Blow': 'CB', 'Healing': 'HE', 'Mana Infusion': 'MI',
+    'Precise Impairment': 'PI', 'Perseverance': 'PE', 'Inferno': 'Elem', 'Torrent': 'Elem', 'Verdure': 'Elem', 'Radiance': 'Elem',
+    'Chaos': 'Elem', 'Nullity': 'Elem', 'Precise Malady': 'PM', 'Onslaught': 'ON', 'Intensification': 'IT', 'Dominant Blow': 'DB',
+    'Indomitable Guard': 'IG', 'Focused Guard': 'FG', 'Indomitable Endurance': 'IE', 'Focused Endurance': 'FE', 'Heroic Grace': 'HG',
+    'Swift Grace': 'SG',
+}
+function crysShort(id: number): string {
+    const c = crystalises[id]
+    if (!c) return '?'
+    if (c.styleMstId) return 'EX'
+    const base = c.name.replace(/\+/g, '').trim()
+    return CRYS_SHORT[base] ?? base.split(/\s+/).map(w => w[0]?.toUpperCase() ?? '').join('').slice(0, 3)
+}
 
 const mains = computed(() => props.slots.map(s => s.main!))
 const currentPicks = computed<MemberPick[]>(() => props.slots.map(currentPick))
@@ -1661,6 +1681,27 @@ watch([results, ran, lastRun, running], save)
 .cfg-tile-crys {
     display: flex;
     gap: 2px;
+}
+
+.cfg-crys-cell {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    min-width: 18px;
+}
+
+.cfg-crys-short {
+    color: var(--muted);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+}
+
+.cfg-crys-short.changed {
+    border: none !important;
+    box-shadow: none;
+    color: var(--accent);
 }
 
 .cfg-crys-icon {
