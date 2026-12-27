@@ -294,6 +294,8 @@ Ultimates (SpecialAttackAct) and follow-ups: only ExecuteSkill - no TurnStart/Tu
   ActExecutor.ValidateCanExecuteAct 0x17e27a0 rejects the ultimate (EP stays). Neutral direction, opponent side. AI
   target: living units without a seal (0x16d29d0), then main target / break / max ATK (0x16d2c00). [C] TS
   `canNotUseSpecialAttack`, `readyUltimates`. checkMechanics #10.
+  The flag is on from the skill that applies the seal: after ExecuteSkill, TurnBegin and TurnEnd the ActExecutor runs
+  `BattleUnit.Refresh` (0x142D370, 3.27) on every active unit (lambdas b__6_0 / b__3_1 / b__4_1, folded at 0x15497C0). [C]
 
 - Duplicate states (`UnitCondition.AddUnitState` 0x15c8a30 -> `GetDuplicateUnitState` 0x15c8f90): searched only when
   EffectOrigin == ActiveSkill (any skill: basic / battle / special / follow-up) or IsConditionActivation, and never for

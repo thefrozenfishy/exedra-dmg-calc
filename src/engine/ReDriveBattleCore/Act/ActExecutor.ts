@@ -130,7 +130,7 @@ export class ActExecutor {
         bundle = AffectedUnitNoticeBundle.op_Addition(bundle,
             PassiveSkill.Triggering$6(gameDirector, ProcessTiming.TurnStart, unit, null!, null!, timingBundle));
         const noticeList = bundle.GetNoticeList();
-        gameDirector.ActiveUnitList.forEach(u => u.UpdateParameter()); // <TurnBegin>b__3_1
+        gameDirector.ActiveUnitList.forEach(u => u.Refresh()); // <TurnBegin>b__3_1 0x15497C0 (folded): calls BattleUnit.Refresh 0x142D370 at 0x15497D5
         return CommandExecuteCommonAct.CreateByTurnBegin(act.actUnitId, noticeList, continuousRecoveryInfo, bundle.GainSoloRaidBuffPointNoticeList);
     }
     /** @rva 0x199C440  private static CommandExecuteCommonAct TurnEnd(TurnEndAct act, GameDirectorBase gameDirector) { } */
@@ -154,7 +154,7 @@ export class ActExecutor {
         notice.FinishLockTurnOrder = hadLockTurnOrder ? !unit.Condition.TryGetUnitState(LockTurnOrderUnitState, ref<LockTurnOrderUnitState>(null!)) : false;
         if (notice.CanNotAction || notice.FinishCanNotAction || notice.FinishLockTurnOrder || notice.NonDamageVisualEffectList.length > 0) bundle.Add(notice);
         const noticeList = bundle.GetNoticeList();
-        gameDirector.ActiveUnitList.forEach(u => u.UpdateParameter()); // <TurnEnd>b__4_1
+        gameDirector.ActiveUnitList.forEach(u => u.Refresh()); // <TurnEnd>b__4_1 0x15497C0 (folded): calls BattleUnit.Refresh 0x142D370 at 0x15497D5
         return CommandExecuteCommonAct.CreateByTurnEnd(act.actUnitId, noticeList);
     }
     /** @rva 0x199BDB0  public static void ResetTurnGaugeBeforeTurnUnitActExecute(TurnUnitAct act, GameDirectorBase gameDirector) { } */
@@ -208,7 +208,7 @@ export class ActExecutor {
                 gameDirector.battleUnitDic.get(n.AffectedUnitId)!.Condition.TryModifyCountPointBy(1);
             }
         }
-        gameDirector.ActiveUnitList.forEach(u => u.UpdateParameter()); // <ExecuteSkill>b__6_0
+        gameDirector.ActiveUnitList.forEach(u => u.Refresh()); // <ExecuteSkill>b__6_0 0x15497C0 (folded): calls BattleUnit.Refresh 0x142D370 at 0x15497D5
         const command = new CommandSkill().ctor$int_int_int_int_int_ListAffectedUnitNotice_DictionaryintBattleUnit_ListGainSoloRaidBuffPointNotice(
             unitId, targetUnitId, spReferee.GetSp(unit.Team), spBeforePassive, skillMstId,
             bundle.GetNoticeList(), gameDirector.battleUnitDic, bundle.GainSoloRaidBuffPointNoticeList);

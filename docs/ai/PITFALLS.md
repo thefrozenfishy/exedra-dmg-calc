@@ -465,3 +465,7 @@
   vite.config.ts tsconfig*.json` (5 MB) before and after the change into a connected folder, stage both, `npm install
   --ignore-scripts --legacy-peer-deps` (npm ci fails on the peer conflict), then bundle, engine tsc, vue-tsc and the sims all
   run there in a few minutes. In the VM both tsc runs go out of memory. Strip the directory from the error lines before diffing.
+- ActExecutor's "all units" lambdas after a skill / turn begin / turn end call `BattleUnit.Refresh`, not the private
+  `UpdateParameter` (fixed 2026-12-27). With UpdateParameter the CanNotAction / CanNotUseSkill / CanNotUseSpecialAttack flags
+  only changed at the holder's own turn end, so a sealed unit could still ult. A state being on the unit proves nothing: check the
+  flag. Folded lambdas (0x15497C0) have no decompile of their own: disassemble them. `scripts/sim/checkSealTiming.ts`.
