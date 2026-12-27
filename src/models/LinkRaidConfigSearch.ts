@@ -30,7 +30,7 @@ export interface MemberChoices {
     /** Positions (0-based, left to right) this member may stand at when orders are generated (empty = any). */
     positions: number[]
     /** Try the SPD sub crystalis: each crystalis' SPD sub slot at 0-4, as distinct SPD totals in [min, max]. */
-    spd: { on: boolean, min: number, max: number }
+    spd: { on: boolean, min: number, max: number, step?: number }
     /** By crystalis: the sub slot (0-2) to use as its SPD slot, for a crystalis whose subs have stats but no SPD
      *  (the user picks which sub gives way). See spdSlotOf. */
     spdSlot: Record<number, number>
@@ -141,7 +141,11 @@ function spdTotals(main: Character, m: MemberChoices, crys: number[]): Pick<Memb
     for (const id of crys) { const at = spdSlotOf(main, m, id); if (at >= 0) slots[id] = at }
     const cap = 4 * Object.keys(slots).length
     const lo = Math.max(0, Math.min(m.spd.min, cap)), hi = Math.max(lo, Math.min(m.spd.max, cap))
-    return [...Array(hi - lo + 1).keys()].map(i => ({ spd: lo + i, spdSlots: slots, spdCapped: m.spd.max > cap || undefined }))
+    // every `step` from the lowest (step 4: whole SPD +4 subs, e.g. 0 / 4 / 8 / 12)
+    const step = Math.max(1, Math.round(m.spd.step ?? 1) || 1)
+    const totals: number[] = []
+    for (let v = lo; v <= hi; v += step) totals.push(v)
+    return totals.map(spd => ({ spd, spdSlots: slots, spdCapped: m.spd.max > cap || undefined }))
 }
 
 /** With SPD subs on: the member's crystalis sets that cannot reach the top of its range, and the crystalis in them with
@@ -340,7 +344,9 @@ export function inSpace(space: ConfigSpace, c: SearchConfig): boolean {
 }
 
 /** `main` with the SPD subs of its equipped set summing to `total` (4s first, the rest in the next slot). `slots`: each
- *  crystalis' SPD slot (sub index); without it, the slot holding an SPD sub. A crystalis with no slot keeps its subs. */
+ *  crystalis' SPD slot (sub index); without it, the slot holding an SPD sub. A crystalis with no slot keeps its subs. A slot
+ *  that gets no SPD keeps the sub it had when that was not SPD (an "SPD in" slot: the healing sub stays healing), else
+ *  is left empty. */
 export function withSpdTotal(main: Character, total: number, slots?: Record<number, number>): Character {
     const equipped = Object.entries(main.crysOptions ?? {}).filter(([, o]) => o.useIndex > 0).sort(([, a], [, b]) => a.useIndex - b.useIndex)
     let left = total
@@ -352,7 +358,7 @@ export function withSpdTotal(main: Character, total: number, slots?: Record<numb
         if (at < 0) continue
         const v = Math.min(4, left)
         left -= v
-        subs[at] = SPD_SUB_IDS[v]
+        if (v > 0 || isSpd(subs[at])) subs[at] = SPD_SUB_IDS[v]
         crysOptions[Number(id)] = { ...o, subCrys: subs }
     }
     return { ...main, crysOptions }

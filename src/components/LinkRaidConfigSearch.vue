@@ -110,6 +110,9 @@
                             <div v-if="c.spd.on" class="cfg-spd">
                                 <label>total <input v-model.number="c.spd.min" type="number" min="0" max="12" /></label>
                                 <label>to <input v-model.number="c.spd.max" type="number" min="0" max="12" /></label>
+                                <label title="Test every this many SPD from the lowest: 4 = whole SPD +4 subs (0, 4, 8, 12), 1 = every value">step <input
+                                        :value="c.spd.step ?? 1" type="number" min="1" max="12"
+                                        @input="e => { c.spd = { ...c.spd, step: Math.max(1, Number((e.target as HTMLInputElement).value) || 1) } }" /></label>
                                 <span class="row-hint">now {{ nowSpd(mi) }}</span>
                             </div>
                             <p v-if="c.spd.on && shortfall(mi).sets" class="row-hint warn cfg-spd-warn">
