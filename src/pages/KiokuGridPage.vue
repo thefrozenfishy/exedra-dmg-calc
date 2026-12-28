@@ -109,15 +109,15 @@
             </div>
             <div class="options-row" v-if="displayArchetypes && archetypeRules.length">
                 <button v-for="rule in archetypeRules" :key="rule.id" class="chip"
-                    :class="activeArchetypes.includes(rule.id) ? 'chip--visible' : 'chip--hidden'"
+                    :class="hiddenArchetypes.includes(rule.id) ? 'chip--hidden' : 'chip--visible'"
                     @click="toggleArchetype(rule.id)"
-                    :title="activeArchetypes.includes(rule.id) ? `Hide ${rule.label}` : `Show ${rule.label}`">
+                    :title="hiddenArchetypes.includes(rule.id) ? `Show ${rule.label}` : `Hide ${rule.label}`">
                     <img :src="`/exedra-dmg-calc/archetypes/${rule.id}.png`" :alt="rule.label" />
                 </button>
                 <button class="chip archetype-none-chip"
-                    :class="activeArchetypes.includes(NONE_ARCHETYPE_ID) ? 'chip--visible' : 'chip--hidden'"
+                    :class="hiddenArchetypes.includes(NONE_ARCHETYPE_ID) ? 'chip--hidden' : 'chip--visible'"
                     @click="toggleArchetype(NONE_ARCHETYPE_ID)"
-                    :title="activeArchetypes.includes(NONE_ARCHETYPE_ID) ? 'Hide characters with no archetype' : 'Show characters with no archetype'">
+                    :title="hiddenArchetypes.includes(NONE_ARCHETYPE_ID) ? 'Show characters with no archetype' : 'Hide characters with no archetype'">
                     <img :src="`/exedra-dmg-calc/archetypes/none.png`" alt="None" />
                 </button>
                 <button class="chip chip-all" :class="allArchetypesVisible ? 'chip--visible' : 'chip--hidden'"
@@ -574,10 +574,9 @@ const shouldShowRangeBadge = (ch: { role: string }): boolean => {
 const hiddenElements = useSetting<KiokuElement[]>("hiddenGridElements", [])
 const hiddenVirtualRoles = useSetting<VirtualRole[]>("hiddenGridRoles", [])
 const NONE_ARCHETYPE_ID = "__no_archetype__"
-const activeArchetypes = useSetting<string[]>(
-    "activeGridArchetypes",
-    [...archetypeRules.map(r => r.id), NONE_ARCHETYPE_ID]
-)
+// The hidden ones are saved, not the shown ones, so an archetype added later starts visible for everyone (the old
+// "activeGridArchetypes" setting left it off for anyone who had ever clicked a chip).
+const hiddenArchetypes = useSetting<string[]>("hiddenGridArchetypes", [])
 
 const toggleElement = (el: KiokuElement) => {
     hiddenElements.value = hiddenElements.value.includes(el)
@@ -592,9 +591,9 @@ const toggleVirtualRole = (vRole: VirtualRole) => {
 }
 
 const toggleArchetype = (id: string) => {
-    activeArchetypes.value = activeArchetypes.value.includes(id)
-        ? activeArchetypes.value.filter(a => a !== id)
-        : [...activeArchetypes.value, id]
+    hiddenArchetypes.value = hiddenArchetypes.value.includes(id)
+        ? hiddenArchetypes.value.filter(a => a !== id)
+        : [...hiddenArchetypes.value, id]
 }
 
 const toggleAllVirtualRoles = () => {
@@ -606,15 +605,12 @@ const toggleAllVirtualRoles = () => {
 const allVirtualRolesVisible = computed(() => hiddenVirtualRoles.value.length === 0)
 
 const toggleAllArchetypes = () => {
-    const allArchetypeIds = [...archetypeRules.map(r => r.id), NONE_ARCHETYPE_ID]
-    activeArchetypes.value = activeArchetypes.value.length === allArchetypeIds.length
-        ? []
-        : allArchetypeIds
+    hiddenArchetypes.value = hiddenArchetypes.value.length === 0
+        ? [...archetypeRules.map(r => r.id), NONE_ARCHETYPE_ID]
+        : []
 }
 
-const allArchetypesVisible = computed(() =>
-    activeArchetypes.value.length === archetypeRules.length + 1
-)
+const allArchetypesVisible = computed(() => hiddenArchetypes.value.length === 0)
 
 const skillDetailsBySkillMstId = (() => {
     const map = new Map<number, (typeof skillDetails[keyof typeof skillDetails])[]>()
@@ -692,9 +688,10 @@ const allChars = computed(() =>
         .filter(c => !hiddenVirtualRoles.value.includes(virtualRoleForChar(c)))
         .filter(c => shouldShow(c.rarity))
         .filter(c => {
-            if (activeArchetypes.value.length === 0) return false
-            if (c._archetypes.length === 0) return activeArchetypes.value.includes(NONE_ARCHETYPE_ID)
-            return c._archetypes.some(a => activeArchetypes.value.includes(a.id))
+            // the archetype chips are only on screen with Display Archetypes on: never filter by chips nobody can see
+            if (!displayArchetypes.value) return true
+            if (c._archetypes.length === 0) return !hiddenArchetypes.value.includes(NONE_ARCHETYPE_ID)
+            return c._archetypes.some(a => !hiddenArchetypes.value.includes(a.id))
         })
 )
 
