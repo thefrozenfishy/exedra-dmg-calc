@@ -64,36 +64,6 @@
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": true,
         "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 1034,
-        "prevMissionTitleMstId": 0,
-        "priority": 1,
-        "title": "Link Raid Season Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 1035,
-        "prevMissionTitleMstId": 0,
-        "priority": 1,
-        "title": "Link Raid Season Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 1036,
-        "prevMissionTitleMstId": 0,
-        "priority": 1,
-        "title": "Link Raid Season Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
         "missionTitleMstId": 1037,
         "prevMissionTitleMstId": 0,
         "priority": 1,
@@ -128,46 +98,6 @@
         "prevMissionTitleMstId": 2025,
         "priority": 100,
         "title": "Sorana Magica Bingo Missions"
-    },
-    {
-        "completeAppealDescription": "Get Magica Stone x500!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2044,
-        "prevMissionTitleMstId": 0,
-        "priority": 200,
-        "title": "Sorana Magica Chapter 2 Release Celebration Bingo Missions Part 1"
-    },
-    {
-        "completeAppealDescription": "Get Magica Stone x500!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2045,
-        "prevMissionTitleMstId": 2044,
-        "priority": 200,
-        "title": "Sorana Magica Chapter 2 Release Celebration Bingo Missions Part 1"
-    },
-    {
-        "completeAppealDescription": "Get Magica Stone x500!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2046,
-        "prevMissionTitleMstId": 0,
-        "priority": 200,
-        "title": "Sorana Magica Chapter 2 Release Celebration Bingo Missions Part 2"
-    },
-    {
-        "completeAppealDescription": "Get Magica Stone x500!",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": true,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 2047,
-        "prevMissionTitleMstId": 2046,
-        "priority": 200,
-        "title": "Sorana Magica Chapter 2 Release Celebration Bingo Missions Part 2"
     },
     {
         "completeAppealDescription": "Get Prism Orb x3!",
@@ -338,26 +268,6 @@
         "prevMissionTitleMstId": 0,
         "priority": 10,
         "title": "Main Quest Clear Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5176,
-        "prevMissionTitleMstId": 0,
-        "priority": 107,
-        "title": "Stellar Photo Op Hunt Event Missions"
-    },
-    {
-        "completeAppealDescription": "",
-        "featuredRewardResourceName": "",
-        "isRewardGuideTarget": false,
-        "missionCampaignGroupMstId": 0,
-        "missionTitleMstId": 5177,
-        "prevMissionTitleMstId": 0,
-        "priority": 108,
-        "title": "Stellar Photo Op Hunt Event Memorial Medal Missions"
     },
     {
         "completeAppealDescription": "",

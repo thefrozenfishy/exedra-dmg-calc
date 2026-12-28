@@ -1220,114 +1220,10 @@
                 "fixParams": {
                     "atk": 300,
                     "def": 300,
-                    "hp": 100,
-                    "speed": 1000
-                },
-                "normalAttack": {
-                    "addConst": 9,
-                    "baseConst": 1.1,
-                    "coefficientPerLevel": [
-                        {
-                            "coefficient": 9,
-                            "skillLevel": 1
-                        },
-                        {
-                            "coefficient": 11,
-                            "skillLevel": 2
-                        },
-                        {
-                            "coefficient": 15,
-                            "skillLevel": 3
-                        },
-                        {
-                            "coefficient": 21,
-                            "skillLevel": 4
-                        },
-                        {
-                            "coefficient": 27,
-                            "skillLevel": 5
-                        },
-                        {
-                            "coefficient": 39,
-                            "skillLevel": 6
-                        },
-                        {
-                            "coefficient": 52,
-                            "skillLevel": 7
-                        },
-                        {
-                            "coefficient": 73,
-                            "skillLevel": 8
-                        },
-                        {
-                            "coefficient": 92,
-                            "skillLevel": 9
-                        },
-                        {
-                            "coefficient": 120,
-                            "skillLevel": 10
-                        }
-                    ],
-                    "exponent": 1.1
+                    "hp": 100
                 },
                 "normalAttackCoefficient": 30,
-                "passiveSkill": {
-                    "addConst": 18,
-                    "baseConst": 1.4,
-                    "coefficientPerLevel": [
-                        {
-                            "coefficient": 9,
-                            "skillLevel": 1
-                        },
-                        {
-                            "coefficient": 11,
-                            "skillLevel": 2
-                        },
-                        {
-                            "coefficient": 13,
-                            "skillLevel": 3
-                        },
-                        {
-                            "coefficient": 17,
-                            "skillLevel": 4
-                        },
-                        {
-                            "coefficient": 21,
-                            "skillLevel": 5
-                        },
-                        {
-                            "coefficient": 29,
-                            "skillLevel": 6
-                        },
-                        {
-                            "coefficient": 36,
-                            "skillLevel": 7
-                        },
-                        {
-                            "coefficient": 48,
-                            "skillLevel": 8
-                        },
-                        {
-                            "coefficient": 61,
-                            "skillLevel": 9
-                        },
-                        {
-                            "coefficient": 82,
-                            "skillLevel": 10
-                        }
-                    ],
-                    "exponent": 1.4
-                },
                 "passiveSkillCoefficient": 100,
-                "rateParams": {
-                    "breakDamageRate": 500,
-                    "criticalDamageRate": 500,
-                    "criticalRate": 500,
-                    "effectHitRate": 500,
-                    "effectParryRate": 500,
-                    "healRate": 500,
-                    "recoveryEpRate": 500
-                },
                 "roleCoefficientInfoList": [
                     {
                         "atk": 1100,
@@ -1366,107 +1262,12 @@
                         "role": 6
                     }
                 ],
-                "skill": {
-                    "addConst": 25,
-                    "baseConst": 1.4,
-                    "coefficientPerLevel": [
-                        {
-                            "coefficient": 9,
-                            "skillLevel": 1
-                        },
-                        {
-                            "coefficient": 11,
-                            "skillLevel": 2
-                        },
-                        {
-                            "coefficient": 13,
-                            "skillLevel": 3
-                        },
-                        {
-                            "coefficient": 17,
-                            "skillLevel": 4
-                        },
-                        {
-                            "coefficient": 21,
-                            "skillLevel": 5
-                        },
-                        {
-                            "coefficient": 29,
-                            "skillLevel": 6
-                        },
-                        {
-                            "coefficient": 36,
-                            "skillLevel": 7
-                        },
-                        {
-                            "coefficient": 48,
-                            "skillLevel": 8
-                        },
-                        {
-                            "coefficient": 61,
-                            "skillLevel": 9
-                        },
-                        {
-                            "coefficient": 82,
-                            "skillLevel": 10
-                        }
-                    ],
-                    "exponent": 1.5
-                },
                 "skillCoefficient": 120,
                 "skillPowerBaseValue": 1000,
-                "specialAttack": {
-                    "addConst": 121,
-                    "baseConst": 3.0,
-                    "coefficientPerLevel": [
-                        {
-                            "coefficient": 2,
-                            "skillLevel": 1
-                        },
-                        {
-                            "coefficient": 5,
-                            "skillLevel": 2
-                        },
-                        {
-                            "coefficient": 7,
-                            "skillLevel": 3
-                        },
-                        {
-                            "coefficient": 11,
-                            "skillLevel": 4
-                        },
-                        {
-                            "coefficient": 18,
-                            "skillLevel": 5
-                        },
-                        {
-                            "coefficient": 26,
-                            "skillLevel": 6
-                        },
-                        {
-                            "coefficient": 26,
-                            "skillLevel": 7
-                        },
-                        {
-                            "coefficient": 26,
-                            "skillLevel": 8
-                        },
-                        {
-                            "coefficient": 26,
-                            "skillLevel": 9
-                        },
-                        {
-                            "coefficient": 26,
-                            "skillLevel": 10
-                        }
-                    ],
-                    "exponent": 2.0
-                },
                 "specialAttackCoefficient": 150
             },
             "presetReleaseTime": "2026-05-20T12:00:00+09:00",
             "recommendPartyDataV2ReleaseTime": "2026-08-28T22:00:00+09:00",
-            "subStyleDataParamRate": 100,
             "subStyleDataParamRateInfo": [
                 {
                     "achievedLevel": 1,
@@ -1566,45 +1367,7 @@
             "maxPlayCountPerDay": 10,
             "outOfRangeRanking": 30000,
             "rewardItemMstId": 201009,
-            "shopSeriesMstId": 1002,
-            "winStreakBonusRateList": [
-                {
-                    "correctedBonusRate": 8,
-                    "winStreakCount": 2
-                },
-                {
-                    "correctedBonusRate": 12,
-                    "winStreakCount": 3
-                },
-                {
-                    "correctedBonusRate": 16,
-                    "winStreakCount": 4
-                },
-                {
-                    "correctedBonusRate": 20,
-                    "winStreakCount": 5
-                },
-                {
-                    "correctedBonusRate": 24,
-                    "winStreakCount": 6
-                },
-                {
-                    "correctedBonusRate": 28,
-                    "winStreakCount": 7
-                },
-                {
-                    "correctedBonusRate": 32,
-                    "winStreakCount": 8
-                },
-                {
-                    "correctedBonusRate": 36,
-                    "winStreakCount": 9
-                },
-                {
-                    "correctedBonusRate": 40,
-                    "winStreakCount": 10
-                }
-            ]
+            "shopSeriesMstId": 1002
         },
         "questConfig": {
             "backGroundPlayAddLapTimeSeconds": 0,
@@ -3295,28 +3058,6 @@
                     "level": 299
                 }
             ],
-            "limitBreakBonus": [
-                {
-                    "bonus": 50,
-                    "limitBreakCount": 1
-                },
-                {
-                    "bonus": 80,
-                    "limitBreakCount": 2
-                },
-                {
-                    "bonus": 100,
-                    "limitBreakCount": 3
-                },
-                {
-                    "bonus": 120,
-                    "limitBreakCount": 4
-                },
-                {
-                    "bonus": 150,
-                    "limitBreakCount": 5
-                }
-            ],
             "limitBreakCharacterMaxLevel": [
                 {
                     "limitBreakCount": 0,
@@ -3409,62 +3150,7 @@
                     "rarity": 5
                 }
             ],
-            "limitBreakCostInfo": [
-                {
-                    "itemMstId": 100006,
-                    "num": 10,
-                    "rarity": 1
-                },
-                {
-                    "itemMstId": 100006,
-                    "num": 20,
-                    "rarity": 2
-                },
-                {
-                    "itemMstId": 100006,
-                    "num": 30,
-                    "rarity": 3
-                },
-                {
-                    "itemMstId": 100006,
-                    "num": 40,
-                    "rarity": 4
-                },
-                {
-                    "itemMstId": 100006,
-                    "num": 50,
-                    "rarity": 5
-                }
-            ],
             "limitBreakItemReleaseTime": "2026-09-27T21:00:00+09:00",
-            "limitBreakPassiveSkill1TargetCount": 1,
-            "limitBreakSpecialAttackEffectTargetCount": 3,
-            "limitBreakSpecialAttackMaxLevel": [
-                {
-                    "limitBreakCount": 0,
-                    "maxLevel": 2
-                },
-                {
-                    "limitBreakCount": 1,
-                    "maxLevel": 3
-                },
-                {
-                    "limitBreakCount": 2,
-                    "maxLevel": 4
-                },
-                {
-                    "limitBreakCount": 3,
-                    "maxLevel": 6
-                },
-                {
-                    "limitBreakCount": 4,
-                    "maxLevel": 8
-                },
-                {
-                    "limitBreakCount": 5,
-                    "maxLevel": 10
-                }
-            ],
             "maxSkillLevel": 10,
             "paramUpMaxPriorityInfo": [
                 {
@@ -3546,8 +3232,7 @@
                     "slot": 3,
                     "styleLevel": 1
                 }
-            ],
-            "unlockSubStyleFieldStageMstId": 608001
+            ]
         },
         "styleRentalConfig": {
             "maxDailyBorrowableCountPerUser": 1,
@@ -4103,14 +3788,12 @@
             "tutorialBattleFixedAllyInfoList": [
                 {
                     "questStageMstId": 1001101,
-                    "styleMstId": 200,
                     "styleMstIds": [
                         200
                     ]
                 },
                 {
                     "questStageMstId": 101101,
-                    "styleMstId": 300,
                     "styleMstIds": [
                         300,
                         400
@@ -4118,7 +3801,6 @@
                 },
                 {
                     "questStageMstId": 101102,
-                    "styleMstId": 500,
                     "styleMstIds": [
                         500,
                         600,
@@ -4127,7 +3809,6 @@
                 },
                 {
                     "questStageMstId": 101103,
-                    "styleMstId": 500,
                     "styleMstIds": [
                         500,
                         600,
@@ -4138,7 +3819,6 @@
                 },
                 {
                     "questStageMstId": 101104,
-                    "styleMstId": 500,
                     "styleMstIds": [
                         500,
                         600,
@@ -4149,7 +3829,6 @@
                 },
                 {
                     "questStageMstId": 117120,
-                    "styleMstId": 300,
                     "styleMstIds": [
                         300
                     ]
@@ -4363,14 +4042,12 @@
             "maxDisplayTrophyNum": 3,
             "maxDisplayUserTitleNum": 6,
             "maxFavoriteCharacterNum": 3,
-            "maxStamina": 120,
             "maxUserNameLength": 20,
             "playerIdDigitNum": 12,
             "profileRenewalReleaseTime": "2026-09-27T21:00:00+09:00",
             "restrictSetNameDays": 3,
             "staminaRecoverGemInfoGemNum": 50,
             "staminaRecoverGemInfoMaxCountInDay": 8,
-            "staminaRecoverGemInfoRecoverAmount": 120,
             "staminaRecoverMaxCountInDay": 8,
             "staminaRecoverSec": 180,
             "staminaUpperLimit": 99999,
