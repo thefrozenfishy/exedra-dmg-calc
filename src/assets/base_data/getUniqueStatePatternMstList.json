@@ -294,6 +294,20 @@
         "uniqueStatePatternMstId": 42
     },
     {
+        "iconName": "battle_icon_unique_048",
+        "iconPriority": 10,
+        "name": "Serendipity's Ribbon",
+        "stateFlipName": "Serendipity's Ribbon",
+        "uniqueStatePatternMstId": 43
+    },
+    {
+        "iconName": "battle_icon_unique_049",
+        "iconPriority": 100,
+        "name": "Kyubey Daruma",
+        "stateFlipName": "Kyubey Daruma",
+        "uniqueStatePatternMstId": 44
+    },
+    {
         "iconName": "battle_icon_unique_013",
         "iconPriority": 0,
         "name": "Dark Field",

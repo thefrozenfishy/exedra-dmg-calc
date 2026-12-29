@@ -7054,5 +7054,789 @@
         "objectReceiveType": 5,
         "score": 136000000,
         "soloRaidTotalScoreRewardMstId": 1882
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 40000,
+        "soloRaidTotalScoreRewardMstId": 1883
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 80000,
+        "soloRaidTotalScoreRewardMstId": 1884
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 120000,
+        "soloRaidTotalScoreRewardMstId": 1885
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 160000,
+        "soloRaidTotalScoreRewardMstId": 1886
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370088,
+        "objectReceiveType": 5,
+        "score": 200000,
+        "soloRaidTotalScoreRewardMstId": 1887
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 320000,
+        "soloRaidTotalScoreRewardMstId": 1888
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 440000,
+        "soloRaidTotalScoreRewardMstId": 1889
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 560000,
+        "soloRaidTotalScoreRewardMstId": 1890
+    },
+    {
+        "groupId": 10,
+        "num": 400,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 680000,
+        "soloRaidTotalScoreRewardMstId": 1891
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370088,
+        "objectReceiveType": 5,
+        "score": 800000,
+        "soloRaidTotalScoreRewardMstId": 1892
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 201075,
+        "objectReceiveType": 5,
+        "score": 1040000,
+        "soloRaidTotalScoreRewardMstId": 1893
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 1280000,
+        "soloRaidTotalScoreRewardMstId": 1894
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 1520000,
+        "soloRaidTotalScoreRewardMstId": 1895
+    },
+    {
+        "groupId": 10,
+        "num": 400,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 1760000,
+        "soloRaidTotalScoreRewardMstId": 1896
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370088,
+        "objectReceiveType": 5,
+        "score": 2000000,
+        "soloRaidTotalScoreRewardMstId": 1897
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 2400000,
+        "soloRaidTotalScoreRewardMstId": 1898
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 2800000,
+        "soloRaidTotalScoreRewardMstId": 1899
+    },
+    {
+        "groupId": 10,
+        "num": 2100,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 3200000,
+        "soloRaidTotalScoreRewardMstId": 1900
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 3600000,
+        "soloRaidTotalScoreRewardMstId": 1901
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370089,
+        "objectReceiveType": 5,
+        "score": 4000000,
+        "soloRaidTotalScoreRewardMstId": 1902
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 201075,
+        "objectReceiveType": 5,
+        "score": 4600000,
+        "soloRaidTotalScoreRewardMstId": 1903
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 5200000,
+        "soloRaidTotalScoreRewardMstId": 1904
+    },
+    {
+        "groupId": 10,
+        "num": 2100,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 5800000,
+        "soloRaidTotalScoreRewardMstId": 1905
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 6400000,
+        "soloRaidTotalScoreRewardMstId": 1906
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370089,
+        "objectReceiveType": 5,
+        "score": 7000000,
+        "soloRaidTotalScoreRewardMstId": 1907
+    },
+    {
+        "groupId": 10,
+        "num": 2100,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 7800000,
+        "soloRaidTotalScoreRewardMstId": 1908
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 8600000,
+        "soloRaidTotalScoreRewardMstId": 1909
+    },
+    {
+        "groupId": 10,
+        "num": 2100,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 9400000,
+        "soloRaidTotalScoreRewardMstId": 1910
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 10200000,
+        "soloRaidTotalScoreRewardMstId": 1911
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370089,
+        "objectReceiveType": 5,
+        "score": 11000000,
+        "soloRaidTotalScoreRewardMstId": 1912
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 201075,
+        "objectReceiveType": 5,
+        "score": 12000000,
+        "soloRaidTotalScoreRewardMstId": 1913
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 13000000,
+        "soloRaidTotalScoreRewardMstId": 1914
+    },
+    {
+        "groupId": 10,
+        "num": 2400,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 14000000,
+        "soloRaidTotalScoreRewardMstId": 1915
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 15000000,
+        "soloRaidTotalScoreRewardMstId": 1916
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370090,
+        "objectReceiveType": 5,
+        "score": 16000000,
+        "soloRaidTotalScoreRewardMstId": 1917
+    },
+    {
+        "groupId": 10,
+        "num": 2400,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 17200000,
+        "soloRaidTotalScoreRewardMstId": 1918
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 18400000,
+        "soloRaidTotalScoreRewardMstId": 1919
+    },
+    {
+        "groupId": 10,
+        "num": 2400,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 19600000,
+        "soloRaidTotalScoreRewardMstId": 1920
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 20800000,
+        "soloRaidTotalScoreRewardMstId": 1921
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370090,
+        "objectReceiveType": 5,
+        "score": 22000000,
+        "soloRaidTotalScoreRewardMstId": 1922
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 201075,
+        "objectReceiveType": 5,
+        "score": 23600000,
+        "soloRaidTotalScoreRewardMstId": 1923
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 25200000,
+        "soloRaidTotalScoreRewardMstId": 1924
+    },
+    {
+        "groupId": 10,
+        "num": 2400,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 26800000,
+        "soloRaidTotalScoreRewardMstId": 1925
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 28400000,
+        "soloRaidTotalScoreRewardMstId": 1926
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370090,
+        "objectReceiveType": 5,
+        "score": 30000000,
+        "soloRaidTotalScoreRewardMstId": 1927
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 32000000,
+        "soloRaidTotalScoreRewardMstId": 1928
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 34000000,
+        "soloRaidTotalScoreRewardMstId": 1929
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 36000000,
+        "soloRaidTotalScoreRewardMstId": 1930
+    },
+    {
+        "groupId": 10,
+        "num": 600,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 38000000,
+        "soloRaidTotalScoreRewardMstId": 1931
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 201075,
+        "objectReceiveType": 5,
+        "score": 40000000,
+        "soloRaidTotalScoreRewardMstId": 1932
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 42000000,
+        "soloRaidTotalScoreRewardMstId": 1933
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 44000000,
+        "soloRaidTotalScoreRewardMstId": 1934
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 46000000,
+        "soloRaidTotalScoreRewardMstId": 1935
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 48000000,
+        "soloRaidTotalScoreRewardMstId": 1936
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 50000000,
+        "soloRaidTotalScoreRewardMstId": 1937
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 52000000,
+        "soloRaidTotalScoreRewardMstId": 1938
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 54000000,
+        "soloRaidTotalScoreRewardMstId": 1939
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 56000000,
+        "soloRaidTotalScoreRewardMstId": 1940
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 58000000,
+        "soloRaidTotalScoreRewardMstId": 1941
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 60000000,
+        "soloRaidTotalScoreRewardMstId": 1942
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 62000000,
+        "soloRaidTotalScoreRewardMstId": 1943
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 64000000,
+        "soloRaidTotalScoreRewardMstId": 1944
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 66000000,
+        "soloRaidTotalScoreRewardMstId": 1945
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 68000000,
+        "soloRaidTotalScoreRewardMstId": 1946
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 70000000,
+        "soloRaidTotalScoreRewardMstId": 1947
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 72000000,
+        "soloRaidTotalScoreRewardMstId": 1948
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 74000000,
+        "soloRaidTotalScoreRewardMstId": 1949
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 76000000,
+        "soloRaidTotalScoreRewardMstId": 1950
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 78000000,
+        "soloRaidTotalScoreRewardMstId": 1951
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 80000000,
+        "soloRaidTotalScoreRewardMstId": 1952
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 82000000,
+        "soloRaidTotalScoreRewardMstId": 1953
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 84000000,
+        "soloRaidTotalScoreRewardMstId": 1954
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 86000000,
+        "soloRaidTotalScoreRewardMstId": 1955
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 88000000,
+        "soloRaidTotalScoreRewardMstId": 1956
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 90000000,
+        "soloRaidTotalScoreRewardMstId": 1957
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 92000000,
+        "soloRaidTotalScoreRewardMstId": 1958
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 94000000,
+        "soloRaidTotalScoreRewardMstId": 1959
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 96000000,
+        "soloRaidTotalScoreRewardMstId": 1960
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 98000000,
+        "soloRaidTotalScoreRewardMstId": 1961
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 100000000,
+        "soloRaidTotalScoreRewardMstId": 1962
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 102000000,
+        "soloRaidTotalScoreRewardMstId": 1963
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 104000000,
+        "soloRaidTotalScoreRewardMstId": 1964
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 106000000,
+        "soloRaidTotalScoreRewardMstId": 1965
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 108000000,
+        "soloRaidTotalScoreRewardMstId": 1966
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 110000000,
+        "soloRaidTotalScoreRewardMstId": 1967
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 112000000,
+        "soloRaidTotalScoreRewardMstId": 1968
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 114000000,
+        "soloRaidTotalScoreRewardMstId": 1969
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 116000000,
+        "soloRaidTotalScoreRewardMstId": 1970
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 118000000,
+        "soloRaidTotalScoreRewardMstId": 1971
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 120000000,
+        "soloRaidTotalScoreRewardMstId": 1972
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 122000000,
+        "soloRaidTotalScoreRewardMstId": 1973
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 124000000,
+        "soloRaidTotalScoreRewardMstId": 1974
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 126000000,
+        "soloRaidTotalScoreRewardMstId": 1975
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 128000000,
+        "soloRaidTotalScoreRewardMstId": 1976
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 130000000,
+        "soloRaidTotalScoreRewardMstId": 1977
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 132000000,
+        "soloRaidTotalScoreRewardMstId": 1978
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "score": 134000000,
+        "soloRaidTotalScoreRewardMstId": 1979
+    },
+    {
+        "groupId": 10,
+        "num": 300,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "score": 136000000,
+        "soloRaidTotalScoreRewardMstId": 1980
     }
 ]

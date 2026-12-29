@@ -9,5 +9,16 @@
         "name": "Magia Scratch",
         "scratchMstId": 1,
         "startTime": "2026-12-09T12:00:00+09:00"
+    },
+    {
+        "cardBackgroundResourceName": "2",
+        "cardCharacterResourceNameCsv": "1_1,1_2,1_3,1_4",
+        "description": "Use scratch cards to get rewards!",
+        "endTime": "2027-01-31T11:59:59+09:00",
+        "exchangeTicketItemMstId": 201168,
+        "exchangeTicketNum": 1,
+        "name": "Year Greetings Fest 2027 Magia Scratch",
+        "scratchMstId": 2,
+        "startTime": "2027-01-01T00:00:00+09:00"
     }
 ]

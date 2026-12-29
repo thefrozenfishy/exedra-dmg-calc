@@ -120,6 +120,16 @@
         "type": 1
     },
     {
+        "homeMotionResourceName": "chara_10021001_home",
+        "isDefault": true,
+        "isExistVoice": true,
+        "name": "Homura Akemi - Kimono",
+        "resourceName": "chara_100210_battle_unit",
+        "sortOrder": 100210,
+        "style3dCharacterMstId": 100210,
+        "type": 1
+    },
+    {
         "homeMotionResourceName": "chara_10030101_home",
         "isDefault": true,
         "isExistVoice": true,
@@ -357,6 +367,16 @@
         "resourceName": "chara_100804_battle_unit",
         "sortOrder": 100803,
         "style3dCharacterMstId": 100803,
+        "type": 1
+    },
+    {
+        "homeMotionResourceName": "chara_10080201_home",
+        "isDefault": true,
+        "isExistVoice": true,
+        "name": "Iroha Tamaki - Shrine Maiden",
+        "resourceName": "chara_100802_battle_unit",
+        "sortOrder": 100804,
+        "style3dCharacterMstId": 100804,
         "type": 1
     },
     {
@@ -647,6 +667,16 @@
         "resourceName": "chara_106201_battle_unit",
         "sortOrder": 106201,
         "style3dCharacterMstId": 106201,
+        "type": 1
+    },
+    {
+        "homeMotionResourceName": "chara_10640101_home",
+        "isDefault": true,
+        "isExistVoice": true,
+        "name": "Akira Shinobu - Magical Girl",
+        "resourceName": "chara_106401_battle_unit",
+        "sortOrder": 106401,
+        "style3dCharacterMstId": 106401,
         "type": 1
     },
     {

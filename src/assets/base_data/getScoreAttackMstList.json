@@ -394,5 +394,17 @@
         "scoreAttackMstId": 33,
         "startTime": "2026-12-09T12:00:00+09:00",
         "totalScoreRewardGroupId": 30
+    },
+    {
+        "comment": "The boss increases DEF based on its own Magic value.<br>Its Magic decreases each time it takes critical DMG, so include Kioku and Portraits in your party that can increase your critical rate.",
+        "dioramaBackgroundMstId": 410419,
+        "endTime": "2027-02-04T11:59:59+09:00",
+        "highScoreRewardGroupId": 34,
+        "name": "Uwasa of the Commoner's Horse",
+        "rankingRewardGroupId": 0,
+        "reprintNum": 0,
+        "scoreAttackMstId": 34,
+        "startTime": "2027-01-08T12:00:00+09:00",
+        "totalScoreRewardGroupId": 27
     }
 ]

@@ -18864,6 +18864,78 @@
         "description": "アキナ専用バフの累積数15"
     },
     {
+        "battleConditionMstId": 2384,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 8,
+        "compareValue": "43",
+        "description": "巫女いろはの専用バフが付与されている（個別）"
+    },
+    {
+        "battleConditionMstId": 2385,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 1,
+        "compareValue": "43",
+        "description": "巫女いろはの専用バフが付与されている"
+    },
+    {
+        "battleConditionMstId": 2386,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 2,
+        "compareValue": "43",
+        "description": "巫女いろはの専用バフが付与されている（行動者）"
+    },
+    {
+        "battleConditionMstId": 2387,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 8,
+        "compareValue": "44",
+        "description": "晴れ着ほむらの専用バフが付与されている（個別）"
+    },
+    {
+        "battleConditionMstId": 2388,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 1,
+        "compareValue": "44",
+        "description": "晴れ着ほむらの専用バフが付与されている（自身）"
+    },
+    {
+        "battleConditionMstId": 2389,
+        "compareContent": 26,
+        "compareOperator": 7,
+        "compareTarget": 2,
+        "compareValue": "44",
+        "description": "晴れ着ほむらの専用バフが付与されている（行動者）"
+    },
+    {
+        "battleConditionMstId": 2390,
+        "compareContent": 205,
+        "compareOperator": 4,
+        "compareTarget": 6,
+        "compareValue": "WEAKNESS,1",
+        "description": "衰弱状態の敵が1体以上存在する場合"
+    },
+    {
+        "battleConditionMstId": 2400,
+        "compareContent": 27,
+        "compareOperator": 1,
+        "compareTarget": 1,
+        "compareValue": "44,5",
+        "description": "晴れ着ほむらの専用バフが付与されている累積数5"
+    },
+    {
+        "battleConditionMstId": 2401,
+        "compareContent": 19,
+        "compareOperator": 1,
+        "compareTarget": 8,
+        "compareValue": "Dark",
+        "description": "自分は闇属性（個別）"
+    },
+    {
         "battleConditionMstId": 2402,
         "compareContent": 304,
         "compareOperator": 4,
@@ -18878,6 +18950,14 @@
         "compareTarget": 6,
         "compareValue": "5000",
         "description": "敵軍に5000以上のダメージを与えた"
+    },
+    {
+        "battleConditionMstId": 2404,
+        "compareContent": 14,
+        "compareOperator": 1,
+        "compareTarget": 1,
+        "compareValue": "1064",
+        "description": "自分のキャラクターが「あきら」"
     },
     {
         "battleConditionMstId": 2405,
@@ -18926,5 +19006,13 @@
         "compareTarget": 1,
         "compareValue": "17",
         "description": "トークンが17未満のとき"
+    },
+    {
+        "battleConditionMstId": 2411,
+        "compareContent": 313,
+        "compareOperator": 5,
+        "compareTarget": 5,
+        "compareValue": "5",
+        "description": "同時に攻撃を受けた味方の数が5未満"
     }
 ]

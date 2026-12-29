@@ -70,6 +70,11 @@
         "styleMstId": 10020801
     },
     {
+        "style3dCharacterGroupMstId": 1002101,
+        "style3dCharacterMstId": 100210,
+        "styleMstId": 10021001
+    },
+    {
         "style3dCharacterGroupMstId": 1003011,
         "style3dCharacterMstId": 100301,
         "styleMstId": 10030101
@@ -188,6 +193,11 @@
         "style3dCharacterGroupMstId": 1008031,
         "style3dCharacterMstId": 100803,
         "styleMstId": 10080401
+    },
+    {
+        "style3dCharacterGroupMstId": 1008041,
+        "style3dCharacterMstId": 100804,
+        "styleMstId": 10080201
     },
     {
         "style3dCharacterGroupMstId": 1009011,
@@ -348,6 +358,11 @@
         "style3dCharacterGroupMstId": 1062011,
         "style3dCharacterMstId": 106201,
         "styleMstId": 10620101
+    },
+    {
+        "style3dCharacterGroupMstId": 1064011,
+        "style3dCharacterMstId": 106401,
+        "styleMstId": 10640101
     },
     {
         "style3dCharacterGroupMstId": 1067011,

@@ -20780,9 +20780,39 @@
         "description": "行動者は敵AND自軍にクリティカルが発生しなかったAND行動タイプが必殺ANDトークンが5のとき"
     },
     {
+        "battleConditionMstIdCsv": "653,2384,988",
+        "battleConditionSetMstId": 4218,
+        "description": "巫女いろはの専用バフが付与されている+回復した+光属性"
+    },
+    {
+        "battleConditionMstIdCsv": "2385",
+        "battleConditionSetMstId": 4219,
+        "description": "巫女いろはの専用バフが付与されている"
+    },
+    {
+        "battleConditionMstIdCsv": "2386,281,1,5",
+        "battleConditionSetMstId": 4220,
+        "description": "巫女いろはの専用バフが付与されている+クリティカルダメージが発生したとき+通常攻撃"
+    },
+    {
+        "battleConditionMstIdCsv": "2386,281,1,6",
+        "battleConditionSetMstId": 4221,
+        "description": "巫女いろはの専用バフが付与されている+クリティカルダメージが発生したとき+戦闘スキル"
+    },
+    {
+        "battleConditionMstIdCsv": "2386,281,1,7",
+        "battleConditionSetMstId": 4222,
+        "description": "巫女いろはの専用バフが付与されている+クリティカルダメージが発生したとき+必殺技"
+    },
+    {
         "battleConditionMstIdCsv": "893,892,2",
         "battleConditionSetMstId": 4223,
         "description": "自分にシールドが付与されているときAND 攻撃された時AND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "2386,281,1,306",
+        "battleConditionSetMstId": 4224,
+        "description": "巫女いろはの専用バフが付与されている+クリティカルダメージが発生したとき+追撃"
     },
     {
         "battleConditionMstIdCsv": "2,5,2362,1507",
@@ -20830,6 +20860,26 @@
         "description": "行動者は敵AND 行動タイプは必殺技AND 一度の攻撃で自軍に5体以上クリティカルダメージが発生したときAND 自身がカウントダウン発動中のとき"
     },
     {
+        "battleConditionMstIdCsv": "2387",
+        "battleConditionSetMstId": 4234,
+        "description": "晴れ着ほむらの専用バフが付与されている（個別）"
+    },
+    {
+        "battleConditionMstIdCsv": "2388",
+        "battleConditionSetMstId": 4236,
+        "description": "晴れ着ほむらの専用バフが付与されている（自身）"
+    },
+    {
+        "battleConditionMstIdCsv": "1,655,6,962,2389",
+        "battleConditionSetMstId": 4237,
+        "description": "自身以外の晴れ着ほむら専用バフが付与されている味方が戦闘スキルでダメージを与えたとき"
+    },
+    {
+        "battleConditionMstIdCsv": "617,1695",
+        "battleConditionSetMstId": 4238,
+        "description": "アタッカー(個別対象)＋トークンが15の時"
+    },
+    {
         "battleConditionMstIdCsv": "1513,3,5,1665",
         "battleConditionSetMstId": 4239,
         "description": "自身がプレイヤー側のユニットのときAND 自分は行動者AND 行動タイプが通常攻撃AND 攻撃が命中した敵数が1体のとき"
@@ -20845,6 +20895,116 @@
         "description": "自身がプレイヤー側のユニットのときAND 自分は行動者AND 行動タイプが通常攻撃AND 攻撃が命中した敵数が3体のとき"
     },
     {
+        "battleConditionMstIdCsv": "292,3,655,1513",
+        "battleConditionSetMstId": 4242,
+        "description": "自分は火属性AND 自分は行動者AND 敵チームに与えるトータルダメージは1以上AND 自身がプレイヤー側のユニットのとき"
+    },
+    {
+        "battleConditionMstIdCsv": "294,3,655,1513",
+        "battleConditionSetMstId": 4243,
+        "description": "自分は水属性AND 自分は行動者AND 敵チームに与えるトータルダメージは1以上AND 自身がプレイヤー側のユニットのとき"
+    },
+    {
+        "battleConditionMstIdCsv": "295,3,655,1513",
+        "battleConditionSetMstId": 4244,
+        "description": "自分は木属性AND 自分は行動者AND 敵チームに与えるトータルダメージは1以上AND 自身がプレイヤー側のユニットのとき"
+    },
+    {
+        "battleConditionMstIdCsv": "296,3,655,1513",
+        "battleConditionSetMstId": 4245,
+        "description": "自分は光属性AND 自分は行動者AND 敵チームに与えるトータルダメージは1以上AND 自身がプレイヤー側のユニットのとき"
+    },
+    {
+        "battleConditionMstIdCsv": "297,3,655,1513",
+        "battleConditionSetMstId": 4246,
+        "description": "自分は闇属性AND 自分は行動者AND 敵チームに与えるトータルダメージは1以上AND 自身がプレイヤー側のユニットのとき"
+    },
+    {
+        "battleConditionMstIdCsv": "298,3,655,1513",
+        "battleConditionSetMstId": 4247,
+        "description": "自分は無属性AND 自分は行動者AND 敵チームに与えるトータルダメージは1以上AND 自身がプレイヤー側のユニットのとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2390",
+        "battleConditionSetMstId": 4248,
+        "description": "自分は行動者AND 自分のバフ数が1以上AND 自身がプレイヤー側のユニットのとき"
+    },
+    {
+        "battleConditionMstIdCsv": "2400,7",
+        "battleConditionSetMstId": 4250,
+        "description": "晴れ着ほむらの専用バフが付与されている累積数5 AND 行動タイプは必殺技"
+    },
+    {
+        "battleConditionMstIdCsv": "1695,6,3",
+        "battleConditionSetMstId": 4251,
+        "description": "アタッカーのみ選択 AND 行動タイプがスキル攻撃 AND 自分は行動者"
+    },
+    {
+        "battleConditionMstIdCsv": "2389,7,1,1363",
+        "battleConditionSetMstId": 4252,
+        "description": "晴れ着ほむらの専用バフが付与されている（行動者） AND 行動タイプは必殺技 AND 行動者は仲間 AND 対象個別のアクターか"
+    },
+    {
+        "battleConditionMstIdCsv": "2389,6,1,1363",
+        "battleConditionSetMstId": 4253,
+        "description": "晴れ着ほむらの専用バフが付与されている（行動者） AND 行動タイプがスキル攻撃 AND 行動者は仲間 AND 対象個別のアクターか"
+    },
+    {
+        "battleConditionMstIdCsv": "1,6",
+        "battleConditionSetMstId": 4254,
+        "description": "行動者は仲間 AND 行動タイプがスキル攻撃"
+    },
+    {
+        "battleConditionMstIdCsv": "1,6,975",
+        "battleConditionSetMstId": 4255,
+        "description": "行動者は仲間 AND 行動タイプがスキル攻撃 AND 行動者は闇属性"
+    },
+    {
+        "battleConditionMstIdCsv": "2388,297",
+        "battleConditionSetMstId": 4256,
+        "description": "晴れ着ほむらの専用バフが付与されている（自身） AND 自分は闇属性"
+    },
+    {
+        "battleConditionMstIdCsv": "972,2",
+        "battleConditionSetMstId": 4257,
+        "description": "行動者は水属性AND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "976,2",
+        "battleConditionSetMstId": 4258,
+        "description": "行動者は無属性AND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "971,397,2",
+        "battleConditionSetMstId": 4259,
+        "description": "行動者は火属性AND トークンが6のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "972,397,2",
+        "battleConditionSetMstId": 4260,
+        "description": "行動者は水属性AND トークンが6のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "973,397,2",
+        "battleConditionSetMstId": 4261,
+        "description": "行動者は木属性AND トークンが6のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "974,397,2",
+        "battleConditionSetMstId": 4262,
+        "description": "行動者は光属性AND トークンが6のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "975,397,2",
+        "battleConditionSetMstId": 4263,
+        "description": "行動者は闇属性AND トークンが6のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "976,397,2",
+        "battleConditionSetMstId": 4264,
+        "description": "行動者は無属性AND トークンが6のときAND 行動者は敵"
+    },
+    {
         "battleConditionMstIdCsv": "2,5",
         "battleConditionSetMstId": 4265,
         "description": "行動者は敵 + 行動タイプは通常攻撃"
@@ -20853,6 +21013,11 @@
         "battleConditionMstIdCsv": "2,6",
         "battleConditionSetMstId": 4266,
         "description": "行動者は敵 + 行動タイプはスキル攻撃"
+    },
+    {
+        "battleConditionMstIdCsv": "1,7,2389",
+        "battleConditionSetMstId": 4267,
+        "description": "行動者は仲間 AND 行動タイプは必殺技 AND 晴れ着ほむらの専用バフが付与されている（行動者）"
     },
     {
         "battleConditionMstIdCsv": "971,1,5,281",
@@ -20880,6 +21045,21 @@
         "description": "行動者は敵 AND 全体攻撃を発動したとき"
     },
     {
+        "battleConditionMstIdCsv": "972,1,5,281",
+        "battleConditionSetMstId": 4273,
+        "description": "行動者は水属性 AND 行動者は仲間 AND 行動タイプが通常攻撃 AND 攻撃対象にクリティカルダメージが発生"
+    },
+    {
+        "battleConditionMstIdCsv": "972,1,6,281",
+        "battleConditionSetMstId": 4274,
+        "description": "行動者は水属性 AND 行動者は仲間 AND 行動タイプがスキル攻撃 AND 攻撃対象にクリティカルダメージが発生"
+    },
+    {
+        "battleConditionMstIdCsv": "972,1,7,281",
+        "battleConditionSetMstId": 4275,
+        "description": "行動者は水属性 AND 行動者は仲間 AND 行動タイプは必殺技 AND 攻撃対象にクリティカルダメージが発生"
+    },
+    {
         "battleConditionMstIdCsv": "2332,6",
         "battleConditionSetMstId": 4276,
         "description": "同時に攻撃を受けた味方の数が5以上+行動タイプがスキル攻撃"
@@ -20898,6 +21078,11 @@
         "battleConditionMstIdCsv": "2402,3",
         "battleConditionSetMstId": 4279,
         "description": "敵軍に2000以上のダメージを与えた+自分は行動者"
+    },
+    {
+        "battleConditionMstIdCsv": "2404",
+        "battleConditionSetMstId": 4280,
+        "description": "自分のキャラクターが「あきら」"
     },
     {
         "battleConditionMstIdCsv": "1460,3",
@@ -20930,6 +21115,71 @@
         "description": "行動対象がディフェンダー"
     },
     {
+        "battleConditionMstIdCsv": "971,614,2",
+        "battleConditionSetMstId": 4287,
+        "description": "行動者は火属性AND トークンが12のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "972,614,2",
+        "battleConditionSetMstId": 4288,
+        "description": "行動者は水属性AND トークンが12のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "973,614,2",
+        "battleConditionSetMstId": 4289,
+        "description": "行動者は木属性AND トークンが12のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "974,614,2",
+        "battleConditionSetMstId": 4290,
+        "description": "行動者は光属性AND トークンが12のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "975,614,2",
+        "battleConditionSetMstId": 4291,
+        "description": "行動者は闇属性AND トークンが12のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "976,614,2",
+        "battleConditionSetMstId": 4292,
+        "description": "行動者は無属性AND トークンが12のときAND 行動者は敵"
+    },
+    {
+        "battleConditionMstIdCsv": "3,7,292,985,655",
+        "battleConditionSetMstId": 4293,
+        "description": "行動者は自分 AND 行動タイプは必殺技 AND 自分は火属性 AND 対象は火属性 AND 敵軍に1以上のダメージを与えた"
+    },
+    {
+        "battleConditionMstIdCsv": "3,7,294,986,655",
+        "battleConditionSetMstId": 4294,
+        "description": "行動者は自分 AND 行動タイプは必殺技 AND 自分は水属性 AND 対象は水属性 AND 敵軍に1以上のダメージを与えた"
+    },
+    {
+        "battleConditionMstIdCsv": "3,7,295,987,655",
+        "battleConditionSetMstId": 4295,
+        "description": "行動者は自分 AND 行動タイプは必殺技 AND 自分は木属性 AND 対象は木属性 AND 敵軍に1以上のダメージを与えた"
+    },
+    {
+        "battleConditionMstIdCsv": "3,7,296,988,655",
+        "battleConditionSetMstId": 4296,
+        "description": "行動者は自分 AND 行動タイプは必殺技 AND 自分は光属性 AND 対象は光属性 AND 敵軍に1以上のダメージを与えた"
+    },
+    {
+        "battleConditionMstIdCsv": "3,7,297,989,655",
+        "battleConditionSetMstId": 4297,
+        "description": "行動者は自分 AND 行動タイプは必殺技 AND 自分は闇属性 AND 対象は闇属性 AND 敵軍に1以上のダメージを与えた"
+    },
+    {
+        "battleConditionMstIdCsv": "3,7,298,990,655",
+        "battleConditionSetMstId": 4298,
+        "description": "行動者は自分 AND 行動タイプは必殺技 AND 自分は無属性 AND 対象は無属性 AND 敵軍に1以上のダメージを与えた"
+    },
+    {
+        "battleConditionMstIdCsv": "2,420,843",
+        "battleConditionSetMstId": 4299,
+        "description": "行動者は敵 AND 自身がブレイク状態ではない AND 自軍にクリティカルダメージが発生"
+    },
+    {
         "battleConditionMstIdCsv": "2409",
         "battleConditionSetMstId": 4300,
         "description": "トークンが17以上のとき"
@@ -20955,6 +21205,16 @@
         "description": "トークンが5未満、トークンが1以上のとき"
     },
     {
+        "battleConditionMstIdCsv": "2411,2",
+        "battleConditionSetMstId": 4305,
+        "description": "同時に攻撃を受けた味方の数が5以上AND 行動者は敵AND 自チームが1以上のトータルダメージを受けたとき"
+    },
+    {
+        "battleConditionMstIdCsv": "1870",
+        "battleConditionSetMstId": 4306,
+        "description": "ターン経過が65ターン以上 ※自身条件つけてないので注意"
+    },
+    {
         "battleConditionMstIdCsv": "2,1685,2374",
         "battleConditionSetMstId": 4307,
         "description": "行動者は敵+攻撃を受けた+自分にアキナ専用バフが付与されているとき"
@@ -20963,5 +21223,30 @@
         "battleConditionMstIdCsv": "3,982,780",
         "battleConditionSetMstId": 4308,
         "description": "自身のターン経過が17ターン以上、20ターン未満"
+    },
+    {
+        "battleConditionMstIdCsv": "3,1774,5",
+        "battleConditionSetMstId": 4309,
+        "description": "自分は行動者 AND ブレイク中、且つ攻撃を受けたユニットが1体以上のとき AND 行動タイプが通常攻撃"
+    },
+    {
+        "battleConditionMstIdCsv": "3,1774,6",
+        "battleConditionSetMstId": 4310,
+        "description": "自分は行動者 AND ブレイク中、且つ攻撃を受けたユニットが1体以上のとき AND 行動タイプがスキル攻撃"
+    },
+    {
+        "battleConditionMstIdCsv": "3,1774,7",
+        "battleConditionSetMstId": 4311,
+        "description": "自分は行動者 AND ブレイク中、且つ攻撃を受けたユニットが1体以上のとき AND 行動タイプは必殺技"
+    },
+    {
+        "battleConditionMstIdCsv": "2385",
+        "battleConditionSetMstId": 4312,
+        "description": "巫女いろはの専用バフが付与されている"
+    },
+    {
+        "battleConditionMstIdCsv": "989,3,6",
+        "battleConditionSetMstId": 4313,
+        "description": "対象は闇属性、行動者は自分、戦闘スキルを発動したとき"
     }
 ]

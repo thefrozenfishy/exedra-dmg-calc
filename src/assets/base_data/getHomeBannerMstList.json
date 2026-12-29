@@ -2006,5 +2006,45 @@
         "osType": 0,
         "sortOrder": 415,
         "startTime": "2026-12-21T12:00:00+09:00"
+    },
+    {
+        "bannerMstId": 535,
+        "endTime": "2027-01-15T11:59:59+09:00",
+        "homeBannerMstId": 312,
+        "osType": 0,
+        "sortOrder": 424,
+        "startTime": "2027-01-01T00:00:00+09:00"
+    },
+    {
+        "bannerMstId": 538,
+        "endTime": "2027-01-15T11:59:59+09:00",
+        "homeBannerMstId": 313,
+        "osType": 0,
+        "sortOrder": 425,
+        "startTime": "2027-01-01T00:00:00+09:00"
+    },
+    {
+        "bannerMstId": 546,
+        "endTime": "2027-01-15T11:59:59+09:00",
+        "homeBannerMstId": 314,
+        "osType": 0,
+        "sortOrder": 416,
+        "startTime": "2027-01-01T00:00:00+09:00"
+    },
+    {
+        "bannerMstId": 547,
+        "endTime": "2027-01-15T11:59:59+09:00",
+        "homeBannerMstId": 315,
+        "osType": 0,
+        "sortOrder": 417,
+        "startTime": "2027-01-01T00:00:00+09:00"
+    },
+    {
+        "bannerMstId": 548,
+        "endTime": "2027-01-15T11:59:59+09:00",
+        "homeBannerMstId": 316,
+        "osType": 0,
+        "sortOrder": 418,
+        "startTime": "2027-01-01T00:00:00+09:00"
     }
 ]

@@ -1430,5 +1430,29 @@
         "targetType": 3,
         "value1": 8511201,
         "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "name": "",
+        "styleLimitBreakEffectMstId": 5111,
+        "targetType": 3,
+        "value1": 8511301,
+        "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "name": "",
+        "styleLimitBreakEffectMstId": 5112,
+        "targetType": 3,
+        "value1": 8511401,
+        "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "name": "",
+        "styleLimitBreakEffectMstId": 5113,
+        "targetType": 3,
+        "value1": 8511501,
+        "value2": 0
     }
 ]

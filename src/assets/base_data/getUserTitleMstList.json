@@ -60,6 +60,12 @@
         "value1": 10020801
     },
     {
+        "title": "Happy New Daruma Otoshi",
+        "titleType": 1,
+        "userTitleMstId": 10021001,
+        "value1": 10021001
+    },
+    {
         "title": "Tiro Finale",
         "titleType": 1,
         "userTitleMstId": 10030101,
@@ -190,6 +196,12 @@
         "titleType": 1,
         "userTitleMstId": 10080102,
         "value1": 10080102
+    },
+    {
+        "title": "Prima Luce",
+        "titleType": 1,
+        "userTitleMstId": 10080201,
+        "value1": 10080201
     },
     {
         "title": "Evoluzione Presente",
@@ -346,6 +358,12 @@
         "titleType": 1,
         "userTitleMstId": 10620101,
         "value1": 10620101
+    },
+    {
+        "title": "Machine-Gun Fists",
+        "titleType": 1,
+        "userTitleMstId": 10640101,
+        "value1": 10640101
     },
     {
         "title": "Soul Salvation",
@@ -1798,6 +1816,24 @@
         "titleType": 2,
         "userTitleMstId": 60000071,
         "value1": 4200115
+    },
+    {
+        "title": "Troubleshooter's Secret to Hide Ace",
+        "titleType": 2,
+        "userTitleMstId": 60000072,
+        "value1": 4200117
+    },
+    {
+        "title": "Wishes on the Wind Ace",
+        "titleType": 2,
+        "userTitleMstId": 60000073,
+        "value1": 4200120
+    },
+    {
+        "title": "Medetagahara New Year: Games of Life and Death Ace",
+        "titleType": 2,
+        "userTitleMstId": 60000074,
+        "value1": 4200118
     },
     {
         "title": "Mirrors Ranking S☆☆☆",

@@ -1573,6 +1573,58 @@
         "unlockType": 8
     },
     {
+        "backgroundResourceName": "bg_3d_625_14_00_001",
+        "dioramaBackgroundMstId": 411611,
+        "enemyType": 2,
+        "fieldSeriesMstId": 99999,
+        "releaseTime": "2027-01-01T12:00:00+09:00",
+        "seriesId": 4,
+        "sortOrder": 1091,
+        "stageName": "Bunny Eared Witch (Apex Form) - Boss Floor",
+        "stageThumbnailName": "bg_3d_625_14_00_001",
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
+        "backgroundResourceName": "bg_3d_625_15_00_001",
+        "dioramaBackgroundMstId": 411612,
+        "enemyType": 2,
+        "fieldSeriesMstId": 99999,
+        "releaseTime": "2027-01-01T12:00:00+09:00",
+        "seriesId": 4,
+        "sortOrder": 1092,
+        "stageName": "Bunny Eared Witch (Apex Overdrive Form) - Boss Floor",
+        "stageThumbnailName": "bg_3d_625_15_00_001",
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
+        "backgroundResourceName": "bg_3d_610_19_01_001",
+        "dioramaBackgroundMstId": 411711,
+        "enemyType": 1,
+        "fieldSeriesMstId": 99999,
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "seriesId": 4,
+        "sortOrder": 105,
+        "stageName": "Chairperson Witch - Floor 1 (New Year's)",
+        "stageThumbnailName": "bg_3d_610_19_01_001",
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
+        "backgroundResourceName": "bg_3d_610_19_00_001",
+        "dioramaBackgroundMstId": 411712,
+        "enemyType": 2,
+        "fieldSeriesMstId": 99999,
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "seriesId": 4,
+        "sortOrder": 106,
+        "stageName": "Chairperson Witch - Boss Floor (New Year's)",
+        "stageThumbnailName": "bg_3d_610_19_00_001",
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
         "backgroundResourceName": "bg_3d_641_00_01_001",
         "dioramaBackgroundMstId": 710111,
         "enemyType": 7,

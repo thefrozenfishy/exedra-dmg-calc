@@ -160,5 +160,23 @@
         "groupId": 9,
         "passiveSkillMstId": 1600008,
         "soloRaidPartyBuffMstId": 902
+    },
+    {
+        "buffPointChargePassiveSkillMstId": 1600054,
+        "groupId": 10,
+        "passiveSkillMstId": 1600053,
+        "soloRaidPartyBuffMstId": 1000
+    },
+    {
+        "buffPointChargePassiveSkillMstId": 1600007,
+        "groupId": 10,
+        "passiveSkillMstId": 1600006,
+        "soloRaidPartyBuffMstId": 1001
+    },
+    {
+        "buffPointChargePassiveSkillMstId": 1600009,
+        "groupId": 10,
+        "passiveSkillMstId": 1600008,
+        "soloRaidPartyBuffMstId": 1002
     }
 ]

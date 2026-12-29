@@ -970,5 +970,53 @@
         "sortOrder": 500,
         "startTime": "2026-12-29T20:00:00+09:00",
         "title": "Welcome Back Login Bonus"
+    },
+    {
+        "appealDescription": "Get <color=#ecd19c>Magia Scratch Cards (Year Greetings Fest 2027)</color>!",
+        "appealIconObjectId": 2110006,
+        "appealIconObjectReceiveType": 5,
+        "conditionDescription": "Log in",
+        "cycleType": 2,
+        "endTime": "2027-01-31T11:59:59+09:00",
+        "loginBonusMstId": 82,
+        "sortOrder": 1040,
+        "startTime": "2027-01-01T00:00:00+09:00",
+        "title": "Magia Scratch (Year Greetings Fest 2027) Login Bonus"
+    },
+    {
+        "appealDescription": "Get a <color=#ecd19c>total of 6,000 Magica Stones</color>!",
+        "appealIconObjectId": 0,
+        "appealIconObjectReceiveType": 2,
+        "conditionDescription": "Log in",
+        "cycleType": 2,
+        "endTime": "2027-01-08T11:59:59+09:00",
+        "loginBonusMstId": 83,
+        "sortOrder": 1042,
+        "startTime": "2027-01-01T00:00:00+09:00",
+        "title": "New Year's Start Login Bonus"
+    },
+    {
+        "appealDescription": "Get <color=#ecd19c>Elemental Orbs</color>!",
+        "appealIconObjectId": 121022,
+        "appealIconObjectReceiveType": 5,
+        "conditionDescription": "Log in",
+        "cycleType": 2,
+        "endTime": "2027-01-31T11:59:59+09:00",
+        "loginBonusMstId": 84,
+        "sortOrder": 1043,
+        "startTime": "2027-01-01T00:00:00+09:00",
+        "title": "Magia Exedra Year Greetings Fest 2027 Part 1 Login Bonus"
+    },
+    {
+        "appealDescription": "Get <color=#ecd19c>Elemental Cores</color>!",
+        "appealIconObjectId": 121022,
+        "appealIconObjectReceiveType": 5,
+        "conditionDescription": "Log in",
+        "cycleType": 2,
+        "endTime": "2027-01-31T11:59:59+09:00",
+        "loginBonusMstId": 85,
+        "sortOrder": 1044,
+        "startTime": "2027-01-08T12:00:00+09:00",
+        "title": "Magia Exedra Year Greetings Fest 2027 Part 2 Login Bonus"
     }
 ]

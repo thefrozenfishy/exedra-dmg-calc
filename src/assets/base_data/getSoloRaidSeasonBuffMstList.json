@@ -88,5 +88,15 @@
         "maxBuffPointOnEnhanced": 30,
         "passiveSkillMstId": 1600046,
         "soloRaidSeasonBuffMstId": 900
+    },
+    {
+        "buffPointChargePassiveSkillMstId": 1600050,
+        "enhancedPassiveSkillMstId": 1600052,
+        "enhancedSkillTurnGaugeValue": 50,
+        "groupId": 10,
+        "maxBuffPoint": 100,
+        "maxBuffPointOnEnhanced": 30,
+        "passiveSkillMstId": 1600051,
+        "soloRaidSeasonBuffMstId": 1000
     }
 ]

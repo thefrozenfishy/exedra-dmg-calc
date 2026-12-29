@@ -10006,5 +10006,1173 @@
         "objectReceiveType": 5,
         "ranking": 150000,
         "soloRaidRankingRewardMstId": 1351
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010001,
+        "objectReceiveType": 15,
+        "ranking": 1,
+        "soloRaidRankingRewardMstId": 1352
+    },
+    {
+        "groupId": 10,
+        "num": 4500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 1,
+        "soloRaidRankingRewardMstId": 1353
+    },
+    {
+        "groupId": 10,
+        "num": 25000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 1,
+        "soloRaidRankingRewardMstId": 1354
+    },
+    {
+        "groupId": 10,
+        "num": 60000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 1,
+        "soloRaidRankingRewardMstId": 1355
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 1,
+        "soloRaidRankingRewardMstId": 1356
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 1,
+        "soloRaidRankingRewardMstId": 1357
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 1,
+        "soloRaidRankingRewardMstId": 1358
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 1,
+        "soloRaidRankingRewardMstId": 1359
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 1,
+        "soloRaidRankingRewardMstId": 1360
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010002,
+        "objectReceiveType": 15,
+        "ranking": 2,
+        "soloRaidRankingRewardMstId": 1361
+    },
+    {
+        "groupId": 10,
+        "num": 4500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 2,
+        "soloRaidRankingRewardMstId": 1362
+    },
+    {
+        "groupId": 10,
+        "num": 25000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 2,
+        "soloRaidRankingRewardMstId": 1363
+    },
+    {
+        "groupId": 10,
+        "num": 60000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 2,
+        "soloRaidRankingRewardMstId": 1364
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 2,
+        "soloRaidRankingRewardMstId": 1365
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 2,
+        "soloRaidRankingRewardMstId": 1366
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 2,
+        "soloRaidRankingRewardMstId": 1367
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 2,
+        "soloRaidRankingRewardMstId": 1368
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 2,
+        "soloRaidRankingRewardMstId": 1369
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010003,
+        "objectReceiveType": 15,
+        "ranking": 3,
+        "soloRaidRankingRewardMstId": 1370
+    },
+    {
+        "groupId": 10,
+        "num": 4500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 3,
+        "soloRaidRankingRewardMstId": 1371
+    },
+    {
+        "groupId": 10,
+        "num": 25000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 3,
+        "soloRaidRankingRewardMstId": 1372
+    },
+    {
+        "groupId": 10,
+        "num": 60000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 3,
+        "soloRaidRankingRewardMstId": 1373
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 3,
+        "soloRaidRankingRewardMstId": 1374
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 3,
+        "soloRaidRankingRewardMstId": 1375
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 3,
+        "soloRaidRankingRewardMstId": 1376
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 3,
+        "soloRaidRankingRewardMstId": 1377
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 3,
+        "soloRaidRankingRewardMstId": 1378
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010004,
+        "objectReceiveType": 15,
+        "ranking": 4,
+        "soloRaidRankingRewardMstId": 1379
+    },
+    {
+        "groupId": 10,
+        "num": 4500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 4,
+        "soloRaidRankingRewardMstId": 1380
+    },
+    {
+        "groupId": 10,
+        "num": 25000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 4,
+        "soloRaidRankingRewardMstId": 1381
+    },
+    {
+        "groupId": 10,
+        "num": 60000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 4,
+        "soloRaidRankingRewardMstId": 1382
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 4,
+        "soloRaidRankingRewardMstId": 1383
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 4,
+        "soloRaidRankingRewardMstId": 1384
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 4,
+        "soloRaidRankingRewardMstId": 1385
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 4,
+        "soloRaidRankingRewardMstId": 1386
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 4,
+        "soloRaidRankingRewardMstId": 1387
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010005,
+        "objectReceiveType": 15,
+        "ranking": 5,
+        "soloRaidRankingRewardMstId": 1388
+    },
+    {
+        "groupId": 10,
+        "num": 4500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 5,
+        "soloRaidRankingRewardMstId": 1389
+    },
+    {
+        "groupId": 10,
+        "num": 25000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 5,
+        "soloRaidRankingRewardMstId": 1390
+    },
+    {
+        "groupId": 10,
+        "num": 60000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 5,
+        "soloRaidRankingRewardMstId": 1391
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 5,
+        "soloRaidRankingRewardMstId": 1392
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 5,
+        "soloRaidRankingRewardMstId": 1393
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 5,
+        "soloRaidRankingRewardMstId": 1394
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 5,
+        "soloRaidRankingRewardMstId": 1395
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 5,
+        "soloRaidRankingRewardMstId": 1396
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010006,
+        "objectReceiveType": 15,
+        "ranking": 6,
+        "soloRaidRankingRewardMstId": 1397
+    },
+    {
+        "groupId": 10,
+        "num": 4500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 6,
+        "soloRaidRankingRewardMstId": 1398
+    },
+    {
+        "groupId": 10,
+        "num": 25000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 6,
+        "soloRaidRankingRewardMstId": 1399
+    },
+    {
+        "groupId": 10,
+        "num": 60000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 6,
+        "soloRaidRankingRewardMstId": 1400
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 6,
+        "soloRaidRankingRewardMstId": 1401
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 6,
+        "soloRaidRankingRewardMstId": 1402
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 6,
+        "soloRaidRankingRewardMstId": 1403
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 6,
+        "soloRaidRankingRewardMstId": 1404
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 6,
+        "soloRaidRankingRewardMstId": 1405
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010007,
+        "objectReceiveType": 15,
+        "ranking": 7,
+        "soloRaidRankingRewardMstId": 1406
+    },
+    {
+        "groupId": 10,
+        "num": 4500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 7,
+        "soloRaidRankingRewardMstId": 1407
+    },
+    {
+        "groupId": 10,
+        "num": 25000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 7,
+        "soloRaidRankingRewardMstId": 1408
+    },
+    {
+        "groupId": 10,
+        "num": 60000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 7,
+        "soloRaidRankingRewardMstId": 1409
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 7,
+        "soloRaidRankingRewardMstId": 1410
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 7,
+        "soloRaidRankingRewardMstId": 1411
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 7,
+        "soloRaidRankingRewardMstId": 1412
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 7,
+        "soloRaidRankingRewardMstId": 1413
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 7,
+        "soloRaidRankingRewardMstId": 1414
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010008,
+        "objectReceiveType": 15,
+        "ranking": 8,
+        "soloRaidRankingRewardMstId": 1415
+    },
+    {
+        "groupId": 10,
+        "num": 4500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 8,
+        "soloRaidRankingRewardMstId": 1416
+    },
+    {
+        "groupId": 10,
+        "num": 25000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 8,
+        "soloRaidRankingRewardMstId": 1417
+    },
+    {
+        "groupId": 10,
+        "num": 60000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 8,
+        "soloRaidRankingRewardMstId": 1418
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 8,
+        "soloRaidRankingRewardMstId": 1419
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 8,
+        "soloRaidRankingRewardMstId": 1420
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 8,
+        "soloRaidRankingRewardMstId": 1421
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 8,
+        "soloRaidRankingRewardMstId": 1422
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 8,
+        "soloRaidRankingRewardMstId": 1423
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010009,
+        "objectReceiveType": 15,
+        "ranking": 9,
+        "soloRaidRankingRewardMstId": 1424
+    },
+    {
+        "groupId": 10,
+        "num": 4500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 9,
+        "soloRaidRankingRewardMstId": 1425
+    },
+    {
+        "groupId": 10,
+        "num": 25000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 9,
+        "soloRaidRankingRewardMstId": 1426
+    },
+    {
+        "groupId": 10,
+        "num": 60000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 9,
+        "soloRaidRankingRewardMstId": 1427
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 9,
+        "soloRaidRankingRewardMstId": 1428
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 9,
+        "soloRaidRankingRewardMstId": 1429
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 9,
+        "soloRaidRankingRewardMstId": 1430
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 9,
+        "soloRaidRankingRewardMstId": 1431
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 9,
+        "soloRaidRankingRewardMstId": 1432
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010010,
+        "objectReceiveType": 15,
+        "ranking": 10,
+        "soloRaidRankingRewardMstId": 1433
+    },
+    {
+        "groupId": 10,
+        "num": 4500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 10,
+        "soloRaidRankingRewardMstId": 1434
+    },
+    {
+        "groupId": 10,
+        "num": 25000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 10,
+        "soloRaidRankingRewardMstId": 1435
+    },
+    {
+        "groupId": 10,
+        "num": 60000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 10,
+        "soloRaidRankingRewardMstId": 1436
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 10,
+        "soloRaidRankingRewardMstId": 1437
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 10,
+        "soloRaidRankingRewardMstId": 1438
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 10,
+        "soloRaidRankingRewardMstId": 1439
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 10,
+        "soloRaidRankingRewardMstId": 1440
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 10,
+        "soloRaidRankingRewardMstId": 1441
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010011,
+        "objectReceiveType": 15,
+        "ranking": 50,
+        "soloRaidRankingRewardMstId": 1442
+    },
+    {
+        "groupId": 10,
+        "num": 4200,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 50,
+        "soloRaidRankingRewardMstId": 1443
+    },
+    {
+        "groupId": 10,
+        "num": 22500,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 50,
+        "soloRaidRankingRewardMstId": 1444
+    },
+    {
+        "groupId": 10,
+        "num": 55000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 50,
+        "soloRaidRankingRewardMstId": 1445
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370207,
+        "objectReceiveType": 5,
+        "ranking": 50,
+        "soloRaidRankingRewardMstId": 1446
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 50,
+        "soloRaidRankingRewardMstId": 1447
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 50,
+        "soloRaidRankingRewardMstId": 1448
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 50,
+        "soloRaidRankingRewardMstId": 1449
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 50,
+        "soloRaidRankingRewardMstId": 1450
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010012,
+        "objectReceiveType": 15,
+        "ranking": 100,
+        "soloRaidRankingRewardMstId": 1451
+    },
+    {
+        "groupId": 10,
+        "num": 3800,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 100,
+        "soloRaidRankingRewardMstId": 1452
+    },
+    {
+        "groupId": 10,
+        "num": 22500,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 100,
+        "soloRaidRankingRewardMstId": 1453
+    },
+    {
+        "groupId": 10,
+        "num": 55000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 100,
+        "soloRaidRankingRewardMstId": 1454
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370208,
+        "objectReceiveType": 5,
+        "ranking": 100,
+        "soloRaidRankingRewardMstId": 1455
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 100,
+        "soloRaidRankingRewardMstId": 1456
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 100,
+        "soloRaidRankingRewardMstId": 1457
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 100,
+        "soloRaidRankingRewardMstId": 1458
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010013,
+        "objectReceiveType": 15,
+        "ranking": 500,
+        "soloRaidRankingRewardMstId": 1459
+    },
+    {
+        "groupId": 10,
+        "num": 3400,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 500,
+        "soloRaidRankingRewardMstId": 1460
+    },
+    {
+        "groupId": 10,
+        "num": 20000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 500,
+        "soloRaidRankingRewardMstId": 1461
+    },
+    {
+        "groupId": 10,
+        "num": 50000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 500,
+        "soloRaidRankingRewardMstId": 1462
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 500,
+        "soloRaidRankingRewardMstId": 1463
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 500,
+        "soloRaidRankingRewardMstId": 1464
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 500,
+        "soloRaidRankingRewardMstId": 1465
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010014,
+        "objectReceiveType": 15,
+        "ranking": 1000,
+        "soloRaidRankingRewardMstId": 1466
+    },
+    {
+        "groupId": 10,
+        "num": 3000,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 1000,
+        "soloRaidRankingRewardMstId": 1467
+    },
+    {
+        "groupId": 10,
+        "num": 17500,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 1000,
+        "soloRaidRankingRewardMstId": 1468
+    },
+    {
+        "groupId": 10,
+        "num": 45000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 1000,
+        "soloRaidRankingRewardMstId": 1469
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370209,
+        "objectReceiveType": 5,
+        "ranking": 1000,
+        "soloRaidRankingRewardMstId": 1470
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 1000,
+        "soloRaidRankingRewardMstId": 1471
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 1000,
+        "soloRaidRankingRewardMstId": 1472
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010015,
+        "objectReceiveType": 15,
+        "ranking": 3000,
+        "soloRaidRankingRewardMstId": 1473
+    },
+    {
+        "groupId": 10,
+        "num": 2600,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 3000,
+        "soloRaidRankingRewardMstId": 1474
+    },
+    {
+        "groupId": 10,
+        "num": 17500,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 3000,
+        "soloRaidRankingRewardMstId": 1475
+    },
+    {
+        "groupId": 10,
+        "num": 45000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 3000,
+        "soloRaidRankingRewardMstId": 1476
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 3000,
+        "soloRaidRankingRewardMstId": 1477
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 3000,
+        "soloRaidRankingRewardMstId": 1478
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010016,
+        "objectReceiveType": 15,
+        "ranking": 10000,
+        "soloRaidRankingRewardMstId": 1479
+    },
+    {
+        "groupId": 10,
+        "num": 2200,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 10000,
+        "soloRaidRankingRewardMstId": 1480
+    },
+    {
+        "groupId": 10,
+        "num": 15000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 10000,
+        "soloRaidRankingRewardMstId": 1481
+    },
+    {
+        "groupId": 10,
+        "num": 40000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 10000,
+        "soloRaidRankingRewardMstId": 1482
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370210,
+        "objectReceiveType": 5,
+        "ranking": 10000,
+        "soloRaidRankingRewardMstId": 1483
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 10000,
+        "soloRaidRankingRewardMstId": 1484
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010017,
+        "objectReceiveType": 15,
+        "ranking": 30000,
+        "soloRaidRankingRewardMstId": 1485
+    },
+    {
+        "groupId": 10,
+        "num": 1800,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 30000,
+        "soloRaidRankingRewardMstId": 1486
+    },
+    {
+        "groupId": 10,
+        "num": 12500,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 30000,
+        "soloRaidRankingRewardMstId": 1487
+    },
+    {
+        "groupId": 10,
+        "num": 35000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 30000,
+        "soloRaidRankingRewardMstId": 1488
+    },
+    {
+        "groupId": 10,
+        "num": 2,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 30000,
+        "soloRaidRankingRewardMstId": 1489
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 80010018,
+        "objectReceiveType": 15,
+        "ranking": 50000,
+        "soloRaidRankingRewardMstId": 1490
+    },
+    {
+        "groupId": 10,
+        "num": 1200,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 50000,
+        "soloRaidRankingRewardMstId": 1491
+    },
+    {
+        "groupId": 10,
+        "num": 12500,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 50000,
+        "soloRaidRankingRewardMstId": 1492
+    },
+    {
+        "groupId": 10,
+        "num": 35000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 50000,
+        "soloRaidRankingRewardMstId": 1493
+    },
+    {
+        "groupId": 10,
+        "num": 1,
+        "objectId": 370211,
+        "objectReceiveType": 5,
+        "ranking": 50000,
+        "soloRaidRankingRewardMstId": 1494
+    },
+    {
+        "groupId": 10,
+        "num": 500,
+        "objectId": 0,
+        "objectReceiveType": 2,
+        "ranking": 150000,
+        "soloRaidRankingRewardMstId": 1495
+    },
+    {
+        "groupId": 10,
+        "num": 10000,
+        "objectId": 201170,
+        "objectReceiveType": 5,
+        "ranking": 150000,
+        "soloRaidRankingRewardMstId": 1496
+    },
+    {
+        "groupId": 10,
+        "num": 30000,
+        "objectId": 201171,
+        "objectReceiveType": 5,
+        "ranking": 150000,
+        "soloRaidRankingRewardMstId": 1497
     }
 ]

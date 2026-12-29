@@ -281,6 +281,15 @@
     {
         "awakeItemMstId": 0,
         "canSelectProfileFavorite": true,
+        "characterMstId": 1064,
+        "colorCode": "#889dcc",
+        "enCapsName": "Akira Shinobu",
+        "iconResourceName": "1064",
+        "name": "Akira Shinobu"
+    },
+    {
+        "awakeItemMstId": 0,
+        "canSelectProfileFavorite": true,
         "characterMstId": 1067,
         "colorCode": "#53FEC9",
         "enCapsName": "KAKO NATSUME",

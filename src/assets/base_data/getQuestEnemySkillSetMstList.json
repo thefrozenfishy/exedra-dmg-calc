@@ -1568,6 +1568,70 @@
         "weightValue": 50
     },
     {
+        "enemySkillSetId": 1007018,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100701800,
+        "skillMstId": 1008009,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1007018,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100701801,
+        "skillMstId": 1008010,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1007018,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 100701802,
+        "skillMstId": 1008011,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 1007019,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100701900,
+        "skillMstId": 1008009,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1007019,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100701901,
+        "skillMstId": 1008010,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1007019,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 100701902,
+        "skillMstId": 1008012,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 1007020,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100702000,
+        "skillMstId": 1008009,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1007020,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100702001,
+        "skillMstId": 1008010,
+        "weightValue": 50
+    },
+    {
         "enemySkillSetId": 1008001,
         "hpGaugeValue": 0,
         "isDescriptionHidden": false,
@@ -1646,6 +1710,70 @@
         "questEnemySkillSetMstId": 100800600,
         "skillMstId": 1008008,
         "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 1008007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100800700,
+        "skillMstId": 1007027,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1008007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100800701,
+        "skillMstId": 1007028,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1008007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 100800702,
+        "skillMstId": 1007029,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 1008008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100800800,
+        "skillMstId": 1007027,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1008008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100800801,
+        "skillMstId": 1007028,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1008008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 100800802,
+        "skillMstId": 1007030,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 1008009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100800900,
+        "skillMstId": 1007027,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1008009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100800901,
+        "skillMstId": 1007028,
+        "weightValue": 50
     },
     {
         "enemySkillSetId": 1009001,
@@ -1798,6 +1926,46 @@
         "questEnemySkillSetMstId": 100900800,
         "skillMstId": 1009012,
         "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 1009009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100900900,
+        "skillMstId": 1009013,
+        "weightValue": 100
+    },
+    {
+        "enemySkillSetId": 1009009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 100900901,
+        "skillMstId": 1009014,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 1009010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100901000,
+        "skillMstId": 1009013,
+        "weightValue": 100
+    },
+    {
+        "enemySkillSetId": 1009010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 100901001,
+        "skillMstId": 1009015,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 1009011,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 100901100,
+        "skillMstId": 1009013,
+        "weightValue": 100
     },
     {
         "enemySkillSetId": 1010001,
@@ -7992,6 +8160,54 @@
         "weightValue": -1
     },
     {
+        "enemySkillSetId": 1059007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 105900700,
+        "skillMstId": 1058012,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1059007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 105900701,
+        "skillMstId": 1058013,
+        "weightValue": 25
+    },
+    {
+        "enemySkillSetId": 1059007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 105900702,
+        "skillMstId": 1058014,
+        "weightValue": 25
+    },
+    {
+        "enemySkillSetId": 1059008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 105900800,
+        "skillMstId": 1058012,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1059008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 105900801,
+        "skillMstId": 1058013,
+        "weightValue": 25
+    },
+    {
+        "enemySkillSetId": 1059008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 105900802,
+        "skillMstId": 1058015,
+        "weightValue": 25
+    },
+    {
         "enemySkillSetId": 1060001,
         "hpGaugeValue": 0,
         "isDescriptionHidden": false,
@@ -8053,6 +8269,30 @@
         "isDescriptionHidden": false,
         "questEnemySkillSetMstId": 106000203,
         "skillMstId": 1059005,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 1060003,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 106000300,
+        "skillMstId": 1059006,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 1060003,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 106000301,
+        "skillMstId": 1059007,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 1060003,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 106000302,
+        "skillMstId": 1059008,
         "weightValue": 20
     },
     {
@@ -8181,6 +8421,54 @@
         "isDescriptionHidden": true,
         "questEnemySkillSetMstId": 106100502,
         "skillMstId": 1060009,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 1061006,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 106100600,
+        "skillMstId": 1060010,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1061006,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 106100601,
+        "skillMstId": 1060011,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1061006,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 106100602,
+        "skillMstId": 1060012,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 1061007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 106100700,
+        "skillMstId": 1060010,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1061007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 106100701,
+        "skillMstId": 1060011,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1061007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 106100702,
+        "skillMstId": 1060013,
         "weightValue": -1
     },
     {
@@ -11149,6 +11437,78 @@
         "isDescriptionHidden": false,
         "questEnemySkillSetMstId": 108601001,
         "skillMstId": 1091022,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 1087001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 108700100,
+        "skillMstId": 1092001,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1087001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 108700101,
+        "skillMstId": 1092002,
+        "weightValue": 30
+    },
+    {
+        "enemySkillSetId": 1087001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 108700102,
+        "skillMstId": 1092003,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 1088001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 108800100,
+        "skillMstId": 1093001,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1088001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 108800101,
+        "skillMstId": 1093002,
+        "weightValue": 30
+    },
+    {
+        "enemySkillSetId": 1088001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 108800102,
+        "skillMstId": 1093003,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 1089001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 108900100,
+        "skillMstId": 1094001,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 1089001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 108900101,
+        "skillMstId": 1094002,
+        "weightValue": 30
+    },
+    {
+        "enemySkillSetId": 1089001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 108900102,
+        "skillMstId": 1094003,
         "weightValue": 20
     },
     {
@@ -14581,6 +14941,374 @@
         "isDescriptionHidden": false,
         "questEnemySkillSetMstId": 200402605,
         "skillMstId": 2004065,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004027,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402700,
+        "skillMstId": 2004066,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004027,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402701,
+        "skillMstId": 2004069,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004027,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402702,
+        "skillMstId": 2004070,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004027,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402703,
+        "skillMstId": 2004071,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004027,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402704,
+        "skillMstId": 2004072,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004027,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402705,
+        "skillMstId": 2004073,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004027,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 200402706,
+        "skillMstId": 2004074,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004027,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 200402707,
+        "skillMstId": 2004081,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004028,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402800,
+        "skillMstId": 2004067,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004028,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402801,
+        "skillMstId": 2004069,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004028,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402802,
+        "skillMstId": 2004070,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004028,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402803,
+        "skillMstId": 2004071,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004028,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402804,
+        "skillMstId": 2004076,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004028,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402805,
+        "skillMstId": 2004073,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004028,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 200402806,
+        "skillMstId": 2004074,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004028,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 200402807,
+        "skillMstId": 2004080,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004029,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402900,
+        "skillMstId": 2004067,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004029,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402901,
+        "skillMstId": 2004069,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004029,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402902,
+        "skillMstId": 2004070,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004029,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402903,
+        "skillMstId": 2004071,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004029,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402904,
+        "skillMstId": 2004077,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004029,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200402905,
+        "skillMstId": 2004073,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004029,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 200402906,
+        "skillMstId": 2004074,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004029,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 200402907,
+        "skillMstId": 2004079,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004030,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403000,
+        "skillMstId": 2004067,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004030,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403001,
+        "skillMstId": 2004069,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004030,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403002,
+        "skillMstId": 2004070,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004030,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403003,
+        "skillMstId": 2004071,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004030,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403004,
+        "skillMstId": 2004078,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004030,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403005,
+        "skillMstId": 2004073,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004030,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 200403006,
+        "skillMstId": 2004074,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004030,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 200403007,
+        "skillMstId": 2004075,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004031,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403100,
+        "skillMstId": 2004068,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004031,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403101,
+        "skillMstId": 2004069,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004031,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403102,
+        "skillMstId": 2004070,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004031,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403103,
+        "skillMstId": 2004071,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004031,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403104,
+        "skillMstId": 2004078,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004031,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403105,
+        "skillMstId": 2004073,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004031,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 200403106,
+        "skillMstId": 2004074,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004032,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403200,
+        "skillMstId": 2004068,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2004032,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403201,
+        "skillMstId": 2004069,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004032,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403202,
+        "skillMstId": 2004070,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004032,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403203,
+        "skillMstId": 2004071,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004032,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403204,
+        "skillMstId": 2004078,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004032,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 200403205,
+        "skillMstId": 2004073,
+        "weightValue": 20
+    },
+    {
+        "enemySkillSetId": 2004032,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 200403206,
+        "skillMstId": 2004074,
         "weightValue": -1
     },
     {
@@ -25080,6 +25808,630 @@
         "weightValue": -1
     },
     {
+        "enemySkillSetId": 2022007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200700,
+        "skillMstId": 2021035,
+        "weightValue": 25
+    },
+    {
+        "enemySkillSetId": 2022007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200701,
+        "skillMstId": 2021036,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200702,
+        "skillMstId": 2021037,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202200703,
+        "skillMstId": 2021038,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202200704,
+        "skillMstId": 2021039,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202200705,
+        "skillMstId": 2021040,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202200706,
+        "skillMstId": 2021041,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202200707,
+        "skillMstId": 2021042,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022007,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202200708,
+        "skillMstId": 2021043,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200800,
+        "skillMstId": 2021035,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200801,
+        "skillMstId": 2021036,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200802,
+        "skillMstId": 2021044,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202200803,
+        "skillMstId": 2021045,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200804,
+        "skillMstId": 2021062,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022008,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200805,
+        "skillMstId": 2021037,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202200900,
+        "skillMstId": 2021046,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202200901,
+        "skillMstId": 2021047,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200902,
+        "skillMstId": 2021048,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200903,
+        "skillMstId": 2021049,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200904,
+        "skillMstId": 2021035,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200905,
+        "skillMstId": 2021062,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200906,
+        "skillMstId": 2021036,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200907,
+        "skillMstId": 2021064,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022009,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202200908,
+        "skillMstId": 2021055,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201000,
+        "skillMstId": 2021046,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201001,
+        "skillMstId": 2021047,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201002,
+        "skillMstId": 2021048,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201003,
+        "skillMstId": 2021050,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201004,
+        "skillMstId": 2021035,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201005,
+        "skillMstId": 2021062,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201006,
+        "skillMstId": 2021036,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201007,
+        "skillMstId": 2021064,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022010,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201008,
+        "skillMstId": 2021055,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022011,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201100,
+        "skillMstId": 2021046,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022011,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201101,
+        "skillMstId": 2021047,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022011,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201102,
+        "skillMstId": 2021048,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022011,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201103,
+        "skillMstId": 2021051,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022011,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201104,
+        "skillMstId": 2021035,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022011,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201105,
+        "skillMstId": 2021062,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022011,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201106,
+        "skillMstId": 2021036,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022011,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201107,
+        "skillMstId": 2021064,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022011,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201108,
+        "skillMstId": 2021055,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022012,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201200,
+        "skillMstId": 2021035,
+        "weightValue": 25
+    },
+    {
+        "enemySkillSetId": 2022012,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201201,
+        "skillMstId": 2021036,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022012,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201202,
+        "skillMstId": 2021037,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022012,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201203,
+        "skillMstId": 2021065,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022012,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201204,
+        "skillMstId": 2021066,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022012,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201205,
+        "skillMstId": 2021067,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022012,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201206,
+        "skillMstId": 2021068,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022012,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201207,
+        "skillMstId": 2021069,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022012,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201208,
+        "skillMstId": 2021070,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022013,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201300,
+        "skillMstId": 2021046,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022013,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201301,
+        "skillMstId": 2021047,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022013,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201302,
+        "skillMstId": 2021048,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022013,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201303,
+        "skillMstId": 2021052,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022013,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201304,
+        "skillMstId": 2021035,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022013,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201305,
+        "skillMstId": 2021062,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022013,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201306,
+        "skillMstId": 2021036,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022013,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201307,
+        "skillMstId": 2021064,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022013,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201308,
+        "skillMstId": 2021055,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022014,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201400,
+        "skillMstId": 2021046,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022014,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201401,
+        "skillMstId": 2021047,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022014,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201402,
+        "skillMstId": 2021048,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022014,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201403,
+        "skillMstId": 2021053,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022014,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201404,
+        "skillMstId": 2021035,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022014,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201405,
+        "skillMstId": 2021062,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022014,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201406,
+        "skillMstId": 2021036,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022014,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201407,
+        "skillMstId": 2021064,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022014,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201408,
+        "skillMstId": 2021055,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022015,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201500,
+        "skillMstId": 2021046,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022015,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": true,
+        "questEnemySkillSetMstId": 202201501,
+        "skillMstId": 2021047,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022015,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201502,
+        "skillMstId": 2021048,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022015,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201503,
+        "skillMstId": 2021054,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022015,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201504,
+        "skillMstId": 2021035,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022015,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201505,
+        "skillMstId": 2021062,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022015,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201506,
+        "skillMstId": 2021036,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022015,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201507,
+        "skillMstId": 2021064,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2022015,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 202201508,
+        "skillMstId": 2021055,
+        "weightValue": -1
+    },
+    {
         "enemySkillSetId": 2023001,
         "hpGaugeValue": 0,
         "isDescriptionHidden": false,
@@ -27078,6 +28430,206 @@
         "questEnemySkillSetMstId": 203500303,
         "skillMstId": 2034011,
         "weightValue": 25
+    },
+    {
+        "enemySkillSetId": 2036001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600100,
+        "skillMstId": 2035001,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600101,
+        "skillMstId": 2035002,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 2036001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600102,
+        "skillMstId": 2035003,
+        "weightValue": 25
+    },
+    {
+        "enemySkillSetId": 2036001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600103,
+        "skillMstId": 2035004,
+        "weightValue": 25
+    },
+    {
+        "enemySkillSetId": 2036001,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600104,
+        "skillMstId": 2035005,
+        "weightValue": 25
+    },
+    {
+        "enemySkillSetId": 2036002,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600200,
+        "skillMstId": 2035006,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036002,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600201,
+        "skillMstId": 2035008,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036002,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600202,
+        "skillMstId": 2035012,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036002,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600203,
+        "skillMstId": 2035009,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036002,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600204,
+        "skillMstId": 2035010,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 2036002,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600205,
+        "skillMstId": 2035011,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 2036003,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600300,
+        "skillMstId": 2035006,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036003,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600301,
+        "skillMstId": 2035008,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036003,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600302,
+        "skillMstId": 2035013,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036003,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600303,
+        "skillMstId": 2035009,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036003,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600304,
+        "skillMstId": 2035010,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 2036003,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600305,
+        "skillMstId": 2035011,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 2036004,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600400,
+        "skillMstId": 2035007,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036004,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600401,
+        "skillMstId": 2035009,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036004,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600402,
+        "skillMstId": 2035010,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 2036004,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600403,
+        "skillMstId": 2035011,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 2036005,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600500,
+        "skillMstId": 2035014,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036005,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600501,
+        "skillMstId": 2035009,
+        "weightValue": -1
+    },
+    {
+        "enemySkillSetId": 2036005,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600502,
+        "skillMstId": 2035010,
+        "weightValue": 50
+    },
+    {
+        "enemySkillSetId": 2036005,
+        "hpGaugeValue": 0,
+        "isDescriptionHidden": false,
+        "questEnemySkillSetMstId": 203600503,
+        "skillMstId": 2035011,
+        "weightValue": 50
     },
     {
         "enemySkillSetId": 4001001,

@@ -1188,5 +1188,30 @@
         "advTitleMstId": 243,
         "isViewCollection": true,
         "title": "Team AAA Back Again?!"
+    },
+    {
+        "advTitleMstId": 244,
+        "isViewCollection": true,
+        "title": "Your Name Is..."
+    },
+    {
+        "advTitleMstId": 245,
+        "isViewCollection": true,
+        "title": "Troubleshooter's Secret to Hide"
+    },
+    {
+        "advTitleMstId": 246,
+        "isViewCollection": true,
+        "title": "Worth of Good Deeds"
+    },
+    {
+        "advTitleMstId": 247,
+        "isViewCollection": true,
+        "title": "Medetagahara New Year: Games of Life and Death"
+    },
+    {
+        "advTitleMstId": 248,
+        "isViewCollection": true,
+        "title": "Wishes on the Wind"
     }
 ]

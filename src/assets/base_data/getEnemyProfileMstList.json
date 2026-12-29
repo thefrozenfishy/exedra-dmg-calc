@@ -546,6 +546,34 @@
         "unlockType": 1
     },
     {
+        "description": "Nature: Bystander.<br>This Witch lures people into a school of its own creation. What awaits them there are New Year's games aplenty. After giving them an unsettlingly jovial New Year's experience, it wraps things up in its own special, twisted way.",
+        "enemyMstId": 610011,
+        "enemyProfileMstId": 610011,
+        "enemyUniqueId": 610011,
+        "isCollectionDisp": true,
+        "name": "Chairperson Witch",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "runesName": "Patricia",
+        "seriesId": 4,
+        "sortOrder": 990060101,
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
+        "description": "Chairperson Witch Minion. Role: Classmate.<br>Feeling restless with all the festivities, they're still extremely nimble on their skates.<br>They zip around the school whether it's New Year's or not.",
+        "enemyMstId": 610012,
+        "enemyProfileMstId": 610012,
+        "enemyUniqueId": 610012,
+        "isCollectionDisp": true,
+        "name": "Chairperson Witch Minion",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "runesName": "Mathieu",
+        "seriesId": 4,
+        "sortOrder": 990060201,
+        "unlockId": 0,
+        "unlockType": 8
+    },
+    {
         "description": "Nature: Wrath.<br>Stomping about its cage, this Witch endlessly begrudges all that has not come true. It's fond of sharp drinks, and its Familiars are extremely flammable.",
         "enemyMstId": 611001,
         "enemyProfileMstId": 611001,

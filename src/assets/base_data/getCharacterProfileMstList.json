@@ -466,6 +466,21 @@
     },
     {
         "age": "0",
+        "characterMstId": 1064,
+        "characterVoice": "Tomo Muranaka",
+        "description": "A Magical Girl who looks, talks, and acts like a boy. She was raised and trained alongside the boys at her father's karate dojo. Akira is known as \"The Troubleshooter of Sankyoin,\" because she can't say no to someone in need.",
+        "gift": "0",
+        "regionId": 1,
+        "schoolName": "Sankyoin Academy",
+        "seriesId": 2,
+        "sortOrder": 0,
+        "teamId1": 4,
+        "teamId2": 6,
+        "weakPoint": "0",
+        "weapon": "0"
+    },
+    {
+        "age": "0",
         "characterMstId": 1067,
         "characterVoice": "Eri Suzuki",
         "description": "Kako is a bookworm and the only daughter of the family that runs Natsume Books, a used bookstore in Kamihama.<br>Her mother is a Japanese teacher. Kako's a softy, never acting selfishly, but that doesn't mean she doesn't make herself completely clear when she has to.",

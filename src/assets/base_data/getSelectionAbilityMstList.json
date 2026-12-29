@@ -4588,5 +4588,50 @@
         "targetType": 2,
         "value1": 1150087,
         "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "description": "Increases SPD by 10%.<br><br>On own or ally's special attack by ally with Kyubey Daruma applied:<br>Increases own SPD by 2% (Max 5 stacks) and increases DEF by 2% (Max 5 stacks).",
+        "name": "Just Like That a New Year Begins",
+        "rarity": 4,
+        "resourceIconName": "battle_icon_selection_ability_ex",
+        "selectionAbilityEffectId": 172,
+        "selectionAbilityMstId": 7088,
+        "selectionAbilityType": 1,
+        "sortOrder": 0,
+        "styleMstId": 10021001,
+        "targetType": 2,
+        "value1": 1150089,
+        "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "description": "At battle start, increases charge by 20%.<br><br>On own attack to an enemy in break:<br>Grants 5 MP.",
+        "name": "Inaction is Cowardice",
+        "rarity": 4,
+        "resourceIconName": "battle_icon_selection_ability_ex",
+        "selectionAbilityEffectId": 173,
+        "selectionAbilityMstId": 7089,
+        "selectionAbilityType": 1,
+        "sortOrder": 0,
+        "styleMstId": 10640101,
+        "targetType": 2,
+        "value1": 1150088,
+        "value2": 0
+    },
+    {
+        "abilityEffectType": "",
+        "description": "At battle start, increases charge by 50%.<br><br>On receiving HP recovery effect to self:<br>Increases SPD by 10% (1 turn).<br>* Only applies to recovery effects activated by basic attack / battle skill / special attack / follow-up attack / counterattack / assist.",
+        "name": "Do I Look Like a Real Shrine Maiden?",
+        "rarity": 4,
+        "resourceIconName": "battle_icon_selection_ability_ex",
+        "selectionAbilityEffectId": 174,
+        "selectionAbilityMstId": 7090,
+        "selectionAbilityType": 1,
+        "sortOrder": 0,
+        "styleMstId": 10080201,
+        "targetType": 2,
+        "value1": 1150090,
+        "value2": 0
     }
 ]

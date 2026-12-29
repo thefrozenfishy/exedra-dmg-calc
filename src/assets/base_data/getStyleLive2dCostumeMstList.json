@@ -373,6 +373,18 @@
     },
     {
         "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": true,
+        "isExistVoice": true,
+        "name": "Homura Akemi - Kimono",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "200266",
+        "sortOrder": 100244,
+        "styleLive2dCostumeMstId": 100244,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
         "defaultOption": "\"\"",
         "isDefault": true,
         "isExistVoice": true,
@@ -969,6 +981,18 @@
         "resourceName": "110130",
         "sortOrder": 100820,
         "styleLive2dCostumeMstId": 100820,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": true,
+        "isExistVoice": true,
+        "name": "Iroha Tamaki - Shrine Maiden",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "140130",
+        "sortOrder": 100830,
+        "styleLive2dCostumeMstId": 100830,
         "type": 1
     },
     {
@@ -1785,6 +1809,30 @@
         "resourceName": "300631",
         "sortOrder": 106201,
         "styleLive2dCostumeMstId": 106201,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": true,
+        "isExistVoice": true,
+        "name": "Akira Shinobu - Magical Girl",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "300830",
+        "sortOrder": 106401,
+        "styleLive2dCostumeMstId": 106401,
+        "type": 1
+    },
+    {
+        "cheekParam": 0,
+        "defaultOption": "",
+        "isDefault": false,
+        "isExistVoice": true,
+        "name": "Akira Shinobu (Uniform)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "300831",
+        "sortOrder": 106402,
+        "styleLive2dCostumeMstId": 106402,
         "type": 1
     },
     {

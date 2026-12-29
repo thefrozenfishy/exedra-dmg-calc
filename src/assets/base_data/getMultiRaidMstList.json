@@ -479,5 +479,31 @@
         "multiRaidSubjugationMstId": 301,
         "seasonId": 14,
         "startTime": "2026-12-26T12:00:00+09:00"
+    },
+    {
+        "dailyBonusLotteryRarityGroupId": 105,
+        "endTime": "2027-01-14T11:59:59+09:00",
+        "exCharacterBonusGroupId": 0,
+        "exCharacterBonusPassiveSkillMstId": 0,
+        "maxPlayCountPerDay": 0,
+        "maxStaminaRecoveryCountPerDay": 0,
+        "multiRaidBattleBonusGroupId": 15,
+        "multiRaidMstId": 38,
+        "multiRaidSubjugationMstId": 0,
+        "seasonId": 15,
+        "startTime": "2026-12-31T12:00:00+09:00"
+    },
+    {
+        "dailyBonusLotteryRarityGroupId": 105,
+        "endTime": "2027-01-26T11:59:59+09:00",
+        "exCharacterBonusGroupId": 4,
+        "exCharacterBonusPassiveSkillMstId": 1900,
+        "maxPlayCountPerDay": 0,
+        "maxStaminaRecoveryCountPerDay": 0,
+        "multiRaidBattleBonusGroupId": 11,
+        "multiRaidMstId": 39,
+        "multiRaidSubjugationMstId": 0,
+        "seasonId": 11,
+        "startTime": "2027-01-14T12:00:00+09:00"
     }
 ]

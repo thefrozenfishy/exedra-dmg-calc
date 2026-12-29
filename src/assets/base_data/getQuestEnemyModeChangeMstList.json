@@ -1146,5 +1146,131 @@
         "step": 3,
         "thresholdValue": 350,
         "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010107,
+        "questEnemyModeChangeMstId": 141010101,
+        "step": 1,
+        "thresholdValue": 1000,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010108,
+        "questEnemyModeChangeMstId": 141010102,
+        "step": 2,
+        "thresholdValue": 700,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010109,
+        "questEnemyModeChangeMstId": 141010103,
+        "step": 3,
+        "thresholdValue": 350,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010207,
+        "questEnemyModeChangeMstId": 141010201,
+        "step": 1,
+        "thresholdValue": 1000,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010208,
+        "questEnemyModeChangeMstId": 141010202,
+        "step": 2,
+        "thresholdValue": 700,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010209,
+        "questEnemyModeChangeMstId": 141010203,
+        "step": 3,
+        "thresholdValue": 350,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010307,
+        "questEnemyModeChangeMstId": 141010301,
+        "step": 1,
+        "thresholdValue": 1000,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010308,
+        "questEnemyModeChangeMstId": 141010302,
+        "step": 2,
+        "thresholdValue": 700,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010309,
+        "questEnemyModeChangeMstId": 141010303,
+        "step": 3,
+        "thresholdValue": 350,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010407,
+        "questEnemyModeChangeMstId": 141010401,
+        "step": 1,
+        "thresholdValue": 1000,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010408,
+        "questEnemyModeChangeMstId": 141010402,
+        "step": 2,
+        "thresholdValue": 700,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010409,
+        "questEnemyModeChangeMstId": 141010403,
+        "step": 3,
+        "thresholdValue": 350,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010507,
+        "questEnemyModeChangeMstId": 141010501,
+        "step": 1,
+        "thresholdValue": 1000,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010508,
+        "questEnemyModeChangeMstId": 141010502,
+        "step": 2,
+        "thresholdValue": 700,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010509,
+        "questEnemyModeChangeMstId": 141010503,
+        "step": 3,
+        "thresholdValue": 350,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010607,
+        "questEnemyModeChangeMstId": 141010601,
+        "step": 1,
+        "thresholdValue": 1000,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010608,
+        "questEnemyModeChangeMstId": 141010602,
+        "step": 2,
+        "thresholdValue": 700,
+        "type": 1
+    },
+    {
+        "questEnemyAppearanceMstId": 141010609,
+        "questEnemyModeChangeMstId": 141010603,
+        "step": 3,
+        "thresholdValue": 350,
+        "type": 1
     }
 ]

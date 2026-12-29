@@ -361,6 +361,36 @@
     },
     {
         "animation": "HomeWait01",
+        "cameraPoseMstId": 11002101,
+        "face": "Serious",
+        "name": "Pose 1",
+        "objectMstId": 100210,
+        "reactionResourceName": "",
+        "sortOrder": 11002101,
+        "type": 1
+    },
+    {
+        "animation": "HomeWait02",
+        "cameraPoseMstId": 11002102,
+        "face": "Smile",
+        "name": "Pose 2",
+        "objectMstId": 100210,
+        "reactionResourceName": "",
+        "sortOrder": 11002102,
+        "type": 1
+    },
+    {
+        "animation": "HomeUnique01",
+        "cameraPoseMstId": 11002103,
+        "face": "Smile",
+        "name": "Pose 3",
+        "objectMstId": 100210,
+        "reactionResourceName": "",
+        "sortOrder": 11002103,
+        "type": 1
+    },
+    {
+        "animation": "HomeWait01",
         "cameraPoseMstId": 11003011,
         "face": "Smile",
         "name": "Pose 1",
@@ -1077,6 +1107,36 @@
         "objectMstId": 100803,
         "reactionResourceName": "",
         "sortOrder": 11008033,
+        "type": 1
+    },
+    {
+        "animation": "HomeWait01",
+        "cameraPoseMstId": 11008041,
+        "face": "Smile",
+        "name": "Pose 1",
+        "objectMstId": 100804,
+        "reactionResourceName": "",
+        "sortOrder": 11008041,
+        "type": 1
+    },
+    {
+        "animation": "HomeWait02",
+        "cameraPoseMstId": 11008042,
+        "face": "Smiling",
+        "name": "Pose 2",
+        "objectMstId": 100804,
+        "reactionResourceName": "",
+        "sortOrder": 11008042,
+        "type": 1
+    },
+    {
+        "animation": "HomeUnique01",
+        "cameraPoseMstId": 11008043,
+        "face": "Smiling",
+        "name": "Pose 3",
+        "objectMstId": 100804,
+        "reactionResourceName": "",
+        "sortOrder": 11008043,
         "type": 1
     },
     {
@@ -1947,6 +2007,36 @@
         "objectMstId": 106201,
         "reactionResourceName": "",
         "sortOrder": 11062013,
+        "type": 1
+    },
+    {
+        "animation": "HomeWait01",
+        "cameraPoseMstId": 11064011,
+        "face": "Smile",
+        "name": "Pose 1",
+        "objectMstId": 106401,
+        "reactionResourceName": "",
+        "sortOrder": 11064011,
+        "type": 1
+    },
+    {
+        "animation": "HomeWait02",
+        "cameraPoseMstId": 11064012,
+        "face": "Smiling",
+        "name": "Pose 2",
+        "objectMstId": 106401,
+        "reactionResourceName": "",
+        "sortOrder": 11064012,
+        "type": 1
+    },
+    {
+        "animation": "HomeUnique01",
+        "cameraPoseMstId": 11064013,
+        "face": "Annoyed",
+        "name": "Pose 3",
+        "objectMstId": 106401,
+        "reactionResourceName": "",
+        "sortOrder": 11064013,
         "type": 1
     },
     {
@@ -5021,6 +5111,56 @@
     },
     {
         "animation": "motion_000",
+        "cameraPoseMstId": 21002441,
+        "face": "0",
+        "name": "Pose 1",
+        "objectMstId": 100244,
+        "reactionResourceName": "",
+        "sortOrder": 21002441,
+        "type": 2
+    },
+    {
+        "animation": "motion_101",
+        "cameraPoseMstId": 21002442,
+        "face": "11",
+        "name": "Pose 2",
+        "objectMstId": 100244,
+        "reactionResourceName": "",
+        "sortOrder": 21002442,
+        "type": 2
+    },
+    {
+        "animation": "motion_201",
+        "cameraPoseMstId": 21002443,
+        "face": "20",
+        "name": "Pose 3",
+        "objectMstId": 100244,
+        "reactionResourceName": "",
+        "sortOrder": 21002443,
+        "type": 2
+    },
+    {
+        "animation": "motion_301",
+        "cameraPoseMstId": 21002444,
+        "face": "30",
+        "name": "Pose 4",
+        "objectMstId": 100244,
+        "reactionResourceName": "",
+        "sortOrder": 21002444,
+        "type": 2
+    },
+    {
+        "animation": "motion_401",
+        "cameraPoseMstId": 21002445,
+        "face": "51",
+        "name": "Pose 5",
+        "objectMstId": 100244,
+        "reactionResourceName": "",
+        "sortOrder": 21002445,
+        "type": 2
+    },
+    {
+        "animation": "motion_000",
         "cameraPoseMstId": 21003001,
         "face": "10",
         "name": "Pose 1",
@@ -7517,6 +7657,56 @@
         "objectMstId": 100820,
         "reactionResourceName": "",
         "sortOrder": 21008205,
+        "type": 2
+    },
+    {
+        "animation": "motion_000",
+        "cameraPoseMstId": 21008301,
+        "face": "10",
+        "name": "Pose 1",
+        "objectMstId": 100830,
+        "reactionResourceName": "",
+        "sortOrder": 21008301,
+        "type": 2
+    },
+    {
+        "animation": "motion_102",
+        "cameraPoseMstId": 21008302,
+        "face": "11",
+        "name": "Pose 2",
+        "objectMstId": 100830,
+        "reactionResourceName": "",
+        "sortOrder": 21008302,
+        "type": 2
+    },
+    {
+        "animation": "motion_201",
+        "cameraPoseMstId": 21008303,
+        "face": "21",
+        "name": "Pose 3",
+        "objectMstId": 100830,
+        "reactionResourceName": "",
+        "sortOrder": 21008303,
+        "type": 2
+    },
+    {
+        "animation": "motion_301",
+        "cameraPoseMstId": 21008304,
+        "face": "30",
+        "name": "Pose 4",
+        "objectMstId": 100830,
+        "reactionResourceName": "",
+        "sortOrder": 21008304,
+        "type": 2
+    },
+    {
+        "animation": "motion_402",
+        "cameraPoseMstId": 21008305,
+        "face": "50",
+        "name": "Pose 5",
+        "objectMstId": 100830,
+        "reactionResourceName": "",
+        "sortOrder": 21008305,
         "type": 2
     },
     {
@@ -10917,6 +11107,106 @@
         "objectMstId": 106201,
         "reactionResourceName": "",
         "sortOrder": 21062015,
+        "type": 2
+    },
+    {
+        "animation": "motion_000",
+        "cameraPoseMstId": 21064011,
+        "face": "10",
+        "name": "Pose 1",
+        "objectMstId": 106401,
+        "reactionResourceName": "",
+        "sortOrder": 21064011,
+        "type": 2
+    },
+    {
+        "animation": "motion_100",
+        "cameraPoseMstId": 21064012,
+        "face": "11",
+        "name": "Pose 2",
+        "objectMstId": 106401,
+        "reactionResourceName": "",
+        "sortOrder": 21064012,
+        "type": 2
+    },
+    {
+        "animation": "motion_200",
+        "cameraPoseMstId": 21064013,
+        "face": "20",
+        "name": "Pose 3",
+        "objectMstId": 106401,
+        "reactionResourceName": "",
+        "sortOrder": 21064013,
+        "type": 2
+    },
+    {
+        "animation": "motion_300",
+        "cameraPoseMstId": 21064014,
+        "face": "30",
+        "name": "Pose 4",
+        "objectMstId": 106401,
+        "reactionResourceName": "",
+        "sortOrder": 21064014,
+        "type": 2
+    },
+    {
+        "animation": "motion_400",
+        "cameraPoseMstId": 21064015,
+        "face": "50",
+        "name": "Pose 5",
+        "objectMstId": 106401,
+        "reactionResourceName": "",
+        "sortOrder": 21064015,
+        "type": 2
+    },
+    {
+        "animation": "motion_000",
+        "cameraPoseMstId": 21064021,
+        "face": "10",
+        "name": "Pose 1",
+        "objectMstId": 106402,
+        "reactionResourceName": "",
+        "sortOrder": 21064021,
+        "type": 2
+    },
+    {
+        "animation": "motion_100",
+        "cameraPoseMstId": 21064022,
+        "face": "11",
+        "name": "Pose 2",
+        "objectMstId": 106402,
+        "reactionResourceName": "",
+        "sortOrder": 21064022,
+        "type": 2
+    },
+    {
+        "animation": "motion_200",
+        "cameraPoseMstId": 21064023,
+        "face": "20",
+        "name": "Pose 3",
+        "objectMstId": 106402,
+        "reactionResourceName": "",
+        "sortOrder": 21064023,
+        "type": 2
+    },
+    {
+        "animation": "motion_300",
+        "cameraPoseMstId": 21064024,
+        "face": "30",
+        "name": "Pose 4",
+        "objectMstId": 106402,
+        "reactionResourceName": "",
+        "sortOrder": 21064024,
+        "type": 2
+    },
+    {
+        "animation": "motion_400",
+        "cameraPoseMstId": 21064025,
+        "face": "50",
+        "name": "Pose 5",
+        "objectMstId": 106402,
+        "reactionResourceName": "",
+        "sortOrder": 21064025,
         "type": 2
     },
     {

@@ -330,6 +330,26 @@
         "sortOrder": 10311
     },
     {
+        "dollhouse2dBackgroundMstId": 10321,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Mitakihara Middle School - Classroom (Night) - Lights Off",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_00_90165_02",
+        "seriesId": 1,
+        "sortOrder": 10033
+    },
+    {
+        "dollhouse2dBackgroundMstId": 10331,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Mitakihara Middle School - Passage (Night)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_00_90151_03",
+        "seriesId": 1,
+        "sortOrder": 10013
+    },
+    {
         "dollhouse2dBackgroundMstId": 20011,
         "isDefault": true,
         "lightingType": 0,
@@ -1208,6 +1228,56 @@
         "resourceName": "bg_adv_01_90444_01",
         "seriesId": 2,
         "sortOrder": 20921
+    },
+    {
+        "dollhouse2dBackgroundMstId": 20931,
+        "isDefault": false,
+        "lightingType": 1,
+        "name": "Suitoku Shopping Center (Evening)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_01_90035_02",
+        "seriesId": 2,
+        "sortOrder": 20082
+    },
+    {
+        "dollhouse2dBackgroundMstId": 20941,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Satomi Medical Center - Hospital Room (Noon)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_01_90251_01",
+        "seriesId": 2,
+        "sortOrder": 20941
+    },
+    {
+        "dollhouse2dBackgroundMstId": 20951,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Satomi Medical Center - Reception (Night)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_01_90250_04",
+        "seriesId": 2,
+        "sortOrder": 20953
+    },
+    {
+        "dollhouse2dBackgroundMstId": 20961,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Mikazuki Villa - Iroha's Room (Night)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_01_90278_03",
+        "seriesId": 2,
+        "sortOrder": 20961
+    },
+    {
+        "dollhouse2dBackgroundMstId": 20971,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Satomi Medical Center - Reception (Noon)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_01_90250_01",
+        "seriesId": 2,
+        "sortOrder": 20951
     },
     {
         "dollhouse2dBackgroundMstId": 30011,
@@ -3418,5 +3488,65 @@
         "resourceName": "bg_adv_99_10167_02",
         "seriesId": 999,
         "sortOrder": 990991
+    },
+    {
+        "dollhouse2dBackgroundMstId": 991001,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "School - Hallway (Noon)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_99_90254_01",
+        "seriesId": 999,
+        "sortOrder": 991001
+    },
+    {
+        "dollhouse2dBackgroundMstId": 991011,
+        "isDefault": false,
+        "lightingType": 2,
+        "name": "Street (Night)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_99_90147_03",
+        "seriesId": 999,
+        "sortOrder": 991011
+    },
+    {
+        "dollhouse2dBackgroundMstId": 991021,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Hospital School (Noon)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_99_90334_01",
+        "seriesId": 999,
+        "sortOrder": 991021
+    },
+    {
+        "dollhouse2dBackgroundMstId": 991031,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Hospital - Hallway",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_99_90337_01",
+        "seriesId": 999,
+        "sortOrder": 991031
+    },
+    {
+        "dollhouse2dBackgroundMstId": 991041,
+        "isDefault": false,
+        "lightingType": 0,
+        "name": "Hospital - Courtyard (Noon)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_01_90144_01",
+        "seriesId": 999,
+        "sortOrder": 991041
+    },
+    {
+        "dollhouse2dBackgroundMstId": 991051,
+        "isDefault": false,
+        "lightingType": 1,
+        "name": "Hospital - Courtyard (Evening)",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "resourceName": "bg_adv_01_90144_02",
+        "seriesId": 999,
+        "sortOrder": 991042
     }
 ]

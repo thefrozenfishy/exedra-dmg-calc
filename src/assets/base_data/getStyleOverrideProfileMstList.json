@@ -56,6 +56,14 @@
         "styleMstId": 10020801
     },
     {
+        "description": "A Magical Girl who lives in Medetagahara. In a battle with a mysterious Witch, she obtained a special \"New Year's Gift,\" granting her the power to wear a kimono in magical girl form...for a limited time only. She wields a mallet used to play Daruma Otoshi in Labyrinths.",
+        "enCapsName": "HOMURA AKEMI",
+        "name": "Homura Akemi",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "schoolName": "―",
+        "styleMstId": 10021001
+    },
+    {
         "description": "A Sorceress who fights evil Witches with a mischievous Witch. She's also a baking genius who can craft anyone's favorite treat. Since she loves Halloween, she keeps a jack-o'-lantern at her door, eagerly awaiting visitors to her home.",
         "enCapsName": "MAMI TOMOE",
         "name": "Mami Tomoe",
@@ -182,6 +190,14 @@
         "releaseTime": "2025-09-28T20:00:00+09:00",
         "schoolName": "Kamihama University Affiliated School",
         "styleMstId": 10080102
+    },
+    {
+        "description": "A Magical Girl who helps at a shrine as a shrine maiden during New Year's. She performs a ceremonial dance and flies kites for children who can't go home for the holiday. She prays for their return to good health from the bottom of her heart.",
+        "enCapsName": "IROHA TAMAKI",
+        "name": "Iroha Tamaki",
+        "releaseTime": "2027-01-01T00:00:00+09:00",
+        "schoolName": "Kamihama University Affiliated School",
+        "styleMstId": 10080201
     },
     {
         "description": "A Magical Girl enjoying summer vacation with her friends. Her swimsuit is a Magical Girl outfit, so she can fight at any time, but she's keeps her swim float in case of water battles as an incident when she was younger left her unable to swim... She can also use it to escape in an emergency by twisting it like a screw.",

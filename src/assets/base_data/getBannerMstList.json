@@ -3652,5 +3652,173 @@
         "destination": "",
         "imageName": "banner_00455",
         "name": ""
+    },
+    {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 532,
+        "destination": "",
+        "imageName": "banner_00460",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 14,
+        "bannerMstId": 533,
+        "destination": "Gacha",
+        "imageName": "banner_00464",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 0,
+        "bannerMstId": 534,
+        "destination": "",
+        "imageName": "banner_00461",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 17,
+        "bannerMstId": 535,
+        "destination": "Gacha",
+        "imageName": "banner_00462",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 9,
+        "bannerMstId": 536,
+        "destination": "Gacha",
+        "imageName": "banner_00462",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 10,
+        "bannerMstId": 537,
+        "destination": "Gacha",
+        "imageName": "banner_00462",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 17,
+        "bannerMstId": 538,
+        "destination": "Gacha",
+        "imageName": "banner_00463",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 9,
+        "bannerMstId": 539,
+        "destination": "Gacha",
+        "imageName": "banner_00463",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 10,
+        "bannerMstId": 540,
+        "destination": "Gacha",
+        "imageName": "banner_00463",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 8,
+        "bannerMstId": 541,
+        "destination": "Gacha",
+        "imageName": "banner_00464",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 9,
+        "bannerMstId": 542,
+        "destination": "Gacha",
+        "imageName": "banner_00464",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 11,
+        "bannerMstId": 543,
+        "destination": "Gacha",
+        "imageName": "banner_00464",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 10,
+        "bannerMstId": 544,
+        "destination": "Gacha",
+        "imageName": "banner_00464",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 14,
+        "bannerMstId": 545,
+        "destination": "Gacha",
+        "imageName": "banner_00465",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 546,
+        "destination": "StoryEvent",
+        "imageName": "banner_00456",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 547,
+        "destination": "StoryEvent",
+        "imageName": "banner_00457",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 548,
+        "destination": "StoryEvent",
+        "imageName": "banner_00458",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 0,
+        "bannerMstId": 549,
+        "destination": "",
+        "imageName": "banner_00469",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 550,
+        "destination": "",
+        "imageName": "banner_00472",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 2,
+        "bannerMstId": 551,
+        "destination": "StoryEvent",
+        "imageName": "banner_00459",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 5,
+        "bannerMstId": 553,
+        "destination": "",
+        "imageName": "banner_00467",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 5,
+        "bannerMstId": 554,
+        "destination": "",
+        "imageName": "banner_00468",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 5,
+        "bannerMstId": 555,
+        "destination": "",
+        "imageName": "banner_00470",
+        "name": ""
+    },
+    {
+        "bannerLabelMstId": 0,
+        "bannerMstId": 556,
+        "destination": "",
+        "imageName": "banner_00471",
+        "name": ""
     }
 ]

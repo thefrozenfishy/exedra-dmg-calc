@@ -533,5 +533,15 @@
         "cueName": "bgm_sorana_115701_theme",
         "cueSheetName": "bgm_sorana",
         "streamableBgmMstId": 107
+    },
+    {
+        "cueName": "bgm_battle_27newyear_teshita",
+        "cueSheetName": "bgm_battle_27newyear",
+        "streamableBgmMstId": 108
+    },
+    {
+        "cueName": "bgm_battle_27newyear_majo",
+        "cueSheetName": "bgm_battle_27newyear",
+        "streamableBgmMstId": 109
     }
 ]

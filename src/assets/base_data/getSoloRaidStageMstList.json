@@ -538,5 +538,65 @@
         "questStageMstId": 1409106,
         "soloRaidMstId": 9,
         "soloRaidStageMstId": 906
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>When afflicted with a debuff or ailment by an enemy, the Witch's Minions' DMG taken slightly decreases.<br>Prioritize filling your party with Kioku capable of removing debuffs and ailments.",
+        "difficulty": 1,
+        "dioramaBackgroundMstId": 810119,
+        "limitRoundCount": 5,
+        "questRewardGroupId": 60055,
+        "questStageMstId": 1410101,
+        "soloRaidMstId": 10,
+        "soloRaidStageMstId": 1001
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>When afflicted with a debuff or ailment by an enemy, the Witch's Minions' DMG taken slightly decreases.<br>Prioritize filling your party with Kioku capable of removing debuffs and ailments.",
+        "difficulty": 2,
+        "dioramaBackgroundMstId": 810119,
+        "limitRoundCount": 5,
+        "questRewardGroupId": 60056,
+        "questStageMstId": 1410102,
+        "soloRaidMstId": 10,
+        "soloRaidStageMstId": 1002
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>When afflicted with a debuff or ailment by an enemy, the Witch's Minions' DMG taken slightly decreases.<br>Prioritize filling your party with Kioku capable of removing debuffs and ailments.",
+        "difficulty": 3,
+        "dioramaBackgroundMstId": 810119,
+        "limitRoundCount": 4,
+        "questRewardGroupId": 60057,
+        "questStageMstId": 1410103,
+        "soloRaidMstId": 10,
+        "soloRaidStageMstId": 1003
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>When afflicted with a debuff or ailment by an enemy, the Witch's Minions' DMG taken slightly decreases.<br>Prioritize filling your party with Kioku capable of removing debuffs and ailments.",
+        "difficulty": 4,
+        "dioramaBackgroundMstId": 810119,
+        "limitRoundCount": 4,
+        "questRewardGroupId": 60058,
+        "questStageMstId": 1410104,
+        "soloRaidMstId": 10,
+        "soloRaidStageMstId": 1004
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>When afflicted with a debuff or ailment by an enemy, the Witch's Minions' DMG taken slightly decreases.<br>Prioritize filling your party with Kioku capable of removing debuffs and ailments.",
+        "difficulty": 5,
+        "dioramaBackgroundMstId": 810119,
+        "limitRoundCount": 3,
+        "questRewardGroupId": 60059,
+        "questStageMstId": 1410105,
+        "soloRaidMstId": 10,
+        "soloRaidStageMstId": 1005
+    },
+    {
+        "comment": "In Wave 1, the Witch's Minions have <tooltips_id=4>.<br>When afflicted with a debuff or ailment by an enemy, the Witch's Minions' DMG taken slightly decreases.<br>Prioritize filling your party with Kioku capable of removing debuffs and ailments.",
+        "difficulty": 6,
+        "dioramaBackgroundMstId": 810119,
+        "limitRoundCount": 3,
+        "questRewardGroupId": 60060,
+        "questStageMstId": 1410106,
+        "soloRaidMstId": 10,
+        "soloRaidStageMstId": 1006
     }
 ]

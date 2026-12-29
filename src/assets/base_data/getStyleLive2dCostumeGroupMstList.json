@@ -190,6 +190,11 @@
         "styleMstId": 10020801
     },
     {
+        "styleLive2dCostumeGroupMstId": 1002441,
+        "styleLive2dCostumeMstId": 100244,
+        "styleMstId": 10021001
+    },
+    {
         "styleLive2dCostumeGroupMstId": 1003001,
         "styleLive2dCostumeMstId": 100300,
         "styleMstId": 10030101
@@ -438,6 +443,11 @@
         "styleLive2dCostumeGroupMstId": 1008201,
         "styleLive2dCostumeMstId": 100820,
         "styleMstId": 10080401
+    },
+    {
+        "styleLive2dCostumeGroupMstId": 1008301,
+        "styleLive2dCostumeMstId": 100830,
+        "styleMstId": 10080201
     },
     {
         "styleLive2dCostumeGroupMstId": 1009001,
@@ -813,6 +823,16 @@
         "styleLive2dCostumeGroupMstId": 1062011,
         "styleLive2dCostumeMstId": 106201,
         "styleMstId": 10620101
+    },
+    {
+        "styleLive2dCostumeGroupMstId": 1064011,
+        "styleLive2dCostumeMstId": 106401,
+        "styleMstId": 10640101
+    },
+    {
+        "styleLive2dCostumeGroupMstId": 1064021,
+        "styleLive2dCostumeMstId": 106402,
+        "styleMstId": 10640101
     },
     {
         "styleLive2dCostumeGroupMstId": 1067001,

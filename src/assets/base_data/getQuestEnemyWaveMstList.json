@@ -1428,5 +1428,125 @@
         "questStageMstId": 1409106,
         "stagePrefabName": "bg_3d_615_00_00_001",
         "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 810111,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14101011,
+        "questStageMstId": 1410101,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 810119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br>Note that <tooltips_id=2> is guaranteed to be applied at battle start.<br><br>The Bunny Eared Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Bunny Eared Witch<br>Each time a certain number of enemy turns pass, uses an assist.<br>On each assist, increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Form)<br>When its Magic is at max, the Witch counterattacks at the end of each enemy turn.<br>Its Magic increases at the end of each of its own turns, and decreases when 5 allies are attacked simultaneously.<br>The counterattack increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>Its Magic increases at the end of each of its own turns, and its break gauge depletion RES and DMG taken DOWN increase based on its Magic value.<br>Its Magic decreases when 5 allies are attacked simultaneously.<br>Prioritize filling your party with Kioku capable of all-target attacks.",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14101012,
+        "questStageMstId": 1410101,
+        "stagePrefabName": "bg_3d_625_00_00_001",
+        "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 810111,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14101021,
+        "questStageMstId": 1410102,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 810119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br>Note that <tooltips_id=2> is guaranteed to be applied at battle start.<br><br>The Bunny Eared Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Bunny Eared Witch<br>Each time a certain number of enemy turns pass, uses an assist.<br>On each assist, increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Form)<br>When its Magic is at max, the Witch counterattacks at the end of each enemy turn.<br>Its Magic increases at the end of each of its own turns, and decreases when 5 allies are attacked simultaneously.<br>The counterattack increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>Its Magic increases at the end of each of its own turns, and its break gauge depletion RES and DMG taken DOWN increase based on its Magic value.<br>Its Magic decreases when 5 allies are attacked simultaneously.<br>Prioritize filling your party with Kioku capable of all-target attacks.",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14101022,
+        "questStageMstId": 1410102,
+        "stagePrefabName": "bg_3d_625_00_00_001",
+        "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 810111,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14101031,
+        "questStageMstId": 1410103,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 810119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br>Note that <tooltips_id=2> is guaranteed to be applied at battle start.<br><br>The Bunny Eared Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Bunny Eared Witch<br>Each time a certain number of enemy turns pass, uses an assist.<br>On each assist, increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Form)<br>When its Magic is at max, the Witch counterattacks at the end of each enemy turn.<br>Its Magic increases at the end of each of its own turns, and decreases when 5 allies are attacked simultaneously.<br>The counterattack increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>Its Magic increases at the end of each of its own turns, and its break gauge depletion RES and DMG taken DOWN increase based on its Magic value.<br>Its Magic decreases when 5 allies are attacked simultaneously.<br>Prioritize filling your party with Kioku capable of all-target attacks.",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14101032,
+        "questStageMstId": 1410103,
+        "stagePrefabName": "bg_3d_625_00_00_001",
+        "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 810111,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14101041,
+        "questStageMstId": 1410104,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 810119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br>Note that <tooltips_id=2> is guaranteed to be applied at battle start.<br><br>The Bunny Eared Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Bunny Eared Witch<br>Each time a certain number of enemy turns pass, uses an assist.<br>On each assist, increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Form)<br>When its Magic is at max, the Witch counterattacks at the end of each enemy turn.<br>Its Magic decreases when 5 allies are attacked simultaneously, and increases when fewer than 5 are attacked simultaneously.<br>Its Magic also increases at the end of each of its own turns.<br>The counterattack increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>Its Magic decreases when 5 allies are attacked simultaneously, and increases when fewer than 5 are attacked simultaneously.<br>Its Magic also increases at the end of each of its own turns.<br>Prioritize filling your party with Kioku capable of all-target attacks.",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14101042,
+        "questStageMstId": 1410104,
+        "stagePrefabName": "bg_3d_625_00_00_001",
+        "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 810111,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14101051,
+        "questStageMstId": 1410105,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 810119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br>Note that <tooltips_id=2> is guaranteed to be applied at battle start.<br><br>The Bunny Eared Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Bunny Eared Witch<br>Each time a certain number of enemy turns pass, uses an assist.<br>On each assist, increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Form)<br>When its Magic is at max, the Witch counterattacks at the end of each enemy turn.<br>Its Magic decreases when 5 allies are attacked simultaneously, and increases when fewer than 5 are attacked simultaneously.<br>Its Magic also increases at the end of each of its own turns.<br>The counterattack increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>Its Magic decreases when 5 allies are attacked simultaneously, and increases when fewer than 5 are attacked simultaneously.<br>Its Magic also increases at the end of each of its own turns.<br>Prioritize filling your party with Kioku capable of all-target attacks.",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14101052,
+        "questStageMstId": 1410105,
+        "stagePrefabName": "bg_3d_625_00_00_001",
+        "wave": 2
+    },
+    {
+        "dioramaBackGroundMstId": 810111,
+        "enemyTipsText": "",
+        "linkHpName": "Witch Minions",
+        "linkHpType": 1,
+        "questEnemyWaveMstId": 14101061,
+        "questStageMstId": 1410106,
+        "stagePrefabName": "",
+        "wave": 1
+    },
+    {
+        "dioramaBackGroundMstId": 810119,
+        "enemyTipsText": "Wave 2 has <tooltips_id=5>.<br>Note that <tooltips_id=2> is guaranteed to be applied at battle start.<br><br>The Bunny Eared Witch has different stats and skills in its <tooltips_id=3> form.<br><br>- Bunny Eared Witch<br>Each time a certain number of enemy turns pass, uses an assist.<br>On each assist, increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Form)<br>When its Magic is at max, the Witch counterattacks at the end of each enemy turn.<br>Its Magic decreases when 5 allies are attacked simultaneously, and increases when fewer than 5 are attacked simultaneously.<br>Its Magic also increases at the end of each of its own turns.<br>The counterattack increases RES to all elements except that of the acting enemy.<br><br>- Bunny Eared Witch (Apex Overdrive Form)<br>Uses <tooltips_id=1>.<br>Its Magic decreases when 5 allies are attacked simultaneously, and increases when fewer than 5 are attacked simultaneously.<br>Its Magic also increases at the end of each of its own turns.<br>Prioritize filling your party with Kioku capable of all-target attacks.",
+        "linkHpName": "",
+        "linkHpType": 2,
+        "questEnemyWaveMstId": 14101062,
+        "questStageMstId": 1410106,
+        "stagePrefabName": "bg_3d_625_00_00_001",
+        "wave": 2
     }
 ]

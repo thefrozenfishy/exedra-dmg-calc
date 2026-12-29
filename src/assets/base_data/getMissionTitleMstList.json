@@ -70,6 +70,26 @@
         "title": "Link Raid Season Missions"
     },
     {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 1038,
+        "prevMissionTitleMstId": 0,
+        "priority": 1,
+        "title": "Link Raid Season Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": true,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 1039,
+        "prevMissionTitleMstId": 0,
+        "priority": 1,
+        "title": "Link Raid Season Missions"
+    },
+    {
         "completeAppealDescription": "Obtain 5★ Kioku [Aqua Tempest] Sorana Nagiboshi: x1",
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": true,
@@ -240,6 +260,66 @@
         "title": "Sorana Magica Chapter 3 Release Celebration Bingo Missions"
     },
     {
+        "completeAppealDescription": "Get 2027 New Year's Celebration (Homura) x2!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2062,
+        "prevMissionTitleMstId": 0,
+        "priority": 260,
+        "title": "Magia Exedra Year Greetings Fest 2027 Part 1 Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get 2027 New Year's Celebration (Homura) x2!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2063,
+        "prevMissionTitleMstId": 2062,
+        "priority": 260,
+        "title": "Magia Exedra Year Greetings Fest 2027 Part 1 Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get 2027 New Year's Celebration (Homura) x2!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2064,
+        "prevMissionTitleMstId": 2063,
+        "priority": 260,
+        "title": "Magia Exedra Year Greetings Fest 2027 Part 1 Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get 2027 New Year's Celebration (Iroha) x2!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2065,
+        "prevMissionTitleMstId": 0,
+        "priority": 261,
+        "title": "Magia Exedra Year Greetings Fest 2027 Part 2 Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get 2027 New Year's Celebration (Iroha) x2!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2066,
+        "prevMissionTitleMstId": 2065,
+        "priority": 261,
+        "title": "Magia Exedra Year Greetings Fest 2027 Part 2 Bingo Missions"
+    },
+    {
+        "completeAppealDescription": "Get 2027 New Year's Celebration (Iroha) x2!",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 2067,
+        "prevMissionTitleMstId": 2066,
+        "priority": 261,
+        "title": "Magia Exedra Year Greetings Fest 2027 Part 2 Bingo Missions"
+    },
+    {
         "completeAppealDescription": "",
         "featuredRewardResourceName": "",
         "isRewardGuideTarget": false,
@@ -368,5 +448,85 @@
         "prevMissionTitleMstId": 0,
         "priority": 1,
         "title": "Welcome Back Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5189,
+        "prevMissionTitleMstId": 0,
+        "priority": 117,
+        "title": "Troubleshooter's Secret to Hide Event Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5190,
+        "prevMissionTitleMstId": 0,
+        "priority": 118,
+        "title": "Troubleshooter's Secret to Hide Event Memorial Medal Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5191,
+        "prevMissionTitleMstId": 0,
+        "priority": 119,
+        "title": "Wishes on the Wind Event Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5192,
+        "prevMissionTitleMstId": 0,
+        "priority": 120,
+        "title": "Wishes on the Wind Event Memorial Medal Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5193,
+        "prevMissionTitleMstId": 0,
+        "priority": 121,
+        "title": "Medetagahara New Year: Games of Life and Death Event Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5194,
+        "prevMissionTitleMstId": 0,
+        "priority": 122,
+        "title": "Medetagahara New Year: Games of Life and Death Event Memorial Medal Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5195,
+        "prevMissionTitleMstId": 0,
+        "priority": 10008,
+        "title": "Exedra Crisis Play Missions"
+    },
+    {
+        "completeAppealDescription": "",
+        "featuredRewardResourceName": "",
+        "isRewardGuideTarget": false,
+        "missionCampaignGroupMstId": 0,
+        "missionTitleMstId": 5196,
+        "prevMissionTitleMstId": 0,
+        "priority": 10010,
+        "title": "Magia Scratch (Year Greetings Fest 2027) Missions"
     }
 ]

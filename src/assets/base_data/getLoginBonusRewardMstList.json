@@ -10681,5 +10681,455 @@
         "num": 300,
         "objectId": 0,
         "objectReceiveType": 2
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 1,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82001,
+        "num": 2,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 2,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82002,
+        "num": 1,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 3,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82003,
+        "num": 1,
+        "objectId": 2110007,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 4,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82004,
+        "num": 2,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 5,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82005,
+        "num": 1,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 6,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82006,
+        "num": 1,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 7,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82007,
+        "num": 1,
+        "objectId": 2110007,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 8,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82008,
+        "num": 2,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 9,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82009,
+        "num": 1,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 10,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82010,
+        "num": 1,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 11,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82011,
+        "num": 1,
+        "objectId": 2110007,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 12,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82012,
+        "num": 2,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 13,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82013,
+        "num": 1,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 14,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82014,
+        "num": 1,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 15,
+        "loginBonusMstId": 82,
+        "loginBonusRewardMstId": 82015,
+        "num": 1,
+        "objectId": 2110006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 1,
+        "loginBonusMstId": 83,
+        "loginBonusRewardMstId": 83001,
+        "num": 3000,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 2,
+        "loginBonusMstId": 83,
+        "loginBonusRewardMstId": 83002,
+        "num": 1500,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 3,
+        "loginBonusMstId": 83,
+        "loginBonusRewardMstId": 83003,
+        "num": 1500,
+        "objectId": 0,
+        "objectReceiveType": 2
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 1,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84001,
+        "num": 5,
+        "objectId": 121018,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 2,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84002,
+        "num": 5,
+        "objectId": 121015,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 3,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84003,
+        "num": 1000000,
+        "objectId": 0,
+        "objectReceiveType": 11
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 4,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84004,
+        "num": 2,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 5,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84005,
+        "num": 5,
+        "objectId": 121009,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 6,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84006,
+        "num": 5,
+        "objectId": 121006,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 7,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84007,
+        "num": 4,
+        "objectId": 202001,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 8,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84008,
+        "num": 2,
+        "objectId": 121022,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 9,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84009,
+        "num": 5,
+        "objectId": 121012,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 10,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84010,
+        "num": 5,
+        "objectId": 121021,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 11,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84011,
+        "num": 1000000,
+        "objectId": 0,
+        "objectReceiveType": 11
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 12,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84012,
+        "num": 2,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 13,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84013,
+        "num": 2,
+        "objectId": 263001,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 14,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84014,
+        "num": 4,
+        "objectId": 290001,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 15,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84015,
+        "num": 4,
+        "objectId": 202001,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 16,
+        "loginBonusMstId": 84,
+        "loginBonusRewardMstId": 84016,
+        "num": 2,
+        "objectId": 121022,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 1,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85001,
+        "num": 5,
+        "objectId": 121027,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 2,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85002,
+        "num": 5,
+        "objectId": 121026,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 3,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85003,
+        "num": 1000000,
+        "objectId": 0,
+        "objectReceiveType": 11
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 4,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85004,
+        "num": 2,
+        "objectId": 121022,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 5,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85005,
+        "num": 5,
+        "objectId": 121024,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 6,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85006,
+        "num": 5,
+        "objectId": 121023,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 7,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85007,
+        "num": 4,
+        "objectId": 202001,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 8,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85008,
+        "num": 2,
+        "objectId": 121003,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 9,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85009,
+        "num": 5,
+        "objectId": 121025,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 10,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85010,
+        "num": 5,
+        "objectId": 121028,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 11,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85011,
+        "num": 1000000,
+        "objectId": 0,
+        "objectReceiveType": 11
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 12,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85012,
+        "num": 2,
+        "objectId": 121022,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 13,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85013,
+        "num": 2,
+        "objectId": 263001,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 14,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85014,
+        "num": 4,
+        "objectId": 290001,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 15,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85015,
+        "num": 4,
+        "objectId": 202001,
+        "objectReceiveType": 5
+    },
+    {
+        "conditionValue": 0,
+        "dayCount": 16,
+        "loginBonusMstId": 85,
+        "loginBonusRewardMstId": 85016,
+        "num": 2,
+        "objectId": 121003,
+        "objectReceiveType": 5
     }
 ]
