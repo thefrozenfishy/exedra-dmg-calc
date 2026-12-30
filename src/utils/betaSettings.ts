@@ -375,16 +375,6 @@ export const BETA_SECTIONS = [
                             ]
                         },
                     },
-                    {
-                        name: "L'Ombre", ascension: 0,
-                        exceptions: {
-                            mode: "or",
-                            conditions: [
-                                { name: "Scorchin' Summer Spike", ascension: 0 },
-                                { name: "Buon Natale Grazioso", ascension: 0 },
-                            ]
-                        },
-                    },
 
                     // Really strong Ascensions, much used characters so A4->A5 is not bad
                     {
@@ -585,11 +575,11 @@ export const BETA_SECTIONS = [
                         },
                     },
                     { name: "La Danse Macabre", ascension: 4, },
-                    { name: "L'Ombre", ascension: 4, },
                     { name: "Judgement Earth", ascension: 5, },
                     { name: "Pluvia☆Magica", ascension: 5, },
                     { name: "Nine Phases", ascension: 5, },
                     { name: "Limiti Esterni", ascension: 5, },
+                    { name: "Machine-Gun Fists", ascension: 5, },
                     {
                         name: "Doppel of Agitation", ascension: 4,
                         exceptions: {
@@ -601,6 +591,14 @@ export const BETA_SECTIONS = [
                         },
                     },
                     { name: "Doppel of Agitation", ascension: 5 },
+                    {
+                        name: "L'Ombre", ascension: 4,
+                        exceptions: {
+                            conditions: [
+                                { name: "Happy New Daruma Otoshi", ascension: 0, },
+                            ],
+                        },
+                    },
 
                     // Feli, Sana etc not on the list, never the right call to wishlist them
                 ] as WishlistEntry[],

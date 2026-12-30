@@ -708,8 +708,8 @@ _Last updated: 2026-12-27: Magic Seal timing fix (ActExecutor Refresh); before: 
 - SP cost (`BenchRow.sp`, per 100 AV): [BENCH] `trackSp` wraps NormalAttack.Execute (+1), ActiveSkill.Execute (-cost,
   step-ups included) and GainSpFixedAbilityEffect.Triggering (+v1), the only SpReferee.AddSp callers, and counts the
   dealer's requested amounts (before the 0..6 clamp); the action past the run is taken back. "Break per" toggle
-  (`gridBenchBreakPerSp`): break per 100 AV or break per SP (least to most efficient; cost <= 0 = "no SP", drawn at
-  the top). On-break SP gains (Tenebrous Arcana A2) never count there: the dummies never break.
+  (`gridBenchBreakPerSp`): break per 100 AV or break per SP (least to most efficient; cost < 0.1 = "SP positive",
+  `SP_POSITIVE_BELOW`, drawn at the top). On-break SP gains (Tenebrous Arcana A2) never count there: the dummies never break.
 - Tenebrous Arcana's bench play now reads her Magic (Basic Attack at 3, else Battle Skill); the old "3 skills, then
   attack" count spent 3 Battle Skills at full Magic after every Ultimate. Her shipped precalc entries were redone
   (support / attacker x 1/3/5 x 5/15/100, A0-A5); BROWSER_CACHE_REV 1 drops browsers' caches without a

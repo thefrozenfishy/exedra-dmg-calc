@@ -233,7 +233,7 @@
                     :export-options="() => chartExportOpts(`.${bc.sectionClass}`)"
                     :share-options="shareOptionsForBenchChart(bc.title)" :disabled="!bc.chart.bars.length" />
             </div>
-            <div class="gain-header filters-heading">{{ bc.title }} <span class="beta-badge">New engine</span></div>
+            <div class="gain-header filters-heading">{{ bc.title }}</div>
             <template v-if="!hideBarsExplanation">
                 <p v-for="line in bc.desc" :key="line" class="gain-desc">{{ line }}</p>
             </template>
@@ -923,6 +923,8 @@ const buildCharGainResult = (
     metric: Metric,
 ): CharGainResult | null => {
     const gainOf = (g: GainLike) => metric === "avg" ? g.avgGain : g.maxGain
+    // two "SP positive" bars (Infinity) are equal; plain subtraction would give NaN
+    const gainDiff = (a: GainLike, b: GainLike) => gainOf(a) === gainOf(b) ? 0 : Math.abs(gainOf(a) - gainOf(b))
 
     const toRow = (g: GainLike, tags: DealerTag[]): GainRow => ({
         ch,
@@ -957,21 +959,21 @@ const buildCharGainResult = (
 
             if (!reducedGain) return true
 
-            return Math.abs(gainOf(g) - gainOf(reducedGain)) >= 1
+            return gainDiff(g, reducedGain) >= 1
         })
 
     const variantMap = new Map<string, GainRow>()
 
     for (const g of gains) {
         if (g.dealer.tags.length === 0) continue
-        if (Math.abs(gainOf(g) - gainOf(noneGain)) < 1) continue
+        if (gainDiff(g, noneGain) < 1) continue
         if (g.dealer.context.maxBreak !== undefined) {
             const at500 = gainByContext.get(contextKey({ ...g.dealer.context, maxBreak: undefined }))
-            if (at500 && Math.abs(gainOf(g) - gainOf(at500)) < 1) continue
+            if (at500 && gainDiff(g, at500) < 1) continue
         }
         if (g.dealer.context.hp !== undefined) {
             const atDefault = gainByContext.get(contextKey({ ...g.dealer.context, hp: undefined }))
-            if (atDefault && Math.abs(gainOf(g) - gainOf(atDefault)) < 1) continue
+            if (atDefault && gainDiff(g, atDefault) < 1) continue
         }
 
         const meaningfulTags = meaningfulTagsFor(g)
@@ -1029,7 +1031,7 @@ const buildBarChart = (
 ) => {
     const sorted = [...rows].sort((a, b) => a.gain - b.gain)
 
-    // An infinite value (break per SP of a rotation that costs no SP) is drawn a bit above the highest finite one.
+    // An infinite value (break per SP of an "SP positive" character, SP_POSITIVE_BELOW) is drawn a bit above the highest finite one.
     const finite = sorted.map(r => r.gain).filter(Number.isFinite)
     const top = Math.max(0, ...finite) * 1.15 || 1
     const gains = sorted.map(r => Number.isFinite(r.gain) ? r.gain : top)
@@ -1337,11 +1339,14 @@ const benchBarTitle = (row: Pick<GainRow, "avgGain" | "maxGain" | "critRate">, l
     `Average Damage ${label}: ${Number.isNaN(row.avgGain) ? "calculating…" : fmt(row.avgGain)}`,
     `Ultimate crit rate: ${row.critRate}%`,
 ].join("\n")
-const fmtBreak = (v: number) => Number.isFinite(v) ? v.toFixed(1) : "no SP"
+// Break per SP says nothing about a character whose rotation costs (almost) no SP or gains SP: below this cost per
+// 100 AV its value is Infinity and its bar just says "SP positive" (user's choice, not strictly true for 0 to 0.1).
+const SP_POSITIVE_BELOW = 0.1
+const fmtBreak = (v: number) => Number.isFinite(v) ? v.toFixed(1) : "SP positive"
 const benchBreakTitle = (row: Pick<GainRow, "avgGain" | "maxGain" | "critRate" | "sp">) => [
     `Break gauge removed per 100 AV: ${row.maxGain.toFixed(1)}`,
     `SP cost per 100 AV: ${row.sp?.toFixed(2) ?? "?"}`,
-    `Break per SP: ${Number.isFinite(row.avgGain) ? row.avgGain.toFixed(1) : "the rotation costs no SP"}`,
+    `Break per SP: ${Number.isFinite(row.avgGain) ? row.avgGain.toFixed(1) : `SP positive (costs less than ${SP_POSITIVE_BELOW} SP per 100 AV)`}`,
 ].join("\n")
 
 // Merged tag icons (mergeEqualVariants): slices cut on a slant, top edge SLANT% further right than the bottom ("/").
@@ -1523,8 +1528,8 @@ const buildBenchChart = (kind: BenchChartKind) => {
             dealer: { context: c.context, tags: c.context.tags },
             result: { critRate: c.critRate?.toFixed(1) ?? "?" },
             maxGain: c.maxGain,
-            // break per SP; a rotation that costs no SP (or gains SP) is infinitely efficient
-            avgGain: kind === "break" ? (c.sp! > 0 ? c.maxGain / c.sp! : Infinity) : c.avgGain ?? NaN,
+            // break per SP; Infinity = "SP positive"
+            avgGain: kind === "break" ? (c.sp! >= SP_POSITIVE_BELOW ? c.maxGain / c.sp! : Infinity) : c.avgGain ?? NaN,
             sp: c.sp,
             crys: c.crys,
         }))
@@ -1625,7 +1630,7 @@ const benchCharts = computed(() => [
         desc: [
             `The break gauge each character removes as the damage dealer per 100 AV (one turn), over ${benchAv()} AV (${benchTurns.value} turns) of battle on the game's battle code with infinite SP (topped up to 5 before every turn): ultimates as soon as they are ready and Battle Skill every turn (Tenebrous Arcana: Basic Attack at 3 Magic), the other four units being filler units without gear. Not compared to the ${AVG_ATTACKER}: the bar is the gauge itself, added up over every enemy the character hits; only its own hits count. A hit's break value is the skill's own when it has one, otherwise the game's table by skill (Basic Attack, Battle Skill, Ultimate), range and the attacker's role, where a Breaker's hit depletes about twice as much as any other role's. ${RATE_TEXT(100)}`,
             `Every character wears its EX crystalis, Quickstep++ (SPD +8) and Mana Infusion++ (MP recovery +10%) with the sub crystalis SPD +12, crit rate +15% and crit DMG +30%, the portrait Proof of Friends Again (SPD +20%) and Cherry Blizzard (A5, max level) as support, which only works on Breakers: SPD +20%, and +2 MP on dealing damage while the enemies carry 2 or more debuffs.`,
-            `The number under each icon is the SP the character's own actions cost per 100 AV: its Battle Skills minus the SP it generates itself (+1 per Basic Attack, its own SP gain effects). SP gained on enemy break (e.g. Tenebrous Arcana's A2) counts too: each enemy is broken once (see below). ${benchBreakPerSp.value ? "Break per SP sorts the characters from least to most SP efficient; a rotation that costs no SP shows as \"no SP\" at the end." : "Switch \"Break per\" to SP to see the break per SP spent."}`,
+            `The number under each icon is the SP the character's own actions cost per 100 AV: its Battle Skills minus the SP it generates itself (+1 per Basic Attack, its own SP gain effects). SP gained on enemy break (e.g. Tenebrous Arcana's A2) counts too: each enemy is broken once (see below). ${benchBreakPerSp.value ? "Break per SP sorts the characters from least to most SP efficient; a character that costs less than ${SP_POSITIVE_BELOW} SP shows as \"SP positive\" at the end." : "Switch \"Break per\" to SP to see the break per SP spent."}`,
             `${levelsOnlyDescription.value} ${benchEnemyText.value} with 3000 DEF, weak to every element (+20% break gauge depletion) and a break gauge that never runs out, with one exception: the damage dealer's first hit on each enemy breaks it, so on-break effects (Weakness, follow-ups, SPD, SP, ...) trigger once per enemy, as in the damage charts. The enemy recovers right away, the way a broken enemy recovers at its turn start, and is never broken again. Every hit counts the full break value the game computes for it, the breaking hit included, so the bars show what the character removes from a gauge that never runs out, plus what its on-break effects add. They never act. Single-target and proximity skills aim at the middle enemy. ${AILMENT_TEXT} ${HP_TEXT}`,
             VARIANT_TEXT("an ailment on the enemies (its icon), the 100% crit battles (the crit icon), or both"),
             `The 100% crit bars: the same battles (the main one and each ailment one) with every unit of the team critting on every hit (base crit rate set to 100%), for kits that react to crits (on-crit effects, crit-consuming buffs). Crits themselves don't change the break value. Like the other extra bars, a crit bar only shows when it changes the result, and an ailment + crit bar only when it differs from both the ailment bar and the crit bar (otherwise it is folded into the one it matches).`,
@@ -2320,9 +2325,8 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
 }
 
 /* Shared images only show the chart title, the active settings and the bars: no explanation/status/note text,
-   no Recalculate button, no badge, and only the selected ascension chips. */
+   no Recalculate button, and only the selected ascension chips. */
 .chart-exporting .gain-desc,
-.chart-exporting .beta-badge,
 .chart-exporting .gain-bar-options > button.filter-chip,
 .chart-exporting .fight-mode-row > .filter-chip:not(.active) {
     display: none;
@@ -2341,15 +2345,6 @@ watch([showBenchCharts, markedCharacters, levelsMode, multiAscensions, fightMode
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-}
-
-.beta-badge {
-    padding: 0.05rem 0.4rem;
-    border-radius: 999px;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-size: 0.6rem;
-    letter-spacing: 0.06em;
 }
 
 .gain-desc,
