@@ -13,7 +13,7 @@ import {
 import { useSetting } from '../store/settingsStore'
 import CharacterSelector from '../components/CharacterSelector.vue'
 import { useCharacterStore } from '../store/characterStore'
-import { toPng } from "html-to-image"
+import { capturePng } from "../utils/domCapture"
 import { copyCanvasToClipboard, useClipboardSupport, openCanvasInImage, downloadCanvas } from '../utils/image'
 
 Chart.register(
@@ -707,7 +707,7 @@ const waitForImages = async (container) => {
 };
 
 const captureElement = async (el) => {
-    const dataUrl = await toPng(el, {
+    const dataUrl = await capturePng(el, {
         cacheBust: true,
         pixelRatio: 2,
         backgroundColor: "#1e1e1e",

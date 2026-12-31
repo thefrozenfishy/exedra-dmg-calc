@@ -1,4 +1,4 @@
-import { toPng, toBlob } from "html-to-image"
+import { captureBlob, capturePng } from "./domCapture"
 import { toast } from "vue3-toastify"
 import { ref, onMounted } from "vue"
 import { getSupabase } from "./supabase"
@@ -272,7 +272,7 @@ export const openImageInNewTab = async (target: string | HTMLElement, options?: 
 
     try {
         const url = await withExportState(el, options, async (element) => {
-            const blob = await toBlob(element, { ...highResSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
+            const blob = await captureBlob(element, { ...highResSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
             if (!blob) throw new Error("Image generation failed")
             return URL.createObjectURL(blob)
         })
@@ -295,7 +295,7 @@ export const copyImageToClipboard = async (filename: string, target: string | HT
     }
 
     const blobPromise = withExportState(el, options, async (element) => {
-        const dataUrl = await toPng(element, imgSettings(element))
+        const dataUrl = await capturePng(element, imgSettings(element))
         return fetch(dataUrl).then(r => r.blob())
     })
 
@@ -437,7 +437,7 @@ export const refreshSharePreview = async (
     if (!el) throw new Error("Target element not found")
 
     const blob = await withExportState(el, { exportClass: "exporting" }, async (element) => {
-        const b = await toBlob(element, { ...shareSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
+        const b = await captureBlob(element, { ...shareSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
         if (!b) throw new Error("Image generation failed")
         return b
     })
@@ -466,7 +466,7 @@ export const generateShareLink = async (
     }
 
     const blob = await withExportState(el, options, async (element) => {
-        const b = await toBlob(element, { ...shareSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
+        const b = await captureBlob(element, { ...shareSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
         if (!b) throw new Error("Image generation failed")
         return b
     })
@@ -491,7 +491,7 @@ export const copyImageToClipboardOrShareLink = async (
     let blob: Blob
     try {
         blob = await withExportState(el, options, async (element) => {
-            const dataUrl = await toPng(element, imgSettings(element))
+            const dataUrl = await capturePng(element, imgSettings(element))
             return fetch(dataUrl).then(r => r.blob())
         })
     } catch (err) {
@@ -512,7 +512,7 @@ export const copyImageToClipboardOrShareLink = async (
             // Re-render as webp rather than re-using the PNG clipboard blob,
             // so the share link that gets stored is still space-efficient.
             const shareBlob = await withExportState(el, options, async (element) => {
-                const b = await toBlob(element, { ...shareSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
+                const b = await captureBlob(element, { ...shareSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
                 if (!b) throw new Error("Image generation failed")
                 return b
             })
@@ -568,7 +568,7 @@ export const downloadImage = async (filename: string, target: string | HTMLEleme
     const toastId = toast.loading("Downloading...", { position: toast.POSITION.TOP_RIGHT, icon: false })
     try {
         await withExportState(el, options, async (element) => {
-            const blob = await toBlob(element, { ...highResSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
+            const blob = await captureBlob(element, { ...highResSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
             if (!blob) throw new Error("Image generation failed")
             await downloadBlob(outFilename, blob)
         })
