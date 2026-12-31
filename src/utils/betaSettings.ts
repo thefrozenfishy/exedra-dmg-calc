@@ -360,10 +360,26 @@ export const BETA_SECTIONS = [
                     { name: "Soul Salvation", ascension: 4, },
                     { name: "Luce della Speranza", ascension: 4, },
                     { name: "Nine Phases", ascension: 4, },
-                    { name: "Tiro Finale", ascension: 4, },
                     { name: "Tiro Finale", ascension: 5, }, // Extra MP% gives important breakpoints
                     { name: "Judgement Earth", ascension: 4, },
-                    { name: "Limiti Esterni", ascension: 4, },
+                    {
+                        name: "Limiti Esterni", ascension: 4,
+                        exceptions: {
+                            conditions: [
+                                { name: "Crimson Confectioner", ascension: 4, },
+                            ],
+                        }
+                    },
+                    {
+                        name: "Machine-Gun Fists", ascension: 4,
+                        exceptions: {
+                            mode: "or",
+                            conditions: [
+                                { name: "Sacred Gift", ascension: 4, },
+                                { name: "Absolute Venus", ascension: 4, },
+                            ],
+                        }
+                    },
 
                     // Great supports 
                     { name: "Flame Waltz", ascension: 0 },
