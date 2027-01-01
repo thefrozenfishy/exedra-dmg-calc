@@ -1,4 +1,4 @@
-import { toBlob, toPng, toSvg } from "html-to-image"
+import { toCanvas, toPng, toSvg } from "html-to-image"
 
 // html-to-image, with a workaround for Safari. WebKit can fire `load` for an SVG image before the images embedded in it
 // are decoded (https://bugs.webkit.org/show_bug.cgi?id=39059), so the export is painted with a random set of icons
@@ -153,10 +153,11 @@ const webKitCanvas = async (el: HTMLElement, settings: CaptureSettings): Promise
     return best
 }
 
+// A PNG if the browser can't encode `type` (Safari and WebP): check the blob's own type
 export const captureBlob = async (el: HTMLElement, settings: CaptureSettings): Promise<Blob | null> => {
-    if (!isWebKit()) return toBlob(el, settings)
-    const canvas = await webKitCanvas(el, settings)
-    return new Promise(resolve => canvas.toBlob(resolve))
+    // Not html-to-image's toBlob: it ignores `type` and always makes a PNG
+    const canvas = await (isWebKit() ? webKitCanvas(el, settings) : toCanvas(el, settings))
+    return new Promise(resolve => canvas.toBlob(resolve, settings.type, settings.quality))
 }
 
 export const capturePng = async (el: HTMLElement, settings: CaptureSettings): Promise<string> => {

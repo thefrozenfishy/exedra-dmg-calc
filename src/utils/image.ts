@@ -327,6 +327,17 @@ async function ensureWebp(blob: Blob): Promise<Blob> {
     return new Blob([buffer], { type: EXPORT_MIME })
 }
 
+// Downloads the image as WebP or, if it can't be converted, as the PNG it is: the extension always matches the content
+const downloadAsWebp = async (filename: string, rawBlob: Blob): Promise<string> => {
+    const blob = await ensureWebp(rawBlob).catch(err => {
+        console.warn("WebP conversion failed, downloading the original instead:", err)
+        return rawBlob
+    })
+    const outFilename = withExtension(filename, blob.type === EXPORT_MIME ? EXPORT_EXT : "png")
+    await downloadBlob(outFilename, blob)
+    return outFilename
+}
+
 const uploadBlobForSharing = async (rawBlob: Blob): Promise<{ path: string, publicUrl: string, shareId: string }> => {
     const blob = await ensureWebp(rawBlob)
     const supabase = getSupabase()
@@ -564,14 +575,14 @@ export const downloadImage = async (filename: string, target: string | HTMLEleme
         return
     }
 
-    const outFilename = withExtension(filename, EXPORT_EXT)
     const toastId = toast.loading("Downloading...", { position: toast.POSITION.TOP_RIGHT, icon: false })
     try {
-        await withExportState(el, options, async (element) => {
+        const rawBlob = await withExportState(el, options, async (element) => {
             const blob = await captureBlob(element, { ...highResSettings(element), type: EXPORT_MIME, quality: EXPORT_QUALITY })
             if (!blob) throw new Error("Image generation failed")
-            await downloadBlob(outFilename, blob)
+            return blob
         })
+        const outFilename = await downloadAsWebp(filename, rawBlob)
         toast.update(toastId, { render: `Downloaded as ${outFilename}`, type: "success", isLoading: false, autoClose: 3000 })
     } catch (err) {
         console.error("Download failed:", err)
@@ -601,11 +612,10 @@ export const openCanvasInImage = async (canvas: HTMLCanvasElement) => {
 }
 
 export const downloadCanvas = async (filename: string, canvas: HTMLCanvasElement) => {
-    const outFilename = withExtension(filename, EXPORT_EXT)
     const toastId = toast.loading("Downloading...", { position: toast.POSITION.TOP_RIGHT, icon: false })
     try {
         const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error("toBlob failed")), EXPORT_MIME, EXPORT_QUALITY))
-        await downloadBlob(outFilename, blob)
+        const outFilename = await downloadAsWebp(filename, blob)
         toast.update(toastId, { render: `Downloaded as ${outFilename}`, type: "success", isLoading: false, autoClose: 3000 })
     } catch (err) {
         console.error(err)
